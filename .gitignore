@@ -1,0 +1,41 @@
+# Local environments and build products
+.venv/
+venv/
+build*/
+cmake-build*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.idea/
+
+# Machine-local notes and configuration
+.local/
+.env
+.env.*
+!.env.example
+# Local state emitted by the installed ONNX Runtime telemetry initialization.
+/:memory:.ses
+*.pem
+*.key
+
+# Downloaded models and generated experiments (kept locally)
+/outputs/
+/runs/
+/models/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.plan
+*.bin
+*.nsys-rep
+*.qdstrm
+*.sqlite
+*.sqlite-*
+
+# Editor and OS temporary files
+*.swp
+*.swo
+*~
+.DS_Store

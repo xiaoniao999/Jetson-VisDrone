@@ -1,0 +1,7 @@
+# Host-only VisDrone export/reference tools; see docs/development.md for CPU PyTorch.
+ultralytics==8.4.163
+numpy==2.5.2
+opencv-python==5.0.0.93
+onnx==1.23.0
+onnxruntime==1.30.0
+onnxslim==0.1.96
