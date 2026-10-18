@@ -61,7 +61,7 @@ CUDA 预处理回归命令：
 bash tools/test_cuda_preprocess_host.sh outputs/image_inputs
 ```
 
-当前 `wide_odd` 用例存在检测数量差异，详见 [验证记录](validation.md)。该问题修复并通过主机、Jetson 正确性检查后，运行 `bash tools/run_cuda_benchmark.sh models/visdrone-yolo26x-fp32.engine`。
+`wide_odd` 的检测数量差异已通过对齐 OpenCV 定点插值与边缘取整修复，主机四图模型回归通过，详见 [验证记录](validation.md)。在 Jetson 启用 `JETSON_VISDRONE_CUDA_PREPROCESS=ON` 重新构建，运行 `bash tools/validate_cuda_preprocess.sh models/visdrone-yolo26x-fp32.engine`。板端 CPU/CUDA 正确性检查通过后，再运行 `bash tools/run_cuda_benchmark.sh models/visdrone-yolo26x-fp32.engine`。
 
 批量脚本需要 cmake、python3、nvpmodel、tegrastats、sudo、nsys、sha256sum。流程自动探测 compute capability，使用启用 CUDA 预处理的 Release 构建；CPU/CUDA 各完成 8 个短验收请求后，ABBA 每轮预热 50 次、正式测量 400 次，共 1600 个正式请求。脚本保持现有功耗模式和频率设置，sudo 仅用于监控。传入 `--skip-profile` 可跳过 Nsight 采集。
 
@@ -75,6 +75,8 @@ bash tools/test_cuda_preprocess_host.sh outputs/image_inputs
 单独调试可以在 CUDA-enabled 构建完成后运行 `tools/validate_image_pipeline.sh`、`tools/validate_multi_image.sh` 或 `tools/validate_cuda_preprocess.sh ENGINE`。`detect` 是 CPU 单图入口；`detect_images` 支持 `--preprocess cpu|cuda`、`--warmup`、`--repeat`、`--dump-input` 与 `--benchmark`。
 
 ## 比较与限制
+
+完整 DET-val/test-dev 的 ONNX CPU 质量基线使用 `tools/evaluate_visdrone.py`；运行命令、候选参数、官方源码移植协议与完成标记见 [完整质量评测](quality-evaluation.md)。
 
 正确性检查使用输入一个灰度级、框 1 原图像素、confidence 0.01、IoU ≥ 0.98 的容差，同时检查检测数量与类别。小目标对像素误差较敏感，回归失败时需分析输入数值、阈值和后处理差异。
 

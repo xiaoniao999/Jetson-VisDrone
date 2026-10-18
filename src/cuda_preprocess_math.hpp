@@ -20,29 +20,43 @@ struct AxisSample {
 };
 
 JETSON_VISDRONE_PREPROCESS_HD inline AxisSample axisSample(int destination, int source_size,
-                                                  int resized_size) {
+                                                  int resized_size, bool vertical = false) {
     // Half-pixel centres, with replicated image edges. Calculate the scale in
     // double as OpenCV does; retain float coordinates for the pixel arithmetic.
-    float position = static_cast<float>((static_cast<double>(destination) + 0.5) *
-                                       (static_cast<double>(source_size) / resized_size) - 0.5);
-    if (position < 0.0f) position = 0.0f;
+    const double scale = static_cast<double>(source_size) / resized_size;
+#if defined(__CUDA_ARCH__)
+    // Match the separate host multiply/subtract rather than contracting to FMA.
+    const float position = static_cast<float>(
+        __dadd_rn(__dmul_rn(static_cast<double>(destination) + 0.5, scale), -0.5));
+#else
+    const volatile double centre = (static_cast<double>(destination) + 0.5) * scale;
+    const float position = static_cast<float>(centre - 0.5);
+#endif
+    if (position < 0.0f) {
+        // OpenCV retains the vertical weight and replicates both source rows.
+        // Clearing that weight changes its intermediate integer truncation.
+        return {0, vertical || source_size == 1 ? 0 : 1,
+                vertical ? position + 1.0f : 0.0f};
+    }
     // Compare in double before converting to int, including very large image
     // dimensions whose final integer coordinate is not representable in float.
     if (static_cast<double>(position) >= static_cast<double>(source_size - 1)) {
-        return {source_size - 1, source_size - 1, 0.0f};
+        const float fraction = vertical && static_cast<double>(position) < source_size
+                                   ? position - static_cast<float>(source_size - 1) : 0.0f;
+        return {source_size - 1, source_size - 1, fraction};
     }
     const int first = static_cast<int>(position);
     const int second = first + 1 < source_size ? first + 1 : first;
     return {first, second, position - static_cast<float>(first)};
 }
 
-JETSON_VISDRONE_PREPROCESS_HD inline float quantizeNormalize(float value) {
-    // CPU INTER_LINEAR produces uint8 before /255. OpenCV's fixed-point SIMD
-    // implementations can differ by one level from ideal bilinear rounding.
-    int quantized = static_cast<int>(value + 0.5f);
-    if (quantized < 0) quantized = 0;
-    if (quantized > 255) quantized = 255;
-    return static_cast<float>(quantized) / 255.0f;
+JETSON_VISDRONE_PREPROCESS_HD inline int interpolationWeight(float fraction) {
+    // uint8 INTER_LINEAR uses 11-bit coefficients, rounded to nearest-even.
+    // Explicit rounding keeps this independent of the host rounding mode.
+    const float scaled = fraction * 2048.0f;
+    const int lower = static_cast<int>(scaled);
+    const float remainder = scaled - static_cast<float>(lower);
+    return lower + (remainder > 0.5f || (remainder == 0.5f && (lower & 1)));
 }
 
 struct RgbPixel {
@@ -62,7 +76,11 @@ JETSON_VISDRONE_PREPROCESS_HD inline RgbPixel letterboxPixel(
         return {padding, padding, padding};
     }
     const auto horizontal = axisSample(resized_x, width, resized_width);
-    const auto vertical = axisSample(resized_y, height, resized_height);
+    const auto vertical = axisSample(resized_y, height, resized_height, true);
+    const int a0 = interpolationWeight(1.0f - horizontal.fraction);
+    const int a1 = interpolationWeight(horizontal.fraction);
+    const int b0 = interpolationWeight(1.0f - vertical.fraction);
+    const int b1 = interpolationWeight(vertical.fraction);
     const std::size_t top_left =
         (static_cast<std::size_t>(vertical.first) * width + horizontal.first) * 3;
     const std::size_t top_right =
@@ -73,12 +91,14 @@ JETSON_VISDRONE_PREPROCESS_HD inline RgbPixel letterboxPixel(
         (static_cast<std::size_t>(vertical.second) * width + horizontal.second) * 3;
     float channels[3];
     for (int channel = 0; channel < 3; ++channel) {
-        const float top = (1.0f - horizontal.fraction) * source[top_left + channel] +
-                          horizontal.fraction * source[top_right + channel];
-        const float bottom = (1.0f - horizontal.fraction) * source[bottom_left + channel] +
-                             horizontal.fraction * source[bottom_right + channel];
-        channels[channel] = quantizeNormalize((1.0f - vertical.fraction) * top +
-                                             vertical.fraction * bottom);
+        const int top = a0 * source[top_left + channel] + a1 * source[top_right + channel];
+        const int bottom = a0 * source[bottom_left + channel] + a1 * source[bottom_right + channel];
+        // Preserve OpenCV's uint8 horizontal/vertical intermediate truncation:
+        // modules/imgproc/src/resize.cpp, VResizeLinear<uchar, int, short, ...>.
+        // The largest product is 2048 * (255 * 2048 >> 4), fitting int32.
+        const int quantized = (((b0 * (top >> 4)) >> 16) +
+                               ((b1 * (bottom >> 4)) >> 16) + 2) >> 2;
+        channels[channel] = static_cast<float>(quantized) / 255.0f;
     }
     return {channels[2], channels[1], channels[0]};
 }

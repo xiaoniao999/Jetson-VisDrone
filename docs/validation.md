@@ -9,18 +9,50 @@
 | DET-val 四图参照 | ONNX CPU 检测数：99 / 95 / 12 / 0 |
 | C++ 几何/后处理 vs ONNX + Ultralytics NMS | 四图通过 |
 | 无 SDK 的 CMake/CTest、Runtime/工作流模拟、数据契约及 Git 工具沙盒测试 | 通过 |
-| CUDA 纯像素数学 vs OpenCV | 54 个合成用例在一个灰度级容差内 |
-| CUDA 像素数学 + ONNX | 未通过：wide_odd 检测数为 96，参照为 95 |
-| Jetson 编译、推理与性能 | 待验证 |
-| 资产完整性 | VID-train 下载未完成，保留 `.part` 文件 |
+| CUDA 纯像素数学 vs OpenCV | 修复后 63 个合成用例逐值一致，包含精确 2 倍缩小；另有独立取整 golden |
+| CUDA 像素数学 + ONNX | 修复后四图通过：99 / 95 / 12 / 0；输入张量与原参照逐值一致 |
+| Jetson 编译、推理与性能 | Orin CC 8.7 编译通过；CPU/CUDA 四图正确性与首轮 1600 请求 ABBA 测量通过 |
+| 完整 ONNX CPU 质量基线 | val 548 张、test-dev 1610 张按固定官方源码 Python 移植重计分；AP50–95 为 28.512% / 26.101% |
+| 资产完整性 | 最新下载状态为 DET/VID 八个数据包均已校验解压；无 `.part` 文件 |
 
 主机检查覆盖模型导出、CPU 推理、后处理和工作流；CUDA 编译与实际 GPU 执行由板端验收覆盖。
 
-## CUDA 一致性问题
+## CUDA 一致性修复
 
 `wide_odd` 用例中，CUDA 像素数学模拟生成的输入与 CPU 参照相差不超过一个灰度级，但后续 ONNX 推理的检测数量由 95 变为 96，未满足检测数量一致的验收条件。
 
-后续工作是定位插值和检测输出差异，在现有容差下完成主机回归，再进行 Jetson CPU/CUDA 对照。
+原实现使用浮点双线性插值后统一四舍五入；修复后使用 OpenCV uint8 `INTER_LINEAR` 的 11-bit 定点权重、分阶段整数截断与取整，并在纵轴边缘复制时保留插值权重。算法依据见 [OpenCV resize.cpp](https://github.com/opencv/opencv/blob/5.x/modules/imgproc/src/resize.cpp)。坐标计算在设备端显式分开乘法与加法，避免 FMA 收缩改变权重量化。
+
+未修改原始四图参照、ONNX、检测阈值或比较容差。`bash tools/test_cuda_preprocess_host.sh outputs/image_inputs` 已通过：63 个合成用例与四图输入张量逐值一致，四图检测数恢复为 99 / 95 / 12 / 0，框、类别及分数均通过原有比较。历史失败记录保留在 `outputs/restart_checks/`，修复后的记录在 `outputs/cuda_preprocess_fix/`。
+
+主机回归只编译共享像素数学并执行 ONNX CPU 推理。随后已完成 Jetson CUDA 编译与执行，CPU/CUDA 各四图重复两轮均与原参照输入逐值一致，检测数 99 / 95 / 12 / 0。
+
+## 首轮 Jetson FP32 基准
+
+已取回实验 `outputs/jetson/cuda_benchmark_20261018_155306.dXVQog/`，`PERFORMANCE_COMPLETE.txt` 与正确性完成标记均存在。Orin、compute capability 8.7、编译架构 87，25W 模式前后不变；显式跳过 Nsight。
+
+ABBA 四轮各 400 个正式请求，CPU/CUDA 各 800 个。CPU 平均请求 213.183 ms、实际循环吞吐 4.683 requests/s；CUDA 206.438 ms、4.844 requests/s。该轮平均请求耗时减少约 3.16%。TensorRT 推理约 153–155 ms，读取解码约 51 ms，CUDA 预处理 kernel 约 1.024 ms。
+
+这是四图固定负载下的一轮性能观察，频率未锁定；不作为完整检测精度、摄像头帧率、长期稳定性或统计显著性结论。
+
+可随仓库查看的记录见 [FP32 性能汇总 JSON](results/jetson-fp32-2026-10-18.json)；原始计时和监控文件保留在本地实验目录。
+
+## 完整 ONNX CPU 质量基线：官方源码 Python 移植
+
+使用 `tools/score_visdrone_official.py` 复用已有预测完成 `outputs/official_quality_20261018_Gh5xmS/`，未重跑推理或重排、改写预测。两个划分完整完成，原图、GT、预测数量与哈希、清单、移植源码及九个官方源文件均复核。
+
+| 划分 | 图片 | AP50–95 (%) | AP50 (%) | AP75 (%) | AR500 (%) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| DET-val | 548 | 28.512 | 48.421 | 28.245 | 38.419 |
+| DET-test-dev | 1610 | 26.101 | 43.765 | 26.964 | 35.683 |
+
+协议为 `visdrone-det-toolkit-0054457-python-port`，官方源固定 commit `005445782213e20cb91bc50a597db3dd949e749a`。保留重复 evalClass 权重、score=0 GT 分母、文件原行序预算、匹配和 VOC 积分规则，不再自行改成类别等权。原预测使用 raw one-to-many、640、conf=0.001、NMS IoU=0.7。val/test-dev 有 14/42 张达到官方 500 框指标预算，8400 保存上限未截断。
+
+22 项移植边界/独立参考测试、13 项重计分工作流及完整主机测试通过；24 组随机多图的完整 AP/AR 数组、40 组匹配结果及 5 张真实图像的忽略区处理和完整指标与独立逐行 Python 参考一致（容差 1e-12）。**尚未实际运行 MATLAB 原程序，matlab_parity_verified=false；不称为已完成 MATLAB 数值等价验证或官方平台认证成绩。**
+
+全量执行中发现少数非正尺寸候选，评测器已与 C++ decoder 一致在 NMS 前剔除并计数。val/test-dev 分别剔除 1/3 个，其中高于置信度阈值为 0/1 个；异常非有限值与非法分数仍使评测失败。15 项指标测试、14 项工作流测试、两张真实失败图回归及完整主机测试均通过。
+
+原 `visdrone-det-python-macro-v1` 与 `outputs/quality_baseline_20261018_K8qrSl/` 仅保留为历史诊断和预测来源，不再作为主精度基线。仓库内提供 [精度汇总 JSON](results/official-quality-2026-10-18.json)，完整本地汇总为 `outputs/official_quality_20261018_Gh5xmS/summary.zh-CN.md`。当前预测来自 ONNX CPU；板端全量质量和 FP16 对照仍需独立验证。版本、规则和复现命令见 [完整质量评测](quality-evaluation.md)。
 
 ## 记录位置与覆盖范围
 

@@ -59,4 +59,6 @@ raw one-to-many 与 one-to-one/NMS-free 分支具有不同的推理语义，质�
 
 四图 bundle 包含一张 DET-val 场景、横/竖奇数尺寸派生图和空白图，用于预处理与部署回归。完整质量评测使用单独的数据清单，并与校准、诊断数据隔离。
 
-完整精度工具保留原始标注，并标明采用官方 DET 协议或 Ultralytics/COCO-style 协议。量化质量评测使用适当的低置信度候选设置，检查 max_det 截断，并分别报告各协议的指标。
+完整精度工具保留原始标注，并标明采用官方 DET、Ultralytics/COCO-style 或明确命名的诊断协议及其差异。量化质量评测使用适当的低置信度候选设置，检查 max_det 截断，并分别报告各协议的指标。
+
+当前 `tools/evaluate_visdrone.py` 与 `tools/score_visdrone_official.py` 使用 `visdrone-det-toolkit-0054457-python-port`，移植固定官方源码，保留重复 evalClass 权重、全部 GT 召回分母以及检测文件原行序预算。原 `visdrone-det-python-macro-v1` 仅保留为历史诊断记录，不再作为主精度基线。移植已通过独立逐行 Python 参考与边界测试，尚未完成 MATLAB 运行时数值对照。配置、版本与验证范围见 [完整质量评测](quality-evaluation.md)。

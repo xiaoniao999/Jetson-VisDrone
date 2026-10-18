@@ -8,6 +8,10 @@ bash tools/test_vision_host.sh
 bash tools/test_image_sequence_host.sh
 bash tools/test_cuda_preprocess_host.sh
 "$PYTHON" tests/visdrone_contract_test.py
+"$PYTHON" tests/visdrone_metrics_test.py
+"$PYTHON" tests/visdrone_quality_workflow_test.py
+"$PYTHON" tests/visdrone_official_metrics_test.py
+"$PYTHON" tests/visdrone_official_workflow_test.py
 "$PYTHON" tests/github_reset_test.py
 for suite in multi_image_workflow cuda_preprocess_workflow cuda_benchmark_analysis cuda_benchmark_workflow; do
     "$PYTHON" "tests/${suite}_test.py"
