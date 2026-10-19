@@ -52,9 +52,24 @@ ABBA 四轮各 400 个正式请求，CPU/CUDA 各 800 个。CPU 平均请求 213
 
 全量执行中发现少数非正尺寸候选，评测器已与 C++ decoder 一致在 NMS 前剔除并计数。val/test-dev 分别剔除 1/3 个，其中高于置信度阈值为 0/1 个；异常非有限值与非法分数仍使评测失败。15 项指标测试、14 项工作流测试、两张真实失败图回归及完整主机测试均通过。
 
-原 `visdrone-det-python-macro-v1` 与 `outputs/quality_baseline_20261018_K8qrSl/` 仅保留为历史诊断和预测来源，不再作为主精度基线。仓库内提供 [精度汇总 JSON](results/official-quality-2026-10-18.json)，完整本地汇总为 `outputs/official_quality_20261018_Gh5xmS/summary.zh-CN.md`。当前预测来自 ONNX CPU；板端全量质量和 FP16 对照仍需独立验证。版本、规则和复现命令见 [完整质量评测](quality-evaluation.md)。
+原 `visdrone-det-python-macro-v1` 与 `outputs/quality_baseline_20261018_K8qrSl/` 仅保留为历史诊断和预测来源，不再作为主精度基线。仓库内提供 [精度汇总 JSON](results/official-quality-2026-10-18.json)，完整本地汇总为 `outputs/official_quality_20261018_Gh5xmS/summary.zh-CN.md`。该表为 ONNX CPU 结果，对应 TensorRT 质量验证见下节；FP16 对照待开展。版本、规则和复现命令见 [完整质量评测](quality-evaluation.md)。
+
+## TensorRT FP32 全量质量基线（2026-10-19）
+
+Orin CC 8.7、TensorRT 10.16.2，受控 FP32 I/O、`--noTF32` engine 完成两个完整划分。CUDA 预处理及推理在 Jetson 执行，主机采用与 ONNX 相同的 decoder/NMS 和官方源码 Python 评测器。
+
+| 划分 | 图片 | TensorRT AP50–95 (%) | ONNX AP50–95 (%) | 差值（百分点） |
+| --- | ---: | ---: | ---: | ---: |
+| val | 548 | 28.511697 | 28.511637 | +0.000060 |
+| test-dev | 1610 | 26.101465 | 26.101467 | −0.000001 |
+
+两组均通过项目指定的绝对 AP 差 ≤0.1 个百分点检查线；该线不是 VisDrone 官方要求。每划分 8 图输入张量最大误差均为 0，图片/GT 哈希、模型、候选参数及类别相同，8400 保存上限均未截断。
+
+结果和证据哈希见 [FP32 基线报告](results/tensorrt-fp32-quality-2026-10-19.md)。完整数据保存在 `outputs/trt_quality_20261019_v2/`，当前计分源码快照保存在 `outputs/trt_fp32_baseline_20261019/source_snapshot/`。这轮是质量对照，未测量对应 engine 的新性能结果，MATLAB 运行时数值对拍仍未完成。板端构建日志墙钟为 1970-01-01，后续监控性能实验前需同步设备时间。
 
 ## 记录位置与覆盖范围
+
+本地准备阶段的 19 项模拟工作流测试、C++ raw 序列化/参数检查及主机回归通过；真实 ONNX CPU 的 val/test-dev 各 8 图 raw/NMS 回归与原预测逐字节一致。8 图分别覆盖对应划分的全部 3/6 种原图尺寸。历史准备记录见 [工具验证 JSON](results/trt-quality-tools-2026-10-19.json)，当前已完成的板端结果见上节，复现命令见 [TensorRT 全量质量评测](tensorrt-quality.md)。SSH 编排另覆盖 stdin、连接复用、完成划分续跑及未完成目录保留检查。
 
 本地生成物位于 `models/`、`outputs/image_inputs/`、`outputs/restart_checks/` 和 `outputs/asset_inventory.json`，由 Git 忽略规则管理。
 

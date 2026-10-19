@@ -8,3 +8,4 @@
 4. [Runtime 设计](runtime-design.md)：接口、资源所有权、生命周期与计时边界。
 5. [验证记录](validation.md)：检查结果、已知问题和待完成的验证。
 6. [完整质量评测](quality-evaluation.md)：固定官方 DET 源码的 Python 移植、val/test-dev 结果与重计分。
+7. [TensorRT 全量质量评测](tensorrt-quality.md)：板端 raw 导出、8 图输入检查、全量计分与 ONNX 基线对比。

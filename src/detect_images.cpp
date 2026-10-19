@@ -2,6 +2,7 @@
 #include "detection_output.hpp"
 #include "image_preprocess.hpp"
 #include "image_sequence.hpp"
+#include "raw_quality_output.hpp"
 #ifdef JETSON_VISDRONE_HAS_CUDA_PREPROCESS
 #include "jetson_visdrone/tensorrt_executor_cuda.hpp"
 #include "cuda_image_preprocess.hpp"
@@ -65,7 +66,8 @@ double milliseconds(Clock::time_point start, Clock::time_point end) {
     return std::chrono::duration<double, std::milli>(end - start).count();
 }
 
-ImageResult processImage(jetson_visdrone::TensorRTExecutor& executor, const std::string& path) {
+ImageResult processImage(jetson_visdrone::TensorRTExecutor& executor, const std::string& path,
+                         bool decode = true) {
     ImageResult result;
     const auto start = Clock::now();
     result.image = cv::imread(path, cv::IMREAD_COLOR);
@@ -78,7 +80,7 @@ ImageResult processImage(jetson_visdrone::TensorRTExecutor& executor, const std:
     const auto prepared = Clock::now();
     const auto inference = executor.run();
     const auto inference_end = Clock::now();
-    result.detections = vision::decodeDetections(executor.output(), executor.outputCount(), result.geometry.image);
+    if (decode) result.detections = vision::decodeDetections(executor.output(), executor.outputCount(), result.geometry.image);
     const auto postprocess_end = Clock::now();
     result.timing = {milliseconds(start, read_end), milliseconds(read_end, preprocess_end),
                      milliseconds(preprocess_end, prepared), inference.h2d_ms,
@@ -104,7 +106,8 @@ std::size_t sourceCapacity(const std::vector<std::string>& paths) {
 }
 
 ImageResult processCudaImage(jetson_visdrone::TensorRTExecutor& executor,
-                             vision::CudaImagePreprocessor& preprocess, const std::string& path) {
+                             vision::CudaImagePreprocessor& preprocess, const std::string& path,
+                             bool decode = true) {
     ImageResult result;
     const auto start = Clock::now();
     result.image = cv::imread(path, cv::IMREAD_COLOR);
@@ -119,7 +122,7 @@ ImageResult processCudaImage(jetson_visdrone::TensorRTExecutor& executor,
             preprocess.enqueue(destination, count, stream);
         }});
     const auto inference_end = Clock::now();
-    result.detections = vision::decodeDetections(executor.output(), executor.outputCount(), result.geometry.image);
+    if (decode) result.detections = vision::decodeDetections(executor.output(), executor.outputCount(), result.geometry.image);
     const auto postprocess_end = Clock::now();
     // Completed stream: querying producer events does not introduce a second
     // wait or download the tensor. Profiling bookkeeping is outside request_ms.
@@ -146,6 +149,11 @@ void writeCsvString(std::ostream& output, const std::string& value) {
         output << character;
     }
     output << '"';
+}
+
+const char* outputPolicy(const vision::ImageSequenceOptions& options) {
+    return options.export_raw ? "raw_outputs_for_quality" :
+           (options.benchmark ? "timing_only" : "per_request_artifacts");
 }
 
 void saveTimings(const fs::path& path, const vision::ImageSequenceOptions& options,
@@ -191,7 +199,7 @@ void saveSummary(const fs::path& path, const vision::ImageSequenceOptions& optio
          << "{\n  \"version\": 1, \"host_memory\": \"pinned\", \"executor_load_count\": 1,\n"
          << "  \"preprocess_backend\": \"" << options.preprocess_backend << "\",\n"
          << "  \"benchmark_mode\": " << (options.benchmark ? "true" : "false") << ",\n"
-         << "  \"output_policy\": \"" << (options.benchmark ? "timing_only" : "per_request_artifacts") << "\",\n"
+         << "  \"output_policy\": \"" << outputPolicy(options) << "\",\n"
          << "  \"warmup_iterations\": " << options.warmup << ", \"repeat\": " << options.repeat
          << ", \"image_count\": " << options.images.size() << ", \"measured_requests\": " << records.size()
          << ",\n  \"engine_load_ms\": " << engine_load_ms
@@ -237,7 +245,7 @@ void saveSummary(const fs::path& path, const vision::ImageSequenceOptions& optio
     }
     std::cout << "Measured loop: " << loop.milliseconds << " ms, throughput " << throughput
               << " requests/s (includes loop bookkeeping; output policy: "
-              << (options.benchmark ? "timing_only" : "per_request_artifacts") << ")\n";
+              << outputPolicy(options) << ")\n";
     file << "\n}\n";
     file.close();
     if (!file) throw std::runtime_error("Cannot write summary: " + path.string());
@@ -259,7 +267,7 @@ int main(int argc, char* argv[]) {
     } catch (const std::exception& error) {
         std::cerr << "Error: " << error.what()
                   << "\nUsage: detect_images <engine> <new-output-dir> <image1> [image2 ...]"
-                     " [--warmup N] [--repeat N] [--preprocess cpu|cuda] [--dump-input] [--benchmark]\n";
+                     " [--warmup N] [--repeat N] [--preprocess cpu|cuda] [--dump-input] [--benchmark|--export-raw]\n";
         return 1;
     }
     try {
@@ -307,7 +315,7 @@ int main(int argc, char* argv[]) {
                   << "Executor loads: 1\nHost memory: pinned\nEngine + buffer setup: " << engine_load_ms << " ms\n"
                   << "Preprocess backend: " << options.preprocess_backend << '\n'
                   << "Preprocess setup (outside requests): " << preprocess_setup_ms << " ms\n"
-                  << "Output policy: " << (options.benchmark ? "timing_only" : "per_request_artifacts") << '\n'
+                  << "Output policy: " << outputPolicy(options) << '\n'
                   << "Images: " << options.images.size() << ", warmup requests: " << options.warmup
                   << ", repeats: " << options.repeat << '\n';
         LoopTiming loop;
@@ -315,17 +323,21 @@ int main(int argc, char* argv[]) {
         vision::runImageSequence(options.images.size(), options.warmup, options.repeat,
             [&](std::size_t image) {
 #ifdef JETSON_VISDRONE_HAS_CUDA_PREPROCESS
-                if (cuda_preprocess) return processCudaImage(executor, *cuda_preprocess, options.images[image]);
+                if (cuda_preprocess) return processCudaImage(executor, *cuda_preprocess, options.images[image], !options.export_raw);
 #endif
-                return processImage(executor, options.images[image]);
+                return processImage(executor, options.images[image], !options.export_raw);
             },
             [&](const vision::ImageRequestIndex& index, const ImageResult& result) {
                 records.push_back({index, result.timing, result.cuda_timing});
                 if (options.benchmark) return;
                 const fs::path directory = output / requestName(index.request_index);
                 fs::create_directory(directory);
-                vision::saveAnnotated((directory / "annotated.png").string(), result.image.clone(), result.detections);
-                vision::saveJson((directory / "detections.json").string(), result.geometry, result.detections);
+                if (options.export_raw) {
+                    vision::saveRawQualityOutput(directory, result.geometry, executor.output(), executor.outputCount());
+                } else {
+                    vision::saveAnnotated((directory / "annotated.png").string(), result.image.clone(), result.detections);
+                    vision::saveJson((directory / "detections.json").string(), result.geometry, result.detections);
+                }
                 if (options.dump_input) {
                     if (options.preprocess_backend == "cuda") {
                         std::vector<float> diagnostic_input(executor.inputCount());

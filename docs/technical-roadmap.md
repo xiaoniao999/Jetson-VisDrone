@@ -11,7 +11,7 @@
 | 阶段 | 内容 | 当前进度 |
 | --- | --- | --- |
 | M0 | 资产管理与模型契约 | DET/VID 资产已下载解压；权重校验、ONNX 契约和主机测试已完成 |
-| M1 | 图片正确性与质量基线 | Jetson CPU/CUDA 四图及完整 DET-val/test-dev 官方源码 Python 移植计分完成；MATLAB 运行时对照及板端全量质量待验收 |
+| M1 | 图片正确性与质量基线 | Jetson CPU/CUDA 四图、ONNX CPU 与 TensorRT FP32 完整 DET-val/test-dev 质量对比通过；MATLAB 运行时对照待完成 |
 | M2 | 性能基准与 FP16 | 首轮 FP32 CPU/CUDA ABBA 板端基准完成；FP16 对照待开展 |
 | M3 | INT8 PTQ 与敏感度分析 | 待开发 |
 | M4 | 单路视频与硬件解码 | 待开发 |

@@ -21,6 +21,7 @@ struct ImageSequenceOptions {
     std::size_t repeat = 1;
     bool dump_input = false;
     bool benchmark = false;
+    bool export_raw = false;
     std::string preprocess_backend = "cpu";
 };
 
@@ -80,6 +81,9 @@ inline ImageSequenceOptions parseImageSequenceOptions(int argc, char* argv[]) {
         } else if (argument == "--benchmark") {
             if (options.benchmark) throw std::invalid_argument("Repeated --benchmark");
             options.benchmark = true;
+        } else if (argument == "--export-raw") {
+            if (options.export_raw) throw std::invalid_argument("Repeated --export-raw");
+            options.export_raw = true;
         } else if (argument.empty() || argument.rfind("--", 0) == 0) {
             throw std::invalid_argument("Unexpected argument: " + argument);
         } else {
@@ -88,6 +92,9 @@ inline ImageSequenceOptions parseImageSequenceOptions(int argc, char* argv[]) {
     }
     if (options.benchmark && options.dump_input) {
         throw std::invalid_argument("--benchmark cannot be combined with --dump-input");
+    }
+    if (options.export_raw && (options.benchmark || options.repeat != 1)) {
+        throw std::invalid_argument("--export-raw requires --repeat 1 and cannot use --benchmark");
     }
     imageRequestCount(options.images.size(), options.repeat);
     return options;

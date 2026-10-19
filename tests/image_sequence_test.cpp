@@ -60,6 +60,9 @@ void optionsContracts() {
     require(benchmark.benchmark && !benchmark.dump_input && benchmark.repeat == 100 &&
                 benchmark.preprocess_backend == "cuda" && benchmark.images == std::vector<std::string>{"i"},
             "Benchmark mode or combined options rejected");
+    const auto raw = parse({"detect_images", "e", "o", "i", "--export-raw", "--dump-input"});
+    require(raw.export_raw && raw.dump_input && !raw.benchmark && raw.repeat == 1,
+            "Quality raw export or diagnostic input rejected");
     const std::string largest = std::to_string(std::numeric_limits<std::size_t>::max());
     require(vision::parseCount(largest, "--repeat") == std::numeric_limits<std::size_t>::max(),
             "Largest representable count rejected");
@@ -86,6 +89,9 @@ void optionsContracts() {
         {"detect_images", "engine", "out", "image", "--repeat", "1", "--repeat", "2"},
         {"detect_images", "engine", "out", "image", "--dump-input", "--dump-input"},
         {"detect_images", "engine", "out", "image", "--benchmark", "--benchmark"},
+        {"detect_images", "engine", "out", "image", "--export-raw", "--export-raw"},
+        {"detect_images", "engine", "out", "image", "--export-raw", "--benchmark"},
+        {"detect_images", "engine", "out", "image", "--export-raw", "--repeat", "2"},
         {"detect_images", "engine", "out", "image", "--benchmark", "--dump-input"},
         {"detect_images", "engine", "out", "image", "--dump-input", "--benchmark"},
         {"detect_images", "engine", "out", "--benchmark"},

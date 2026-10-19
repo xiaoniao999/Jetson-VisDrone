@@ -11,7 +11,9 @@
 | val | 548 | 28.512 | 48.421 | 28.245 | 38.419 |
 | test-dev | 1610 | 26.101 | 43.765 | 26.964 | 35.683 |
 
-**这是固定官方源码的 Python 移植结果。尚未实际运行 MATLAB 原程序数值对照，不标为已验证的 MATLAB 等价结果或官方平台认证成绩。** 本次复用 ONNX CPU 预测，TensorRT 全量质量仍需独立推理验证。
+**这是固定官方源码的 Python 移植结果。尚未实际运行 MATLAB 原程序数值对照，不标为已验证的 MATLAB 等价结果或官方平台认证成绩。** 上表使用 ONNX CPU 预测；对应的 TensorRT 质量对比见下述独立记录。
+
+2026-10-19 已完成 [TensorRT 全量质量评测](tensorrt-quality.md)：受控 FP32 engine、CUDA 预处理与主机共享 NMS 下，val/test-dev 的 AP50–95 为 28.511697% / 26.101465%。两组与 ONNX CPU 基线均通过项目 0.1 个百分点的差异检查，结果与验证范围见 [FP32 基线报告](results/tensorrt-fp32-quality-2026-10-19.md)。
 
 ## 直接复用已有预测
 

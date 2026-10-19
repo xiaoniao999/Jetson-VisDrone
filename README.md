@@ -16,7 +16,7 @@
 | TensorRT Executor / BufferPool | C++17/RAII、pageable/pinned、固定 FP32 I/O、单 context/stream 的串行接口 |
 | 图片检测与预处理 | 11 类 CPU 参考、C++ 后处理、CUDA 像素数学及 Jetson CPU/CUDA 四图验收通过 |
 | 工具与测试 | 资产盘点、受控 ONNX 导出、参考张量、正确性比较、ABBA 基准、环境监控、Nsight 与主机模拟测试 |
-| 模型精度、Jetson 性能 | 完整 DET-val/test-dev 官方源码 Python 移植计分与首轮 FP32 CPU/CUDA 板端 ABBA 完成；板端全量质量与 FP16 待开展 |
+| 模型精度、Jetson 性能 | ONNX CPU 与 TensorRT FP32 的完整 DET-val/test-dev 质量对比通过；首轮 FP32 CPU/CUDA ABBA 完成；FP16 待开展 |
 | INT8、单路视频、多路调度 | 待开发 |
 
 部署采用 **raw one-to-many + 外部 class-aware NMS**，输入 `images [1,3,640,640]`、输出 `output0 [1,15,8400]`、FP32 I/O。检测 head 的选择、类别映射和评测设置见 [模型与数据契约](docs/model-and-data.md)。
@@ -80,3 +80,5 @@ outputs/         本地产生的记录（Git 忽略）
 [文档导航](docs/README.md) · [技术路线](docs/technical-roadmap.md) · [验证记录](docs/validation.md) · [第三方许可](THIRD_PARTY.md)
 
 主精度基线采用固定官方 DET Toolkit 源码的 Python 移植：DET-val/test-dev 的 AP50–95 为 28.512% / 26.101%，AP50 为 48.421% / 43.765%。已保存预测可用 `tools/score_visdrone_official.py` 直接重计分；`tools/evaluate_visdrone.py` 也已默认采用同一移植协议。官方 MATLAB 运行时数值对照尚未完成，参数、源码版本与验证范围见 [完整质量评测](docs/quality-evaluation.md)。
+
+TensorRT FP32 已完成 val 548 张和 test-dev 1610 张的全量质量对比，AP50–95 分别为 28.511697% / 26.101465%，与 ONNX 相差 +0.000060 / −0.000001 个百分点，均通过项目设定的 0.1 个百分点检查线。板端执行 CUDA 预处理与 TensorRT 推理，主机共享 NMS 和计分。见 [FP32 基线结果](docs/results/tensorrt-fp32-quality-2026-10-19.md) 与 [复现流程](docs/tensorrt-quality.md)。

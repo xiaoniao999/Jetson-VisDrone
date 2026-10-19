@@ -78,6 +78,8 @@ bash tools/test_cuda_preprocess_host.sh outputs/image_inputs
 
 完整 DET-val/test-dev 的 ONNX CPU 质量基线使用 `tools/evaluate_visdrone.py`；运行命令、候选参数、官方源码移植协议与完成标记见 [完整质量评测](quality-evaluation.md)。
 
+TensorRT 全量质量工具和分阶段命令见 [板端全量质量评测](tensorrt-quality.md)。`detect_images --export-raw` 仅保存 raw FP32 输出，由主机共享 NMS 计分；它要求 repeat=1，与 benchmark 模式互斥。FP32 的完整 val/test-dev 对比已通过，结果见 [FP32 基线](results/tensorrt-fp32-quality-2026-10-19.md)。
+
 正确性检查使用输入一个灰度级、框 1 原图像素、confidence 0.01、IoU ≥ 0.98 的容差，同时检查检测数量与类别。小目标对像素误差较敏感，回归失败时需分析输入数值、阈值和后处理差异。
 
 四图 bundle 用于部署回归与初步性能检查。全量精度评测和视频容量测试使用单独的数据与负载，开发安排见 [技术路线](technical-roadmap.md)。
