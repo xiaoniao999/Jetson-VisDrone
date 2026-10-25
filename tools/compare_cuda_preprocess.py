@@ -25,12 +25,12 @@ def read_csv(path, columns=None):
     return rows
 
 
-def check_cuda_timings(session, summary, repeat=2):
+def check_cuda_timings(session, summary, repeat=2, image_count=None):
     if repeat < 1:
         raise ValueError('repeat must be positive')
     rows = read_csv(session / 'cuda_timings.csv', CUDA_COLUMNS)
     base = read_csv(session / 'timings.csv')
-    count = len(CASES) * repeat
+    count = (len(CASES) if image_count is None else image_count) * repeat
     if len(rows) != count or len(base) != count:
         raise ValueError(f'CUDA/base CSV must each contain {count} measured requests')
     values = {metric: [] for metric in CUDA_METRICS}

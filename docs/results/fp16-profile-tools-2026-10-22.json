@@ -1,0 +1,82 @@
+{
+  "date": "2026-10-22",
+  "status": "private_snapshot_import_fixed_board_retry_pending",
+  "failed_batch": "fp16_profile_20261022_141432",
+  "failure_phase": "Python import before argument parsing, preflight or inference",
+  "root_cause": "Private callers snapshot omitted recursive startup imports of analyze_cuda_benchmark",
+  "added_snapshot_files": [
+    "compare_cuda_preprocess.py",
+    "compare_multi_image.py",
+    "compare_image_detection.py"
+  ],
+  "staged_and_audited_files": [
+    "fp16_engine_profile.py",
+    "analyze_cuda_benchmark.py",
+    "analyze_fp16_project.py",
+    "compare_cuda_preprocess.py",
+    "compare_multi_image.py",
+    "compare_image_detection.py",
+    "trt_quality.py",
+    "visdrone_contract.py",
+    "run_fp16_engine_profile.sh"
+  ],
+  "isolated_snapshot_plan_exit_code": 0,
+  "isolated_mode": "python -E -S; no PYTHONPATH or site-packages; private callers only",
+  "tests": [
+    {
+      "command": ".venv/bin/python tests/fp16_engine_profile_test.py",
+      "tests": 15,
+      "result": "pass",
+      "includes": "Real staged-file snapshot plan and synthetic portable audit in isolated subprocess"
+    },
+    {
+      "command": ".venv/bin/python tests/fp16_project_analysis_test.py",
+      "tests": 4,
+      "result": "pass"
+    },
+    {
+      "command": ".venv/bin/python tests/benchmark_environment_test.py",
+      "tests": 4,
+      "result": "pass"
+    }
+  ],
+  "tests_passed": 23,
+  "quality_core_source_count": 27,
+  "quality_core_sources_unchanged": true,
+  "failed_evidence_unchanged": true,
+  "real_gpu_benchmark_executed": false,
+  "existing_fp16_engine_sha256": "561dc85a3f279875dcf8751236ed4c09bebba2f6b5d860daa54961e7fc07870b",
+  "source_sha256": {
+    "tools/fp16_engine_profile.py": "afde8b137b07292f654ffa5453dfd5363d547cca7519d6d9811ec4314fcfac57",
+    "tools/analyze_cuda_benchmark.py": "a3a7202ca2c7f6821c40c7e40f102b46d58be15ff92dd280612ec97b8d09c605",
+    "tools/analyze_fp16_project.py": "6fb7c25b39002b8628692ff63005e37f779d6c0fccd6d8b8fb17218bad8f23da",
+    "tools/compare_cuda_preprocess.py": "d18d2bf507e40131f262da54bb8d4839d9e387b191917a325aa3676c1f8682c4",
+    "tools/compare_multi_image.py": "2acc32b93088aade8f5d798a7dffffd8abfc67afa7b6c58dba30134ee7e2c62a",
+    "tools/compare_image_detection.py": "90b73aee301a1394e4be46dfc2e904c9f945b5b93b0a2ece5e5ed5b66dd856a1",
+    "tools/trt_quality.py": "2fe0c3a081de06c135dff08d1df3dd56110e3d5aa39becfa1d8bae10e5e83b58",
+    "tools/visdrone_contract.py": "39eeb3eaf73facbdcc21b9d20cd48119e1131808d53528315f0be060bfd3fd7e",
+    "tools/run_fp16_engine_profile.sh": "416a1a8ff043c59a8571520a2c21918747579ee472612b9654a746d304baae91",
+    "tests/fp16_engine_profile_test.py": "046bbdd53f4c9fb911261c01f7f18d11861f855faa3a988fcd33998c6a0a3f1d"
+  },
+  "local_evidence_directory": "outputs/fp16_profile_import_fix_20261022_141711",
+  "scope": "Local packaging and workflow regression only. Existing Engine and measurement settings unchanged; no new latency, resource or accuracy results.",
+  "document_check": {
+    "status": "pass",
+    "primary_documents": [
+      "README.md",
+      "docs/development.md",
+      "docs/model-analysis.md",
+      "docs/performance-optimization.md",
+      "docs/accuracy-validation.md"
+    ],
+    "documents_checked": 26,
+    "local_links_checked": 179,
+    "bash_blocks_syntax_checked": 12,
+    "documented_tools_checked": 28,
+    "archive_files_hash_verified": 34,
+    "errors": [],
+    "scope": "Local links/headings, referenced tools, Bash syntax and immutable snapshot bytes; commands were not executed; no external URL, GPU or inference validation"
+  },
+  "bash_syntax": "pass",
+  "git_diff_check": "pass"
+}

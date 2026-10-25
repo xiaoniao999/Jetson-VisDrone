@@ -1,0 +1,67 @@
+{
+  "date": "2026-10-21",
+  "status": "local_tooling_ready_board_measurement_pending",
+  "tests_passed": 22,
+  "checks": [
+    {
+      "command": ".venv/bin/python tests/fp16_engine_profile_test.py",
+      "tests": 14,
+      "result": "OK; latest run includes separate Profile resource table",
+      "scope": "synthetic parser/workflow tests; no GPU acceptance"
+    },
+    {
+      "command": ".venv/bin/python tests/fp16_project_analysis_test.py",
+      "tests": 4,
+      "result": "OK"
+    },
+    {
+      "command": ".venv/bin/python tests/benchmark_environment_test.py",
+      "tests": 4,
+      "result": "OK"
+    },
+    {
+      "command": ".venv/bin/python tools/check_project_docs.py",
+      "result": "pass",
+      "local_links": 160,
+      "bash_blocks": 12,
+      "archive_files_hash_verified": 34
+    },
+    {
+      "command": "python3 -S tools/fp16_engine_profile.py plan",
+      "result": "exit0",
+      "scope": "standard-library-only import/plan; no packages or GPU"
+    },
+    {
+      "command": "bash -n tools/run_fp16_engine_profile.sh",
+      "result": "exit0"
+    },
+    {
+      "command": "actual saved FP16 Inspector validation",
+      "result": "pass",
+      "scope": "existing graph evidence; FP32 bindings and output alias slices"
+    },
+    {
+      "command": "git diff --check",
+      "result": "exit0"
+    }
+  ],
+  "real_gpu_benchmark_executed": false,
+  "existing_fp16_engine_sha256": "561dc85a3f279875dcf8751236ed4c09bebba2f6b5d860daa54961e7fc07870b",
+  "quality_core_sources_unchanged": true,
+  "source_sha256": {
+    "tools/fp16_engine_profile.py": "cf6e3cbbe3867ae0b7ff4811e79c56d82e389b874b6e645ba75edec001f0982d",
+    "tools/run_fp16_engine_profile.sh": "1ea5902aabceed6f9e4f68d6d78b4d062ef534d8a774c06c7b7e8e7bc7566c02",
+    "tests/fp16_engine_profile_test.py": "5d6d0e3652444aaca61065d0012120133133cbddec8379542277ce897b76a787",
+    "tools/test_host.sh": "503910d7ee35261e87d24ecd1c53687dd26a63080e3be491efc9a15ed1a88945",
+    "docs/performance-optimization.md": "f0b2e15acbc600830aae71602815daa3b5b228d4f01a6effc0b1ceca9db517be",
+    "docs/development.md": "e98b1e4c346a3a4b686082f7f20a98958ddac4642e7c783fd5876d57d5643843",
+    "docs/model-analysis.md": "050908fa502aa2235e8db069f38fe0378d57398e9f2175c834db57c90e590b51",
+    "README.md": "96bdb8091ab9beec2944c6a4d33cde5c95e33100b37323da066381f093d66f1a"
+  },
+  "ssh_observation": "Server reaches authentication after IdentitiesOnly=yes; this tool session has no noninteractive credentials. User reports interactive login works.",
+  "run_command": "bash tools/run_fp16_engine_profile.sh zhang@192.168.50.2 NEW_BATCH",
+  "result_directory": "outputs/NEW_BATCH/measurement/",
+  "scope": "Preparation/testing only. Real latency, temperatures, power, memory and layer times remain pending; no generated synthetic fixture is published as performance evidence.",
+  "local_evidence_directory": "outputs/fp16_profile_tools_20261021_v2",
+  "profile_resource_scope": "Separate diagnostic-process temperature, power, frequency, load and memory table; not mixed with formal baseline"
+}

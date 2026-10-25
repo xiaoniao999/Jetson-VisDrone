@@ -1,0 +1,202 @@
+{
+  "status": "host_preparation_complete_board_build_quality_performance_pending",
+  "date": "2026-10-22",
+  "user_authorization": "User confirmed first INT8 comparison with 推进; no further approval required within this step.",
+  "gpu_engine_built": false,
+  "gpu_smoke_run": false,
+  "full_int8_quality_scored": false,
+  "int8_performance_measured": false,
+  "prepared_directory": "/home/zls/workspace/Jetson-VisDrone/outputs/int8_ptq_20261022_v1",
+  "host_preflight_directory": "/home/zls/workspace/Jetson-VisDrone/outputs/int8_ptq_host_preflight_20261022_v3",
+  "review_directory": "/home/zls/workspace/Jetson-VisDrone/outputs/int8_ptq_readiness_20261022_153226",
+  "calibration_manifest_sha256": "01d82211ad791bbf7615250d32f68258eacc9f81cf78bca287a831c1695fc0e4",
+  "calibration": {
+    "split": "train",
+    "seed": 20261022,
+    "count": 256,
+    "available_images": 6471,
+    "selection": "seeded_round_robin_class_dense_small_v1",
+    "small_definition": "original-image bbox area <=32^2; descriptive sampling bucket, not official size AP",
+    "dense_definition": ">=50 valid annotated objects",
+    "class_object_counts": {
+      "2": 1334,
+      "1": 3403,
+      "10": 1315,
+      "3": 472,
+      "8": 172,
+      "7": 236,
+      "5": 1082,
+      "4": 5821,
+      "6": 403,
+      "9": 266
+    },
+    "tensor_shape": [
+      256,
+      3,
+      640,
+      640
+    ],
+    "tensor_sha256": "c23742f713e8da29d628d6b79c421619c5dd8f2f766645612a2e75534466be81",
+    "base_onnx_sha256": "0fa60b36521d04ca65b6647dcb12c760f0eb0656dd8f891f41ef9cc458122847",
+    "preprocess_reference_max_abs": {
+      "scene": 0.0,
+      "wide_odd": 0.0,
+      "tall_odd": 0.0,
+      "blank": 0.0
+    },
+    "opencv": "5.0.0",
+    "evaluation_disjoint_image_hashes_checked": 2157,
+    "targets": {
+      "ap_drop_pp": 0.5,
+      "ap50_drop_pp": 1.0,
+      "per_class_ap_drop_pp": 2.0,
+      "pure_latency_reduction_percent": 10.0,
+      "e2e_mean_regression_percent": 0.0,
+      "e2e_p95_regression_percent": 0.0
+    }
+  },
+  "quantization": {
+    "version": 1,
+    "status": "host_qdq_ready_board_engine_pending",
+    "base_onnx_sha256": "0fa60b36521d04ca65b6647dcb12c760f0eb0656dd8f891f41ef9cc458122847",
+    "onnx_sha256": "fb6e041b637b9474fb3aacce2e2d712e35eb0c79ff1d49dd356ac985b61a80de",
+    "calibration_sha256": "01d82211ad791bbf7615250d32f68258eacc9f81cf78bca287a831c1695fc0e4",
+    "calibration_tensor_sha256": "c23742f713e8da29d628d6b79c421619c5dd8f2f766645612a2e75534466be81",
+    "quantizer": "onnxruntime.quantization.quantize_static",
+    "quantization": {
+      "format": "QDQ",
+      "op_types": [
+        "Conv"
+      ],
+      "activation": "symmetric per-tensor INT8",
+      "weight": "symmetric per-channel INT8",
+      "calibration": "MinMax",
+      "high_precision_fallback": "FP16 graph types",
+      "fp32_io": true,
+      "bias_quantization": false,
+      "restored_original_bias_count": 166,
+      "raw_fp32_qdq_sha256": "a2320828e9c04f4d3b8e6a415149ce22f6bb492697e5741118183a6ec64f741f",
+      "fp32_bias_fixed_qdq_sha256": "3f5a87f96bfc2efa1735537db1957b0ed0d007e74b753112accc6fac8dc31aed",
+      "onnx_opset": 19,
+      "graph_preparation": "shape annotation, original bias restoration if needed, opset 17-to-19 conversion for FP16 QDQ, stable topological ordering"
+    },
+    "versions": {
+      "onnx": "1.23.0",
+      "onnxruntime": "1.30.0",
+      "numpy": "2.5.2"
+    },
+    "inspection": {
+      "q_nodes": 313,
+      "dq_nodes": 479,
+      "conv_nodes": 166,
+      "symmetric_int8_zero_points": true,
+      "scale_dtypes": [
+        "float16"
+      ]
+    },
+    "cpu_sanity_scope": "FP32-fallback QDQ finite/probability/shape check only; final FP16 graph numerical validation awaits TensorRT",
+    "targets": {
+      "ap_drop_pp": 0.5,
+      "ap50_drop_pp": 1.0,
+      "per_class_ap_drop_pp": 2.0,
+      "pure_latency_reduction_percent": 10.0,
+      "e2e_mean_regression_percent": 0.0,
+      "e2e_p95_regression_percent": 0.0
+    }
+  },
+  "calibration_recovery": {
+    "status": "recovered_completed_fp32_qdq_checkpoint",
+    "calibration_count": 256,
+    "calibration_manifest_sha256": "01d82211ad791bbf7615250d32f68258eacc9f81cf78bca287a831c1695fc0e4",
+    "calibration_tensor_sha256": "c23742f713e8da29d628d6b79c421619c5dd8f2f766645612a2e75534466be81",
+    "completed_fp32_qdq_sha256": "a2320828e9c04f4d3b8e6a415149ce22f6bb492697e5741118183a6ec64f741f",
+    "evidence_sha256": {
+      "prepare.log": "89d988e2f3475408a11994ab4837ed65ff049131af917aaca5f9656255ae2d86",
+      "quantization.log": "b9f4b783f558b931d74410e9055f3e03a62171dd817c0c2bf94af7100e84000c",
+      "quantization_failed_cast_order.log": "b9f4b783f558b931d74410e9055f3e03a62171dd817c0c2bf94af7100e84000c",
+      "finalize_failed_fp16_scale_opset17.log": "f95e80928a2348b4356deafc951f7e3a5671e0695c82194f1c810fd4208f5cb3",
+      "finalize.log": "517ddbe6ba5d0781177d02692a2ebc6bc808db96b575f9b95f358ca40a3b3e88"
+    },
+    "note": "Original MinMax completed all256 and wrote FP32 QDQ before FP16 graph checking failed; finalization recovered that graph, restored original Conv biases, converted opset19 and sorted graph. This is a recovery record, not a newly executed calibration_stage.json."
+  },
+  "final_tools_sha256": {
+    "fp16_engine_profile.py": "afde8b137b07292f654ffa5453dfd5363d547cca7519d6d9811ec4314fcfac57",
+    "analyze_cuda_benchmark.py": "a3a7202ca2c7f6821c40c7e40f102b46d58be15ff92dd280612ec97b8d09c605",
+    "analyze_fp16_project.py": "6fb7c25b39002b8628692ff63005e37f779d6c0fccd6d8b8fb17218bad8f23da",
+    "compare_cuda_preprocess.py": "d18d2bf507e40131f262da54bb8d4839d9e387b191917a325aa3676c1f8682c4",
+    "compare_multi_image.py": "2acc32b93088aade8f5d798a7dffffd8abfc67afa7b6c58dba30134ee7e2c62a",
+    "compare_image_detection.py": "90b73aee301a1394e4be46dfc2e904c9f945b5b93b0a2ece5e5ed5b66dd856a1",
+    "trt_quality.py": "2fe0c3a081de06c135dff08d1df3dd56110e3d5aa39becfa1d8bae10e5e83b58",
+    "visdrone_contract.py": "39eeb3eaf73facbdcc21b9d20cd48119e1131808d53528315f0be060bfd3fd7e",
+    "run_fp16_engine_profile.sh": "416a1a8ff043c59a8571520a2c21918747579ee472612b9654a746d304baae91",
+    "int8_ptq_prepare.py": "d2dd62b682fdda5bc9b2b8e0ba99725f98862014dac457e182447267d6661289",
+    "int8_ptq_workflow.py": "d61eb6d7f53198cd93a68656182d1ebb3638b5624ad5191b959dfa9b274c64db",
+    "run_int8_ptq.sh": "49c959425ccb43876ce71abc889a3e985f8c10d6cf5c25dba9372147214f7568"
+  },
+  "notes": [
+    "Final tool hashes describe the reviewed current callers; preparation code evolved during recovery.",
+    "Final FP16-fallback QDQ graph has static verification only; CPU sanity used FP32-fallback intermediate.",
+    "Native PT full AP and actual MATLAB parity remain pending.",
+    "Quality and performance are analyzed separately; quality-failed speed is diagnostic only.",
+    "All actual GPU measurements, resource statistics and Engine coverage remain pending."
+  ],
+  "tool_validation": {
+    "int8_regressions": 17,
+    "accepted_fp16_profile_regressions": 15,
+    "total": 32,
+    "includes": [
+      "Isolated actual12file private snapshot import with python -E -S",
+      "Real ONNX graph QDQ dtype/zero-point/topology/bias restoration checks",
+      "Synthetic12run paired raw timing and monitoring audit; not GPU results",
+      "Wrong Engine relabelling and quality-decision reuse rejection",
+      "Reference GT mismatches and prediction tampering rejection",
+      "Quality/per-class/performance target boundaries and end-to-end tail checks"
+    ],
+    "logs_sha256": {
+      "tool_tests_final.log": "d6cf9caf9164f4da6ad16e9f6694a11e813003395f214c7db0cf128a904bf8d8",
+      "fp16_profile_regression_final.log": "9d83ffdcae146d55f135ef336906b8ee30e573f4f2c1c67eeff451282f6b504b",
+      "host_preflight_final.log": "d852ae95bb9e55abacaa70a06b1e9dde2c2ae9877fa3ca6676875ecc05fd284f"
+    },
+    "real_preflight": "Frozen prepared model/tensor hashes, accepted core27source identity, both reference fullquality input/GT/settings/prediction manifests and final caller hashes checked",
+    "plan_sha256": "67878ca94494c555e50079ee66c32dfd489d88dbcfba7c3349a3a1d6ca3885d5",
+    "bash_syntax": "pass",
+    "plan_preview_no_ssh": "pass"
+  },
+  "preservation": {
+    "accepted_core_source_files": 27,
+    "total_protected_files": 121,
+    "all_bytes_unchanged": true,
+    "protected_manifest_sha256": "cb633e1eac91d67da043c0cf7de3a9431a957b922bbab61029be67950dbb4422"
+  },
+  "next_action": "Run tools/run_int8_ptq.sh in the interactive host terminal; supply SSH/sudo passwords only there. Creates a new output batch, never overwrites accepted FP16/core.",
+  "primary_sources": [
+    "https://docs.nvidia.com/deeplearning/tensorrt/10.x.x/inference-library/work-quantized-types.html",
+    "https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html"
+  ],
+  "document_validation": {
+    "primary": {
+      "status": "pass",
+      "primary_documents": [
+        "README.md",
+        "docs/development.md",
+        "docs/model-analysis.md",
+        "docs/performance-optimization.md",
+        "docs/accuracy-validation.md"
+      ],
+      "documents_checked": 26,
+      "local_links_checked": 196,
+      "bash_blocks_syntax_checked": 14,
+      "documented_tools_checked": 30,
+      "archive_files_hash_verified": 34,
+      "errors": [],
+      "scope": "Local links/headings, referenced tools, Bash syntax and immutable snapshot bytes; commands were not executed; no external URL, GPU or inference validation"
+    },
+    "handoff": {
+      "status": "pass",
+      "local_links_checked": 20,
+      "bash_blocks_syntax_checked": 2
+    },
+    "git_diff_check": "pass",
+    "python_compile": "pass"
+  }
+}

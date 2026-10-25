@@ -13,6 +13,7 @@ Defaults:
 Environment:
   JETSON_PROJECT_DIR  Remote project (default: /home/zhang/Jetson-VisDrone)
   PYTHON              Host Python (default: PROJECT/.venv/bin/python)
+  JETSON_QUALITY_IMAGES_BATCH  Reuse images from another batch (default: BATCH)
 
 Check local smoke gates, upload them and export complete val/test-dev raw outputs.
 Use --resume to skip splits that already have EXPORT_COMPLETE.txt.
@@ -32,10 +33,13 @@ project_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 cd -- "$project_dir"
 quality_remote=${1:-zhang@192.168.50.2}
 quality_batch=${2:-trt_quality_20261019_v2}
+quality_images_batch=${JETSON_QUALITY_IMAGES_BATCH:-$quality_batch}
 quality_board=${JETSON_PROJECT_DIR:-/home/zhang/Jetson-VisDrone}
 quality_python=${PYTHON:-$project_dir/.venv/bin/python}
 if [[ ! "$quality_remote" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]*(@[A-Za-z0-9_][A-Za-z0-9_.-]*)?$ ||
       ! "$quality_batch" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]*$ ||
+      ! "$quality_images_batch" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]*$ ||
+      "$quality_images_batch" == . || "$quality_images_batch" == .. ||
       "$quality_batch" == . || "$quality_batch" == .. ||
       "$quality_board" != /* || "$quality_board" =~ [^A-Za-z0-9_./-] ]]; then
     echo 'Invalid host, batch name or remote project directory.' >&2
@@ -121,7 +125,7 @@ for quality_split in val test-dev; do
         fi
         python3 tools/trt_quality.py run \
         --job 'outputs/$quality_batch/jobs/$quality_split/job.json' \
-        --images 'outputs/$quality_batch/images/$quality_split' \
+        --images 'outputs/$quality_images_batch/images/$quality_split' \
         --engine-record 'outputs/$quality_batch/engine/engine.json' \
         --preprocess cuda \
         --smoke-gate 'outputs/$quality_batch/gates/$quality_split.json' \

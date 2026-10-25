@@ -146,7 +146,7 @@ def score(args):
              f'Scope: **{run["scope"]}**; split: {job["split"]}; images: {len(records)}.',
              f'Engine: `{export["identity"]["engine_sha256"]}`; preprocess: `{export["identity"]["preprocess_backend"]}`.',
              'Same host NMS implementation and parameters as the ONNX baseline; predictions retain all eleven categories.',
-             'Controlled FP32 I/O / noTF32 build; full tensor-format/layer inspection is retained in the export evidence.',
+             f'Build profile: `{export["engine"]["build_profile"]}`; FP32 I/O, noTF32; detailed inspection is retained.',
              'Inspector tensor formats do not establish the precision of every fused instruction or accumulator.',
              'This export/scoring run includes file I/O and is not a throughput benchmark.',
              '**MATLAB runtime parity has not been verified.**', '', '| Metric | Percent |', '|---|---:|']

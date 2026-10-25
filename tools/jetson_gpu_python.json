@@ -1,0 +1,49 @@
+{
+  "status": "four_image_validated_configuration_performance_pending",
+  "target": {
+    "machine": "aarch64",
+    "python": "3.12",
+    "ubuntu": "24.04",
+    "jetpack_observed": "7.2.1-b49",
+    "l4t_observed": "39.2.1",
+    "cuda_toolkit_observed": "13.2.2",
+    "device_capability": [8, 7]
+  },
+  "packages": {
+    "torch": "2.14.0+cu130",
+    "torchvision": "0.29.0+cu130",
+    "numpy": "2.5.2",
+    "opencv-python": "4.11.0.86",
+    "ultralytics": "8.4.163"
+  },
+  "wheels": [
+    {
+      "package": "torch",
+      "url": "https://download-r2.pytorch.org/whl/cu130/torch-2.14.0%2Bcu130-cp312-cp312-manylinux_2_28_aarch64.whl",
+      "sha256": "e729d57eb3e0c859fa7a9c27f9f274121c2c09ae70a376ac227a650807b0457c"
+    },
+    {
+      "package": "torchvision",
+      "url": "https://download-r2.pytorch.org/whl/cu130/torchvision-0.29.0%2Bcu130-cp312-cp312-manylinux_2_28_aarch64.whl",
+      "sha256": "7678a0ed87d39580ab0369b4183d815ba92b84aa6a2c5bd60c67ab80274acef9"
+    }
+  ],
+  "sources": [
+    "https://download.pytorch.org/whl/cu130/torch/",
+    "https://download.pytorch.org/whl/cu130/torchvision/",
+    "https://docs.nvidia.com/deploy/cuda-compatibility/minor-version-compatibility.html",
+    "https://docs.nvidia.com/deeplearning/frameworks/install-pytorch-jetson-platform-release-notes/pytorch-jetson-rel.html"
+  ],
+  "architecture_inspection": {
+    "file": "torch/lib/libtorch_python.so",
+    "architecture_flag_string": "sm_80 sm_90 sm_100 sm_110 sm_120",
+    "explicit_sm87_present": false,
+    "interpretation": "Official generic ARM64 CUDA wheels; not a JetPack-specific certification. Architecture strings alone do not establish Orin compatibility. Actual GPU arithmetic, matmul, cuDNN convolution, torchvision NMS and later model smoke are required."
+  },
+  "validation": {
+    "scope": "Staged OpenCV 4.11.0.86 with the pinned GPU framework passed actual Jetson four-image inputs and detections; formal activation and benchmark are separate operations.",
+    "evidence_batch": "opencv_candidate_20261019_v1",
+    "detection_counts": [99, 95, 12, 0],
+    "full_python_dataset_AP_verified": false
+  }
+}

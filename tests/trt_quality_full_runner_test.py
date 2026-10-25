@@ -94,6 +94,18 @@ print('MOCK rsync completed')
         self.assertTrue(all(socket in c for c in ssh))
         self.assertTrue(all(any(socket in arg for arg in c) for c in copies))
 
+    def test_reuse_images_from_fp32_batch_without_changing_jobs_or_outputs(self):
+        self.env['JETSON_QUALITY_IMAGES_BATCH'] = 'old-fp32'
+        run = self.run_script()
+        self.assertEqual(run.returncode, 0, run.stderr)
+        calls = [json.loads(line) for line in self.calls.read_text().splitlines()]
+        commands = [c[-1] for c in calls if c[0] == 'ssh' and '--smoke-gate' in c[-1]]
+        self.assertEqual(len(commands), 2)
+        for split, command in zip(('val', 'test-dev'), commands):
+            self.assertIn(f"--images 'outputs/old-fp32/images/{split}'", command)
+            self.assertIn(f"--job 'outputs/test-batch/jobs/{split}/job.json'", command)
+            self.assertIn(f"--output 'outputs/test-batch/exports/{split}_full'", command)
+
     def test_missing_smoke_fails_with_a_visible_message_before_ssh(self):
         (self.root/'outputs/test-batch/scores/val_smoke/SMOKE_COMPLETE.txt').unlink()
         run=self.run_script()

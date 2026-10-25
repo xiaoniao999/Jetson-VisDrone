@@ -1,5 +1,13 @@
 # 验证记录
 
+## 模型结构与 FP16 基线补全（2026-10-21）
+
+实际加载固定 SHA256 的 best.pt，检查本地 Ultralytics 8.4.163 源码、ONNX 与保存的 Engine Inspector：原始参数 58,833,978，融合部署参数 55,646,253；Conv/MatMul 为 193.9728384 GFLOPs（2 FLOPs/MAC），PyTorch 与 ONNX 独立计算一致。旧结构 24 层的路由、参数和形状核对通过，旧 JSON 仅作为交叉检查；完整口径见[结构报告](results/model-structure-2026-10-21.md)。
+
+未连接 Jetson。已验证历史实测清单 191 个文件哈希，重算 FP16 两轮 800 请求、379 个正式窗口监控样本，补出 CPU/GPU 利用率和共享 RAM，保持原来的温度、实际板级功耗与频率口径。见[基线补全报告](results/fp16-baseline-2026-10-21.md)。这不是新的板端测速，当前兼容性、独立 trtexec、逐层耗时、进程 RSS/Engine 分配量仍待测。
+
+新增分析工具的 4 项检查通过，覆盖监控单位/离线核心、缺失和越界数值、哈希篡改/目录逃逸、分组卷积与批量矩阵乘公式；两项真实本地分析运行完成。未改推理核心或声称新增 GPU 验收。复现流程与后续顺序见[分析说明](fp16-model-analysis.md)。
+
 ## 主机检查（2026-10-18）
 
 | 检查 | 结果 |
@@ -52,7 +60,7 @@ ABBA 四轮各 400 个正式请求，CPU/CUDA 各 800 个。CPU 平均请求 213
 
 全量执行中发现少数非正尺寸候选，评测器已与 C++ decoder 一致在 NMS 前剔除并计数。val/test-dev 分别剔除 1/3 个，其中高于置信度阈值为 0/1 个；异常非有限值与非法分数仍使评测失败。15 项指标测试、14 项工作流测试、两张真实失败图回归及完整主机测试均通过。
 
-原 `visdrone-det-python-macro-v1` 与 `outputs/quality_baseline_20261018_K8qrSl/` 仅保留为历史诊断和预测来源，不再作为主精度基线。仓库内提供 [精度汇总 JSON](results/official-quality-2026-10-18.json)，完整本地汇总为 `outputs/official_quality_20261018_Gh5xmS/summary.zh-CN.md`。该表为 ONNX CPU 结果，对应 TensorRT 质量验证见下节；FP16 对照待开展。版本、规则和复现命令见 [完整质量评测](quality-evaluation.md)。
+原 `visdrone-det-python-macro-v1` 与 `outputs/quality_baseline_20261018_K8qrSl/` 仅保留为历史诊断和预测来源，不再作为主精度基线。仓库内提供 [精度汇总 JSON](results/official-quality-2026-10-18.json)，完整本地汇总为 `outputs/official_quality_20261018_Gh5xmS/summary.zh-CN.md`。该表为 ONNX CPU 结果，后续已完成 TensorRT FP32 与 mixed FP16 质量对照，见下节及 [FP16 质量记录](results/tensorrt-fp16-quality-2026-10-19.md)。版本、规则和复现命令见 [完整质量评测](quality-evaluation.md)。
 
 ## TensorRT FP32 全量质量基线（2026-10-19）
 
@@ -74,3 +82,13 @@ Orin CC 8.7、TensorRT 10.16.2，受控 FP32 I/O、`--noTF32` engine 完成两�
 本地生成物位于 `models/`、`outputs/image_inputs/`、`outputs/restart_checks/` 和 `outputs/asset_inventory.json`，由 Git 忽略规则管理。
 
 四图 bundle 用于预处理与部署回归，包含一张场景图、横竖尺寸派生图和空白图。完整精度评测与视频容量测试按 [技术路线](technical-roadmap.md) 分别开展。
+
+## 四阶段实测与 FP16 全量质量（2026-10-19）
+
+`pipeline_20261019_abcd` 完成 16 张真实图片、八轮、3200 正式请求的 Python/PyTorch FP32→C++/TensorRT FP32 CPU 预处理→CUDA 预处理→mixed FP16 正反向实验。四阶段平均延迟为 **254.043 / 190.396 / 184.702 / 53.485 ms**，吞吐为 **3.935 / 5.249 / 5.414 / 18.692 请求/秒**。相对 Python 加速 4.750×，C→D 加速 3.453×。
+
+四阶段平均 CPU 温度为 **56.012 / 56.619 / 56.584 / 55.987°C**，平均 GPU 温度为 **59.406 / 60.216 / 60.272 / 59.066°C**，平均实际板级功耗为 **17.110 / 16.301 / 16.615 / 15.378 W**。25W 模式一致；CPU/GPU/EMC 频率、各轮温度/功耗最小/平均/最大值及采样窗口见[完整四阶段记录](results/optimization-four-stage-2026-10-19.md)。未声称全程锁频、从未降频或长期稳定。
+
+FP16 全量 val/test-dev AP50–95 为 **28.507261% / 26.096381%**，相对 FP32 **−0.004436 / −0.005084 个百分点**，均通过项目 0.1 个百分点检查线。主机重新审计已核对质量 gate、engine/runner/source、输入与 GT 身份、正式请求及监控。与本轮实测匹配的 65 个源码文件、完整实验和质量元数据归档在 `outputs/pipeline_milestone_20261019_abcd/`。
+
+这是当前固定图片负载下的观测。Python 原生全量 AP、MATLAB 运行时对拍、实时视频容量、长期热稳定性及 CPU/GPU 利用率和 RAM 汇总仍不在本次完成范围。

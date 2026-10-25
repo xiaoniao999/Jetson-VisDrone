@@ -1,0 +1,3717 @@
+{
+  "date": "2026-10-24",
+  "status": "current_native_quality_and_short_run_targets_pass_historical_causes_open",
+  "approved_scope": "Current Jetson performance acceptance; unchanged quantization scales/positions and original application",
+  "quality_gate": {
+    "scope": "current_native_full_val",
+    "image_count": 548,
+    "engines": {
+      "legacy_fp16": "561dc85a3f279875dcf8751236ed4c09bebba2f6b5d860daa54961e7fc07870b",
+      "fresh_fp16": "5ebd7bdde7c9f382b5566927a599e48c51edb96594fc04272ae667a1c76143a3",
+      "A": "1f86f0f5a8ce49b70c8697a5870ff500e708a0e5cf8eb59e50fbb587c583cb6f",
+      "B": "3910731f57c2e7c14650b497a3108c5bb59aca7b349cc175daf62ccd5d24f9f3"
+    },
+    "fresh_fp16_equivalence_pass": true,
+    "fresh_fp16_ap_delta_pp": 0.01189259901097639,
+    "comparisons": {
+      "A": {
+        "legacy_fp16": {
+          "AP_delta_pp": -0.43136694098238615,
+          "AP50_delta_pp": -0.4324860643664663,
+          "class_ap_delta_pp": [
+            -0.5799320346476844,
+            -0.5419040691292315,
+            -0.4247135669507199,
+            -0.5880674484336601,
+            -0.21575453557317048,
+            0.22174673047272164,
+            -0.1578324518312857,
+            -0.4159350307713208,
+            -0.12110316197139759,
+            -0.8250396634603474
+          ]
+        },
+        "fresh_fp16": {
+          "AP_delta_pp": -0.44325953999336254,
+          "AP50_delta_pp": -0.42573489419717725,
+          "class_ap_delta_pp": [
+            -0.607489744518902,
+            -0.5512356307386695,
+            -0.42908088821621004,
+            -0.5790662469267072,
+            -0.26274605391852224,
+            0.27035262797410753,
+            -0.20335205114610788,
+            -0.3940682078565197,
+            -0.2713235713679707,
+            -0.8079053062476915
+          ]
+        }
+      },
+      "B": {
+        "legacy_fp16": {
+          "AP_delta_pp": -0.46338402519449096,
+          "AP50_delta_pp": -0.4069041264626483,
+          "class_ap_delta_pp": [
+            -0.6401283070420927,
+            -0.6486324018474432,
+            -0.45100227901790635,
+            -0.5994689967450451,
+            -0.2034880394517935,
+            -0.1187773502730749,
+            -0.037497881642245545,
+            -0.3279512399804563,
+            -0.054702225952979466,
+            -0.8350860339459976
+          ]
+        },
+        "fresh_fp16": {
+          "AP_delta_pp": -0.47527662420546735,
+          "AP50_delta_pp": -0.40015295629335923,
+          "class_ap_delta_pp": [
+            -0.6676860169133103,
+            -0.6579639634568812,
+            -0.4553696002833965,
+            -0.5904677952380921,
+            -0.25047955779714526,
+            -0.07017145277168901,
+            -0.08301748095706774,
+            -0.30608441706565515,
+            -0.20492263534955257,
+            -0.8179516767333417
+          ]
+        }
+      }
+    },
+    "runner_sha256": "0fd478e94c50bd9f440e504731b16224b3a50fc7c2f93485ea17025a72b2ec55",
+    "native_exports": {
+      "fresh_fp16": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_application_20261024_v1/fresh_fp16/val_full",
+        "sha256": {
+          "run.json": "15349b2567010ba43da578396c0c2f775991b2a7d7b1858564bc8c04fa90bb17",
+          "images.jsonl": "fbabe8fce6921c3acd4c91e22c4b91b76ee142feb364691d6bb712849ba84ac4"
+        }
+      },
+      "A": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_application_20261024_v1/rebuilt/A/val_full",
+        "sha256": {
+          "run.json": "be3f351f160b643c01ec99f2a84215982c05795a134036df6cbd40b102d65a94",
+          "images.jsonl": "5e9944a16d3aeffe82e1486cb84a2da2113f7e11e629db02c7b0d542941eef6b"
+        }
+      },
+      "B": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_application_20261024_v1/rebuilt/B/val_full",
+        "sha256": {
+          "run.json": "5e99dd2ba8743ebfafd04e5d4720a4a193c8603195b37dcd25d10d360895fbce",
+          "images.jsonl": "00c98ae8b495d899a45f7c309aa3493c8c3b0a2e41001cc4098cda02fb763c60"
+        }
+      }
+    },
+    "score_evidence": {
+      "fresh_fp16": {
+        "run.json": "14ff6a5813860a1cb7c2bce2a90dfcd5e182f5d0a158f785f883c3e9e19742c8",
+        "metrics.json": "64ff605c424b7b1fca678081b1a86e5950b1afb89bce181f6a14c24fe1f964bc",
+        "images.jsonl": "2810199dfdcffd1e908d3ddb1edca80f12056899466fde120e71b6e17013585c"
+      },
+      "A": {
+        "run.json": "2d95a080abac9e980a8e3546e8758c934e713e9914dd696879f0a8a3273f16ad",
+        "metrics.json": "0a81720699e62d02cadbbfd24e14a93bc57f892d6f24747e773d7d0aca837c07",
+        "images.jsonl": "a3cde39afbfb0a0dceb10927654970f672c4541c7c9fe6c1453b059ce1e272e6"
+      },
+      "B": {
+        "run.json": "46a6cf624605ed90c416a43cc454e3fc7e969b72e00c5a0f314a249823d91a5a",
+        "metrics.json": "f5db041a54d322ce72e0c8407b12d0382921ceef2fc7093aa141de6a770c6498",
+        "images.jsonl": "548f8a5e483b39db9ed7e1dd14e25b0c6d0e85b77da09a97a83c1b779b73bcfa"
+      }
+    },
+    "quality_thresholds_pp": {
+      "INT8_AP_loss": 0.5,
+      "INT8_AP50_loss": 1,
+      "INT8_each_class_AP_loss": 2,
+      "FP16_abs_AP_delta": 0.1
+    },
+    "scores": {
+      "legacy_fp16": {
+        "AP": 0.28507260933165685,
+        "AP50": 0.48426118832009024,
+        "AP75": 0.2822717309395473,
+        "AR1": 0.01116569557358257,
+        "AR10": 0.08308114848088659,
+        "AR100": 0.34614161970569124,
+        "AR500": 0.38405174858037244
+      },
+      "fresh_fp16": {
+        "AP": 0.2851915353217666,
+        "AP50": 0.48419367661839735,
+        "AP75": 0.2823502318654974,
+        "AR1": 0.011086767993041787,
+        "AR10": 0.08285271322286797,
+        "AR100": 0.34623480543858015,
+        "AR500": 0.38423082726671537
+      },
+      "A": {
+        "AP": 0.280758939921833,
+        "AP50": 0.4799363276764256,
+        "AP75": 0.2778376655252813,
+        "AR1": 0.011506613706129893,
+        "AR10": 0.08329345641792736,
+        "AR100": 0.3446040618102168,
+        "AR500": 0.3834821376327016
+      },
+      "B": {
+        "AP": 0.28043876907971194,
+        "AP50": 0.48019214705546376,
+        "AP75": 0.2772718034706485,
+        "AR1": 0.00961409541453865,
+        "AR10": 0.08148051235821878,
+        "AR100": 0.3437937317791576,
+        "AR500": 0.3826299214983594
+      }
+    },
+    "matlab_parity_verified": false,
+    "native_pt_full_reference_verified": false,
+    "test_dev_used": false
+  },
+  "current_native": {
+    "fresh_fp16": {
+      "engine_sha256": "5ebd7bdde7c9f382b5566927a599e48c51edb96594fc04272ae667a1c76143a3",
+      "onnx_sha256": "0fa60b36521d04ca65b6647dcb12c760f0eb0656dd8f891f41ef9cc458122847",
+      "quality": {
+        "AP": 0.2851915353217666,
+        "AP50": 0.48419367661839735,
+        "AP75": 0.2823502318654974,
+        "AR1": 0.011086767993041787,
+        "AR10": 0.08285271322286797,
+        "AR100": 0.34623480543858015,
+        "AR500": 0.38423082726671537
+      },
+      "native_load_warning": false
+    },
+    "A": {
+      "engine_sha256": "1f86f0f5a8ce49b70c8697a5870ff500e708a0e5cf8eb59e50fbb587c583cb6f",
+      "onnx_sha256": "00d7b8d91dc9a79642120d6155adb53492167b617c6127601a5f255a493e561f",
+      "quality": {
+        "AP": 0.280758939921833,
+        "AP50": 0.4799363276764256,
+        "AP75": 0.2778376655252813,
+        "AR1": 0.011506613706129893,
+        "AR10": 0.08329345641792736,
+        "AR100": 0.3446040618102168,
+        "AR500": 0.3834821376327016
+      },
+      "native_load_warning": false
+    },
+    "B": {
+      "engine_sha256": "3910731f57c2e7c14650b497a3108c5bb59aca7b349cc175daf62ccd5d24f9f3",
+      "onnx_sha256": "0e31ccaa8132c345feed3a4379f174d8c3e9aa990541437873b9c1a67c3bb2e0",
+      "quality": {
+        "AP": 0.28043876907971194,
+        "AP50": 0.48019214705546376,
+        "AP75": 0.2772718034706485,
+        "AR1": 0.00961409541453865,
+        "AR10": 0.08148051235821878,
+        "AR100": 0.3437937317791576,
+        "AR500": 0.3826299214983594
+      },
+      "native_load_warning": false
+    }
+  },
+  "precision_budgets": {
+    "A": {
+      "total_macs": 96986419200,
+      "macs_by_status": {
+        "int8_input_weight_formats": 82899302400,
+        "ambiguous_multiple_layers": 92160000,
+        "opaque_or_mixed": 184320000,
+        "fp16_input_weight_formats": 13810636800
+      },
+      "counts_by_status": {
+        "int8_input_weight_formats": 130,
+        "ambiguous_multiple_layers": 3,
+        "opaque_or_mixed": 3,
+        "fp16_input_weight_formats": 36
+      },
+      "fraction_by_status": {
+        "int8_input_weight_formats": 0.854751655786463,
+        "ambiguous_multiple_layers": 0.0009502361336792193,
+        "opaque_or_mixed": 0.0019004722673584386,
+        "fp16_input_weight_formats": 0.1423976358124994
+      }
+    },
+    "B": {
+      "total_macs": 96986419200,
+      "macs_by_status": {
+        "int8_input_weight_formats": 87853824000,
+        "ambiguous_multiple_layers": 92160000,
+        "opaque_or_mixed": 184320000,
+        "fp16_input_weight_formats": 8856115200
+      },
+      "counts_by_status": {
+        "int8_input_weight_formats": 142,
+        "ambiguous_multiple_layers": 3,
+        "opaque_or_mixed": 3,
+        "fp16_input_weight_formats": 24
+      },
+      "fraction_by_status": {
+        "int8_input_weight_formats": 0.9058363503330578,
+        "ambiguous_multiple_layers": 0.0009502361336792193,
+        "opaque_or_mixed": 0.0019004722673584386,
+        "fp16_input_weight_formats": 0.09131294126590457
+      }
+    }
+  },
+  "historical_timing": {
+    "affected": 85,
+    "total": 3200,
+    "max_gap_ms": 0.13093901226794458,
+    "original_tolerance_ms": 0.01,
+    "offline_failure_reproduced": true,
+    "new_application_diagnostic_rounds": 14,
+    "new_diagnostic_requests": 5600,
+    "new_failures": 0,
+    "cause_identified": false,
+    "historical_batch_accepted": false,
+    "exact_workload_order_replayed_once": true,
+    "additional_pure_precondition_rounds": 8
+  },
+  "compatibility": {
+    "current_full_properties": {
+      "name": "Orin",
+      "runtime": 13020,
+      "driver": 13020,
+      "trt_header": "10.16.2.10",
+      "major": 8,
+      "minor": 7,
+      "multiProcessorCount": 8,
+      "totalGlobalMem": 7849046016,
+      "memoryBusWidth": 128,
+      "l2CacheSize": 4194304,
+      "sharedMemPerBlock": 49152,
+      "sharedMemPerBlockOptin": 166912,
+      "sharedMemPerMultiprocessor": 167936,
+      "reservedSharedMemPerBlock": 1024,
+      "textureAlignment": 512,
+      "integrated": 1,
+      "warpSize": 32,
+      "regsPerBlock": 65536,
+      "maxThreadsPerBlock": 1024
+    },
+    "original_FP16_A_B_warn_now": true,
+    "current_native_copies_warn": false,
+    "exact_original_mismatch_field_identified": false,
+    "old_engines_retained": true
+  },
+  "performance": {
+    "status": "new_measurement_data_audited",
+    "batch": "outputs/modelopt_application_performance_20261024_v1",
+    "checks": {
+      "raw_artifact_files": 494,
+      "summary_byte_identical": true,
+      "formal_processes": 32,
+      "pure_rounds": 16,
+      "application_rounds": 16,
+      "pure_iterations": 6400,
+      "application_requests": 6400,
+      "new_strict_interval_failures": 0
+    },
+    "grouped": {
+      "pure": {
+        "legacy_fp16": {
+          "latency": {
+            "count": 1600,
+            "mean_ms": 31.722278437499998,
+            "p50_ms": 31.3916,
+            "p95_ms": 32.4004
+          },
+          "telemetry": {
+            "gpu_mhz_min": {
+              "count": 371,
+              "minimum": 1001.0,
+              "mean": 1005.9299191374663,
+              "maximum": 1015.0
+            },
+            "gpu_mhz_max": {
+              "count": 371,
+              "minimum": 1001.0,
+              "mean": 1005.9299191374663,
+              "maximum": 1015.0
+            },
+            "cpu_mhz_min": {
+              "count": 371,
+              "minimum": 363.0,
+              "mean": 610.0754716981132,
+              "maximum": 858.0
+            },
+            "cpu_mhz_max": {
+              "count": 371,
+              "minimum": 729.0,
+              "mean": 762.1401617250674,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 371,
+              "minimum": 3199.0,
+              "mean": 3199.0,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 371,
+              "minimum": 49.5,
+              "mean": 60.07947169811321,
+              "maximum": 65.968
+            },
+            "gpu_temperature_c": {
+              "count": 371,
+              "minimum": 52.687,
+              "mean": 63.89575741239892,
+              "maximum": 69.343
+            },
+            "board_power_w": {
+              "count": 371,
+              "minimum": 21.596,
+              "mean": 21.879862533692723,
+              "maximum": 22.109
+            },
+            "ram_used_mb": {
+              "count": 371,
+              "minimum": 2224.0,
+              "mean": 2279.425876010782,
+              "maximum": 2329.0
+            },
+            "ram_total_mb": {
+              "count": 371,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 371,
+              "minimum": 6.666666666666667,
+              "mean": 9.98292902066487,
+              "maximum": 25.166666666666668
+            },
+            "gpu_util_percent": {
+              "count": 371,
+              "minimum": 98.0,
+              "mean": 98.97574123989219,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 371,
+              "minimum": 31.0,
+              "mean": 35.43396226415094,
+              "maximum": 36.0
+            },
+            "cpu_listed_cores": {
+              "count": 371,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          },
+          "telemetry_samples": 371,
+          "process_rss_mib": {
+            "count": 427,
+            "minimum": 799.15234375,
+            "mean": 801.1375603776347,
+            "maximum": 804.125
+          },
+          "power_mode": {
+            "name": "25W",
+            "id": 1
+          }
+        },
+        "fresh_fp16": {
+          "latency": {
+            "count": 1600,
+            "mean_ms": 30.905285125,
+            "p50_ms": 30.8506,
+            "p95_ms": 31.4995
+          },
+          "telemetry": {
+            "gpu_mhz_min": {
+              "count": 343,
+              "minimum": 1000.0,
+              "mean": 1007.0612244897959,
+              "maximum": 1015.0
+            },
+            "gpu_mhz_max": {
+              "count": 343,
+              "minimum": 1000.0,
+              "mean": 1007.0612244897959,
+              "maximum": 1015.0
+            },
+            "cpu_mhz_min": {
+              "count": 343,
+              "minimum": 363.0,
+              "mean": 537.463556851312,
+              "maximum": 1113.0
+            },
+            "cpu_mhz_max": {
+              "count": 343,
+              "minimum": 364.0,
+              "mean": 752.5014577259475,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 343,
+              "minimum": 3199.0,
+              "mean": 3199.0,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 343,
+              "minimum": 53.062,
+              "mean": 60.48139358600583,
+              "maximum": 66.687
+            },
+            "gpu_temperature_c": {
+              "count": 343,
+              "minimum": 57.218,
+              "mean": 64.56697084548105,
+              "maximum": 70.125
+            },
+            "board_power_w": {
+              "count": 343,
+              "minimum": 22.221,
+              "mean": 22.35033527696793,
+              "maximum": 22.535
+            },
+            "ram_used_mb": {
+              "count": 343,
+              "minimum": 2236.0,
+              "mean": 2284.265306122449,
+              "maximum": 2334.0
+            },
+            "ram_total_mb": {
+              "count": 343,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 343,
+              "minimum": 4.5,
+              "mean": 8.914480077745383,
+              "maximum": 25.833333333333332
+            },
+            "gpu_util_percent": {
+              "count": 343,
+              "minimum": 99.0,
+              "mean": 99.0,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 343,
+              "minimum": 34.0,
+              "mean": 35.56851311953353,
+              "maximum": 36.0
+            },
+            "cpu_listed_cores": {
+              "count": 343,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          },
+          "telemetry_samples": 343,
+          "process_rss_mib": {
+            "count": 396,
+            "minimum": 792.88671875,
+            "mean": 793.759795217803,
+            "maximum": 796.98046875
+          },
+          "power_mode": {
+            "name": "25W",
+            "id": 1
+          }
+        },
+        "A": {
+          "latency": {
+            "count": 1600,
+            "mean_ms": 23.2679178125,
+            "p50_ms": 23.2656,
+            "p95_ms": 23.668
+          },
+          "telemetry": {
+            "gpu_mhz_min": {
+              "count": 241,
+              "minimum": 1000.0,
+              "mean": 1006.0995850622406,
+              "maximum": 1012.0
+            },
+            "gpu_mhz_max": {
+              "count": 241,
+              "minimum": 1000.0,
+              "mean": 1006.0995850622406,
+              "maximum": 1012.0
+            },
+            "cpu_mhz_min": {
+              "count": 241,
+              "minimum": 363.0,
+              "mean": 678.5684647302904,
+              "maximum": 960.0
+            },
+            "cpu_mhz_max": {
+              "count": 241,
+              "minimum": 729.0,
+              "mean": 754.7966804979253,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 241,
+              "minimum": 3199.0,
+              "mean": 3199.0,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 241,
+              "minimum": 55.187,
+              "mean": 60.38707468879668,
+              "maximum": 64.687
+            },
+            "gpu_temperature_c": {
+              "count": 241,
+              "minimum": 59.093,
+              "mean": 64.01999170124482,
+              "maximum": 67.875
+            },
+            "board_power_w": {
+              "count": 241,
+              "minimum": 19.285,
+              "mean": 19.542842323651453,
+              "maximum": 19.721
+            },
+            "ram_used_mb": {
+              "count": 241,
+              "minimum": 2216.0,
+              "mean": 2265.875518672199,
+              "maximum": 2297.0
+            },
+            "ram_total_mb": {
+              "count": 241,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 241,
+              "minimum": 8.333333333333334,
+              "mean": 10.62448132780083,
+              "maximum": 23.166666666666668
+            },
+            "gpu_util_percent": {
+              "count": 241,
+              "minimum": 98.0,
+              "mean": 98.31120331950207,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 241,
+              "minimum": 29.0,
+              "mean": 30.86721991701245,
+              "maximum": 32.0
+            },
+            "cpu_listed_cores": {
+              "count": 241,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          },
+          "telemetry_samples": 241,
+          "process_rss_mib": {
+            "count": 278,
+            "minimum": 768.375,
+            "mean": 769.3533329586331,
+            "maximum": 773.390625
+          },
+          "power_mode": {
+            "name": "25W",
+            "id": 1
+          }
+        },
+        "B": {
+          "latency": {
+            "count": 1600,
+            "mean_ms": 23.217866437500003,
+            "p50_ms": 23.2695,
+            "p95_ms": 23.3311
+          },
+          "telemetry": {
+            "gpu_mhz_min": {
+              "count": 250,
+              "minimum": 1003.0,
+              "mean": 1006.252,
+              "maximum": 1012.0
+            },
+            "gpu_mhz_max": {
+              "count": 250,
+              "minimum": 1003.0,
+              "mean": 1006.252,
+              "maximum": 1012.0
+            },
+            "cpu_mhz_min": {
+              "count": 250,
+              "minimum": 363.0,
+              "mean": 668.292,
+              "maximum": 960.0
+            },
+            "cpu_mhz_max": {
+              "count": 250,
+              "minimum": 729.0,
+              "mean": 765.9,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 250,
+              "minimum": 3199.0,
+              "mean": 3199.0,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 250,
+              "minimum": 56.156,
+              "mean": 60.638484,
+              "maximum": 64.906
+            },
+            "gpu_temperature_c": {
+              "count": 250,
+              "minimum": 60.031,
+              "mean": 64.174756,
+              "maximum": 67.968
+            },
+            "board_power_w": {
+              "count": 250,
+              "minimum": 19.09,
+              "mean": 19.290876,
+              "maximum": 19.559
+            },
+            "ram_used_mb": {
+              "count": 250,
+              "minimum": 2203.0,
+              "mean": 2234.104,
+              "maximum": 2257.0
+            },
+            "ram_total_mb": {
+              "count": 250,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 250,
+              "minimum": 9.0,
+              "mean": 11.342666666666666,
+              "maximum": 24.333333333333332
+            },
+            "gpu_util_percent": {
+              "count": 250,
+              "minimum": 98.0,
+              "mean": 98.252,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 250,
+              "minimum": 29.0,
+              "mean": 30.996,
+              "maximum": 32.0
+            },
+            "cpu_listed_cores": {
+              "count": 250,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          },
+          "telemetry_samples": 250,
+          "process_rss_mib": {
+            "count": 287,
+            "minimum": 728.39453125,
+            "mean": 730.7032338850174,
+            "maximum": 733.3671875
+          },
+          "power_mode": {
+            "name": "25W",
+            "id": 1
+          }
+        }
+      },
+      "application": {
+        "legacy_fp16": {
+          "latency": {
+            "count": 1600,
+            "mean_ms": 50.0127257175,
+            "p50_ms": 49.780417,
+            "p95_ms": 73.191764
+          },
+          "telemetry": {
+            "gpu_mhz_min": {
+              "count": 637,
+              "minimum": 992.0,
+              "mean": 1006.6326530612245,
+              "maximum": 1019.0
+            },
+            "gpu_mhz_max": {
+              "count": 637,
+              "minimum": 992.0,
+              "mean": 1006.6326530612245,
+              "maximum": 1019.0
+            },
+            "cpu_mhz_min": {
+              "count": 637,
+              "minimum": 363.0,
+              "mean": 664.7613814756672,
+              "maximum": 729.0
+            },
+            "cpu_mhz_max": {
+              "count": 637,
+              "minimum": 729.0,
+              "mean": 769.3469387755102,
+              "maximum": 1113.0
+            },
+            "emc_mhz": {
+              "count": 637,
+              "minimum": 3199.0,
+              "mean": 3199.0,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 637,
+              "minimum": 61.625,
+              "mean": 63.34077551020408,
+              "maximum": 66.156
+            },
+            "gpu_temperature_c": {
+              "count": 637,
+              "minimum": 64.375,
+              "mean": 66.26745525902669,
+              "maximum": 68.875
+            },
+            "board_power_w": {
+              "count": 637,
+              "minimum": 15.796,
+              "mean": 16.758076923076924,
+              "maximum": 17.39
+            },
+            "ram_used_mb": {
+              "count": 637,
+              "minimum": 2334.0,
+              "mean": 2363.3940345368915,
+              "maximum": 2397.0
+            },
+            "ram_total_mb": {
+              "count": 637,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 637,
+              "minimum": 4.5,
+              "mean": 9.2145473574045,
+              "maximum": 14.0
+            },
+            "gpu_util_percent": {
+              "count": 637,
+              "minimum": 0.0,
+              "mean": 65.16169544740973,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 637,
+              "minimum": 21.0,
+              "mean": 22.87912087912088,
+              "maximum": 24.0
+            },
+            "cpu_listed_cores": {
+              "count": 637,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          },
+          "telemetry_samples": 637,
+          "process_rss_mib": {
+            "count": 735,
+            "minimum": 824.6171875,
+            "mean": 826.7516209608843,
+            "maximum": 831.18359375
+          },
+          "power_mode": {
+            "name": "25W",
+            "id": 1
+          }
+        },
+        "fresh_fp16": {
+          "latency": {
+            "count": 1600,
+            "mean_ms": 48.947725373125,
+            "p50_ms": 49.182291,
+            "p95_ms": 74.701005
+          },
+          "telemetry": {
+            "gpu_mhz_min": {
+              "count": 620,
+              "minimum": 990.0,
+              "mean": 1007.3225806451613,
+              "maximum": 1019.0
+            },
+            "gpu_mhz_max": {
+              "count": 620,
+              "minimum": 990.0,
+              "mean": 1007.3225806451613,
+              "maximum": 1019.0
+            },
+            "cpu_mhz_min": {
+              "count": 620,
+              "minimum": 363.0,
+              "mean": 619.424193548387,
+              "maximum": 729.0
+            },
+            "cpu_mhz_max": {
+              "count": 620,
+              "minimum": 365.0,
+              "mean": 753.9129032258064,
+              "maximum": 1190.0
+            },
+            "emc_mhz": {
+              "count": 620,
+              "minimum": 2133.0,
+              "mean": 3195.5612903225806,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 620,
+              "minimum": 60.656,
+              "mean": 62.683391935483876,
+              "maximum": 63.687
+            },
+            "gpu_temperature_c": {
+              "count": 620,
+              "minimum": 63.75,
+              "mean": 65.72374354838709,
+              "maximum": 66.875
+            },
+            "board_power_w": {
+              "count": 620,
+              "minimum": 16.124,
+              "mean": 17.0309564516129,
+              "maximum": 17.625
+            },
+            "ram_used_mb": {
+              "count": 620,
+              "minimum": 2333.0,
+              "mean": 2358.8645161290324,
+              "maximum": 2378.0
+            },
+            "ram_total_mb": {
+              "count": 620,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 620,
+              "minimum": 4.5,
+              "mean": 9.21021505376344,
+              "maximum": 14.5
+            },
+            "gpu_util_percent": {
+              "count": 620,
+              "minimum": 0.0,
+              "mean": 65.06612903225806,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 620,
+              "minimum": 21.0,
+              "mean": 22.93064516129032,
+              "maximum": 32.0
+            },
+            "cpu_listed_cores": {
+              "count": 620,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          },
+          "telemetry_samples": 620,
+          "process_rss_mib": {
+            "count": 715,
+            "minimum": 816.8046875,
+            "mean": 819.0812445367133,
+            "maximum": 824.3828125
+          },
+          "power_mode": {
+            "name": "25W",
+            "id": 1
+          }
+        },
+        "A": {
+          "latency": {
+            "count": 1600,
+            "mean_ms": 38.405009638749995,
+            "p50_ms": 38.502655,
+            "p95_ms": 56.60189
+          },
+          "telemetry": {
+            "gpu_mhz_min": {
+              "count": 484,
+              "minimum": 991.0,
+              "mean": 1004.6921487603306,
+              "maximum": 1019.0
+            },
+            "gpu_mhz_max": {
+              "count": 484,
+              "minimum": 991.0,
+              "mean": 1004.6921487603306,
+              "maximum": 1019.0
+            },
+            "cpu_mhz_min": {
+              "count": 484,
+              "minimum": 364.0,
+              "mean": 711.7293388429752,
+              "maximum": 806.0
+            },
+            "cpu_mhz_max": {
+              "count": 484,
+              "minimum": 729.0,
+              "mean": 956.0185950413223,
+              "maximum": 1267.0
+            },
+            "emc_mhz": {
+              "count": 484,
+              "minimum": 2133.0,
+              "mean": 2723.2644628099174,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 484,
+              "minimum": 59.875,
+              "mean": 61.8151611570248,
+              "maximum": 62.968
+            },
+            "gpu_temperature_c": {
+              "count": 484,
+              "minimum": 62.375,
+              "mean": 64.59122727272728,
+              "maximum": 65.812
+            },
+            "board_power_w": {
+              "count": 484,
+              "minimum": 12.912,
+              "mean": 14.264407024793389,
+              "maximum": 15.364
+            },
+            "ram_used_mb": {
+              "count": 484,
+              "minimum": 2322.0,
+              "mean": 2338.0929752066118,
+              "maximum": 2359.0
+            },
+            "ram_total_mb": {
+              "count": 484,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 484,
+              "minimum": 6.833333333333333,
+              "mean": 10.552685950413224,
+              "maximum": 15.166666666666666
+            },
+            "gpu_util_percent": {
+              "count": 484,
+              "minimum": 0.0,
+              "mean": 65.09504132231405,
+              "maximum": 98.0
+            },
+            "emc_util_percent": {
+              "count": 484,
+              "minimum": 18.0,
+              "mean": 23.65495867768595,
+              "maximum": 30.0
+            },
+            "cpu_listed_cores": {
+              "count": 484,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          },
+          "telemetry_samples": 484,
+          "process_rss_mib": {
+            "count": 556,
+            "minimum": 792.765625,
+            "mean": 795.3227574190647,
+            "maximum": 800.27734375
+          },
+          "power_mode": {
+            "name": "25W",
+            "id": 1
+          }
+        },
+        "B": {
+          "latency": {
+            "count": 1600,
+            "mean_ms": 37.9991916825,
+            "p50_ms": 38.062267,
+            "p95_ms": 56.270472
+          },
+          "telemetry": {
+            "gpu_mhz_min": {
+              "count": 470,
+              "minimum": 993.0,
+              "mean": 1003.8574468085106,
+              "maximum": 1019.0
+            },
+            "gpu_mhz_max": {
+              "count": 470,
+              "minimum": 993.0,
+              "mean": 1003.8574468085106,
+              "maximum": 1019.0
+            },
+            "cpu_mhz_min": {
+              "count": 470,
+              "minimum": 363.0,
+              "mean": 713.0957446808511,
+              "maximum": 1036.0
+            },
+            "cpu_mhz_max": {
+              "count": 470,
+              "minimum": 729.0,
+              "mean": 992.5851063829788,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 470,
+              "minimum": 2133.0,
+              "mean": 2734.0425531914893,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 470,
+              "minimum": 59.406,
+              "mean": 61.22178085106383,
+              "maximum": 63.562
+            },
+            "gpu_temperature_c": {
+              "count": 470,
+              "minimum": 62.125,
+              "mean": 64.04479574468085,
+              "maximum": 66.156
+            },
+            "board_power_w": {
+              "count": 470,
+              "minimum": 12.912,
+              "mean": 14.154170212765958,
+              "maximum": 15.482
+            },
+            "ram_used_mb": {
+              "count": 470,
+              "minimum": 2276.0,
+              "mean": 2294.872340425532,
+              "maximum": 2311.0
+            },
+            "ram_total_mb": {
+              "count": 470,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 470,
+              "minimum": 7.5,
+              "mean": 10.717375886524824,
+              "maximum": 27.333333333333332
+            },
+            "gpu_util_percent": {
+              "count": 470,
+              "minimum": 0.0,
+              "mean": 65.7404255319149,
+              "maximum": 98.0
+            },
+            "emc_util_percent": {
+              "count": 470,
+              "minimum": 18.0,
+              "mean": 23.838297872340426,
+              "maximum": 31.0
+            },
+            "cpu_listed_cores": {
+              "count": 470,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          },
+          "telemetry_samples": 470,
+          "process_rss_mib": {
+            "count": 545,
+            "minimum": 751.34765625,
+            "mean": 754.2135751146789,
+            "maximum": 757.359375
+          },
+          "power_mode": {
+            "name": "25W",
+            "id": 1
+          }
+        }
+      }
+    },
+    "independent_stats": {
+      "pure": {
+        "legacy_fp16": {
+          "count": 1600,
+          "mean_ms": 31.722278437499998,
+          "p50_ms": 31.3916,
+          "p95_ms": 32.4004,
+          "actual_combined_loop_requests_per_second": 31.522006596373902,
+          "per_round_mean_range_ms": [
+            31.643485249999998,
+            31.878440249999997
+          ]
+        },
+        "fresh_fp16": {
+          "count": 1600,
+          "mean_ms": 30.905285125,
+          "p50_ms": 30.8506,
+          "p95_ms": 31.4995,
+          "actual_combined_loop_requests_per_second": 32.35516262008063,
+          "per_round_mean_range_ms": [
+            30.573333750000003,
+            31.176733749999997
+          ]
+        },
+        "A": {
+          "count": 1600,
+          "mean_ms": 23.2679178125,
+          "p50_ms": 23.2656,
+          "p95_ms": 23.668,
+          "actual_combined_loop_requests_per_second": 42.97450161664703,
+          "per_round_mean_range_ms": [
+            23.18309975,
+            23.310137249999997
+          ]
+        },
+        "B": {
+          "count": 1600,
+          "mean_ms": 23.217866437500003,
+          "p50_ms": 23.2695,
+          "p95_ms": 23.3311,
+          "actual_combined_loop_requests_per_second": 43.067098809113965,
+          "per_round_mean_range_ms": [
+            23.1444215,
+            23.309048750000002
+          ]
+        }
+      },
+      "application": {
+        "legacy_fp16": {
+          "count": 1600,
+          "mean_ms": 50.0127257175,
+          "p50_ms": 49.780417,
+          "p95_ms": 73.191764,
+          "actual_combined_loop_requests_per_second": 19.98860776160319,
+          "per_round_mean_range_ms": [
+            49.72681177249999,
+            50.2355936525
+          ]
+        },
+        "fresh_fp16": {
+          "count": 1600,
+          "mean_ms": 48.947725373125,
+          "p50_ms": 49.182291,
+          "p95_ms": 74.701005,
+          "actual_combined_loop_requests_per_second": 20.42352224352047,
+          "per_round_mean_range_ms": [
+            48.858380335,
+            48.995616005
+          ]
+        },
+        "A": {
+          "count": 1600,
+          "mean_ms": 38.405009638749995,
+          "p50_ms": 38.502655,
+          "p95_ms": 56.60189,
+          "actual_combined_loop_requests_per_second": 26.028465630891677,
+          "per_round_mean_range_ms": [
+            37.912944705,
+            38.845236965
+          ]
+        },
+        "B": {
+          "count": 1600,
+          "mean_ms": 37.9991916825,
+          "p50_ms": 38.062267,
+          "p95_ms": 56.270472,
+          "actual_combined_loop_requests_per_second": 26.304863774906693,
+          "per_round_mean_range_ms": [
+            37.7819332725,
+            38.13371183
+          ]
+        }
+      }
+    },
+    "comparisons": {
+      "A": {
+        "fresh_fp16": {
+          "pure_mean_latency_reduction_percent": 24.712172308424872,
+          "pure_target_pass": true,
+          "application_nonregression": {
+            "mean_ms": true,
+            "p95_ms": true
+          },
+          "application_target_pass": true
+        },
+        "legacy_fp16": {
+          "pure_mean_latency_reduction_percent": 26.651177158213855,
+          "pure_target_pass": true,
+          "application_nonregression": {
+            "mean_ms": true,
+            "p95_ms": true
+          },
+          "application_target_pass": true
+        }
+      },
+      "B": {
+        "fresh_fp16": {
+          "pure_mean_latency_reduction_percent": 24.874123168277983,
+          "pure_target_pass": true,
+          "application_nonregression": {
+            "mean_ms": true,
+            "p95_ms": true
+          },
+          "application_target_pass": true
+        },
+        "legacy_fp16": {
+          "pure_mean_latency_reduction_percent": 26.80895704498526,
+          "pure_target_pass": true,
+          "application_nonregression": {
+            "mean_ms": true,
+            "p95_ms": true
+          },
+          "application_target_pass": true
+        }
+      }
+    },
+    "application_stages": {
+      "legacy_fp16": {
+        "decode_ms": {
+          "count": 1600,
+          "mean_ms": 15.69642117375,
+          "p50_ms": 15.495242,
+          "p95_ms": 38.965707
+        },
+        "preprocess_ms": {
+          "count": 1600,
+          "mean_ms": 0.000194846875,
+          "p50_ms": 0.00016,
+          "p95_ms": 0.00032
+        },
+        "prepare_ms": {
+          "count": 1600,
+          "mean_ms": 0.44217534999999997,
+          "p50_ms": 0.493875,
+          "p95_ms": 0.74371
+        },
+        "h2d_ms": {
+          "count": 1600,
+          "mean_ms": 0.14561350005678833,
+          "p50_ms": 0.15478399395942688,
+          "p95_ms": 0.26822400093078613
+        },
+        "inference_ms": {
+          "count": 1600,
+          "mean_ms": 31.908564257621766,
+          "p50_ms": 31.880352020263672,
+          "p95_ms": 32.86511993408203
+        },
+        "d2h_ms": {
+          "count": 1600,
+          "mean_ms": 0.026573240001453086,
+          "p50_ms": 0.02707199938595295,
+          "p95_ms": 0.030239999294281006
+        },
+        "transfer_inference_ms": {
+          "count": 1600,
+          "mean_ms": 33.323824851875,
+          "p50_ms": 33.239248,
+          "p95_ms": 34.348103
+        },
+        "postprocess_ms": {
+          "count": 1600,
+          "mean_ms": 0.53245417625,
+          "p50_ms": 0.508755,
+          "p95_ms": 0.805376
+        },
+        "request_ms": {
+          "count": 1600,
+          "mean_ms": 50.0127257175,
+          "p50_ms": 49.780417,
+          "p95_ms": 73.191764
+        },
+        "input_stage_ms": {
+          "count": 1600,
+          "mean_ms": 1.1497528816759586,
+          "p50_ms": 1.1493760347366333,
+          "p95_ms": 1.1917760372161865
+        },
+        "upload_ms": {
+          "count": 1600,
+          "mean_ms": 0.14561350005678833,
+          "p50_ms": 0.15478399395942688,
+          "p95_ms": 0.26822400093078613
+        },
+        "kernel_ms": {
+          "count": 1600,
+          "mean_ms": 0.989083740375936,
+          "p50_ms": 0.9875839948654175,
+          "p95_ms": 1.0420479774475098
+        }
+      },
+      "fresh_fp16": {
+        "decode_ms": {
+          "count": 1600,
+          "mean_ms": 16.118515383125,
+          "p50_ms": 16.357319,
+          "p95_ms": 41.987161
+        },
+        "preprocess_ms": {
+          "count": 1600,
+          "mean_ms": 0.00018634625000000003,
+          "p50_ms": 0.000192,
+          "p95_ms": 0.000288
+        },
+        "prepare_ms": {
+          "count": 1600,
+          "mean_ms": 0.45284540624999997,
+          "p50_ms": 0.522931,
+          "p95_ms": 0.75667
+        },
+        "h2d_ms": {
+          "count": 1600,
+          "mean_ms": 0.14511449999175965,
+          "p50_ms": 0.15459200739860535,
+          "p95_ms": 0.264384001493454
+        },
+        "inference_ms": {
+          "count": 1600,
+          "mean_ms": 30.57216971158981,
+          "p50_ms": 30.55628776550293,
+          "p95_ms": 31.08153533935547
+        },
+        "d2h_ms": {
+          "count": 1600,
+          "mean_ms": 0.026876920009963213,
+          "p50_ms": 0.027807999402284622,
+          "p95_ms": 0.03017600066959858
+        },
+        "transfer_inference_ms": {
+          "count": 1600,
+          "mean_ms": 31.93661217625,
+          "p50_ms": 31.925824,
+          "p95_ms": 32.525248
+        },
+        "postprocess_ms": {
+          "count": 1600,
+          "mean_ms": 0.425705525,
+          "p50_ms": 0.426672,
+          "p95_ms": 0.601014
+        },
+        "request_ms": {
+          "count": 1600,
+          "mean_ms": 48.947725373125,
+          "p50_ms": 49.182291,
+          "p95_ms": 74.701005
+        },
+        "input_stage_ms": {
+          "count": 1600,
+          "mean_ms": 1.1502383806556464,
+          "p50_ms": 1.1499520540237427,
+          "p95_ms": 1.1940480470657349
+        },
+        "upload_ms": {
+          "count": 1600,
+          "mean_ms": 0.14511449999175965,
+          "p50_ms": 0.15459200739860535,
+          "p95_ms": 0.264384001493454
+        },
+        "kernel_ms": {
+          "count": 1600,
+          "mean_ms": 0.9893013804033398,
+          "p50_ms": 0.9864000082015991,
+          "p95_ms": 1.0455360412597656
+        }
+      },
+      "A": {
+        "decode_ms": {
+          "count": 1600,
+          "mean_ms": 12.352494434375,
+          "p50_ms": 12.448839,
+          "p95_ms": 30.763666
+        },
+        "preprocess_ms": {
+          "count": 1600,
+          "mean_ms": 0.00017118500000000002,
+          "p50_ms": 0.00016,
+          "p95_ms": 0.00032
+        },
+        "prepare_ms": {
+          "count": 1600,
+          "mean_ms": 0.3777993125,
+          "p50_ms": 0.410288,
+          "p95_ms": 0.704634
+        },
+        "h2d_ms": {
+          "count": 1600,
+          "mean_ms": 0.15855566011276095,
+          "p50_ms": 0.15507200360298157,
+          "p95_ms": 0.27510398626327515
+        },
+        "inference_ms": {
+          "count": 1600,
+          "mean_ms": 23.884347895383836,
+          "p50_ms": 23.48089599609375,
+          "p95_ms": 24.854816436767578
+        },
+        "d2h_ms": {
+          "count": 1600,
+          "mean_ms": 0.027550480009522288,
+          "p50_ms": 0.028224000707268715,
+          "p95_ms": 0.03142400085926056
+        },
+        "transfer_inference_ms": {
+          "count": 1600,
+          "mean_ms": 25.270992938125,
+          "p50_ms": 24.936636,
+          "p95_ms": 26.35454
+        },
+        "postprocess_ms": {
+          "count": 1600,
+          "mean_ms": 0.391084978125,
+          "p50_ms": 0.394062,
+          "p95_ms": 0.527124
+        },
+        "request_ms": {
+          "count": 1600,
+          "mean_ms": 38.405009638749995,
+          "p50_ms": 38.502655,
+          "p95_ms": 56.60189
+        },
+        "input_stage_ms": {
+          "count": 1600,
+          "mean_ms": 1.1532593206316233,
+          "p50_ms": 1.1510720252990723,
+          "p95_ms": 1.2047359943389893
+        },
+        "upload_ms": {
+          "count": 1600,
+          "mean_ms": 0.15855566011276095,
+          "p50_ms": 0.15507200360298157,
+          "p95_ms": 0.27510398626327515
+        },
+        "kernel_ms": {
+          "count": 1600,
+          "mean_ms": 0.9808157602697611,
+          "p50_ms": 0.9802560210227966,
+          "p95_ms": 1.0375360250473022
+        }
+      },
+      "B": {
+        "decode_ms": {
+          "count": 1600,
+          "mean_ms": 12.009995124375001,
+          "p50_ms": 12.152291,
+          "p95_ms": 30.625793
+        },
+        "preprocess_ms": {
+          "count": 1600,
+          "mean_ms": 0.000156903125,
+          "p50_ms": 0.000128,
+          "p95_ms": 0.000288
+        },
+        "prepare_ms": {
+          "count": 1600,
+          "mean_ms": 0.36894770875,
+          "p50_ms": 0.401935,
+          "p95_ms": 0.703355
+        },
+        "h2d_ms": {
+          "count": 1600,
+          "mean_ms": 0.15904973993077876,
+          "p50_ms": 0.15503999590873718,
+          "p95_ms": 0.2738560140132904
+        },
+        "inference_ms": {
+          "count": 1600,
+          "mean_ms": 23.839558639526366,
+          "p50_ms": 23.501216888427734,
+          "p95_ms": 24.844032287597656
+        },
+        "d2h_ms": {
+          "count": 1600,
+          "mean_ms": 0.02716630000039004,
+          "p50_ms": 0.027744000777602196,
+          "p95_ms": 0.030880000442266464
+        },
+        "transfer_inference_ms": {
+          "count": 1600,
+          "mean_ms": 25.222891316874996,
+          "p50_ms": 24.908509,
+          "p95_ms": 26.289423
+        },
+        "postprocess_ms": {
+          "count": 1600,
+          "mean_ms": 0.38521733750000003,
+          "p50_ms": 0.387727,
+          "p95_ms": 0.526483
+        },
+        "request_ms": {
+          "count": 1600,
+          "mean_ms": 37.9991916825,
+          "p50_ms": 38.062267,
+          "p95_ms": 56.270472
+        },
+        "input_stage_ms": {
+          "count": 1600,
+          "mean_ms": 1.1541769802570343,
+          "p50_ms": 1.1517759561538696,
+          "p95_ms": 1.2035200595855713
+        },
+        "upload_ms": {
+          "count": 1600,
+          "mean_ms": 0.15904973993077876,
+          "p50_ms": 0.15503999590873718,
+          "p95_ms": 0.2738560140132904
+        },
+        "kernel_ms": {
+          "count": 1600,
+          "mean_ms": 0.9815323596447706,
+          "p50_ms": 0.9806399941444397,
+          "p95_ms": 1.0397119522094727
+        }
+      }
+    },
+    "formal_windows_asia_shanghai": {
+      "pure": {
+        "legacy_fp16": [
+          {
+            "start": "2026-10-24T18:36:51+08:00",
+            "end": "2026-10-24T18:37:02+08:00"
+          },
+          {
+            "start": "2026-10-24T18:38:27+08:00",
+            "end": "2026-10-24T18:38:38+08:00"
+          },
+          {
+            "start": "2026-10-24T18:38:58+08:00",
+            "end": "2026-10-24T18:39:09+08:00"
+          },
+          {
+            "start": "2026-10-24T18:40:04+08:00",
+            "end": "2026-10-24T18:40:14+08:00"
+          }
+        ],
+        "fresh_fp16": [
+          {
+            "start": "2026-10-24T18:37:07+08:00",
+            "end": "2026-10-24T18:37:17+08:00"
+          },
+          {
+            "start": "2026-10-24T18:38:12+08:00",
+            "end": "2026-10-24T18:38:22+08:00"
+          },
+          {
+            "start": "2026-10-24T18:38:43+08:00",
+            "end": "2026-10-24T18:38:53+08:00"
+          },
+          {
+            "start": "2026-10-24T18:40:20+08:00",
+            "end": "2026-10-24T18:40:30+08:00"
+          }
+        ],
+        "A": [
+          {
+            "start": "2026-10-24T18:37:22+08:00",
+            "end": "2026-10-24T18:37:29+08:00"
+          },
+          {
+            "start": "2026-10-24T18:37:59+08:00",
+            "end": "2026-10-24T18:38:06+08:00"
+          },
+          {
+            "start": "2026-10-24T18:39:27+08:00",
+            "end": "2026-10-24T18:39:34+08:00"
+          },
+          {
+            "start": "2026-10-24T18:39:39+08:00",
+            "end": "2026-10-24T18:39:46+08:00"
+          }
+        ],
+        "B": [
+          {
+            "start": "2026-10-24T18:37:35+08:00",
+            "end": "2026-10-24T18:37:42+08:00"
+          },
+          {
+            "start": "2026-10-24T18:37:47+08:00",
+            "end": "2026-10-24T18:37:54+08:00"
+          },
+          {
+            "start": "2026-10-24T18:39:14+08:00",
+            "end": "2026-10-24T18:39:21+08:00"
+          },
+          {
+            "start": "2026-10-24T18:39:51+08:00",
+            "end": "2026-10-24T18:39:59+08:00"
+          }
+        ]
+      },
+      "application": {
+        "legacy_fp16": [
+          {
+            "start": "2026-10-24T18:40:36+08:00",
+            "end": "2026-10-24T18:40:54+08:00"
+          },
+          {
+            "start": "2026-10-24T18:43:00+08:00",
+            "end": "2026-10-24T18:43:19+08:00"
+          },
+          {
+            "start": "2026-10-24T18:43:48+08:00",
+            "end": "2026-10-24T18:44:06+08:00"
+          },
+          {
+            "start": "2026-10-24T18:45:25+08:00",
+            "end": "2026-10-24T18:45:44+08:00"
+          }
+        ],
+        "fresh_fp16": [
+          {
+            "start": "2026-10-24T18:40:59+08:00",
+            "end": "2026-10-24T18:41:17+08:00"
+          },
+          {
+            "start": "2026-10-24T18:42:37+08:00",
+            "end": "2026-10-24T18:42:55+08:00"
+          },
+          {
+            "start": "2026-10-24T18:43:24+08:00",
+            "end": "2026-10-24T18:43:42+08:00"
+          },
+          {
+            "start": "2026-10-24T18:45:49+08:00",
+            "end": "2026-10-24T18:46:07+08:00"
+          }
+        ],
+        "A": [
+          {
+            "start": "2026-10-24T18:41:22+08:00",
+            "end": "2026-10-24T18:41:36+08:00"
+          },
+          {
+            "start": "2026-10-24T18:42:18+08:00",
+            "end": "2026-10-24T18:42:32+08:00"
+          },
+          {
+            "start": "2026-10-24T18:44:29+08:00",
+            "end": "2026-10-24T18:44:43+08:00"
+          },
+          {
+            "start": "2026-10-24T18:44:48+08:00",
+            "end": "2026-10-24T18:45:02+08:00"
+          }
+        ],
+        "B": [
+          {
+            "start": "2026-10-24T18:41:41+08:00",
+            "end": "2026-10-24T18:41:55+08:00"
+          },
+          {
+            "start": "2026-10-24T18:41:59+08:00",
+            "end": "2026-10-24T18:42:13+08:00"
+          },
+          {
+            "start": "2026-10-24T18:44:11+08:00",
+            "end": "2026-10-24T18:44:24+08:00"
+          },
+          {
+            "start": "2026-10-24T18:45:06+08:00",
+            "end": "2026-10-24T18:45:20+08:00"
+          }
+        ]
+      }
+    },
+    "current_native_runtime_warnings": 0,
+    "legacy_warning_processes": 8,
+    "summary_byte_identical": true,
+    "canonical_summary_sha256": "d2284322bf54adfe28868f9bb1ae1060063d22763a94830c2433788daeb9cce0",
+    "historical_failure_cause_resolved": false,
+    "current_short_run_targets_pass": {
+      "A": true,
+      "B": true
+    },
+    "profiles": {
+      "A": {
+        "invocations": 482,
+        "sum_layer_average_ms": 24.092317074688797,
+        "reformat_entries": 151,
+        "reformat_average_ms": 5.690325186721991,
+        "reformat_percent": 23.618837362472714,
+        "format_transitions": {
+          "Thirty-two wide channel vectorized row major Int8 format -> Thirty-two wide channel vectorized row major Int8 format": {
+            "count": 23,
+            "ms": 1.050477053941909
+          },
+          "Thirty-two wide channel vectorized row major FP16 format -> Channel major FP16 format where channel % 8 == 0": {
+            "count": 26,
+            "ms": 1.0195093153526968
+          },
+          "Four wide channel vectorized row major Int8 format -> Thirty-two wide channel vectorized row major Int8 format": {
+            "count": 5,
+            "ms": 0.7331228838174275
+          },
+          "Channel major FP16 format where channel % 8 == 0 -> Thirty-two wide channel vectorized row major Int8 format": {
+            "count": 18,
+            "ms": 0.4815790248962656
+          },
+          "Thirty-two wide channel vectorized row major Int8 format -> Channel major FP16 format where channel % 8 == 0": {
+            "count": 21,
+            "ms": 0.48120937759336097
+          },
+          "Channel major FP16 format where channel % 16 == 0 -> Thirty-two wide channel vectorized row major Int8 format": {
+            "count": 4,
+            "ms": 0.36174128630705393
+          },
+          "Thirty-two wide channel vectorized row major FP16 format -> Thirty-two wide channel vectorized row major Int8 format": {
+            "count": 9,
+            "ms": 0.33402997925311206
+          },
+          "Thirty-two wide channel vectorized row major Int8 format -> Four wide channel vectorized row major Int8 format": {
+            "count": 4,
+            "ms": 0.1698713692946058
+          },
+          "Thirty-two wide channel vectorized row major Int8 format -> Channel major INT8 format where channel % 16 == 0": {
+            "count": 2,
+            "ms": 0.1467304979253112
+          },
+          "Row major linear FP32 -> Four wide channel vectorized row major Int8 format": {
+            "count": 1,
+            "ms": 0.13287012448132782
+          },
+          "Row major linear FP16 format -> Thirty-two wide channel vectorized row major Int8 format": {
+            "count": 3,
+            "ms": 0.12262510373443984
+          },
+          "Thirty-two wide channel vectorized row major Int8 format -> Thirty-two wide channel vectorized row major FP16 format": {
+            "count": 5,
+            "ms": 0.10960568464730291
+          },
+          "Row major Int8 format -> Channel major INT8 format where channel % 16 == 0": {
+            "count": 3,
+            "ms": 0.10611369294605807
+          },
+          "Channel major FP16 format where channel % 16 == 0 -> Row major linear FP16 format": {
+            "count": 3,
+            "ms": 0.09179896265560165
+          },
+          "Thirty-two wide channel vectorized row major FP16 format -> Four wide channel vectorized row major Int8 format": {
+            "count": 2,
+            "ms": 0.07710020746887966
+          },
+          "Thirty-two wide channel vectorized row major FP16 format -> Row major linear FP16 format": {
+            "count": 3,
+            "ms": 0.05998433609958506
+          },
+          "Row major linear FP16 format -> Row major Int8 format": {
+            "count": 3,
+            "ms": 0.05059165975103735
+          },
+          "Channel major FP16 format where channel % 8 == 0 -> Channel major FP16 format where channel % 8 == 0": {
+            "count": 2,
+            "ms": 0.04175607883817427
+          },
+          "Row major linear FP16 format -> Row major linear FP16 format": {
+            "count": 6,
+            "ms": 0.039135062240663904
+          },
+          "Row major Int8 format -> Row major linear FP16 format": {
+            "count": 3,
+            "ms": 0.0333144398340249
+          },
+          "Row major Int8 format -> Row major Int8 format": {
+            "count": 3,
+            "ms": 0.03236595435684647
+          },
+          "Channel major FP16 format where channel % 8 == 0 -> Row major linear FP16 format": {
+            "count": 2,
+            "ms": 0.014793091286307054
+          }
+        },
+        "unmapped": 0,
+        "unmapped_time_percentage": 0.0,
+        "top_reformats": [
+          {
+            "name": "images_cast_to_fp16",
+            "layer_type": "Reformat",
+            "module_group": "unattributed",
+            "average_ms": 0.43923236514522823,
+            "reported_average_ms": 0.439232,
+            "median_ms": 0.439056,
+            "total_ms": 211.71,
+            "percentage": 1.82312,
+            "tactic": "",
+            "input_formats": [
+              "Four wide channel vectorized row major Int8 format"
+            ],
+            "output_formats": [
+              "Thirty-two wide channel vectorized row major Int8 format"
+            ],
+            "inputs": [
+              {
+                "Name": "images_cast_to_fp16",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  3,
+                  640,
+                  640
+                ],
+                "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "images_QuantizeLinear_Output",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  3,
+                  640,
+                  640
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+              }
+            ],
+            "producer_layers": [
+              {
+                "name": "images_QuantizeLinear",
+                "type": "Reformat"
+              }
+            ],
+            "consumer_layers": [
+              {
+                "name": "model.0.conv.weight + model.0.conv.weight_QuantizeLinear + /model.0/conv/Conv + PWN(/model.0/act/Sigmoid, /model.0/act/Mul)",
+                "type": "CaskConvolution"
+              }
+            ]
+          },
+          {
+            "name": "/model.15/Concat_/model.14/Resize_output_0_clone_0 copy",
+            "layer_type": "Reformat",
+            "module_group": "model.14+model.15",
+            "average_ms": 0.23939834024896264,
+            "reported_average_ms": 0.239399,
+            "median_ms": 0.239424,
+            "total_ms": 115.39,
+            "percentage": 0.993673,
+            "tactic": "",
+            "input_formats": [
+              "Thirty-two wide channel vectorized row major Int8 format"
+            ],
+            "output_formats": [
+              "Thirty-two wide channel vectorized row major Int8 format"
+            ],
+            "inputs": [
+              {
+                "Name": "/model.15/Concat_/model.14/Resize_output_0_clone_0",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  768,
+                  80,
+                  80
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "/model.15/Concat_output_0_QuantizeLinear_Output",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  768,
+                  80,
+                  80
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+              }
+            ],
+            "producer_layers": [
+              {
+                "name": "/model.14/Resize",
+                "type": "Resize"
+              }
+            ],
+            "consumer_layers": [
+              {
+                "name": "model.5.conv.weight + model.5.conv.weight_QuantizeLinear + /model.5/conv/Conv + PWN(/model.5/act/Sigmoid, /model.5/act/Mul)",
+                "type": "CaskConvolution"
+              },
+              {
+                "name": "model.16.cv1.conv.weight + model.16.cv1.conv.weight_QuantizeLinear + /model.16/cv1/conv/Conv + PWN(/model.16/cv1/act/Sigmoid, /model.16/cv1/act/Mul)",
+                "type": "CaskConvolution"
+              }
+            ]
+          },
+          {
+            "name": "Reformatting CopyNode for Input Tensor 0 to model.2.m.0.cv3.conv.weight + model.2.m.0.cv3.conv.weight_QuantizeLinear + /model.2/m.0/cv3/conv/Conv + PWN(/model.2/m.0/cv3/act/Sigmoid, /model.2/m.0/cv3/act/Mul)",
+            "layer_type": "Reformat",
+            "module_group": "model.2",
+            "average_ms": 0.134698755186722,
+            "reported_average_ms": 0.134699,
+            "median_ms": 0.134656,
+            "total_ms": 64.9248,
+            "percentage": 0.559094,
+            "tactic": "",
+            "input_formats": [
+              "Four wide channel vectorized row major Int8 format"
+            ],
+            "output_formats": [
+              "Thirty-two wide channel vectorized row major Int8 format"
+            ],
+            "inputs": [
+              {
+                "Name": "/model.2/m.0/Concat_output_0_QuantizeLinear_Output",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  96,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "Reformatted Input Tensor 0 to model.2.m.0.cv3.conv.weight + model.2.m.0.cv3.conv.weight_QuantizeLinear + /model.2/m.0/cv3/conv/Conv + PWN(/model.2/m.0/cv3/act/Sigmoid, /model.2/m.0/cv3/act/Mul)",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  96,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+              }
+            ],
+            "producer_layers": [
+              {
+                "name": "Reformatting CopyNode for Output Tensor 0 to model.2.m.0.cv2.conv.weight + model.2.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.0/cv2/conv/Conv + PWN(/model.2/m.0/cv2/act/Sigmoid, /model.2/m.0/cv2/act/Mul)",
+                "type": "Reformat"
+              },
+              {
+                "name": "/model.2/m.0/Concat_/model.2/m.0/m/m.1/Add_output_0_clone_0 copy",
+                "type": "Reformat"
+              }
+            ],
+            "consumer_layers": [
+              {
+                "name": "model.2.m.0.cv3.conv.weight + model.2.m.0.cv3.conv.weight_QuantizeLinear + /model.2/m.0/cv3/conv/Conv + PWN(/model.2/m.0/cv3/act/Sigmoid, /model.2/m.0/cv3/act/Mul)",
+                "type": "CaskConvolution"
+              }
+            ]
+          },
+          {
+            "name": "Reformatting CopyNode for Input Tensor 0 to model.2.m.1.cv3.conv.weight + model.2.m.1.cv3.conv.weight_QuantizeLinear + /model.2/m.1/cv3/conv/Conv + PWN(/model.2/m.1/cv3/act/Sigmoid, /model.2/m.1/cv3/act/Mul)",
+            "layer_type": "Reformat",
+            "module_group": "model.2",
+            "average_ms": 0.13430601659751037,
+            "reported_average_ms": 0.134306,
+            "median_ms": 0.134272,
+            "total_ms": 64.7355,
+            "percentage": 0.557464,
+            "tactic": "",
+            "input_formats": [
+              "Four wide channel vectorized row major Int8 format"
+            ],
+            "output_formats": [
+              "Thirty-two wide channel vectorized row major Int8 format"
+            ],
+            "inputs": [
+              {
+                "Name": "/model.2/m.1/Concat_output_0_QuantizeLinear_Output",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  96,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "Reformatted Input Tensor 0 to model.2.m.1.cv3.conv.weight + model.2.m.1.cv3.conv.weight_QuantizeLinear + /model.2/m.1/cv3/conv/Conv + PWN(/model.2/m.1/cv3/act/Sigmoid, /model.2/m.1/cv3/act/Mul)",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  96,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+              }
+            ],
+            "producer_layers": [
+              {
+                "name": "Reformatting CopyNode for Output Tensor 0 to model.2.m.1.cv2.conv.weight + model.2.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.1/cv2/conv/Conv + PWN(/model.2/m.1/cv2/act/Sigmoid, /model.2/m.1/cv2/act/Mul)",
+                "type": "Reformat"
+              },
+              {
+                "name": "/model.2/m.1/Concat_/model.2/m.1/m/m.1/Add_output_0_clone_0 copy",
+                "type": "Reformat"
+              }
+            ],
+            "consumer_layers": [
+              {
+                "name": "model.2.m.1.cv3.conv.weight + model.2.m.1.cv3.conv.weight_QuantizeLinear + /model.2/m.1/cv3/conv/Conv + PWN(/model.2/m.1/cv3/act/Sigmoid, /model.2/m.1/cv3/act/Mul)",
+                "type": "CaskConvolution"
+              }
+            ]
+          },
+          {
+            "name": "images_QuantizeLinear",
+            "layer_type": "Reformat",
+            "module_group": "unattributed",
+            "average_ms": 0.13287012448132782,
+            "reported_average_ms": 0.13287,
+            "median_ms": 0.131456,
+            "total_ms": 64.0434,
+            "percentage": 0.551504,
+            "tactic": "",
+            "input_formats": [
+              "Row major linear FP32"
+            ],
+            "output_formats": [
+              "Four wide channel vectorized row major Int8 format"
+            ],
+            "inputs": [
+              {
+                "Name": "images",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  3,
+                  640,
+                  640
+                ],
+                "Format/Datatype": "Row major linear FP32"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "images_cast_to_fp16",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  3,
+                  640,
+                  640
+                ],
+                "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+              }
+            ],
+            "producer_layers": [],
+            "consumer_layers": [
+              {
+                "name": "images_cast_to_fp16",
+                "type": "Reformat"
+              }
+            ]
+          },
+          {
+            "name": "Reformatting CopyNode for Input Tensor 0 to model.23.cv3.0.0.0.conv.weight + model.23.cv3.0.0.0.conv.weight_QuantizeLinear + /model.23/cv3.0/cv3.0.0/cv3.0.0.0/conv/Conv",
+            "layer_type": "Reformat",
+            "module_group": "model.23",
+            "average_ms": 0.12302261410788382,
+            "reported_average_ms": 0.123023,
+            "median_ms": 0.122976,
+            "total_ms": 59.2969,
+            "percentage": 0.51063,
+            "tactic": "",
+            "input_formats": [
+              "Thirty-two wide channel vectorized row major Int8 format"
+            ],
+            "output_formats": [
+              "Channel major INT8 format where channel % 16 == 0"
+            ],
+            "inputs": [
+              {
+                "Name": "/model.16/cv2/act/Mul_output_0_QuantizeLinear_Output",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  384,
+                  80,
+                  80
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "Reformatted Input Tensor 0 to model.23.cv3.0.0.0.conv.weight + model.23.cv3.0.0.0.conv.weight_QuantizeLinear + /model.23/cv3.0/cv3.0.0/cv3.0.0.0/conv/Conv",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  384,
+                  80,
+                  80
+                ],
+                "Format/Datatype": "Channel major INT8 format where channel % 16 == 0"
+              }
+            ],
+            "producer_layers": [
+              {
+                "name": "model.16.cv2.conv.weight + model.16.cv2.conv.weight_QuantizeLinear + /model.16/cv2/conv/Conv + PWN(/model.16/cv2/act/Sigmoid, /model.16/cv2/act/Mul)",
+                "type": "CaskConvolution"
+              }
+            ],
+            "consumer_layers": [
+              {
+                "name": "model.23.cv3.0.0.0.conv.weight + model.23.cv3.0.0.0.conv.weight_QuantizeLinear + /model.23/cv3.0/cv3.0.0/cv3.0.0.0/conv/Conv",
+                "type": "CaskConvolution"
+              }
+            ]
+          },
+          {
+            "name": "Reformatting CopyNode for Output Tensor 0 to model.2.m.0.m.0.cv2.conv.weight + model.2.m.0.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.0/m/m.0/cv2/conv/Conv",
+            "layer_type": "Reformat",
+            "module_group": "model.2",
+            "average_ms": 0.10261929460580912,
+            "reported_average_ms": 0.102619,
+            "median_ms": 0.102592,
+            "total_ms": 49.4625,
+            "percentage": 0.425942,
+            "tactic": "",
+            "input_formats": [
+              "Thirty-two wide channel vectorized row major FP16 format"
+            ],
+            "output_formats": [
+              "Channel major FP16 format where channel % 8 == 0"
+            ],
+            "inputs": [
+              {
+                "Name": "Reformatted Output Tensor 0 to model.2.m.0.m.0.cv2.conv.weight + model.2.m.0.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.0/m/m.0/cv2/conv/Conv",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "/model.2/m.0/m/m.0/cv2/conv/Conv_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "producer_layers": [
+              {
+                "name": "model.2.m.0.m.0.cv2.conv.weight + model.2.m.0.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.0/m/m.0/cv2/conv/Conv",
+                "type": "CaskConvolution"
+              }
+            ],
+            "consumer_layers": [
+              {
+                "name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/model.2/m.0/m/m.0/cv2/act/Sigmoid, /model.2/m.0/m/m.0/cv2/act/Mul), /model.2/m.0/m/m.0/Add)",
+                "type": "NoOp"
+              }
+            ]
+          },
+          {
+            "name": "Reformatting CopyNode for Output Tensor 0 to model.2.m.1.m.1.cv2.conv.weight + model.2.m.1.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.1/m/m.1/cv2/conv/Conv",
+            "layer_type": "Reformat",
+            "module_group": "model.2",
+            "average_ms": 0.10239502074688796,
+            "reported_average_ms": 0.102395,
+            "median_ms": 0.102368,
+            "total_ms": 49.3544,
+            "percentage": 0.425011,
+            "tactic": "",
+            "input_formats": [
+              "Thirty-two wide channel vectorized row major FP16 format"
+            ],
+            "output_formats": [
+              "Channel major FP16 format where channel % 8 == 0"
+            ],
+            "inputs": [
+              {
+                "Name": "Reformatted Output Tensor 0 to model.2.m.1.m.1.cv2.conv.weight + model.2.m.1.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.1/m/m.1/cv2/conv/Conv",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "/model.2/m.1/m/m.1/cv2/conv/Conv_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "producer_layers": [
+              {
+                "name": "model.2.m.1.m.1.cv2.conv.weight + model.2.m.1.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.1/m/m.1/cv2/conv/Conv",
+                "type": "CaskConvolution"
+              }
+            ],
+            "consumer_layers": [
+              {
+                "name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/model.2/m.1/m/m.1/cv2/act/Sigmoid, /model.2/m.1/m/m.1/cv2/act/Mul), /model.2/m.1/m/m.1/Add)",
+                "type": "NoOp"
+              }
+            ]
+          },
+          {
+            "name": "Reformatting CopyNode for Output Tensor 0 to model.2.m.1.m.0.cv2.conv.weight + model.2.m.1.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.1/m/m.0/cv2/conv/Conv",
+            "layer_type": "Reformat",
+            "module_group": "model.2",
+            "average_ms": 0.10234751037344399,
+            "reported_average_ms": 0.102347,
+            "median_ms": 0.102336,
+            "total_ms": 49.3315,
+            "percentage": 0.424814,
+            "tactic": "",
+            "input_formats": [
+              "Thirty-two wide channel vectorized row major FP16 format"
+            ],
+            "output_formats": [
+              "Channel major FP16 format where channel % 8 == 0"
+            ],
+            "inputs": [
+              {
+                "Name": "Reformatted Output Tensor 0 to model.2.m.1.m.0.cv2.conv.weight + model.2.m.1.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.1/m/m.0/cv2/conv/Conv",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "/model.2/m.1/m/m.0/cv2/conv/Conv_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "producer_layers": [
+              {
+                "name": "model.2.m.1.m.0.cv2.conv.weight + model.2.m.1.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.1/m/m.0/cv2/conv/Conv",
+                "type": "CaskConvolution"
+              }
+            ],
+            "consumer_layers": [
+              {
+                "name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/model.2/m.1/m/m.0/cv2/act/Sigmoid, /model.2/m.1/m/m.0/cv2/act/Mul), /model.2/m.1/m/m.0/Add)",
+                "type": "NoOp"
+              }
+            ]
+          },
+          {
+            "name": "Reformatting CopyNode for Output Tensor 0 to model.2.m.0.m.1.cv2.conv.weight + model.2.m.0.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.0/m/m.1/cv2/conv/Conv",
+            "layer_type": "Reformat",
+            "module_group": "model.2",
+            "average_ms": 0.102301244813278,
+            "reported_average_ms": 0.102301,
+            "median_ms": 0.102272,
+            "total_ms": 49.3092,
+            "percentage": 0.424622,
+            "tactic": "",
+            "input_formats": [
+              "Thirty-two wide channel vectorized row major FP16 format"
+            ],
+            "output_formats": [
+              "Channel major FP16 format where channel % 8 == 0"
+            ],
+            "inputs": [
+              {
+                "Name": "Reformatted Output Tensor 0 to model.2.m.0.m.1.cv2.conv.weight + model.2.m.0.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.0/m/m.1/cv2/conv/Conv",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "/model.2/m.0/m/m.1/cv2/conv/Conv_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "producer_layers": [
+              {
+                "name": "model.2.m.0.m.1.cv2.conv.weight + model.2.m.0.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.0/m/m.1/cv2/conv/Conv",
+                "type": "CaskConvolution"
+              }
+            ],
+            "consumer_layers": [
+              {
+                "name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/model.2/m.0/m/m.1/cv2/act/Sigmoid, /model.2/m.0/m/m.1/cv2/act/Mul), /model.2/m.0/m/m.1/Add)",
+                "type": "NoOp"
+              }
+            ]
+          },
+          {
+            "name": "/model.2/m.1/m/m.0/Add_output_0_QuantizeLinear",
+            "layer_type": "Reformat",
+            "module_group": "model.2",
+            "average_ms": 0.09075663900414938,
+            "reported_average_ms": 0.0907566,
+            "median_ms": 0.090752,
+            "total_ms": 43.7447,
+            "percentage": 0.376703,
+            "tactic": "",
+            "input_formats": [
+              "Channel major FP16 format where channel % 16 == 0"
+            ],
+            "output_formats": [
+              "Thirty-two wide channel vectorized row major Int8 format"
+            ],
+            "inputs": [
+              {
+                "Name": "/model.2/m.1/m/m.0/Add_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "/model.2/m.1/m/m.0/Add_output_0_QuantizeLinear_Output",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+              }
+            ],
+            "producer_layers": [
+              {
+                "name": "__myl_CastCastMulTanhMulAddMulAddCast_myl41_0",
+                "type": "kgen"
+              }
+            ],
+            "consumer_layers": [
+              {
+                "name": "model.2.m.1.m.1.cv1.conv.weight + model.2.m.1.m.1.cv1.conv.weight_QuantizeLinear + /model.2/m.1/m/m.1/cv1/conv/Conv + PWN(/model.2/m.1/m/m.1/cv1/act/Sigmoid, /model.2/m.1/m/m.1/cv1/act/Mul)",
+                "type": "CaskConvolution"
+              },
+              {
+                "name": "/model.2/m.1/m/m.0/Add_output_0_DequantizeLinear_clone_1",
+                "type": "Reformat"
+              }
+            ]
+          },
+          {
+            "name": "/model.2/m.1/Concat_output_0_QuantizeLinear_clone_0",
+            "layer_type": "Reformat",
+            "module_group": "model.2",
+            "average_ms": 0.09063838174273858,
+            "reported_average_ms": 0.0906384,
+            "median_ms": 0.090592,
+            "total_ms": 43.6877,
+            "percentage": 0.376213,
+            "tactic": "",
+            "input_formats": [
+              "Channel major FP16 format where channel % 16 == 0"
+            ],
+            "output_formats": [
+              "Thirty-two wide channel vectorized row major Int8 format"
+            ],
+            "inputs": [
+              {
+                "Name": "/model.2/m.1/m/m.1/Add_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "/model.2/m.1/Concat_/model.2/m.1/m/m.1/Add_output_0_clone_0",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+              }
+            ],
+            "producer_layers": [
+              {
+                "name": "__myl_CastCastMulTanhMulAddMulAddCast_myl49_0",
+                "type": "kgen"
+              }
+            ],
+            "consumer_layers": [
+              {
+                "name": "/model.2/m.1/Concat_/model.2/m.1/m/m.1/Add_output_0_clone_0 copy",
+                "type": "Reformat"
+              }
+            ]
+          }
+        ]
+      },
+      "B": {
+        "invocations": 482,
+        "sum_layer_average_ms": 24.307668402489625,
+        "reformat_entries": 167,
+        "reformat_average_ms": 6.0580482780082985,
+        "reformat_percent": 24.922375020501036,
+        "format_transitions": {
+          "Thirty-two wide channel vectorized row major Int8 format -> Thirty-two wide channel vectorized row major Int8 format": {
+            "count": 23,
+            "ms": 1.0490198340248962
+          },
+          "Thirty-two wide channel vectorized row major FP16 format -> Channel major FP16 format where channel % 8 == 0": {
+            "count": 15,
+            "ms": 0.7895558298755186
+          },
+          "Four wide channel vectorized row major Int8 format -> Thirty-two wide channel vectorized row major Int8 format": {
+            "count": 5,
+            "ms": 0.7343270954356846
+          },
+          "Thirty-two wide channel vectorized row major Int8 format -> Channel major FP16 format where channel % 8 == 0": {
+            "count": 26,
+            "ms": 0.573751950207469
+          },
+          "Channel major FP16 format where channel % 8 == 0 -> Thirty-two wide channel vectorized row major Int8 format": {
+            "count": 11,
+            "ms": 0.5605079460580913
+          },
+          "Channel major FP16 format where channel % 16 == 0 -> Thirty-two wide channel vectorized row major Int8 format": {
+            "count": 16,
+            "ms": 0.38667618257261416
+          },
+          "Thirty-two wide channel vectorized row major FP16 format -> Channel major FP16 format where channel % 16 == 0": {
+            "count": 16,
+            "ms": 0.37978263485477176
+          },
+          "Thirty-two wide channel vectorized row major FP16 format -> Thirty-two wide channel vectorized row major Int8 format": {
+            "count": 9,
+            "ms": 0.3212427593360996
+          },
+          "Thirty-two wide channel vectorized row major Int8 format -> Four wide channel vectorized row major Int8 format": {
+            "count": 4,
+            "ms": 0.16881203319502075
+          },
+          "Thirty-two wide channel vectorized row major Int8 format -> Channel major INT8 format where channel % 16 == 0": {
+            "count": 2,
+            "ms": 0.14655850622406638
+          },
+          "Row major linear FP32 -> Four wide channel vectorized row major Int8 format": {
+            "count": 1,
+            "ms": 0.1368170124481328
+          },
+          "Row major linear FP16 format -> Thirty-two wide channel vectorized row major Int8 format": {
+            "count": 3,
+            "ms": 0.12169045643153528
+          },
+          "Thirty-two wide channel vectorized row major Int8 format -> Thirty-two wide channel vectorized row major FP16 format": {
+            "count": 5,
+            "ms": 0.11907199170124481
+          },
+          "Row major Int8 format -> Channel major INT8 format where channel % 16 == 0": {
+            "count": 3,
+            "ms": 0.1059856846473029
+          },
+          "Channel major FP16 format where channel % 16 == 0 -> Row major linear FP16 format": {
+            "count": 3,
+            "ms": 0.09148941908713693
+          },
+          "Thirty-two wide channel vectorized row major FP16 format -> Four wide channel vectorized row major Int8 format": {
+            "count": 2,
+            "ms": 0.07704605809128631
+          },
+          "Thirty-two wide channel vectorized row major FP16 format -> Row major linear FP16 format": {
+            "count": 3,
+            "ms": 0.06045516597510374
+          },
+          "Row major linear FP16 format -> Row major Int8 format": {
+            "count": 3,
+            "ms": 0.05030699170124481
+          },
+          "Row major linear FP16 format -> Row major linear FP16 format": {
+            "count": 6,
+            "ms": 0.04232651452282157
+          },
+          "Row major Int8 format -> Row major linear FP16 format": {
+            "count": 3,
+            "ms": 0.033386680497925314
+          },
+          "Row major Int8 format -> Row major Int8 format": {
+            "count": 3,
+            "ms": 0.032351514522821576
+          },
+          "Channel major FP16 format where channel % 2 == 0 -> Thirty-two wide channel vectorized row major Int8 format": {
+            "count": 1,
+            "ms": 0.028217634854771783
+          },
+          "Thirty-two wide channel vectorized row major FP16 format -> Channel major FP16 format where channel % 2 == 0": {
+            "count": 1,
+            "ms": 0.02504854771784232
+          },
+          "Channel major FP16 format where channel % 8 == 0 -> Row major linear FP16 format": {
+            "count": 3,
+            "ms": 0.023619834024896265
+          }
+        },
+        "unmapped": 0,
+        "unmapped_time_percentage": 0.0,
+        "top_reformats": [
+          {
+            "name": "Reformatting CopyNode for Input Tensor 0 to model.0.conv.weight + model.0.conv.weight_QuantizeLinear + /model.0/conv/Conv + PWN(/model.0/act/Sigmoid, /model.0/act/Mul)",
+            "layer_type": "Reformat",
+            "module_group": "model.0",
+            "average_ms": 0.43891078838174274,
+            "reported_average_ms": 0.438911,
+            "median_ms": 0.438816,
+            "total_ms": 211.555,
+            "percentage": 1.80565,
+            "tactic": "",
+            "input_formats": [
+              "Four wide channel vectorized row major Int8 format"
+            ],
+            "output_formats": [
+              "Thirty-two wide channel vectorized row major Int8 format"
+            ],
+            "inputs": [
+              {
+                "Name": "images_QuantizeLinear_Output",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  3,
+                  640,
+                  640
+                ],
+                "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "Reformatted Input Tensor 0 to model.0.conv.weight + model.0.conv.weight_QuantizeLinear + /model.0/conv/Conv + PWN(/model.0/act/Sigmoid, /model.0/act/Mul)",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  3,
+                  640,
+                  640
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+              }
+            ],
+            "producer_layers": [
+              {
+                "name": "images_cast_to_fp16",
+                "type": "NoOp"
+              }
+            ],
+            "consumer_layers": [
+              {
+                "name": "model.0.conv.weight + model.0.conv.weight_QuantizeLinear + /model.0/conv/Conv + PWN(/model.0/act/Sigmoid, /model.0/act/Mul)",
+                "type": "CaskConvolution"
+              }
+            ]
+          },
+          {
+            "name": "/model.15/Concat_/model.14/Resize_output_0_clone_0 copy",
+            "layer_type": "Reformat",
+            "module_group": "model.14+model.15",
+            "average_ms": 0.24108921161825725,
+            "reported_average_ms": 0.241089,
+            "median_ms": 0.241088,
+            "total_ms": 116.205,
+            "percentage": 0.991822,
+            "tactic": "",
+            "input_formats": [
+              "Thirty-two wide channel vectorized row major Int8 format"
+            ],
+            "output_formats": [
+              "Thirty-two wide channel vectorized row major Int8 format"
+            ],
+            "inputs": [
+              {
+                "Name": "/model.15/Concat_/model.14/Resize_output_0_clone_0",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  768,
+                  80,
+                  80
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "/model.15/Concat_output_0_QuantizeLinear_Output",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  768,
+                  80,
+                  80
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+              }
+            ],
+            "producer_layers": [
+              {
+                "name": "/model.14/Resize",
+                "type": "Resize"
+              }
+            ],
+            "consumer_layers": [
+              {
+                "name": "model.5.conv.weight + model.5.conv.weight_QuantizeLinear + /model.5/conv/Conv + PWN(/model.5/act/Sigmoid, /model.5/act/Mul)",
+                "type": "CaskConvolution"
+              },
+              {
+                "name": "model.16.cv1.conv.weight + model.16.cv1.conv.weight_QuantizeLinear + /model.16/cv1/conv/Conv + PWN(/model.16/cv1/act/Sigmoid, /model.16/cv1/act/Mul)",
+                "type": "CaskConvolution"
+              }
+            ]
+          },
+          {
+            "name": "images_QuantizeLinear",
+            "layer_type": "Reformat",
+            "module_group": "unattributed",
+            "average_ms": 0.1368170124481328,
+            "reported_average_ms": 0.136817,
+            "median_ms": 0.135104,
+            "total_ms": 65.9458,
+            "percentage": 0.562855,
+            "tactic": "",
+            "input_formats": [
+              "Row major linear FP32"
+            ],
+            "output_formats": [
+              "Four wide channel vectorized row major Int8 format"
+            ],
+            "inputs": [
+              {
+                "Name": "images",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  3,
+                  640,
+                  640
+                ],
+                "Format/Datatype": "Row major linear FP32"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "images_cast_to_fp16",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  3,
+                  640,
+                  640
+                ],
+                "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+              }
+            ],
+            "producer_layers": [],
+            "consumer_layers": [
+              {
+                "name": "images_cast_to_fp16",
+                "type": "NoOp"
+              }
+            ]
+          },
+          {
+            "name": "Reformatting CopyNode for Input Tensor 0 to model.2.m.0.cv3.conv.weight + model.2.m.0.cv3.conv.weight_QuantizeLinear + /model.2/m.0/cv3/conv/Conv + PWN(/model.2/m.0/cv3/act/Sigmoid, /model.2/m.0/cv3/act/Mul)",
+            "layer_type": "Reformat",
+            "module_group": "model.2",
+            "average_ms": 0.13543360995850623,
+            "reported_average_ms": 0.135434,
+            "median_ms": 0.135456,
+            "total_ms": 65.279,
+            "percentage": 0.557164,
+            "tactic": "",
+            "input_formats": [
+              "Four wide channel vectorized row major Int8 format"
+            ],
+            "output_formats": [
+              "Thirty-two wide channel vectorized row major Int8 format"
+            ],
+            "inputs": [
+              {
+                "Name": "/model.2/m.0/Concat_output_0_QuantizeLinear_Output",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  96,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "Reformatted Input Tensor 0 to model.2.m.0.cv3.conv.weight + model.2.m.0.cv3.conv.weight_QuantizeLinear + /model.2/m.0/cv3/conv/Conv + PWN(/model.2/m.0/cv3/act/Sigmoid, /model.2/m.0/cv3/act/Mul)",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  96,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+              }
+            ],
+            "producer_layers": [
+              {
+                "name": "Reformatting CopyNode for Output Tensor 0 to model.2.m.0.cv2.conv.weight + model.2.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.0/cv2/conv/Conv + PWN(/model.2/m.0/cv2/act/Sigmoid, /model.2/m.0/cv2/act/Mul)",
+                "type": "Reformat"
+              },
+              {
+                "name": "/model.2/m.0/Concat_/model.2/m.0/m/m.1/Add_output_0_clone_0 copy",
+                "type": "Reformat"
+              }
+            ],
+            "consumer_layers": [
+              {
+                "name": "model.2.m.0.cv3.conv.weight + model.2.m.0.cv3.conv.weight_QuantizeLinear + /model.2/m.0/cv3/conv/Conv + PWN(/model.2/m.0/cv3/act/Sigmoid, /model.2/m.0/cv3/act/Mul)",
+                "type": "CaskConvolution"
+              }
+            ]
+          },
+          {
+            "name": "Reformatting CopyNode for Input Tensor 0 to model.2.m.1.cv3.conv.weight + model.2.m.1.cv3.conv.weight_QuantizeLinear + /model.2/m.1/cv3/conv/Conv + PWN(/model.2/m.1/cv3/act/Sigmoid, /model.2/m.1/cv3/act/Mul)",
+            "layer_type": "Reformat",
+            "module_group": "model.2",
+            "average_ms": 0.13500145228215768,
+            "reported_average_ms": 0.135001,
+            "median_ms": 0.135008,
+            "total_ms": 65.0707,
+            "percentage": 0.555386,
+            "tactic": "",
+            "input_formats": [
+              "Four wide channel vectorized row major Int8 format"
+            ],
+            "output_formats": [
+              "Thirty-two wide channel vectorized row major Int8 format"
+            ],
+            "inputs": [
+              {
+                "Name": "/model.2/m.1/Concat_output_0_QuantizeLinear_Output",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  96,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "Reformatted Input Tensor 0 to model.2.m.1.cv3.conv.weight + model.2.m.1.cv3.conv.weight_QuantizeLinear + /model.2/m.1/cv3/conv/Conv + PWN(/model.2/m.1/cv3/act/Sigmoid, /model.2/m.1/cv3/act/Mul)",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  96,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+              }
+            ],
+            "producer_layers": [
+              {
+                "name": "Reformatting CopyNode for Output Tensor 0 to model.2.m.1.cv2.conv.weight + model.2.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.1/cv2/conv/Conv + PWN(/model.2/m.1/cv2/act/Sigmoid, /model.2/m.1/cv2/act/Mul)",
+                "type": "Reformat"
+              },
+              {
+                "name": "/model.2/m.1/Concat_/model.2/m.1/m/m.1/Add_output_0_clone_0 copy",
+                "type": "Reformat"
+              }
+            ],
+            "consumer_layers": [
+              {
+                "name": "model.2.m.1.cv3.conv.weight + model.2.m.1.cv3.conv.weight_QuantizeLinear + /model.2/m.1/cv3/conv/Conv + PWN(/model.2/m.1/cv3/act/Sigmoid, /model.2/m.1/cv3/act/Mul)",
+                "type": "CaskConvolution"
+              }
+            ]
+          },
+          {
+            "name": "Reformatting CopyNode for Input Tensor 0 to model.23.cv3.0.0.0.conv.weight + model.23.cv3.0.0.0.conv.weight_QuantizeLinear + /model.23/cv3.0/cv3.0.0/cv3.0.0.0/conv/Conv",
+            "layer_type": "Reformat",
+            "module_group": "model.23",
+            "average_ms": 0.12266721991701245,
+            "reported_average_ms": 0.122667,
+            "median_ms": 0.122656,
+            "total_ms": 59.1256,
+            "percentage": 0.504644,
+            "tactic": "",
+            "input_formats": [
+              "Thirty-two wide channel vectorized row major Int8 format"
+            ],
+            "output_formats": [
+              "Channel major INT8 format where channel % 16 == 0"
+            ],
+            "inputs": [
+              {
+                "Name": "/model.16/cv2/act/Mul_output_0_QuantizeLinear_Output",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  384,
+                  80,
+                  80
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "Reformatted Input Tensor 0 to model.23.cv3.0.0.0.conv.weight + model.23.cv3.0.0.0.conv.weight_QuantizeLinear + /model.23/cv3.0/cv3.0.0/cv3.0.0.0/conv/Conv",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  384,
+                  80,
+                  80
+                ],
+                "Format/Datatype": "Channel major INT8 format where channel % 16 == 0"
+              }
+            ],
+            "producer_layers": [
+              {
+                "name": "model.16.cv2.conv.weight + model.16.cv2.conv.weight_QuantizeLinear + /model.16/cv2/conv/Conv + PWN(/model.16/cv2/act/Sigmoid, /model.16/cv2/act/Mul)",
+                "type": "CaskConvolution"
+              }
+            ],
+            "consumer_layers": [
+              {
+                "name": "model.23.cv3.0.0.0.conv.weight + model.23.cv3.0.0.0.conv.weight_QuantizeLinear + /model.23/cv3.0/cv3.0.0/cv3.0.0.0/conv/Conv",
+                "type": "CaskConvolution"
+              }
+            ]
+          },
+          {
+            "name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/model.2/m.0/m/m.1/cv2/act/Sigmoid, /model.2/m.0/m/m.1/cv2/act/Mul), /model.2/m.0/m/m.1/Add)",
+            "layer_type": "Reformat",
+            "module_group": "model.2",
+            "average_ms": 0.1038856846473029,
+            "reported_average_ms": 0.103886,
+            "median_ms": 0.103872,
+            "total_ms": 50.0729,
+            "percentage": 0.427378,
+            "tactic": "",
+            "input_formats": [
+              "Thirty-two wide channel vectorized row major FP16 format"
+            ],
+            "output_formats": [
+              "Channel major FP16 format where channel % 8 == 0"
+            ],
+            "inputs": [
+              {
+                "Name": "/model.2/m.0/m/m.1/cv2/conv/Conv_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "Reformatted Input Tensor 0 to PWN(PWN(/model.2/m.0/m/m.1/cv2/act/Sigmoid, /model.2/m.0/m/m.1/cv2/act/Mul), /model.2/m.0/m/m.1/Add)",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "producer_layers": [
+              {
+                "name": "model.2.m.0.m.1.cv2.conv.weight + model.2.m.0.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.0/m/m.1/cv2/conv/Conv",
+                "type": "CaskConvolution"
+              }
+            ],
+            "consumer_layers": [
+              {
+                "name": "__myl_CastCastMulTanhMulAddMulAddCast_myl20_0",
+                "type": "kgen"
+              }
+            ]
+          },
+          {
+            "name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/model.2/m.1/m/m.0/cv2/act/Sigmoid, /model.2/m.1/m/m.0/cv2/act/Mul), /model.2/m.1/m/m.0/Add)",
+            "layer_type": "Reformat",
+            "module_group": "model.2",
+            "average_ms": 0.10382634854771784,
+            "reported_average_ms": 0.103826,
+            "median_ms": 0.10384,
+            "total_ms": 50.0443,
+            "percentage": 0.427134,
+            "tactic": "",
+            "input_formats": [
+              "Thirty-two wide channel vectorized row major FP16 format"
+            ],
+            "output_formats": [
+              "Channel major FP16 format where channel % 8 == 0"
+            ],
+            "inputs": [
+              {
+                "Name": "/model.2/m.1/m/m.0/cv2/conv/Conv_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "Reformatted Input Tensor 0 to PWN(PWN(/model.2/m.1/m/m.0/cv2/act/Sigmoid, /model.2/m.1/m/m.0/cv2/act/Mul), /model.2/m.1/m/m.0/Add)",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "producer_layers": [
+              {
+                "name": "model.2.m.1.m.0.cv2.conv.weight + model.2.m.1.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.1/m/m.0/cv2/conv/Conv",
+                "type": "CaskConvolution"
+              }
+            ],
+            "consumer_layers": [
+              {
+                "name": "__myl_CastCastMulTanhMulAddMulAddCast_myl33_0",
+                "type": "kgen"
+              }
+            ]
+          },
+          {
+            "name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/model.2/m.1/m/m.1/cv2/act/Sigmoid, /model.2/m.1/m/m.1/cv2/act/Mul), /model.2/m.1/m/m.1/Add)",
+            "layer_type": "Reformat",
+            "module_group": "model.2",
+            "average_ms": 0.10382199170124481,
+            "reported_average_ms": 0.103822,
+            "median_ms": 0.103808,
+            "total_ms": 50.0422,
+            "percentage": 0.427117,
+            "tactic": "",
+            "input_formats": [
+              "Thirty-two wide channel vectorized row major FP16 format"
+            ],
+            "output_formats": [
+              "Channel major FP16 format where channel % 8 == 0"
+            ],
+            "inputs": [
+              {
+                "Name": "/model.2/m.1/m/m.1/cv2/conv/Conv_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "Reformatted Input Tensor 0 to PWN(PWN(/model.2/m.1/m/m.1/cv2/act/Sigmoid, /model.2/m.1/m/m.1/cv2/act/Mul), /model.2/m.1/m/m.1/Add)",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "producer_layers": [
+              {
+                "name": "model.2.m.1.m.1.cv2.conv.weight + model.2.m.1.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.1/m/m.1/cv2/conv/Conv",
+                "type": "CaskConvolution"
+              }
+            ],
+            "consumer_layers": [
+              {
+                "name": "__myl_CastCastMulTanhMulAddMulAddCast_myl39_0",
+                "type": "kgen"
+              }
+            ]
+          },
+          {
+            "name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/model.2/m.0/m/m.0/cv2/act/Sigmoid, /model.2/m.0/m/m.0/cv2/act/Mul), /model.2/m.0/m/m.0/Add)",
+            "layer_type": "Reformat",
+            "module_group": "model.2",
+            "average_ms": 0.10380912863070539,
+            "reported_average_ms": 0.103809,
+            "median_ms": 0.103776,
+            "total_ms": 50.036,
+            "percentage": 0.427063,
+            "tactic": "",
+            "input_formats": [
+              "Thirty-two wide channel vectorized row major FP16 format"
+            ],
+            "output_formats": [
+              "Channel major FP16 format where channel % 8 == 0"
+            ],
+            "inputs": [
+              {
+                "Name": "/model.2/m.0/m/m.0/cv2/conv/Conv_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "Reformatted Input Tensor 0 to PWN(PWN(/model.2/m.0/m/m.0/cv2/act/Sigmoid, /model.2/m.0/m/m.0/cv2/act/Mul), /model.2/m.0/m/m.0/Add)",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "producer_layers": [
+              {
+                "name": "model.2.m.0.m.0.cv2.conv.weight + model.2.m.0.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.0/m/m.0/cv2/conv/Conv",
+                "type": "CaskConvolution"
+              }
+            ],
+            "consumer_layers": [
+              {
+                "name": "__myl_CastCastMulTanhMulAddMulAddCast_myl14_0",
+                "type": "kgen"
+              }
+            ]
+          },
+          {
+            "name": "/model.2/m.1/Concat_output_0_QuantizeLinear_clone_0",
+            "layer_type": "Reformat",
+            "module_group": "model.2",
+            "average_ms": 0.09082676348547718,
+            "reported_average_ms": 0.0908267,
+            "median_ms": 0.090784,
+            "total_ms": 43.7785,
+            "percentage": 0.373655,
+            "tactic": "",
+            "input_formats": [
+              "Channel major FP16 format where channel % 8 == 0"
+            ],
+            "output_formats": [
+              "Thirty-two wide channel vectorized row major Int8 format"
+            ],
+            "inputs": [
+              {
+                "Name": "/model.2/m.1/m/m.1/Add_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "/model.2/m.1/Concat_/model.2/m.1/m/m.1/Add_output_0_clone_0",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+              }
+            ],
+            "producer_layers": [
+              {
+                "name": "__myl_CastCastMulTanhMulAddMulAddCast_myl39_0",
+                "type": "kgen"
+              }
+            ],
+            "consumer_layers": [
+              {
+                "name": "/model.2/m.1/Concat_/model.2/m.1/m/m.1/Add_output_0_clone_0 copy",
+                "type": "Reformat"
+              }
+            ]
+          },
+          {
+            "name": "/model.2/m.1/m/m.0/Add_output_0_QuantizeLinear",
+            "layer_type": "Reformat",
+            "module_group": "model.2",
+            "average_ms": 0.09074502074688796,
+            "reported_average_ms": 0.090745,
+            "median_ms": 0.09072,
+            "total_ms": 43.7391,
+            "percentage": 0.373319,
+            "tactic": "",
+            "input_formats": [
+              "Channel major FP16 format where channel % 8 == 0"
+            ],
+            "output_formats": [
+              "Thirty-two wide channel vectorized row major Int8 format"
+            ],
+            "inputs": [
+              {
+                "Name": "/model.2/m.1/m/m.0/Add_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "/model.2/m.1/m/m.0/Add_output_0_QuantizeLinear_Output",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  48,
+                  160,
+                  160
+                ],
+                "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+              }
+            ],
+            "producer_layers": [
+              {
+                "name": "__myl_CastCastMulTanhMulAddMulAddCast_myl33_0",
+                "type": "kgen"
+              }
+            ],
+            "consumer_layers": [
+              {
+                "name": "model.2.m.1.m.1.cv1.conv.weight + model.2.m.1.m.1.cv1.conv.weight_QuantizeLinear + /model.2/m.1/m/m.1/cv1/conv/Conv + PWN(/model.2/m.1/m/m.1/cv1/act/Sigmoid, /model.2/m.1/m/m.1/cv1/act/Mul)",
+                "type": "CaskConvolution"
+              },
+              {
+                "name": "/model.2/m.1/m/m.0/Add_output_0_DequantizeLinear_clone_1",
+                "type": "Reformat"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "profile_resources": {
+      "A": {
+        "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+        "telemetry": {
+          "timestamp_resolution_seconds": 1,
+          "interval_ms": 100,
+          "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+          "measured_loop_start_unix_ns": 1792838768781755140,
+          "measured_loop_end_unix_ns": 1792838792524005928,
+          "selected_samples": 210,
+          "all_samples": 210,
+          "first_selected_epoch_second": 1792838768,
+          "last_selected_epoch_second": 1792838792,
+          "metrics": {
+            "gpu_mhz_min": {
+              "count": 210,
+              "minimum": 995.0,
+              "mean": 1006.052380952381,
+              "maximum": 1018.0
+            },
+            "gpu_mhz_max": {
+              "count": 210,
+              "minimum": 995.0,
+              "mean": 1006.052380952381,
+              "maximum": 1018.0
+            },
+            "cpu_mhz_min": {
+              "count": 210,
+              "minimum": 363.0,
+              "mean": 708.9095238095238,
+              "maximum": 729.0
+            },
+            "cpu_mhz_max": {
+              "count": 210,
+              "minimum": 729.0,
+              "mean": 1258.509523809524,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 210,
+              "minimum": 2133.0,
+              "mean": 3158.390476190476,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 210,
+              "minimum": 62.343,
+              "mean": 64.36797619047618,
+              "maximum": 65.687
+            },
+            "gpu_temperature_c": {
+              "count": 210,
+              "minimum": 63.75,
+              "mean": 67.33609523809524,
+              "maximum": 68.218
+            },
+            "board_power_w": {
+              "count": 210,
+              "minimum": 7.587,
+              "mean": 19.11024761904762,
+              "maximum": 19.845
+            },
+            "ram_used_mb": {
+              "count": 210,
+              "minimum": 1942.0,
+              "mean": 2302.9857142857145,
+              "maximum": 2329.0
+            },
+            "ram_total_mb": {
+              "count": 210,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 210,
+              "minimum": 0.0,
+              "mean": 13.803968253968256,
+              "maximum": 20.666666666666668
+            },
+            "gpu_util_percent": {
+              "count": 210,
+              "minimum": 0.0,
+              "mean": 93.94761904761904,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 210,
+              "minimum": 12.0,
+              "mean": 29.061904761904763,
+              "maximum": 31.0
+            },
+            "cpu_listed_cores": {
+              "count": 210,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          }
+        },
+        "rss_mib": {
+          "count": 236,
+          "minimum": 0.265625,
+          "mean": 766.771782309322,
+          "maximum": 779.34765625
+        },
+        "observed_lifetime_hwm_mib": {
+          "count": 236,
+          "minimum": 0.265625,
+          "mean": 768.1837923728814,
+          "maximum": 779.34765625
+        }
+      },
+      "B": {
+        "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+        "telemetry": {
+          "timestamp_resolution_seconds": 1,
+          "interval_ms": 100,
+          "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+          "measured_loop_start_unix_ns": 1792838793021676521,
+          "measured_loop_end_unix_ns": 1792838816853396425,
+          "selected_samples": 208,
+          "all_samples": 210,
+          "first_selected_epoch_second": 1792838793,
+          "last_selected_epoch_second": 1792838816,
+          "metrics": {
+            "gpu_mhz_min": {
+              "count": 208,
+              "minimum": 1002.0,
+              "mean": 1006.4951923076923,
+              "maximum": 1019.0
+            },
+            "gpu_mhz_max": {
+              "count": 208,
+              "minimum": 1002.0,
+              "mean": 1006.4951923076923,
+              "maximum": 1019.0
+            },
+            "cpu_mhz_min": {
+              "count": 208,
+              "minimum": 363.0,
+              "mean": 706.8173076923077,
+              "maximum": 806.0
+            },
+            "cpu_mhz_max": {
+              "count": 208,
+              "minimum": 729.0,
+              "mean": 1280.9807692307693,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 208,
+              "minimum": 2133.0,
+              "mean": 3168.25,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 208,
+              "minimum": 63.875,
+              "mean": 65.28764903846154,
+              "maximum": 66.156
+            },
+            "gpu_temperature_c": {
+              "count": 208,
+              "minimum": 65.156,
+              "mean": 68.11860096153846,
+              "maximum": 68.843
+            },
+            "board_power_w": {
+              "count": 208,
+              "minimum": 8.133,
+              "mean": 18.929014423076925,
+              "maximum": 19.526
+            },
+            "ram_used_mb": {
+              "count": 208,
+              "minimum": 1943.0,
+              "mean": 2254.1923076923076,
+              "maximum": 2275.0
+            },
+            "ram_total_mb": {
+              "count": 208,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 208,
+              "minimum": 2.6666666666666665,
+              "mean": 14.25400641025641,
+              "maximum": 22.833333333333332
+            },
+            "gpu_util_percent": {
+              "count": 208,
+              "minimum": 0.0,
+              "mean": 94.625,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 208,
+              "minimum": 16.0,
+              "mean": 29.47596153846154,
+              "maximum": 31.0
+            },
+            "cpu_listed_cores": {
+              "count": 208,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          }
+        },
+        "rss_mib": {
+          "count": 236,
+          "minimum": 0.265625,
+          "mean": 726.7762678760594,
+          "maximum": 736.56640625
+        },
+        "observed_lifetime_hwm_mib": {
+          "count": 236,
+          "minimum": 0.265625,
+          "mean": 726.871391684322,
+          "maximum": 736.56640625
+        }
+      }
+    },
+    "caveats": [
+      "Pure trtexec fixed tensor and enqueue-ahead are distinct from blocking application requests.",
+      "Application repeats sixteen warm-cache JPEGs, decoded each request; not video FPS.",
+      "Formal monitoring covers conservative interior subsets; CPU/GPU load and RAM are system-wide.",
+      "Four short rounds do not establish statistical significance, long-term stability or no throttling.",
+      "Instrumented profiles are separate; whole-process diagnostic resource windows include setup/warmup.",
+      "Data audit does not waive unresolved historical timing or compatibility issues."
+    ]
+  },
+  "parameters": {
+    "models": {
+      "value": "Frozen A/B ONNX, scales and Engines",
+      "why": "Separate measurement diagnosis from numerical changes",
+      "cost": "No new precision/layout optimization this phase",
+      "validation": "Engine SHA and existing native 548-image gates"
+    },
+    "application": {
+      "value": {
+        "images": 16,
+        "batch": 1,
+        "resolution": [
+          640,
+          640
+        ],
+        "confidence": 0.25,
+        "iou": 0.7,
+        "max_det": 300
+      },
+      "why": "Match accepted blocking image request workload and deployment postprocess",
+      "cost": "Warm file cache; no video or cold-disk claim",
+      "validation": "Manifest hashes, original compiled settings and per-request records"
+    },
+    "rounds": {
+      "value": {
+        "rounds_per_engine": 4,
+        "warmup_requests": 50,
+        "measured_requests": 400
+      },
+      "why": "Reuse prior workload; interleave to reduce order bias",
+      "cost": "Short runs do not establish long-term stability or significance",
+      "validation": "Exact exported counts, equal temporal center and full raw records"
+    },
+    "monitor": {
+      "value": {
+        "power_mode_id": 1,
+        "power_mode_watts": 25,
+        "tegrastats_ms": 100,
+        "threads": 4
+      },
+      "why": "Hold prior Orin operating conditions; collect actual frequencies, temperature and power",
+      "cost": "Formal samples only in conservative complete-second interior windows",
+      "validation": "Before/after mode, required monitor fields, monotonic and Unix window agreement"
+    },
+    "diagnostics": {
+      "value": "Original caller, private CPU-clock/direct-event probe, then independent GPU globaltimer markers",
+      "why": "Distinguish boundary arithmetic, host clocks and CUDA timer sources",
+      "cost": "Probe instrumentation changes timing; diagnostic data excluded from performance acceptance",
+      "validation": "Keep original .01 ms check, all samples, direct-vs-segmented comparisons"
+    },
+    "fresh_fp16": {
+      "value": "Same FP32 ONNX, weak mixed FP16, noTF32, FP32 linear I/O, original defaults",
+      "why": "Controlled new native reference when old serialized fields are unavailable",
+      "cost": "One native rebuild, smoke/full-val and independent identity required",
+      "validation": "Warning review and <=.1 pp AP equivalence to old accepted FP16; old Engine retained",
+      "observed_build_warning": "Weakly-typed deprecation only; no current device-compatibility warning on load. Preserve original recipe for controlled comparison; AutoCast changes are a separate precision experiment."
+    },
+    "current_environment_quality": {
+      "value": "Re-export smoke and full DET-val for unchanged A/B; original runner",
+      "why": "Both existing candidates now emit compatibility warning during official load; quality must be checked in the current environment",
+      "cost": "Additional native export and host scoring, without recalibration/rebuild of A/B",
+      "validation": "8 exact input checks, all 548 outputs, unchanged thresholds and original numerical chain"
+    },
+    "native_candidate_copies": {
+      "value": "Rebuild frozen A/B QDQ with original stronglyTyped/noTF32/workspace2048M parameters",
+      "why": "Current official and C++ loading warn for historical A/B, while current FP16 control deserializes without warning",
+      "cost": "Two native Engine copies, new smoke/full val, separate profiles required",
+      "validation": "Unchanged QDQ/scale/precision-position hashes; no warning on fresh load; same quality gates; new Inspector MAC evidence"
+    },
+    "frequency_policy": {
+      "value": "Retained existing policy; GPU performance/max1.02GHz, CPU schedutil/max1.728GHz observed AFTER run",
+      "why": "This experiment measures current Orin application behavior with recorded actual operating points",
+      "cost": "CPU/EMC adaptive behavior and JPEG decode differences prevent attributing all end-to-end improvement to INT8 kernels",
+      "validation": "Per-round actual clocks, same-batch references, before/after power mode and static device properties; no frequency writes"
+    }
+  },
+  "sources": [
+    "https://docs.nvidia.com/deeplearning/tensorrt/10.x.x/inference-library/version-compatibility.html#compatibility-checks",
+    "https://docs.nvidia.com/cuda/archive/13.2.0/cuda-runtime-api/group__CUDART__EVENT.html",
+    "https://forums.developer.nvidia.com/t/question-about-nsight-tools-timestamping-mechanism-and-clock-sources/323887"
+  ],
+  "limits": [
+    "No final deployment replacement or video/long-term claim",
+    "Historical timing cause remains unresolved",
+    "Original serialized compatibility field was not recorded",
+    "Native PT full reference, MATLAB parity and test-dev acceptance remain open"
+  ],
+  "build_log_review": {
+    "fresh_fp16": {
+      "engine_sha256": "5ebd7bdde7c9f382b5566927a599e48c51edb96594fc04272ae667a1c76143a3",
+      "build_passed": true,
+      "build_warning_lines": [
+        "[10/24/2026-16:16:43] [W] Weakly-typed networks have been deprecated in TensorRT. You can use the AutoCast tool (https://nvidia.github.io/TensorRT-Model-Optimizer/guides/8_autocast.html) to convert the network to be strongly typed."
+      ],
+      "build_error_lines": []
+    },
+    "A": {
+      "engine_sha256": "1f86f0f5a8ce49b70c8697a5870ff500e708a0e5cf8eb59e50fbb587c583cb6f",
+      "build_passed": true,
+      "build_warning_lines": [],
+      "build_error_lines": []
+    },
+    "B": {
+      "engine_sha256": "3910731f57c2e7c14650b497a3108c5bb59aca7b349cc175daf62ccd5d24f9f3",
+      "build_passed": true,
+      "build_warning_lines": [],
+      "build_error_lines": []
+    }
+  },
+  "measured_tradeoff": {
+    "B_minus_A_application_mean_ms": -0.4058179562499973,
+    "A_minus_B_application_rss_mib": 41.109182304385854,
+    "B_minus_A_pure_mean_ms": -0.050051374999995346,
+    "B_minus_A_native_AP_pp": -0.03201708421210481,
+    "B_AP_margin_to_fresh_fp16_target_pp": 0.024723375794532654,
+    "recommendation": "Prioritize B for subsequent acceptance because of lower FP16 MAC/RSS and passing current targets; retain A for larger AP margin",
+    "small_latency_power_differences_statistically_established": false,
+    "global_jetson_optimum_established": false
+  },
+  "frequency_policy_after": {
+    "scope": "Read-only after measurement; pre-run governor snapshot unavailable",
+    "gpu": {
+      "name": "17000000.gpu",
+      "governor": "performance",
+      "min_freq": "306000000",
+      "max_freq": "1020000000",
+      "cur_freq": "1020000000",
+      "available_frequencies": "306000000 408000000 510000000 612000000 714000000 816000000 918000000 1020000000"
+    },
+    "cpu": {
+      "policy4": {
+        "scaling_governor": "schedutil",
+        "scaling_min_freq": "729600",
+        "scaling_max_freq": "1728000",
+        "cpuinfo_min_freq": "115200",
+        "cpuinfo_max_freq": "1728000"
+      },
+      "policy0": {
+        "scaling_governor": "schedutil",
+        "scaling_min_freq": "729600",
+        "scaling_max_freq": "1728000",
+        "cpuinfo_min_freq": "115200",
+        "cpuinfo_max_freq": "1728000"
+      }
+    },
+    "emc": {
+      "name": "bwmgr",
+      "governor": "bpmp-bwmgr",
+      "min_freq": "204000000",
+      "max_freq": "3199000000",
+      "cur_freq": "2133000000",
+      "available_frequencies": "204000000 665600000 2133000000 3199000000"
+    },
+    "nvpmodel_config_sha256": "9f575a8703431d531a8743e9f012370b30a9a3e544e82e0443edc85d6871125b",
+    "collection_changed_frequency_policy": false,
+    "previous_governor_change_time_or_cause_identified": false,
+    "caveat": "Current actual GPU ~1GHz differs from previous ~0.91GHz. Use within-batch reference; CPU/EMC also differ by workload."
+  },
+  "evidence_protection": {
+    "status": "pass",
+    "checks": {
+      "prior_study_control_files": 3,
+      "prior_conditional_artifacts": 24693,
+      "original_core_sources": 27,
+      "protected_old_entry_files": 33,
+      "old_fp16_files": 81,
+      "first_int8_performance": 235,
+      "conditional_performance": 161
+    }
+  },
+  "deployment_accepted": false,
+  "long_term_stability_accepted": false
+}

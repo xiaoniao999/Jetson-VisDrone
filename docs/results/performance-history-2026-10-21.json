@@ -1,0 +1,415 @@
+{
+  "purpose": "Documentation consolidation: recovered original 2026-10-18 measured-window environment; no new benchmark",
+  "analysis_date": "2026-10-21",
+  "measurement_date": "2026-10-18",
+  "source": "outputs/jetson/cuda_benchmark_20261018_155306.dXVQog/analysis/summary.json",
+  "source_sha256": "07c21bf1dcdb29d65bcffcc503da9f70464a9fc2fedac369cbfc2092a787389f",
+  "input": {
+    "version": 1,
+    "warmup": 50,
+    "repeat": 100,
+    "image_count": 4,
+    "requests_per_round": 400,
+    "order": [
+      "cpu",
+      "cuda",
+      "cuda",
+      "cpu"
+    ],
+    "round_order": [
+      "cpu",
+      "cuda",
+      "cuda",
+      "cpu"
+    ],
+    "cache_policy": "warm_file_cache_decode_each_request",
+    "cuda_architecture": "87",
+    "tegrastats_interval_ms": 100,
+    "timezone_offset": "+0800",
+    "profiles_requested": false,
+    "rounds": [
+      {
+        "id": "01_cpu",
+        "path": "01_cpu",
+        "backend": "cpu"
+      },
+      {
+        "id": "02_cuda",
+        "path": "02_cuda",
+        "backend": "cuda"
+      },
+      {
+        "id": "03_cuda",
+        "path": "03_cuda",
+        "backend": "cuda"
+      },
+      {
+        "id": "04_cpu",
+        "path": "04_cpu",
+        "backend": "cpu"
+      }
+    ]
+  },
+  "groups": {
+    "cpu": {
+      "samples": 1461,
+      "metrics": {
+        "gpu_mhz_min": {
+          "minimum": 995.0,
+          "maximum": 1019.0,
+          "mean": 1009.7180013689253
+        },
+        "gpu_mhz_max": {
+          "minimum": 995.0,
+          "maximum": 1019.0,
+          "mean": 1009.7180013689253
+        },
+        "cpu_mhz_min": {
+          "minimum": 729.0,
+          "maximum": 1113.0,
+          "mean": 729.8939082819986
+        },
+        "cpu_mhz_max": {
+          "minimum": 729.0,
+          "maximum": 1728.0,
+          "mean": 874.0951403148529
+        },
+        "emc_mhz": {
+          "minimum": 2133.0,
+          "maximum": 3199.0,
+          "mean": 2351.161533196441
+        },
+        "cpu_temperature_c": {
+          "minimum": 50.312,
+          "maximum": 57.468,
+          "mean": 55.1327659137577
+        },
+        "gpu_temperature_c": {
+          "minimum": 51.75,
+          "maximum": 61.5,
+          "mean": 58.5818966461328
+        },
+        "board_power_w": {
+          "minimum": 12.162,
+          "maximum": 16.712,
+          "mean": 14.867939767282682
+        }
+      }
+    },
+    "cuda": {
+      "samples": 1400,
+      "metrics": {
+        "gpu_mhz_min": {
+          "minimum": 995.0,
+          "maximum": 1019.0,
+          "mean": 1009.9128571428571
+        },
+        "gpu_mhz_max": {
+          "minimum": 995.0,
+          "maximum": 1019.0,
+          "mean": 1009.9128571428571
+        },
+        "cpu_mhz_min": {
+          "minimum": 728.0,
+          "maximum": 1420.0,
+          "mean": 729.9871428571429
+        },
+        "cpu_mhz_max": {
+          "minimum": 729.0,
+          "maximum": 1728.0,
+          "mean": 855.815
+        },
+        "emc_mhz": {
+          "minimum": 2133.0,
+          "maximum": 3199.0,
+          "mean": 2468.0285714285715
+        },
+        "cpu_temperature_c": {
+          "minimum": 55.375,
+          "maximum": 57.593,
+          "mean": 56.728705000000005
+        },
+        "gpu_temperature_c": {
+          "minimum": 58.312,
+          "maximum": 61.968,
+          "mean": 60.43487571428572
+        },
+        "board_power_w": {
+          "minimum": 13.307,
+          "maximum": 17.144,
+          "mean": 15.323927857142857
+        }
+      }
+    }
+  },
+  "rounds": [
+    {
+      "id": "01_cpu",
+      "backend": "cpu",
+      "telemetry": {
+        "timestamp_resolution_seconds": 1,
+        "interval_ms": 100,
+        "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+        "measured_loop_start_unix_ns": 1792310047936218176,
+        "measured_loop_end_unix_ns": 1792310133342387968,
+        "selected_samples": 734,
+        "all_samples": 825,
+        "first_selected_epoch_second": 1792310047,
+        "last_selected_epoch_second": 1792310133,
+        "metrics": {
+          "gpu_mhz_min": {
+            "count": 734,
+            "minimum": 995.0,
+            "mean": 1009.6130790190736,
+            "maximum": 1019.0
+          },
+          "gpu_mhz_max": {
+            "count": 734,
+            "minimum": 995.0,
+            "mean": 1009.6130790190736,
+            "maximum": 1019.0
+          },
+          "cpu_mhz_min": {
+            "count": 734,
+            "minimum": 729.0,
+            "mean": 730.7792915531335,
+            "maximum": 1113.0
+          },
+          "cpu_mhz_max": {
+            "count": 734,
+            "minimum": 729.0,
+            "mean": 871.7670299727521,
+            "maximum": 1728.0
+          },
+          "emc_mhz": {
+            "count": 734,
+            "minimum": 2133.0,
+            "mean": 2297.1117166212534,
+            "maximum": 3199.0
+          },
+          "cpu_temperature_c": {
+            "count": 734,
+            "minimum": 50.312,
+            "mean": 53.538581743869216,
+            "maximum": 55.875
+          },
+          "gpu_temperature_c": {
+            "count": 734,
+            "minimum": 51.75,
+            "mean": 56.84467983651226,
+            "maximum": 59.781
+          },
+          "board_power_w": {
+            "count": 734,
+            "minimum": 12.162,
+            "mean": 14.7625,
+            "maximum": 16.425
+          }
+        }
+      }
+    },
+    {
+      "id": "02_cuda",
+      "backend": "cuda",
+      "telemetry": {
+        "timestamp_resolution_seconds": 1,
+        "interval_ms": 100,
+        "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+        "measured_loop_start_unix_ns": 1792310145168472832,
+        "measured_loop_end_unix_ns": 1792310227810001152,
+        "selected_samples": 695,
+        "all_samples": 792,
+        "first_selected_epoch_second": 1792310145,
+        "last_selected_epoch_second": 1792310227,
+        "metrics": {
+          "gpu_mhz_min": {
+            "count": 695,
+            "minimum": 996.0,
+            "mean": 1009.8690647482015,
+            "maximum": 1019.0
+          },
+          "gpu_mhz_max": {
+            "count": 695,
+            "minimum": 996.0,
+            "mean": 1009.8690647482015,
+            "maximum": 1019.0
+          },
+          "cpu_mhz_min": {
+            "count": 695,
+            "minimum": 729.0,
+            "mean": 730.6575539568345,
+            "maximum": 1420.0
+          },
+          "cpu_mhz_max": {
+            "count": 695,
+            "minimum": 729.0,
+            "mean": 856.5510791366906,
+            "maximum": 1728.0
+          },
+          "emc_mhz": {
+            "count": 695,
+            "minimum": 2133.0,
+            "mean": 2452.03309352518,
+            "maximum": 3199.0
+          },
+          "cpu_temperature_c": {
+            "count": 695,
+            "minimum": 55.375,
+            "mean": 56.36051510791366,
+            "maximum": 57.156
+          },
+          "gpu_temperature_c": {
+            "count": 695,
+            "minimum": 58.312,
+            "mean": 60.06544892086331,
+            "maximum": 61.406
+          },
+          "board_power_w": {
+            "count": 695,
+            "minimum": 13.899,
+            "mean": 15.281376978417267,
+            "maximum": 17.144
+          }
+        }
+      }
+    },
+    {
+      "id": "03_cuda",
+      "backend": "cuda",
+      "telemetry": {
+        "timestamp_resolution_seconds": 1,
+        "interval_ms": 100,
+        "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+        "measured_loop_start_unix_ns": 1792310239667798528,
+        "measured_loop_end_unix_ns": 1792310322189007456,
+        "selected_samples": 705,
+        "all_samples": 797,
+        "first_selected_epoch_second": 1792310239,
+        "last_selected_epoch_second": 1792310322,
+        "metrics": {
+          "gpu_mhz_min": {
+            "count": 705,
+            "minimum": 995.0,
+            "mean": 1009.9560283687944,
+            "maximum": 1019.0
+          },
+          "gpu_mhz_max": {
+            "count": 705,
+            "minimum": 995.0,
+            "mean": 1009.9560283687944,
+            "maximum": 1019.0
+          },
+          "cpu_mhz_min": {
+            "count": 705,
+            "minimum": 728.0,
+            "mean": 729.3262411347517,
+            "maximum": 960.0
+          },
+          "cpu_mhz_max": {
+            "count": 705,
+            "minimum": 729.0,
+            "mean": 855.0893617021277,
+            "maximum": 1728.0
+          },
+          "emc_mhz": {
+            "count": 705,
+            "minimum": 2133.0,
+            "mean": 2483.7971631205673,
+            "maximum": 3199.0
+          },
+          "cpu_temperature_c": {
+            "count": 705,
+            "minimum": 56.562,
+            "mean": 57.09167234042553,
+            "maximum": 57.593
+          },
+          "gpu_temperature_c": {
+            "count": 705,
+            "minimum": 59.25,
+            "mean": 60.79906241134752,
+            "maximum": 61.968
+          },
+          "board_power_w": {
+            "count": 705,
+            "minimum": 13.307,
+            "mean": 15.365875177304963,
+            "maximum": 17.116
+          }
+        }
+      }
+    },
+    {
+      "id": "04_cpu",
+      "backend": "cpu",
+      "telemetry": {
+        "timestamp_resolution_seconds": 1,
+        "interval_ms": 100,
+        "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+        "measured_loop_start_unix_ns": 1792310334302769088,
+        "measured_loop_end_unix_ns": 1792310419724583232,
+        "selected_samples": 727,
+        "all_samples": 823,
+        "first_selected_epoch_second": 1792310334,
+        "last_selected_epoch_second": 1792310419,
+        "metrics": {
+          "gpu_mhz_min": {
+            "count": 727,
+            "minimum": 996.0,
+            "mean": 1009.8239339752407,
+            "maximum": 1019.0
+          },
+          "gpu_mhz_max": {
+            "count": 727,
+            "minimum": 996.0,
+            "mean": 1009.8239339752407,
+            "maximum": 1019.0
+          },
+          "cpu_mhz_min": {
+            "count": 727,
+            "minimum": 729.0,
+            "mean": 729.0,
+            "maximum": 729.0
+          },
+          "cpu_mhz_max": {
+            "count": 727,
+            "minimum": 729.0,
+            "mean": 876.4456671251719,
+            "maximum": 1728.0
+          },
+          "emc_mhz": {
+            "count": 727,
+            "minimum": 2133.0,
+            "mean": 2405.7317744154057,
+            "maximum": 3199.0
+          },
+          "cpu_temperature_c": {
+            "count": 727,
+            "minimum": 56.125,
+            "mean": 56.74229986244842,
+            "maximum": 57.468
+          },
+          "gpu_temperature_c": {
+            "count": 727,
+            "minimum": 58.593,
+            "mean": 60.335840440165065,
+            "maximum": 61.5
+          },
+          "board_power_w": {
+            "count": 727,
+            "minimum": 13.307,
+            "mean": 14.97439477303989,
+            "maximum": 16.712
+          }
+        }
+      }
+    }
+  ],
+  "sampling_interval_ms": 100,
+  "timestamp_resolution_seconds": 1,
+  "window": "Timestamp second overlaps formal loop, boundary uncertainty <=1 second",
+  "aggregation": "Sample-count weighted means; retain original measured-window min/max",
+  "power_mode": {
+    "name": "25W",
+    "id": 1
+  }
+}

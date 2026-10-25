@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import compare_visdrone_quality as comparison
 import score_trt_quality as scoring
 import score_visdrone_official as official
+import precision_benchmark as benchmark
 import trt_quality as workflow
 from visdrone_contract import CLASSES, PROJECT, sha256, write_json
 
@@ -83,10 +84,11 @@ class WorkflowTests(unittest.TestCase):
 from pathlib import Path
 options = dict(arg.split('=', 1) for arg in sys.argv[1:] if '=' in arg)
 assert '--noTF32' in sys.argv and '--skipInference' in sys.argv
-Path(options['--saveEngine']).write_bytes(b'explicitly fake TensorRT engine')
+half = '--fp16' in sys.argv
+Path(options['--saveEngine']).write_bytes(b'explicitly fake TensorRT engine' + bytes([half]))
 Path(options['--exportLayerInfo']).write_text(json.dumps({'Layers': [
     {'Name':'fixture', 'Inputs':[{'Format/Datatype':'Row major linear FP32'}],
-     'Outputs':[{'Format/Datatype':'Row major linear FP32'}]}]}))
+     'Outputs':[{'Format/Datatype':'Row major linear Half' if half else 'Row major linear FP32'}]}]}))
 print('SIMULATED ENGINE BUILD: not TensorRT')
 ''')
         self.engine = workflow.build(argparse.Namespace(job=self.job, onnx=self.onnx,
@@ -126,6 +128,79 @@ print('SIMULATED RAW EXPORT: not TensorRT')
     def score(self, export, name='scored'):
         return scoring.score(argparse.Namespace(export=export, assets=self.assets, toolkit=None,
             output=self.root/name, threads=1))
+
+    def build_fp16(self):
+        return workflow.build(argparse.Namespace(job=self.job, onnx=self.onnx,
+            trtexec=self.builder, device_probe=self.probe, precision='fp16', output=self.root/'fp16'))
+
+    def test_fp16_build_smoke_full_and_comparison_to_archived_fp32(self):
+        smoke32 = self.score(self.export())
+        full32 = self.score(self.export('full32', True, smoke32/'smoke_gate.json'), 'score32')
+        self.engine = self.build_fp16()
+        _, record = workflow.load_engine_record(self.engine/'engine.json')
+        self.assertEqual(record['build_profile'], 'fp16_mixed_fp32_io_no_tf32')
+        self.assertIn('--fp16', record['command'])
+        self.assertIn('--inputIOFormats=fp32:chw', record['command'])
+        self.assertIn('--outputIOFormats=fp32:chw', record['command'])
+        with self.assertRaisesRegex(ValueError, 'engine_sha256'):
+            self.export('wrong_gate', True, smoke32/'smoke_gate.json')
+        smoke16 = self.score(self.export('smoke16'), 'score_smoke16')
+        full16 = self.score(self.export('full16', True, smoke16/'smoke_gate.json'), 'score16')
+        result = comparison.compare(argparse.Namespace(reference=full32, candidate=full16,
+            output=self.root/'compare16', max_ap_delta_pp=0.1))
+        summary = workflow.read_json(result/'summary.json')
+        self.assertEqual(summary['reference_label'], 'TensorRT FP32')
+        self.assertEqual(summary['candidate_label'], 'TensorRT mixed FP16')
+        self.assertIn('fp16_mixed_fp32_io_no_tf32', (full16/'report.md').read_text())
+        self.assertEqual(summary['acceptance'], 'pass')
+        # Exercise the host gate using two full-score-shaped split fixtures.
+        self.stack.enter_context(patch.dict(workflow.COUNTS, {'test-dev': 4}))
+        roots = {}
+        for label, source in (('fp32', full32), ('fp16', full16)):
+            roots[label] = self.root / label / 'scores'
+            for split in ('val', 'test-dev'):
+                target = roots[label] / f'{split}_full'
+                shutil.copytree(source, target)
+                run = workflow.read_json(target/'run.json')
+                run['split'] = split
+                write_json(target/'run.json', run)
+        args = argparse.Namespace(fp32_scores=roots['fp32'], fp16_scores=roots['fp16'],
+            max_ap_delta_pp=0.1, output=self.root/'performance_gate')
+        benchmark.prepare(args)
+        gate = workflow.read_json(args.output/'quality_gate.json')
+        self.assertEqual(gate['engine_sha256']['fp16'], record['engine_sha256'])
+        self.assertEqual(gate['splits'], ['val', 'test-dev'])
+        bad = roots['fp16']/'test-dev_full/metrics.json'
+        metrics = workflow.read_json(bad)
+        metrics['AP'] -= 0.01
+        write_json(bad, metrics)
+        args.output = self.root/'rejected_performance_gate'
+        with self.assertRaisesRegex(ValueError, 'accuracy needs review'):
+            benchmark.prepare(args)
+        self.assertFalse((args.output/'quality_gate.json').exists())
+
+    def test_fp16_without_observed_half_formats_cannot_complete(self):
+        self.builder.write_text(self.builder.read_text().replace("half = '--fp16' in sys.argv", 'half = False'))
+        with self.assertRaisesRegex(ValueError, 'tensor formats'):
+            self.build_fp16()
+        self.assertFalse((self.root/'fp16/ENGINE_COMPLETE.txt').exists())
+
+    def test_precision_profile_flags_and_io_must_agree(self):
+        _, record = workflow.load_engine_record(self.build_fp16()/'engine.json')
+        for flag in ('--fp16', '--noTF32', '--inputIOFormats=fp32:chw', '--outputIOFormats=fp32:chw'):
+            bad = copy.deepcopy(record)
+            bad['command'].remove(flag)
+            with self.subTest(flag=flag), self.assertRaises(ValueError):
+                workflow.validate_build_profile(bad)
+        for flag in ('--stronglyTyped', '--int8', '--best', '--inputIOFormats=fp16:chw'):
+            bad = copy.deepcopy(record)
+            bad['command'].append(flag)
+            with self.subTest(flag=flag), self.assertRaises(ValueError):
+                workflow.validate_build_profile(bad)
+        bad = copy.deepcopy(record)
+        bad['build_profile'] = 'fp32_io_no_tf32'
+        with self.assertRaisesRegex(ValueError, 'FP16 flag'):
+            workflow.validate_build_profile(bad)
 
     def test_smoke_then_full_export_score_and_comparison(self):
         smoke = self.score(self.export())

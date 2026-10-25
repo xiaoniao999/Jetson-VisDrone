@@ -12,8 +12,8 @@
 | --- | --- | --- |
 | M0 | 资产管理与模型契约 | DET/VID 资产已下载解压；权重校验、ONNX 契约和主机测试已完成 |
 | M1 | 图片正确性与质量基线 | Jetson CPU/CUDA 四图、ONNX CPU 与 TensorRT FP32 完整 DET-val/test-dev 质量对比通过；MATLAB 运行时对照待完成 |
-| M2 | 性能基准与 FP16 | 首轮 FP32 CPU/CUDA ABBA 板端基准完成；FP16 对照待开展 |
-| M3 | INT8 PTQ 与敏感度分析 | 待开发 |
+| M2 | 性能基准与 FP16 | 四阶段实测通过；已补结构/FLOPs、FP16 历史 CPU/GPU 利用率和共享 RAM；当前板端兼容性、trtexec、逐层 profile 和长时稳定性待补 |
+| M3 | INT8 PTQ 与敏感度分析 | FP16 基线、瓶颈定位和 best.pt 全量精度参照完成后再开展 |
 | M4 | 单路视频与硬件解码 | 待开发 |
 | M5 | 多路 Runtime 与容量测试 | 待开发 |
 | M6 | 瓶颈优化与交付 | 随基准和负载测试推进 |
@@ -39,7 +39,9 @@
 
 ## M2：性能基准与 FP16
 
+- 当前先执行[模型分析与现有 FP16 基线补全](fp16-model-analysis.md)，按实际权重、部署图和实测证据确定优化对象；不重复转换 FP16，不提前进入 INT8。
 - 建立受控浮点基线与 FP16 对照，固定 ONNX/head、输入和后处理，核对实际 I/O 与层精度。
+- 复用 Python/PyTorch、C++/TensorRT CPU 预处理、CUDA 预处理和 FP16 四阶段，在同一设备和固定真实图片上正反向补测；区分整体部署收益、预处理收益与精度优化收益，见 [分阶段测速](optimization-benchmark.md)。
 - 在关闭 profiler 时进行多轮测量，记录均值、P50/P95、循环吞吐、内存、温度、频率与功率。
 - 使用 ABBA 顺序减少运行顺序偏差，并扩展代表性场景和测量时长。
 - 单独采集 Nsight 时间线，分析阶段耗时与执行空隙。

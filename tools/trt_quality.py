@@ -8,6 +8,7 @@ import argparse
 import csv
 from datetime import datetime, timezone
 import json
+import re
 import math
 from pathlib import Path
 import platform
@@ -191,11 +192,17 @@ def build(args):
     require(sha256(onnx) == job['model_contract']['onnx_sha256'], 'ONNX differs from CPU baseline')
     device = device_info(args.device_probe)
     builder_hash = sha256(args.trtexec.resolve())
+    precision = getattr(args, 'precision', 'fp32')
+    require(precision in ('fp32', 'fp16'), 'Unsupported build precision')
     output = new_output(args.output)
     engine, layers = output / 'model.engine', output / 'layers.json'
     command = [str(args.trtexec.resolve()), f'--onnx={onnx}', f'--saveEngine={engine}',
                '--noTF32', '--profilingVerbosity=detailed', '--skipInference',
                f'--exportLayerInfo={layers}']
+    # Keep the executor's FP32 linear binding contract. FP16 is permission for
+    # internal half tactics, with FP32 fallback; it is not an all-half claim.
+    if precision == 'fp16':
+        command += ['--fp16', '--inputIOFormats=fp32:chw', '--outputIOFormats=fp32:chw']
     write_json(output / 'command.json', command)
     capture(command, output / 'build.log')
     info = layer_summary(layers)
@@ -207,28 +214,48 @@ def build(args):
     record = dict(version=1, engine_file='model.engine', engine_sha256=sha256(engine),
                   onnx_sha256=sha256(onnx), device=device, command=command,
                   trtexec_sha256=builder_hash,
-                  build_profile='fp32_io_no_tf32', tf32_enabled=False,
+                  build_profile='fp16_mixed_fp32_io_no_tf32' if precision == 'fp16' else 'fp32_io_no_tf32',
+                  tf32_enabled=False,
                   inspection=info, source_sha256=job['source_sha256'],
                   evidence_sha256={name: sha256(output / name) for name in ('command.json', 'build.log', 'layers.json')})
+    validate_build_profile(record)
     write_json(output / 'engine.json', record)
-    (output / 'ENGINE_COMPLETE.txt').write_text('PASS: controlled build from the CPU baseline ONNX; --noTF32; detailed layer information retained.\n')
+    (output / 'ENGINE_COMPLETE.txt').write_text(f'PASS: {record["build_profile"]}; controlled source ONNX; detailed layer information retained.\n')
     print(f'Built and recorded engine: {output / "engine.json"}')
     return output
+
+
+def validate_build_profile(record):
+    profile, command = record['build_profile'], record['command']
+    require(profile in ('fp32_io_no_tf32', 'fp16_mixed_fp32_io_no_tf32')
+            and record['tf32_enabled'] is False, 'Unrecognized controlled precision profile')
+    require('--noTF32' in command and '--profilingVerbosity=detailed' in command,
+            'Missing precision/build flags')
+    require(not any(flag.split('=')[0] in ('--best', '--stronglyTyped', '--bf16', '--int8', '--fp8',
+                    '--int4', '--layerPrecisions', '--layerOutputTypes', '--precisionConstraints')
+                    for flag in command), 'Unexpected precision flags')
+    fp16 = profile == 'fp16_mixed_fp32_io_no_tf32'
+    require(('--fp16' in command) == fp16, 'FP16 flag differs from recorded profile')
+    for option in ('--inputIOFormats', '--outputIOFormats'):
+        flags = [flag for flag in command if flag.startswith(option + '=')]
+        require(flags == [option + '=fp32:chw'] if fp16 else flags in ([], [option + '=fp32:chw']),
+                'FP32 linear I/O flags are required')
+    has_half = any(re.search(r'\b(?:Half|FP16)\b', fmt, re.I)
+                   for fmt in record['inspection']['tensor_format_occurrences'])
+    require(has_half == fp16, 'Detailed tensor formats do not match the requested FP16/FP32 profile')
 
 
 def load_engine_record(path):
     root = Path(path).resolve().parent
     record = read_json(path)
-    require((root / 'ENGINE_COMPLETE.txt').is_file() and record['engine_file'] == 'model.engine'
-            and record['build_profile'] == 'fp32_io_no_tf32' and record['tf32_enabled'] is False,
-            'A completed controlled FP32/noTF32 engine build is required')
-    require('--noTF32' in record['command'] and '--profilingVerbosity=detailed' in record['command'],
-            'Missing precision/build flags')
+    require((root / 'ENGINE_COMPLETE.txt').is_file() and record['engine_file'] == 'model.engine',
+            'A completed controlled engine build is required')
     require(set(record['evidence_sha256']) == {'command.json', 'build.log', 'layers.json'}, 'Missing engine evidence')
     for name, digest in record['evidence_sha256'].items():
         require(sha256(root / name) == digest, f'Engine evidence changed: {name}')
     require(read_json(root / 'command.json') == record['command']
             and layer_summary(root / 'layers.json') == record['inspection'], 'Engine inspection or command differs')
+    validate_build_profile(record)
     return root, record
 
 
@@ -360,7 +387,8 @@ def parser():
     p.add_argument('--reference-export', type=Path, required=True)
     p.add_argument('--assets', type=Path)
     p.add_argument('--output', type=Path, required=True)
-    p = sub.add_parser('build', help='Jetson: build a new recorded FP32/noTF32 engine; never overwrite an engine')
+    p = sub.add_parser('build', help='Jetson: build a recorded FP32 or mixed FP16 engine, with FP32 I/O and noTF32')
+    p.add_argument('--precision', choices=('fp32', 'fp16'), default='fp32')
     p.add_argument('--job', type=Path, required=True)
     p.add_argument('--onnx', type=Path, required=True)
     p.add_argument('--trtexec', type=Path, required=True)

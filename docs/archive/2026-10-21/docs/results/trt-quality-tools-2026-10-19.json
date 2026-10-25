@@ -1,0 +1,132 @@
+{
+  "date": "2026-10-19",
+  "status": "local_tools_ready_board_execution_pending",
+  "base_git_revision": "0328a0a228ea0dca28d9bcedb4e46a2fe255aba7",
+  "board_execution_performed": false,
+  "tensorrt_full_quality_verified": false,
+  "matlab_runtime_parity_verified": false,
+  "prepared_jobs": {
+    "val": {
+      "image_count": 548,
+      "job_sha256": "aa3c46287067731673a0106d1697e2642d30c0f6699d3c83ac09946b91bcb4aa",
+      "images_list_sha256": "d546ef6e1e3e86d53f7d43f7edc719a061c36329cf92853ee120f9f37519f302",
+      "smoke_image_count": 8,
+      "covered_image_dimensions": [
+        [
+          960,
+          540
+        ],
+        [
+          1360,
+          765
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    },
+    "test-dev": {
+      "image_count": 1610,
+      "job_sha256": "26ff6bdb4525f528bfac6400e711041ff67fe20a0cb65cc90ca540d4e1245641",
+      "images_list_sha256": "9e43d433c90cba453e7692e8b8bd946be8cff5c58ea2ac60bba6e1a8a48af13d",
+      "smoke_image_count": 8,
+      "covered_image_dimensions": [
+        [
+          960,
+          540
+        ],
+        [
+          1360,
+          765
+        ],
+        [
+          1400,
+          788
+        ],
+        [
+          1400,
+          1050
+        ],
+        [
+          1916,
+          1078
+        ],
+        [
+          1920,
+          1080
+        ]
+      ]
+    }
+  },
+  "validation": {
+    "new_simulated_workflow_tests": 19,
+    "full_host_regression": "passed",
+    "cpp_raw_serialization_and_cli": "passed",
+    "real_onnx_cpu_roundtrip_images": 16,
+    "serialized_predictions_match_original_export": true,
+    "full_subset_ap_ar_matrices_match": true,
+    "roundtrip_is_tensorrt_evidence": false
+  },
+  "model_contract": {
+    "input": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "output": [
+      1,
+      15,
+      8400
+    ],
+    "class_names": [
+      "pedestrian",
+      "people",
+      "bicycle",
+      "car",
+      "van",
+      "truck",
+      "tricycle",
+      "awning-tricycle",
+      "bus",
+      "motor",
+      "others"
+    ],
+    "onnx_sha256": "0fa60b36521d04ca65b6647dcb12c760f0eb0656dd8f891f41ef9cc458122847"
+  },
+  "implementation_sha256": {
+    "CMakeLists.txt": "5c4bd5cab199044ad31f6d915003a950d54fdb89ef4952194f251328a6f160e0",
+    "src/cuda_device_info.cpp": "cd3e06be0ca106572e800d69132d36ae51d3d5a0f4c03951981390b5d15517be",
+    "src/cuda_image_preprocess.cu": "2b16dd88da183299992c6527bcd82d61688d75e2d408bc0ead8e18bf8d396408",
+    "src/cuda_image_preprocess.hpp": "a038416ccba474d1008e2051a0a06acde7b1e978fcc0caf82444a5376a7b807d",
+    "src/cuda_preprocess_math.hpp": "91b3d654ca851dd55a0340da653c7f75be7ff665df8dd7d5b67d9c7956db78e6",
+    "src/detect.cpp": "fa3590c7b21b14f065198a82aa3176045e42035b0a870677535d8798e7d1860d",
+    "src/detect_images.cpp": "f5470301ec807ef226fb32ece1427859ce4b93e8218600df73e99c94ca9c906d",
+    "src/detection_output.hpp": "91faed77e43558d1d6c94d040c3ccddcdd281b839a3a29f09af2472c9b8ceb91",
+    "src/image_preprocess.hpp": "4034a87e732b2a83b318b2b0ee35b2031ea0a1644edea1745a8f384a838f625f",
+    "src/image_sequence.hpp": "1f1a53e6f7a75f69b079becfed875a2681d7c1d93e5feceb30a7342229772a66",
+    "src/raw_quality_output.hpp": "09f6d386167603de76b3c6a750394c6fbf3d337e4e73c08e2a8a283ed1158a9f",
+    "src/trt_raw.cpp": "e3293f981554da134628929dded8f5b3a204f56399dc4c7353c07877a5decc27",
+    "src/yolo_postprocess.hpp": "efafce9b447db8f6944bce98acb1299cfd3a43b356c3f2628934213db1c5fb2a",
+    "runtime/buffer_pool.cpp": "b523e4c37bcd9582ac5eecd623d9931c55ded16a44d710ca600b088b7751481f",
+    "runtime/cuda_check.hpp": "4d752df7fcdde58820562bbd8f4efb15aefad3f93b28c027706e502277d00f8d",
+    "runtime/tensorrt_executor.cpp": "4996e8ee955e7839a36d8dbdd820b2ad881ef44ba454a13278255d30d9866bfa",
+    "include/jetson_visdrone/buffer_pool.hpp": "19a0f0955a00f7f0614de670d56afd7b5d85d3218d162c8e36fdf80b7be4a013",
+    "include/jetson_visdrone/tensorrt_executor.hpp": "145da473aa89e100e313efa6fdf7c9087ea25535b1850ec3195d594f60a2af31",
+    "include/jetson_visdrone/tensorrt_executor_cuda.hpp": "a6894a6b52e11c35d1cf83523760bec3febf79caaa2cd66bc6f7d437832acdc4",
+    "tools/trt_quality.py": "4b29a8987a9262c33a86806026fcca9a415bbce08d06060a0f37d77a06cd3cfb",
+    "tools/score_trt_quality.py": "09011b69b08b6fe08d3fa7e53f8248927162cdf046e877e509d5b7d5a09d3077",
+    "tools/evaluate_visdrone.py": "974129374e7a87d999b67d729ae4c8492beb5a47bf7f758921d818d24e14af82",
+    "tools/visdrone_contract.py": "39eeb3eaf73facbdcc21b9d20cd48119e1131808d53528315f0be060bfd3fd7e",
+    "tools/visdrone_metrics.py": "5125f696e188778287ced8b76d62d6bee7cd6610f981b120e7b1549134daed34",
+    "tools/visdrone_official_metrics.py": "e168e545f13ed88c97b115b15a52b16838cc8153ee229ccb47f8c211cfbe8d21",
+    "tools/score_visdrone_official.py": "44b714901c7ceef6af1e549e22c33a28768c8be83ba1ea07eb170e03d1493aa2",
+    "tools/compare_visdrone_quality.py": "a4e5f4ef4795228336eff2b838603d4fc7505dbbd878fa3bbf04cf0cd0062c85"
+  },
+  "test_source_sha256": "5bb1b9d6129775dec45702a2607c5931f5729039e607f552846d73f2d2699adc",
+  "local_evidence_sha256": {
+    "full_host_regression": "97216e0464e86ef3ef78ad4bd18c4680a23cfee0118864df708e7c459ed66eb9",
+    "onnx_cpu_roundtrip": "abe2d9c0130670a1a216aaf5de9a9cb42b465c940afe02ae5e7566c60873d3c3"
+  }
+}

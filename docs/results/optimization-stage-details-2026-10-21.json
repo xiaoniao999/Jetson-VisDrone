@@ -1,0 +1,1099 @@
+{
+  "analysis_date": "2026-10-21",
+  "measurement_date": "2026-10-19",
+  "scope": "Existing 3200-request four-stage experiment; no new device run or instrumentation",
+  "source_experiment": "outputs/pipeline_20261019_abcd",
+  "audit": {
+    "path": "/home/zls/workspace/Jetson-VisDrone/outputs/pipeline_20261019_abcd/artifact_sha256.json",
+    "sha256": "62fd715c0c446b1ee40a6924258311493bc4b42c72c2b470a7486a1b8cd2c93e",
+    "verified_files": 191
+  },
+  "analyzer_sha256": "b8c008d6102a7e0d29647004a1691fcdb9098e6baa25993464dae8b3d04448d0",
+  "source_csv_sha256": {
+    "outputs/pipeline_20261019_abcd/01_python/session/timings.csv": "5d5d1d3f7744ad35729b954e2a1c0c25d85b00b7810cc10f495f3ee916689623",
+    "outputs/pipeline_20261019_abcd/08_python/session/timings.csv": "b74db94e50d603c33f9b47998e89ef8e666237ddaca8c54b399aee225bb4a571",
+    "outputs/pipeline_20261019_abcd/02_cpp/session/timings.csv": "4ce909b0698d0230181b1e9e0b1be5b363b2fb37ddc1a195be25d6bc34f047de",
+    "outputs/pipeline_20261019_abcd/07_cpp/session/timings.csv": "a3eab3ce6566139859e844e8bc52e8325dbffe4eefa744b95ea1d846e1bd167c",
+    "outputs/pipeline_20261019_abcd/03_cuda/session/timings.csv": "f4da18c814a2a8e517ce5cfb18866544bde9631cc8c6df0c056684ca636e19c3",
+    "outputs/pipeline_20261019_abcd/03_cuda/session/cuda_timings.csv": "8bbc7d7cc2f2dd446b87292928347bfdd374b5bd70c32cd56ed95896073b1507",
+    "outputs/pipeline_20261019_abcd/06_cuda/session/timings.csv": "fa3c76483e6a8a3d826947b50da97c05c4b827f1aa61b8b4096bf2a26c6c9874",
+    "outputs/pipeline_20261019_abcd/06_cuda/session/cuda_timings.csv": "52b4109f6e5a5c817b3789e0f50f5888c6e2c8e25e4b56ee2aa5573f9c4c1143",
+    "outputs/pipeline_20261019_abcd/04_fp16/session/timings.csv": "05611552000655111e2d877fdcde4e70fd3caad92bee38a602cde498bdf98c98",
+    "outputs/pipeline_20261019_abcd/04_fp16/session/cuda_timings.csv": "79e0ca4fed1be9fa3d4ad08b8b79d34a2e14609f976baa11e9b207813b262b6b",
+    "outputs/pipeline_20261019_abcd/05_fp16/session/timings.csv": "e37707a75ee702ce15d13c32c9893cefceb7c16464a1627e626d80e2c8a87c57",
+    "outputs/pipeline_20261019_abcd/05_fp16/session/cuda_timings.csv": "d77f5a79d350d57221ff13485adc26f01b70f24c52eb80f93d73503920f6de5b"
+  },
+  "input_plan": {
+    "version": 1,
+    "stages": [
+      "python",
+      "cpp",
+      "cuda",
+      "fp16"
+    ],
+    "order": [
+      "python",
+      "cpp",
+      "cuda",
+      "fp16",
+      "fp16",
+      "cuda",
+      "cpp",
+      "python"
+    ],
+    "warmup": 50,
+    "repeat": 25,
+    "image_count": 16,
+    "requests_per_round": 400,
+    "tegrastats_interval_ms": 100,
+    "cache_policy": "warm_file_cache_decode_each_request",
+    "rounds": [
+      {
+        "id": "01_python",
+        "path": "01_python",
+        "stage": "python",
+        "backend": "python"
+      },
+      {
+        "id": "02_cpp",
+        "path": "02_cpp",
+        "stage": "cpp",
+        "backend": "cpu"
+      },
+      {
+        "id": "03_cuda",
+        "path": "03_cuda",
+        "stage": "cuda",
+        "backend": "cuda"
+      },
+      {
+        "id": "04_fp16",
+        "path": "04_fp16",
+        "stage": "fp16",
+        "backend": "cuda"
+      },
+      {
+        "id": "05_fp16",
+        "path": "05_fp16",
+        "stage": "fp16",
+        "backend": "cuda"
+      },
+      {
+        "id": "06_cuda",
+        "path": "06_cuda",
+        "stage": "cuda",
+        "backend": "cuda"
+      },
+      {
+        "id": "07_cpp",
+        "path": "07_cpp",
+        "stage": "cpp",
+        "backend": "cpu"
+      },
+      {
+        "id": "08_python",
+        "path": "08_python",
+        "stage": "python",
+        "backend": "python"
+      }
+    ],
+    "image_filenames": [
+      "0000001_02999_d_0000005.jpg",
+      "0000021_00000_d_0000001.jpg",
+      "0000026_00000_d_0000024.jpg",
+      "0000055_00714_d_0000110.jpg",
+      "0000117_03096_d_0000091.jpg",
+      "0000193_02725_d_0000118.jpg",
+      "0000242_01475_d_0000007.jpg",
+      "0000249_03900_d_0000011.jpg",
+      "0000276_00401_d_0000509.jpg",
+      "0000277_03201_d_0000554.jpg",
+      "0000287_01401_d_0000766.jpg",
+      "0000289_05001_d_0000836.jpg",
+      "0000295_00600_d_0000024.jpg",
+      "0000316_00801_d_0000523.jpg",
+      "0000330_02001_d_0000810.jpg",
+      "0000335_04117_d_0000064.jpg"
+    ]
+  },
+  "stages": {
+    "python": {
+      "rounds": [
+        "01_python",
+        "08_python"
+      ],
+      "requests": 800,
+      "metrics": {
+        "decode_ms": {
+          "count": 800,
+          "mean_ms": 12.13900701375,
+          "p50_ms": 11.916335,
+          "p95_ms": 29.875398
+        },
+        "predict_and_cpu_results_ms": {
+          "count": 800,
+          "mean_ms": 241.90407379,
+          "p50_ms": 241.877272,
+          "p95_ms": 243.044383
+        },
+        "request_ms": {
+          "count": 800,
+          "mean_ms": 254.04308080375003,
+          "p50_ms": 253.85835,
+          "p95_ms": 271.348565
+        }
+      }
+    },
+    "cpp": {
+      "rounds": [
+        "02_cpp",
+        "07_cpp"
+      ],
+      "requests": 800,
+      "metrics": {
+        "decode_ms": {
+          "count": 800,
+          "mean_ms": 17.09933538,
+          "p50_ms": 16.694343,
+          "p95_ms": 43.7915
+        },
+        "preprocess_ms": {
+          "count": 800,
+          "mean_ms": 5.470704065,
+          "p50_ms": 5.235798,
+          "p95_ms": 7.111768
+        },
+        "prepare_ms": {
+          "count": 800,
+          "mean_ms": 0.6973859375000001,
+          "p50_ms": 0.695353,
+          "p95_ms": 0.745097
+        },
+        "h2d_ms": {
+          "count": 800,
+          "mean_ms": 0.2620627601258457,
+          "p50_ms": 0.2603839933872223,
+          "p95_ms": 0.28044798970222473
+        },
+        "inference_ms": {
+          "count": 800,
+          "mean_ms": 166.03861713409424,
+          "p50_ms": 165.78396606445312,
+          "p95_ms": 165.97088623046875
+        },
+        "d2h_ms": {
+          "count": 800,
+          "mean_ms": 0.025591320034582168,
+          "p50_ms": 0.024960000067949295,
+          "p95_ms": 0.03049599938094616
+        },
+        "transfer_inference_ms": {
+          "count": 800,
+          "mean_ms": 166.50951787124998,
+          "p50_ms": 166.253045,
+          "p95_ms": 166.533917
+        },
+        "postprocess_ms": {
+          "count": 800,
+          "mean_ms": 0.6032990300000001,
+          "p50_ms": 0.612281,
+          "p95_ms": 0.756227
+        },
+        "request_ms": {
+          "count": 800,
+          "mean_ms": 190.39584232,
+          "p50_ms": 189.810253,
+          "p95_ms": 217.499176
+        }
+      }
+    },
+    "cuda": {
+      "rounds": [
+        "03_cuda",
+        "06_cuda"
+      ],
+      "requests": 800,
+      "metrics": {
+        "decode_ms": {
+          "count": 800,
+          "mean_ms": 16.9961626825,
+          "p50_ms": 17.079179,
+          "p95_ms": 43.769002
+        },
+        "preprocess_ms": {
+          "count": 800,
+          "mean_ms": 0.00022561375,
+          "p50_ms": 0.000224,
+          "p95_ms": 0.000384
+        },
+        "prepare_ms": {
+          "count": 800,
+          "mean_ms": 0.47342866,
+          "p50_ms": 0.521575,
+          "p95_ms": 0.84933
+        },
+        "h2d_ms": {
+          "count": 800,
+          "mean_ms": 0.15684495989233255,
+          "p50_ms": 0.1664000004529953,
+          "p95_ms": 0.29151999950408936
+        },
+        "inference_ms": {
+          "count": 800,
+          "mean_ms": 165.20081258773803,
+          "p50_ms": 165.32623291015625,
+          "p95_ms": 165.5089569091797
+        },
+        "d2h_ms": {
+          "count": 800,
+          "mean_ms": 0.026303600000683217,
+          "p50_ms": 0.025280000641942024,
+          "p95_ms": 0.031231999397277832
+        },
+        "transfer_inference_ms": {
+          "count": 800,
+          "mean_ms": 166.61795600124998,
+          "p50_ms": 166.68926,
+          "p95_ms": 166.971212
+        },
+        "postprocess_ms": {
+          "count": 800,
+          "mean_ms": 0.60021060875,
+          "p50_ms": 0.599527,
+          "p95_ms": 0.757158
+        },
+        "request_ms": {
+          "count": 800,
+          "mean_ms": 184.7023498275,
+          "p50_ms": 184.547852,
+          "p95_ms": 211.931912
+        },
+        "upload_ms": {
+          "count": 800,
+          "mean_ms": 0.15684495989233255,
+          "p50_ms": 0.1664000004529953,
+          "p95_ms": 0.29151999950408936
+        },
+        "kernel_ms": {
+          "count": 800,
+          "mean_ms": 1.0748272796720266,
+          "p50_ms": 1.0709439516067505,
+          "p95_ms": 1.1306560039520264
+        },
+        "input_stage_ms": {
+          "count": 800,
+          "mean_ms": 1.248437960743904,
+          "p50_ms": 1.2458879947662354,
+          "p95_ms": 1.2807680368423462
+        }
+      }
+    },
+    "fp16": {
+      "rounds": [
+        "04_fp16",
+        "05_fp16"
+      ],
+      "requests": 800,
+      "metrics": {
+        "decode_ms": {
+          "count": 800,
+          "mean_ms": 16.28877041625,
+          "p50_ms": 16.406168,
+          "p95_ms": 42.483684
+        },
+        "preprocess_ms": {
+          "count": 800,
+          "mean_ms": 0.00021269125,
+          "p50_ms": 0.000192,
+          "p95_ms": 0.000352
+        },
+        "prepare_ms": {
+          "count": 800,
+          "mean_ms": 0.4500099875,
+          "p50_ms": 0.510374,
+          "p95_ms": 0.768809
+        },
+        "h2d_ms": {
+          "count": 800,
+          "mean_ms": 0.15505059972405433,
+          "p50_ms": 0.1650879979133606,
+          "p95_ms": 0.2881599962711334
+        },
+        "inference_ms": {
+          "count": 800,
+          "mean_ms": 34.8863303899765,
+          "p50_ms": 34.932064056396484,
+          "p95_ms": 35.18912124633789
+        },
+        "d2h_ms": {
+          "count": 800,
+          "mean_ms": 0.028141759946011008,
+          "p50_ms": 0.028255999088287354,
+          "p95_ms": 0.03017600066959858
+        },
+        "transfer_inference_ms": {
+          "count": 800,
+          "mean_ms": 36.30993634125,
+          "p50_ms": 36.319466,
+          "p95_ms": 36.61486
+        },
+        "postprocess_ms": {
+          "count": 800,
+          "mean_ms": 0.423080725,
+          "p50_ms": 0.429433,
+          "p95_ms": 0.58484
+        },
+        "request_ms": {
+          "count": 800,
+          "mean_ms": 53.48460004,
+          "p50_ms": 53.889375,
+          "p95_ms": 79.860394
+        },
+        "upload_ms": {
+          "count": 800,
+          "mean_ms": 0.15505059972405433,
+          "p50_ms": 0.1650879979133606,
+          "p95_ms": 0.2881599962711334
+        },
+        "kernel_ms": {
+          "count": 800,
+          "mean_ms": 1.065190039128065,
+          "p50_ms": 1.0620479583740234,
+          "p95_ms": 1.1189759969711304
+        },
+        "input_stage_ms": {
+          "count": 800,
+          "mean_ms": 1.2352912387251853,
+          "p50_ms": 1.2357759475708008,
+          "p95_ms": 1.2732800245285034
+        }
+      }
+    }
+  },
+  "measured_environment": {
+    "groups": {
+      "python": {
+        "samples": 1779,
+        "power_mode": {
+          "name": "25W",
+          "id": 1
+        },
+        "metrics": {
+          "cpu_temperature_c": {
+            "count": 1779,
+            "minimum": 49.875,
+            "mean": 56.01163968521641,
+            "maximum": 58.687
+          },
+          "gpu_temperature_c": {
+            "count": 1779,
+            "minimum": 52.062,
+            "mean": 59.4059820123665,
+            "maximum": 62.25
+          },
+          "board_power_w": {
+            "count": 1779,
+            "minimum": 9.936,
+            "mean": 17.10997020798201,
+            "maximum": 17.625
+          },
+          "cpu_mhz_min": {
+            "count": 1779,
+            "minimum": 728.0,
+            "mean": 728.999437886453,
+            "maximum": 729.0
+          },
+          "cpu_mhz_max": {
+            "count": 1779,
+            "minimum": 729.0,
+            "mean": 875.6486790331647,
+            "maximum": 1344.0
+          },
+          "gpu_mhz_min": {
+            "count": 1779,
+            "minimum": 305.0,
+            "mean": 909.213041034289,
+            "maximum": 917.0
+          },
+          "gpu_mhz_max": {
+            "count": 1779,
+            "minimum": 305.0,
+            "mean": 909.213041034289,
+            "maximum": 917.0
+          },
+          "emc_mhz": {
+            "count": 1779,
+            "minimum": 2133.0,
+            "mean": 3198.400786958966,
+            "maximum": 3199.0
+          }
+        }
+      },
+      "cpp": {
+        "samples": 1339,
+        "power_mode": {
+          "name": "25W",
+          "id": 1
+        },
+        "metrics": {
+          "cpu_temperature_c": {
+            "count": 1339,
+            "minimum": 55.468,
+            "mean": 56.61861687826737,
+            "maximum": 57.718
+          },
+          "gpu_temperature_c": {
+            "count": 1339,
+            "minimum": 58.375,
+            "mean": 60.21566318147872,
+            "maximum": 61.5
+          },
+          "board_power_w": {
+            "count": 1339,
+            "minimum": 12.991,
+            "mean": 16.301402539208365,
+            "maximum": 16.948
+          },
+          "cpu_mhz_min": {
+            "count": 1339,
+            "minimum": 729.0,
+            "mean": 729.286781179985,
+            "maximum": 1113.0
+          },
+          "cpu_mhz_max": {
+            "count": 1339,
+            "minimum": 729.0,
+            "mean": 731.7580283793876,
+            "maximum": 1344.0
+          },
+          "gpu_mhz_min": {
+            "count": 1339,
+            "minimum": 611.0,
+            "mean": 908.7236743838686,
+            "maximum": 917.0
+          },
+          "gpu_mhz_max": {
+            "count": 1339,
+            "minimum": 611.0,
+            "mean": 908.7236743838686,
+            "maximum": 917.0
+          },
+          "emc_mhz": {
+            "count": 1339,
+            "minimum": 2133.0,
+            "mean": 3165.5631067961167,
+            "maximum": 3199.0
+          }
+        }
+      },
+      "cuda": {
+        "samples": 1295,
+        "power_mode": {
+          "name": "25W",
+          "id": 1
+        },
+        "metrics": {
+          "cpu_temperature_c": {
+            "count": 1295,
+            "minimum": 55.906,
+            "mean": 56.58368648648649,
+            "maximum": 57.468
+          },
+          "gpu_temperature_c": {
+            "count": 1295,
+            "minimum": 58.968,
+            "mean": 60.271679536679535,
+            "maximum": 61.312
+          },
+          "board_power_w": {
+            "count": 1295,
+            "minimum": 13.544,
+            "mean": 16.61455366795367,
+            "maximum": 17.183
+          },
+          "cpu_mhz_min": {
+            "count": 1295,
+            "minimum": 729.0,
+            "mean": 729.1783783783784,
+            "maximum": 883.0
+          },
+          "cpu_mhz_max": {
+            "count": 1295,
+            "minimum": 729.0,
+            "mean": 731.4355212355213,
+            "maximum": 1344.0
+          },
+          "gpu_mhz_min": {
+            "count": 1295,
+            "minimum": 901.0,
+            "mean": 909.5119691119692,
+            "maximum": 917.0
+          },
+          "gpu_mhz_max": {
+            "count": 1295,
+            "minimum": 901.0,
+            "mean": 909.5119691119692,
+            "maximum": 917.0
+          },
+          "emc_mhz": {
+            "count": 1295,
+            "minimum": 2133.0,
+            "mean": 3198.176833976834,
+            "maximum": 3199.0
+          }
+        }
+      },
+      "fp16": {
+        "samples": 379,
+        "power_mode": {
+          "name": "25W",
+          "id": 1
+        },
+        "metrics": {
+          "cpu_temperature_c": {
+            "count": 379,
+            "minimum": 55.562,
+            "mean": 55.986728232189975,
+            "maximum": 56.437
+          },
+          "gpu_temperature_c": {
+            "count": 379,
+            "minimum": 57.437,
+            "mean": 59.0664511873351,
+            "maximum": 59.937
+          },
+          "board_power_w": {
+            "count": 379,
+            "minimum": 12.379,
+            "mean": 15.378055408970974,
+            "maximum": 15.914
+          },
+          "cpu_mhz_min": {
+            "count": 379,
+            "minimum": 364.0,
+            "mean": 718.1108179419525,
+            "maximum": 729.0
+          },
+          "cpu_mhz_max": {
+            "count": 379,
+            "minimum": 729.0,
+            "mean": 760.6490765171504,
+            "maximum": 1344.0
+          },
+          "gpu_mhz_min": {
+            "count": 379,
+            "minimum": 509.0,
+            "mean": 908.0580474934037,
+            "maximum": 917.0
+          },
+          "gpu_mhz_max": {
+            "count": 379,
+            "minimum": 509.0,
+            "mean": 908.0580474934037,
+            "maximum": 917.0
+          },
+          "emc_mhz": {
+            "count": 379,
+            "minimum": 3199.0,
+            "mean": 3199.0,
+            "maximum": 3199.0
+          }
+        }
+      }
+    },
+    "rounds": [
+      {
+        "id": "01_python",
+        "group": "python",
+        "samples": 886,
+        "power_mode": {
+          "name": "25W",
+          "id": 1
+        },
+        "metrics": {
+          "cpu_temperature_c": {
+            "count": 886,
+            "minimum": 49.875,
+            "mean": 54.214071106094806,
+            "maximum": 56.687
+          },
+          "gpu_temperature_c": {
+            "count": 886,
+            "minimum": 52.062,
+            "mean": 57.49052144469526,
+            "maximum": 60.156
+          },
+          "board_power_w": {
+            "count": 886,
+            "minimum": 16.216,
+            "mean": 17.09279796839729,
+            "maximum": 17.547
+          },
+          "cpu_mhz_min": {
+            "count": 886,
+            "minimum": 728.0,
+            "mean": 728.9988713318285,
+            "maximum": 729.0
+          },
+          "cpu_mhz_max": {
+            "count": 886,
+            "minimum": 729.0,
+            "mean": 862.1839729119639,
+            "maximum": 1344.0
+          },
+          "gpu_mhz_min": {
+            "count": 886,
+            "minimum": 896.0,
+            "mean": 910.7911963882618,
+            "maximum": 917.0
+          },
+          "gpu_mhz_max": {
+            "count": 886,
+            "minimum": 896.0,
+            "mean": 910.7911963882618,
+            "maximum": 917.0
+          },
+          "emc_mhz": {
+            "count": 886,
+            "minimum": 3199.0,
+            "mean": 3199.0,
+            "maximum": 3199.0
+          }
+        }
+      },
+      {
+        "id": "02_cpp",
+        "group": "cpp",
+        "samples": 667,
+        "power_mode": {
+          "name": "25W",
+          "id": 1
+        },
+        "metrics": {
+          "cpu_temperature_c": {
+            "count": 667,
+            "minimum": 55.468,
+            "mean": 56.083958020989506,
+            "maximum": 56.625
+          },
+          "gpu_temperature_c": {
+            "count": 667,
+            "minimum": 58.375,
+            "mean": 59.6580299850075,
+            "maximum": 60.437
+          },
+          "board_power_w": {
+            "count": 667,
+            "minimum": 14.429,
+            "mean": 16.288947526236882,
+            "maximum": 16.948
+          },
+          "cpu_mhz_min": {
+            "count": 667,
+            "minimum": 729.0,
+            "mean": 729.0,
+            "maximum": 729.0
+          },
+          "cpu_mhz_max": {
+            "count": 667,
+            "minimum": 729.0,
+            "mean": 731.4227886056972,
+            "maximum": 1344.0
+          },
+          "gpu_mhz_min": {
+            "count": 667,
+            "minimum": 900.0,
+            "mean": 909.0554722638681,
+            "maximum": 917.0
+          },
+          "gpu_mhz_max": {
+            "count": 667,
+            "minimum": 900.0,
+            "mean": 909.0554722638681,
+            "maximum": 917.0
+          },
+          "emc_mhz": {
+            "count": 667,
+            "minimum": 2133.0,
+            "mean": 3165.4377811094455,
+            "maximum": 3199.0
+          }
+        }
+      },
+      {
+        "id": "03_cuda",
+        "group": "cuda",
+        "samples": 649,
+        "power_mode": {
+          "name": "25W",
+          "id": 1
+        },
+        "metrics": {
+          "cpu_temperature_c": {
+            "count": 649,
+            "minimum": 56.0,
+            "mean": 56.46675346687211,
+            "maximum": 56.968
+          },
+          "gpu_temperature_c": {
+            "count": 649,
+            "minimum": 58.968,
+            "mean": 60.15713559322034,
+            "maximum": 60.875
+          },
+          "board_power_w": {
+            "count": 649,
+            "minimum": 13.544,
+            "mean": 16.627084745762712,
+            "maximum": 17.183
+          },
+          "cpu_mhz_min": {
+            "count": 649,
+            "minimum": 729.0,
+            "mean": 729.3559322033898,
+            "maximum": 883.0
+          },
+          "cpu_mhz_max": {
+            "count": 649,
+            "minimum": 729.0,
+            "mean": 731.9630200308167,
+            "maximum": 1344.0
+          },
+          "gpu_mhz_min": {
+            "count": 649,
+            "minimum": 901.0,
+            "mean": 910.2234206471495,
+            "maximum": 917.0
+          },
+          "gpu_mhz_max": {
+            "count": 649,
+            "minimum": 901.0,
+            "mean": 910.2234206471495,
+            "maximum": 917.0
+          },
+          "emc_mhz": {
+            "count": 649,
+            "minimum": 2133.0,
+            "mean": 3197.357473035439,
+            "maximum": 3199.0
+          }
+        }
+      },
+      {
+        "id": "04_fp16",
+        "group": "fp16",
+        "samples": 191,
+        "power_mode": {
+          "name": "25W",
+          "id": 1
+        },
+        "metrics": {
+          "cpu_temperature_c": {
+            "count": 191,
+            "minimum": 55.812,
+            "mean": 56.095005235602095,
+            "maximum": 56.437
+          },
+          "gpu_temperature_c": {
+            "count": 191,
+            "minimum": 58.031,
+            "mean": 59.18297905759162,
+            "maximum": 59.937
+          },
+          "board_power_w": {
+            "count": 191,
+            "minimum": 13.781,
+            "mean": 15.390350785340313,
+            "maximum": 15.914
+          },
+          "cpu_mhz_min": {
+            "count": 191,
+            "minimum": 364.0,
+            "mean": 713.1256544502618,
+            "maximum": 729.0
+          },
+          "cpu_mhz_max": {
+            "count": 191,
+            "minimum": 729.0,
+            "mean": 764.020942408377,
+            "maximum": 1344.0
+          },
+          "gpu_mhz_min": {
+            "count": 191,
+            "minimum": 900.0,
+            "mean": 909.5916230366493,
+            "maximum": 917.0
+          },
+          "gpu_mhz_max": {
+            "count": 191,
+            "minimum": 900.0,
+            "mean": 909.5916230366493,
+            "maximum": 917.0
+          },
+          "emc_mhz": {
+            "count": 191,
+            "minimum": 3199.0,
+            "mean": 3199.0,
+            "maximum": 3199.0
+          }
+        }
+      },
+      {
+        "id": "05_fp16",
+        "group": "fp16",
+        "samples": 188,
+        "power_mode": {
+          "name": "25W",
+          "id": 1
+        },
+        "metrics": {
+          "cpu_temperature_c": {
+            "count": 188,
+            "minimum": 55.562,
+            "mean": 55.87672340425532,
+            "maximum": 56.218
+          },
+          "gpu_temperature_c": {
+            "count": 188,
+            "minimum": 57.437,
+            "mean": 58.94806382978724,
+            "maximum": 59.593
+          },
+          "board_power_w": {
+            "count": 188,
+            "minimum": 12.379,
+            "mean": 15.365563829787234,
+            "maximum": 15.875
+          },
+          "cpu_mhz_min": {
+            "count": 188,
+            "minimum": 364.0,
+            "mean": 723.1755319148937,
+            "maximum": 729.0
+          },
+          "cpu_mhz_max": {
+            "count": 188,
+            "minimum": 729.0,
+            "mean": 757.2234042553191,
+            "maximum": 1344.0
+          },
+          "gpu_mhz_min": {
+            "count": 188,
+            "minimum": 509.0,
+            "mean": 906.5,
+            "maximum": 917.0
+          },
+          "gpu_mhz_max": {
+            "count": 188,
+            "minimum": 509.0,
+            "mean": 906.5,
+            "maximum": 917.0
+          },
+          "emc_mhz": {
+            "count": 188,
+            "minimum": 3199.0,
+            "mean": 3199.0,
+            "maximum": 3199.0
+          }
+        }
+      },
+      {
+        "id": "06_cuda",
+        "group": "cuda",
+        "samples": 646,
+        "power_mode": {
+          "name": "25W",
+          "id": 1
+        },
+        "metrics": {
+          "cpu_temperature_c": {
+            "count": 646,
+            "minimum": 55.906,
+            "mean": 56.70116253869969,
+            "maximum": 57.468
+          },
+          "gpu_temperature_c": {
+            "count": 646,
+            "minimum": 58.968,
+            "mean": 60.38675541795665,
+            "maximum": 61.312
+          },
+          "board_power_w": {
+            "count": 646,
+            "minimum": 14.878,
+            "mean": 16.60196439628483,
+            "maximum": 17.155
+          },
+          "cpu_mhz_min": {
+            "count": 646,
+            "minimum": 729.0,
+            "mean": 729.0,
+            "maximum": 729.0
+          },
+          "cpu_mhz_max": {
+            "count": 646,
+            "minimum": 729.0,
+            "mean": 730.905572755418,
+            "maximum": 1344.0
+          },
+          "gpu_mhz_min": {
+            "count": 646,
+            "minimum": 901.0,
+            "mean": 908.797213622291,
+            "maximum": 917.0
+          },
+          "gpu_mhz_max": {
+            "count": 646,
+            "minimum": 901.0,
+            "mean": 908.797213622291,
+            "maximum": 917.0
+          },
+          "emc_mhz": {
+            "count": 646,
+            "minimum": 3199.0,
+            "mean": 3199.0,
+            "maximum": 3199.0
+          }
+        }
+      },
+      {
+        "id": "07_cpp",
+        "group": "cpp",
+        "samples": 672,
+        "power_mode": {
+          "name": "25W",
+          "id": 1
+        },
+        "metrics": {
+          "cpu_temperature_c": {
+            "count": 672,
+            "minimum": 56.625,
+            "mean": 57.14929761904762,
+            "maximum": 57.718
+          },
+          "gpu_temperature_c": {
+            "count": 672,
+            "minimum": 59.312,
+            "mean": 60.76914732142857,
+            "maximum": 61.5
+          },
+          "board_power_w": {
+            "count": 672,
+            "minimum": 12.991,
+            "mean": 16.31376488095238,
+            "maximum": 16.948
+          },
+          "cpu_mhz_min": {
+            "count": 672,
+            "minimum": 729.0,
+            "mean": 729.5714285714286,
+            "maximum": 1113.0
+          },
+          "cpu_mhz_max": {
+            "count": 672,
+            "minimum": 729.0,
+            "mean": 732.0907738095239,
+            "maximum": 1344.0
+          },
+          "gpu_mhz_min": {
+            "count": 672,
+            "minimum": 611.0,
+            "mean": 908.3943452380952,
+            "maximum": 917.0
+          },
+          "gpu_mhz_max": {
+            "count": 672,
+            "minimum": 611.0,
+            "mean": 908.3943452380952,
+            "maximum": 917.0
+          },
+          "emc_mhz": {
+            "count": 672,
+            "minimum": 2133.0,
+            "mean": 3165.6875,
+            "maximum": 3199.0
+          }
+        }
+      },
+      {
+        "id": "08_python",
+        "group": "python",
+        "samples": 893,
+        "power_mode": {
+          "name": "25W",
+          "id": 1
+        },
+        "metrics": {
+          "cpu_temperature_c": {
+            "count": 893,
+            "minimum": 56.468,
+            "mean": 57.795117581187014,
+            "maximum": 58.687
+          },
+          "gpu_temperature_c": {
+            "count": 893,
+            "minimum": 59.281,
+            "mean": 61.30642777155655,
+            "maximum": 62.25
+          },
+          "board_power_w": {
+            "count": 893,
+            "minimum": 9.936,
+            "mean": 17.1270078387458,
+            "maximum": 17.625
+          },
+          "cpu_mhz_min": {
+            "count": 893,
+            "minimum": 729.0,
+            "mean": 729.0,
+            "maximum": 729.0
+          },
+          "cpu_mhz_max": {
+            "count": 893,
+            "minimum": 729.0,
+            "mean": 889.0078387458007,
+            "maximum": 1344.0
+          },
+          "gpu_mhz_min": {
+            "count": 893,
+            "minimum": 305.0,
+            "mean": 907.6472564389697,
+            "maximum": 917.0
+          },
+          "gpu_mhz_max": {
+            "count": 893,
+            "minimum": 305.0,
+            "mean": 907.6472564389697,
+            "maximum": 917.0
+          },
+          "emc_mhz": {
+            "count": 893,
+            "minimum": 2133.0,
+            "mean": 3197.8062709966407,
+            "maximum": 3199.0
+          }
+        }
+      }
+    ],
+    "sampling_intervals_ms": [
+      100
+    ],
+    "timestamp_resolution_seconds": [
+      1
+    ],
+    "scope": "Audited samples overlapping formal measured loops; timestamp boundary uncertainty <= 1 second",
+    "aggregation": "Means weighted by telemetry sample count; ranges span all selected samples",
+    "power_scope": "Observed board input power; power mode is a separate setting, not measured watts",
+    "clock_scope": "Observed active CPU/GPU clock envelopes and EMC frequency; no frequency-lock or no-throttling claim",
+    "utilization_and_memory": "CPU/GPU utilization and RAM usage were not aggregated by this analyzer"
+  },
+  "limitations": [
+    "Python only recorded decode, predict_and_cpu_results and request; missing internal timings cannot be recovered.",
+    "C++ CPU preprocess_ms and CUDA preprocess_ms have different scopes: full CPU preprocessing versus geometry only.",
+    "CUDA events are nested in host wall intervals; upload_ms aliases h2d_ms on the CUDA paths.",
+    "Python/PyTorch and C++/TRT internal scopes differ; cross-implementation speedup uses common end-to-end timing.",
+    "Read/decode, preprocessing sub-operations, NMS sub-operations, per-layer/kernel timing and allocations remain combined or unavailable.",
+    "Resource values reuse the original formal windows; CPU/GPU utilization/RAM only separately reconstructed for FP16.",
+    "Two rounds per stage do not establish statistical significance or long-term stability."
+  ]
+}

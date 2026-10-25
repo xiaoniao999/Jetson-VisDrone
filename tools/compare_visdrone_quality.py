@@ -12,6 +12,14 @@ from visdrone_official_metrics import PROTOCOL, SOURCE_COMMIT
 KEYS = ('AP', 'AP50', 'AP75', 'AR1', 'AR10', 'AR100', 'AR500')
 
 
+def runtime_label(run):
+    if not run.get('engine'):
+        return 'ONNX CPU'
+    profile = run.get('engine', {}).get('build_profile')
+    return {'fp32_io_no_tf32': 'TensorRT FP32',
+            'fp16_mixed_fp32_io_no_tf32': 'TensorRT mixed FP16'}.get(profile, 'TensorRT')
+
+
 def load_quality(path):
     root = Path(path).resolve()
     require((root / 'COMPLETE.txt').is_file(), 'A completed full-split score is required; smoke scores are excluded')
@@ -44,22 +52,24 @@ def compare(args):
         key: (cm['per_class'][category][key] - rm['per_class'][category][key]) * 100
         for key in KEYS}) for category in rm['per_class']}
     within = None if args.max_ap_delta_pp is None else abs(delta['AP']) <= args.max_ap_delta_pp
+    reference_label, candidate_label = runtime_label(rr), runtime_label(cr)
     summary = dict(split=rr['split'], image_count=len(ri), protocol=PROTOCOL,
                    matlab_parity_verified=False, metric_units='fraction', delta_units='percentage_points',
                    reference={k: rm[k] for k in KEYS}, candidate={k: cm[k] for k in KEYS},
                    candidate_minus_reference_pp=delta, per_class_delta_pp=per_class,
                    max_abs_ap_delta_pp=args.max_ap_delta_pp, within_requested_ap_tolerance=within,
                    acceptance='comparison_only_no_accuracy_threshold' if within is None else ('pass' if within else 'review_required'),
-                   candidate_engine=cr.get('engine'),
+                   reference_label=reference_label, candidate_label=candidate_label,
+                   reference_engine=rr.get('engine'), candidate_engine=cr.get('engine'),
                    evidence_sha256={label: {name: sha256(root / name) for name in ('run.json', 'metrics.json', 'images.jsonl')}
                                     for label, root in (('reference', ref), ('candidate', candidate))})
     output = new_output(args.output)
     write_json(output / 'summary.json', summary)
-    lines = ['# ONNX CPU / TensorRT quality comparison', '',
+    lines = [f'# {reference_label} / {candidate_label} quality comparison', '',
              f'Split: **{rr["split"]}**; identical {len(ri)} image/GT hashes, source ONNX and candidate settings.',
              f'Protocol: `{PROTOCOL}`; MATLAB runtime parity has not been verified.',
              'Deltas are candidate minus reference, in percentage points. This is not a performance benchmark.', '',
-             '| Metric | ONNX CPU (%) | TensorRT (%) | Delta (pp) |', '|---|---:|---:|---:|']
+             f'| Metric | {reference_label} (%) | {candidate_label} (%) | Delta (pp) |', '|---|---:|---:|---:|']
     for key in KEYS:
         lines.append(f'| {key} | {rm[key]*100:.6f} | {cm[key]*100:.6f} | {delta[key]:+.6f} |')
     lines += ['', '| Class | AP delta (pp) | AP50 delta (pp) |', '|---|---:|---:|']

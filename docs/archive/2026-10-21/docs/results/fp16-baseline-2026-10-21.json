@@ -1,0 +1,1046 @@
+{
+  "status": "historical_baseline_reconstructed_new_board_runs_pending",
+  "analysis_date": "2026-10-21",
+  "measurement_date": "2026-10-19",
+  "experiment": "/home/zls/workspace/Jetson-VisDrone/outputs/pipeline_20261019_abcd",
+  "analyzer_sha256": "6fb7c25b39002b8628692ff63005e37f779d6c0fccd6d8b8fb17218bad8f23da",
+  "audit": {
+    "path": "/home/zls/workspace/Jetson-VisDrone/outputs/pipeline_20261019_abcd/artifact_sha256.json",
+    "sha256": "62fd715c0c446b1ee40a6924258311493bc4b42c72c2b470a7486a1b8cd2c93e",
+    "verified_files": 191
+  },
+  "plan": {
+    "version": 1,
+    "stages": [
+      "python",
+      "cpp",
+      "cuda",
+      "fp16"
+    ],
+    "order": [
+      "python",
+      "cpp",
+      "cuda",
+      "fp16",
+      "fp16",
+      "cuda",
+      "cpp",
+      "python"
+    ],
+    "warmup": 50,
+    "repeat": 25,
+    "image_count": 16,
+    "requests_per_round": 400,
+    "tegrastats_interval_ms": 100,
+    "cache_policy": "warm_file_cache_decode_each_request",
+    "rounds": [
+      {
+        "id": "01_python",
+        "path": "01_python",
+        "stage": "python",
+        "backend": "python"
+      },
+      {
+        "id": "02_cpp",
+        "path": "02_cpp",
+        "stage": "cpp",
+        "backend": "cpu"
+      },
+      {
+        "id": "03_cuda",
+        "path": "03_cuda",
+        "stage": "cuda",
+        "backend": "cuda"
+      },
+      {
+        "id": "04_fp16",
+        "path": "04_fp16",
+        "stage": "fp16",
+        "backend": "cuda"
+      },
+      {
+        "id": "05_fp16",
+        "path": "05_fp16",
+        "stage": "fp16",
+        "backend": "cuda"
+      },
+      {
+        "id": "06_cuda",
+        "path": "06_cuda",
+        "stage": "cuda",
+        "backend": "cuda"
+      },
+      {
+        "id": "07_cpp",
+        "path": "07_cpp",
+        "stage": "cpp",
+        "backend": "cpu"
+      },
+      {
+        "id": "08_python",
+        "path": "08_python",
+        "stage": "python",
+        "backend": "python"
+      }
+    ],
+    "image_filenames": [
+      "0000001_02999_d_0000005.jpg",
+      "0000021_00000_d_0000001.jpg",
+      "0000026_00000_d_0000024.jpg",
+      "0000055_00714_d_0000110.jpg",
+      "0000117_03096_d_0000091.jpg",
+      "0000193_02725_d_0000118.jpg",
+      "0000242_01475_d_0000007.jpg",
+      "0000249_03900_d_0000011.jpg",
+      "0000276_00401_d_0000509.jpg",
+      "0000277_03201_d_0000554.jpg",
+      "0000287_01401_d_0000766.jpg",
+      "0000289_05001_d_0000836.jpg",
+      "0000295_00600_d_0000024.jpg",
+      "0000316_00801_d_0000523.jpg",
+      "0000330_02001_d_0000810.jpg",
+      "0000335_04117_d_0000064.jpg"
+    ]
+  },
+  "runtime": {
+    "device": {
+      "device_index": 0,
+      "name": "Orin",
+      "compute_major": 8,
+      "compute_minor": 7,
+      "cuda_architecture": "87",
+      "runtime_version": 13020,
+      "driver_version": 13020
+    },
+    "python": {
+      "python": "3.12.3",
+      "torch": "2.14.0+cu130",
+      "torchvision": "0.29.0+cu130",
+      "ultralytics": "8.4.163",
+      "opencv": "4.11.0",
+      "torch_cuda": "13.0",
+      "cuda_available": true,
+      "device_name": "Orin",
+      "cuda_architecture": "87"
+    },
+    "weights_sha256": "0292dfafe94d08ba9db9cecbef482f1c0dc156e1575284cd2ba6f28547723936",
+    "fp32_engine_sha256": "3512fe707a55ef11f918a43f50cf6a41753e2c0c8e8f03e1d52ce8b096d53374",
+    "runner_sha256": "0fd478e94c50bd9f440e504731b16224b3a50fc7c2f93485ea17025a72b2ec55",
+    "python_executable_sha256": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
+    "python_adapter_sha256": "884b21a8203da85219009960965c8a480aad8864996c676187c195edb480978a",
+    "upstream_source": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/pipeline_assets/inference.py",
+      "sha256": "39e3ce1847945ce4bdd2f26195df3b45fdb7f598462e9bfe1f564ccea0986316",
+      "reused_core": "ultralytics.YOLO.predict, as called by upstream run_yolo",
+      "adaptation": "benchmark caller replaces saving/drawing wrapper; original asset source is unchanged"
+    },
+    "workload": {
+      "version": 1,
+      "kind": "fixed_real_val_workload",
+      "image_count": 16,
+      "source_job_sha256": "aa3c46287067731673a0106d1697e2642d30c0f6699d3c83ac09946b91bcb4aa",
+      "selection": "cover image dimensions then spread through sorted val; no timing-based selection",
+      "onnx_sha256": "0fa60b36521d04ca65b6647dcb12c760f0eb0656dd8f891f41ef9cc458122847",
+      "confidence_threshold": 0.25,
+      "iou_threshold": 0.7,
+      "max_detections": 300,
+      "input_shape": [
+        1,
+        3,
+        640,
+        640
+      ],
+      "cases": [
+        {
+          "image": "0000001_02999_d_0000005.jpg",
+          "annotation": "0000001_02999_d_0000005.txt",
+          "width": 1920,
+          "height": 1080,
+          "image_sha256": "fc80a9305b38af026091cbe0a1d4cfe059964852253b93f01fee17b7443e5514",
+          "annotation_sha256": "cd5967d1704f90113abbe38fdd8255f5c27f0cff10210bb9fad6ee74a9818a54",
+          "name": "0000001_02999_d_0000005"
+        },
+        {
+          "image": "0000021_00000_d_0000001.jpg",
+          "annotation": "0000021_00000_d_0000001.txt",
+          "width": 960,
+          "height": 540,
+          "image_sha256": "75fdfa4790236cee64f2e0cba7be9d1693648a07346de5e8858fc3c8c8d0b82a",
+          "annotation_sha256": "f52b4bfe0e6f0200adbd18b2dcbbed1c08d17ec7d663b42e736d99e69d478357",
+          "name": "0000021_00000_d_0000001"
+        },
+        {
+          "image": "0000026_00000_d_0000024.jpg",
+          "annotation": "0000026_00000_d_0000024.txt",
+          "width": 1360,
+          "height": 765,
+          "image_sha256": "be751662933a2f2d4d30adc4e47334cc66b14c93450e067ccf8a97d8da8729f6",
+          "annotation_sha256": "c7a52c47375b3724a590bbc72020e5105b75c2e9809fd011c0f5ae53d5d1e834",
+          "name": "0000026_00000_d_0000024"
+        },
+        {
+          "image": "0000055_00714_d_0000110.jpg",
+          "annotation": "0000055_00714_d_0000110.txt",
+          "width": 960,
+          "height": 540,
+          "image_sha256": "83f90941115a1bbee85de64405c11a33f2669ba0f18b38d3e033b93fbf1fa830",
+          "annotation_sha256": "023493b4e57ef3ae4a03d5391cee7ba8c5d0e6c68018762538fabe9b6eb81f7f",
+          "name": "0000055_00714_d_0000110"
+        },
+        {
+          "image": "0000117_03096_d_0000091.jpg",
+          "annotation": "0000117_03096_d_0000091.txt",
+          "width": 1360,
+          "height": 765,
+          "image_sha256": "c84fe3b827654171c44216fd26925565f32da1431348eb872abb326075151722",
+          "annotation_sha256": "db4d5e69b795dd3e97536bf1f98da4fd2b95de526ab15a4a346bb8e39da1cf0f",
+          "name": "0000117_03096_d_0000091"
+        },
+        {
+          "image": "0000193_02725_d_0000118.jpg",
+          "annotation": "0000193_02725_d_0000118.txt",
+          "width": 960,
+          "height": 540,
+          "image_sha256": "fd972e45ad79e927e9dd577d73cebe88e76cad3eccf3dc4133decf4378766a16",
+          "annotation_sha256": "38722d3c822a1c6917453e30cd1a6bdff3cdcfcdc4c3d3a8da3f3af9b549e358",
+          "name": "0000193_02725_d_0000118"
+        },
+        {
+          "image": "0000242_01475_d_0000007.jpg",
+          "annotation": "0000242_01475_d_0000007.txt",
+          "width": 960,
+          "height": 540,
+          "image_sha256": "7ef6faae178970e43079949c58d999c6909b212794689c23d84b84babdd3c76d",
+          "annotation_sha256": "fb3effea9e7d99d4110a053554a5babd5ed7d9b2713f648ee3987724e8265585",
+          "name": "0000242_01475_d_0000007"
+        },
+        {
+          "image": "0000249_03900_d_0000011.jpg",
+          "annotation": "0000249_03900_d_0000011.txt",
+          "width": 960,
+          "height": 540,
+          "image_sha256": "62fa6d166270d243c8eb08c50596f90aecb43ca5bf89ae1bd1a2332f5e3dca76",
+          "annotation_sha256": "cfae523c3766c1ec3167fd7433620fff2030db54e0954548592f00decdc3e2fe",
+          "name": "0000249_03900_d_0000011"
+        },
+        {
+          "image": "0000276_00401_d_0000509.jpg",
+          "annotation": "0000276_00401_d_0000509.txt",
+          "width": 1360,
+          "height": 765,
+          "image_sha256": "eee7ff103cf14f14cfee03dc02178eca00ac26c893b4d0faad801fd50b13b045",
+          "annotation_sha256": "128df81ce102403f7aa9d931103b2609b1b42f849e4ca7f13f068ca41d82ceff",
+          "name": "0000276_00401_d_0000509"
+        },
+        {
+          "image": "0000277_03201_d_0000554.jpg",
+          "annotation": "0000277_03201_d_0000554.txt",
+          "width": 1360,
+          "height": 765,
+          "image_sha256": "56a3b5b208ed52f6923e67474ca36029c5fc666ee3c390c0667f9e9e64203232",
+          "annotation_sha256": "5b531e00c82653382bcb6e61a33e73a12ee3d0f2bcf62eb408ac279b06163b8b",
+          "name": "0000277_03201_d_0000554"
+        },
+        {
+          "image": "0000287_01401_d_0000766.jpg",
+          "annotation": "0000287_01401_d_0000766.txt",
+          "width": 1360,
+          "height": 765,
+          "image_sha256": "da3f8029578a45042a0f08d45ee9b81bf9f7719d8b5f9d7260a9a7f9765f64f6",
+          "annotation_sha256": "93f9eb939e59d11b02579892b06f199ccb4ca93d13acf7773740d5a67bdefea3",
+          "name": "0000287_01401_d_0000766"
+        },
+        {
+          "image": "0000289_05001_d_0000836.jpg",
+          "annotation": "0000289_05001_d_0000836.txt",
+          "width": 1360,
+          "height": 765,
+          "image_sha256": "602d10e2de0f4d5e13aac5b3e91d65314cf3f95a6c4f00eeb2e0b2df9e3177ee",
+          "annotation_sha256": "8c3ac5dd68df1d97ed9eeac41bc3b239939b0dcf33dba774b6b064f26d160ae9",
+          "name": "0000289_05001_d_0000836"
+        },
+        {
+          "image": "0000295_00600_d_0000024.jpg",
+          "annotation": "0000295_00600_d_0000024.txt",
+          "width": 1360,
+          "height": 765,
+          "image_sha256": "21ff2cfbf1a06ef0a9a335965cce128d7c0f0f86e46092d37085376a850a8248",
+          "annotation_sha256": "7ac6c9711c9f159be046115da359b750e79da972c7f9b7002e1698fb3ed63ac1",
+          "name": "0000295_00600_d_0000024"
+        },
+        {
+          "image": "0000316_00801_d_0000523.jpg",
+          "annotation": "0000316_00801_d_0000523.txt",
+          "width": 1360,
+          "height": 765,
+          "image_sha256": "1137461b467450dc19aa0569fc4ad390739822eaa0edb037f76e3005c38bedbc",
+          "annotation_sha256": "9530ccb17a42ef7719ed48653d61c837b9298dea772453403d9927b92624255b",
+          "name": "0000316_00801_d_0000523"
+        },
+        {
+          "image": "0000330_02001_d_0000810.jpg",
+          "annotation": "0000330_02001_d_0000810.txt",
+          "width": 1360,
+          "height": 765,
+          "image_sha256": "a8878a543f1d6b820713f9a8f774c7181bdee73fad82ce61aa39e723a5588a73",
+          "annotation_sha256": "e0f313670cb8752c226b93c6299c1d8293879a50bec367a4b2fc745b562e50bc",
+          "name": "0000330_02001_d_0000810"
+        },
+        {
+          "image": "0000335_04117_d_0000064.jpg",
+          "annotation": "0000335_04117_d_0000064.txt",
+          "width": 1360,
+          "height": 765,
+          "image_sha256": "109703815338424ab542894f7e386147f9a0dc385e9e60be492e57399ffd9ae2",
+          "annotation_sha256": "11af9e7058ec58ef84bd83fde96c931858694bbafb172ac9af3a40656e99970a",
+          "name": "0000335_04117_d_0000064"
+        }
+      ]
+    },
+    "fp16_enabled": true,
+    "environment": {
+      "OMP_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4",
+      "OPENCV_FOR_THREADS_NUM": "4",
+      "CUDA_VISIBLE_DEVICES": null,
+      "CUDA_MODULE_LOADING": null
+    }
+  },
+  "engine": {
+    "version": 1,
+    "engine_file": "model.engine",
+    "engine_sha256": "561dc85a3f279875dcf8751236ed4c09bebba2f6b5d860daa54961e7fc07870b",
+    "onnx_sha256": "0fa60b36521d04ca65b6647dcb12c760f0eb0656dd8f891f41ef9cc458122847",
+    "device": {
+      "device_index": 0,
+      "name": "Orin",
+      "compute_major": 8,
+      "compute_minor": 7,
+      "cuda_architecture": "87",
+      "runtime_version": 13020,
+      "driver_version": 13020
+    },
+    "command": [
+      "/usr/bin/trtexec",
+      "--onnx=/home/zhang/Jetson-VisDrone/models/visdrone-yolo26x.onnx",
+      "--saveEngine=/home/zhang/Jetson-VisDrone/outputs/trt_fp16_20261019/engine/model.engine",
+      "--noTF32",
+      "--profilingVerbosity=detailed",
+      "--skipInference",
+      "--exportLayerInfo=/home/zhang/Jetson-VisDrone/outputs/trt_fp16_20261019/engine/layers.json",
+      "--fp16",
+      "--inputIOFormats=fp32:chw",
+      "--outputIOFormats=fp32:chw"
+    ],
+    "trtexec_sha256": "94a5b196c4706ad2277841573c66381431115a11bb7dbaae3242ef523ec1ecf5",
+    "build_profile": "fp16_mixed_fp32_io_no_tf32",
+    "tf32_enabled": false,
+    "inspection": {
+      "layer_count": 334,
+      "tensor_format_occurrences": {
+        "Float": 51,
+        "Half": 676
+      },
+      "reported_layer_precisions": {},
+      "interpretation": "Tensor formats and explicitly reported precisions; not a claim about every fused instruction or accumulator."
+    },
+    "source_sha256": {
+      "CMakeLists.txt": "5c4bd5cab199044ad31f6d915003a950d54fdb89ef4952194f251328a6f160e0",
+      "src/cuda_device_info.cpp": "cd3e06be0ca106572e800d69132d36ae51d3d5a0f4c03951981390b5d15517be",
+      "src/cuda_image_preprocess.cu": "2b16dd88da183299992c6527bcd82d61688d75e2d408bc0ead8e18bf8d396408",
+      "src/cuda_image_preprocess.hpp": "a038416ccba474d1008e2051a0a06acde7b1e978fcc0caf82444a5376a7b807d",
+      "src/cuda_preprocess_math.hpp": "91b3d654ca851dd55a0340da653c7f75be7ff665df8dd7d5b67d9c7956db78e6",
+      "src/detect.cpp": "fa3590c7b21b14f065198a82aa3176045e42035b0a870677535d8798e7d1860d",
+      "src/detect_images.cpp": "f5470301ec807ef226fb32ece1427859ce4b93e8218600df73e99c94ca9c906d",
+      "src/detection_output.hpp": "91faed77e43558d1d6c94d040c3ccddcdd281b839a3a29f09af2472c9b8ceb91",
+      "src/image_preprocess.hpp": "4034a87e732b2a83b318b2b0ee35b2031ea0a1644edea1745a8f384a838f625f",
+      "src/image_sequence.hpp": "1f1a53e6f7a75f69b079becfed875a2681d7c1d93e5feceb30a7342229772a66",
+      "src/raw_quality_output.hpp": "09f6d386167603de76b3c6a750394c6fbf3d337e4e73c08e2a8a283ed1158a9f",
+      "src/trt_raw.cpp": "e3293f981554da134628929dded8f5b3a204f56399dc4c7353c07877a5decc27",
+      "src/yolo_postprocess.hpp": "efafce9b447db8f6944bce98acb1299cfd3a43b356c3f2628934213db1c5fb2a",
+      "runtime/buffer_pool.cpp": "b523e4c37bcd9582ac5eecd623d9931c55ded16a44d710ca600b088b7751481f",
+      "runtime/cuda_check.hpp": "4d752df7fcdde58820562bbd8f4efb15aefad3f93b28c027706e502277d00f8d",
+      "runtime/tensorrt_executor.cpp": "4996e8ee955e7839a36d8dbdd820b2ad881ef44ba454a13278255d30d9866bfa",
+      "include/jetson_visdrone/buffer_pool.hpp": "19a0f0955a00f7f0614de670d56afd7b5d85d3218d162c8e36fdf80b7be4a013",
+      "include/jetson_visdrone/tensorrt_executor.hpp": "145da473aa89e100e313efa6fdf7c9087ea25535b1850ec3195d594f60a2af31",
+      "include/jetson_visdrone/tensorrt_executor_cuda.hpp": "a6894a6b52e11c35d1cf83523760bec3febf79caaa2cd66bc6f7d437832acdc4",
+      "tools/trt_quality.py": "2fe0c3a081de06c135dff08d1df3dd56110e3d5aa39becfa1d8bae10e5e83b58",
+      "tools/score_trt_quality.py": "0f5b6e488c550f935439248628177a97bfc8437534ec94800314a52a1031358b",
+      "tools/evaluate_visdrone.py": "974129374e7a87d999b67d729ae4c8492beb5a47bf7f758921d818d24e14af82",
+      "tools/visdrone_contract.py": "39eeb3eaf73facbdcc21b9d20cd48119e1131808d53528315f0be060bfd3fd7e",
+      "tools/visdrone_metrics.py": "5125f696e188778287ced8b76d62d6bee7cd6610f981b120e7b1549134daed34",
+      "tools/visdrone_official_metrics.py": "e168e545f13ed88c97b115b15a52b16838cc8153ee229ccb47f8c211cfbe8d21",
+      "tools/score_visdrone_official.py": "44b714901c7ceef6af1e549e22c33a28768c8be83ba1ea07eb170e03d1493aa2",
+      "tools/compare_visdrone_quality.py": "211892b9a1f63355c07e05dc508997fb554e3f719b170d199c5a324f60ae5803"
+    },
+    "evidence_sha256": {
+      "command.json": "20d707e9a385c56fd9e995b914806a9d8d725c19ecfcd1f32651399677569a07",
+      "build.log": "40908f4ea587c21b780793ba82283b7b0e899199da7034da6fb04b7342971068",
+      "layers.json": "ab3f24e602779a5e45f755e57549a934b592187f62b80a90ba4d31da64b52353"
+    }
+  },
+  "requests": 800,
+  "rounds": [
+    {
+      "id": "04_fp16",
+      "requests": 400,
+      "loop_ms": 21386.630588,
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      },
+      "telemetry": {
+        "timestamp_resolution_seconds": 1,
+        "interval_ms": 100,
+        "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+        "measured_loop_start_unix_ns": 1792415366503908388,
+        "measured_loop_end_unix_ns": 1792415387890539775,
+        "selected_samples": 191,
+        "all_samples": 220,
+        "first_selected_epoch_second": 1792415366,
+        "last_selected_epoch_second": 1792415387,
+        "metrics": {
+          "gpu_mhz_min": {
+            "count": 191,
+            "minimum": 900.0,
+            "mean": 909.5916230366493,
+            "maximum": 917.0
+          },
+          "gpu_mhz_max": {
+            "count": 191,
+            "minimum": 900.0,
+            "mean": 909.5916230366493,
+            "maximum": 917.0
+          },
+          "cpu_mhz_min": {
+            "count": 191,
+            "minimum": 364.0,
+            "mean": 713.1256544502618,
+            "maximum": 729.0
+          },
+          "cpu_mhz_max": {
+            "count": 191,
+            "minimum": 729.0,
+            "mean": 764.020942408377,
+            "maximum": 1344.0
+          },
+          "emc_mhz": {
+            "count": 191,
+            "minimum": 3199.0,
+            "mean": 3199.0,
+            "maximum": 3199.0
+          },
+          "cpu_temperature_c": {
+            "count": 191,
+            "minimum": 55.812,
+            "mean": 56.095005235602095,
+            "maximum": 56.437
+          },
+          "gpu_temperature_c": {
+            "count": 191,
+            "minimum": 58.031,
+            "mean": 59.18297905759162,
+            "maximum": 59.937
+          },
+          "board_power_w": {
+            "count": 191,
+            "minimum": 13.781,
+            "mean": 15.390350785340313,
+            "maximum": 15.914
+          },
+          "ram_used_mb": {
+            "count": 191,
+            "minimum": 1887.0,
+            "mean": 2000.4712041884816,
+            "maximum": 2028.0
+          },
+          "ram_total_mb": {
+            "count": 191,
+            "minimum": 7485.0,
+            "mean": 7485.0,
+            "maximum": 7485.0
+          },
+          "cpu_util_percent": {
+            "count": 191,
+            "minimum": 4.5,
+            "mean": 8.675392670157068,
+            "maximum": 23.666666666666668
+          },
+          "gpu_util_percent": {
+            "count": 191,
+            "minimum": 0.0,
+            "mean": 65.84293193717278,
+            "maximum": 99.0
+          },
+          "emc_util_percent": {
+            "count": 191,
+            "minimum": 22.0,
+            "mean": 24.76439790575916,
+            "maximum": 25.0
+          },
+          "cpu_listed_cores": {
+            "count": 191,
+            "minimum": 6,
+            "mean": 6.0,
+            "maximum": 6
+          }
+        }
+      },
+      "metrics": {
+        "decode_ms": {
+          "count": 400,
+          "mean_ms": 16.2572470575,
+          "p50_ms": 16.392796,
+          "p95_ms": 42.480369
+        },
+        "preprocess_ms": {
+          "count": 400,
+          "mean_ms": 0.000210775,
+          "p50_ms": 0.000192,
+          "p95_ms": 0.000384
+        },
+        "prepare_ms": {
+          "count": 400,
+          "mean_ms": 0.44958372750000003,
+          "p50_ms": 0.513353,
+          "p95_ms": 0.773657
+        },
+        "h2d_ms": {
+          "count": 400,
+          "mean_ms": 0.15469839978963137,
+          "p50_ms": 0.16470399498939514,
+          "p95_ms": 0.286655992269516
+        },
+        "inference_ms": {
+          "count": 400,
+          "mean_ms": 34.89874312400818,
+          "p50_ms": 34.98819351196289,
+          "p95_ms": 35.19388961791992
+        },
+        "d2h_ms": {
+          "count": 400,
+          "mean_ms": 0.0283461599284783,
+          "p50_ms": 0.028511999174952507,
+          "p95_ms": 0.030400000512599945
+        },
+        "transfer_inference_ms": {
+          "count": 400,
+          "mean_ms": 36.31019055,
+          "p50_ms": 36.329592,
+          "p95_ms": 36.601656
+        },
+        "postprocess_ms": {
+          "count": 400,
+          "mean_ms": 0.42223028,
+          "p50_ms": 0.432534,
+          "p95_ms": 0.581022
+        },
+        "request_ms": {
+          "count": 400,
+          "mean_ms": 53.45152201,
+          "p50_ms": 53.865679,
+          "p95_ms": 79.732279
+        },
+        "upload_ms": {
+          "count": 400,
+          "mean_ms": 0.15469839978963137,
+          "p50_ms": 0.16470399498939514,
+          "p95_ms": 0.286655992269516
+        },
+        "kernel_ms": {
+          "count": 400,
+          "mean_ms": 1.0661351206898688,
+          "p50_ms": 1.0615359544754028,
+          "p95_ms": 1.1217600107192993
+        },
+        "input_stage_ms": {
+          "count": 400,
+          "mean_ms": 1.2356189575791359,
+          "p50_ms": 1.2352639436721802,
+          "p95_ms": 1.2770240306854248
+        }
+      }
+    },
+    {
+      "id": "05_fp16",
+      "requests": 400,
+      "loop_ms": 21413.426675,
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      },
+      "telemetry": {
+        "timestamp_resolution_seconds": 1,
+        "interval_ms": 100,
+        "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+        "measured_loop_start_unix_ns": 1792415392000892021,
+        "measured_loop_end_unix_ns": 1792415413414319688,
+        "selected_samples": 188,
+        "all_samples": 220,
+        "first_selected_epoch_second": 1792415392,
+        "last_selected_epoch_second": 1792415413,
+        "metrics": {
+          "gpu_mhz_min": {
+            "count": 188,
+            "minimum": 509.0,
+            "mean": 906.5,
+            "maximum": 917.0
+          },
+          "gpu_mhz_max": {
+            "count": 188,
+            "minimum": 509.0,
+            "mean": 906.5,
+            "maximum": 917.0
+          },
+          "cpu_mhz_min": {
+            "count": 188,
+            "minimum": 364.0,
+            "mean": 723.1755319148937,
+            "maximum": 729.0
+          },
+          "cpu_mhz_max": {
+            "count": 188,
+            "minimum": 729.0,
+            "mean": 757.2234042553191,
+            "maximum": 1344.0
+          },
+          "emc_mhz": {
+            "count": 188,
+            "minimum": 3199.0,
+            "mean": 3199.0,
+            "maximum": 3199.0
+          },
+          "cpu_temperature_c": {
+            "count": 188,
+            "minimum": 55.562,
+            "mean": 55.87672340425532,
+            "maximum": 56.218
+          },
+          "gpu_temperature_c": {
+            "count": 188,
+            "minimum": 57.437,
+            "mean": 58.94806382978724,
+            "maximum": 59.593
+          },
+          "board_power_w": {
+            "count": 188,
+            "minimum": 12.379,
+            "mean": 15.365563829787234,
+            "maximum": 15.875
+          },
+          "ram_used_mb": {
+            "count": 188,
+            "minimum": 1749.0,
+            "mean": 1989.686170212766,
+            "maximum": 1994.0
+          },
+          "ram_total_mb": {
+            "count": 188,
+            "minimum": 7485.0,
+            "mean": 7485.0,
+            "maximum": 7485.0
+          },
+          "cpu_util_percent": {
+            "count": 188,
+            "minimum": 4.5,
+            "mean": 8.676418439716313,
+            "maximum": 23.166666666666668
+          },
+          "gpu_util_percent": {
+            "count": 188,
+            "minimum": 0.0,
+            "mean": 70.92021276595744,
+            "maximum": 99.0
+          },
+          "emc_util_percent": {
+            "count": 188,
+            "minimum": 22.0,
+            "mean": 24.80851063829787,
+            "maximum": 25.0
+          },
+          "cpu_listed_cores": {
+            "count": 188,
+            "minimum": 6,
+            "mean": 6.0,
+            "maximum": 6
+          }
+        }
+      },
+      "metrics": {
+        "decode_ms": {
+          "count": 400,
+          "mean_ms": 16.320293775,
+          "p50_ms": 16.410579,
+          "p95_ms": 42.509481
+        },
+        "preprocess_ms": {
+          "count": 400,
+          "mean_ms": 0.0002146075,
+          "p50_ms": 0.000192,
+          "p95_ms": 0.000352
+        },
+        "prepare_ms": {
+          "count": 400,
+          "mean_ms": 0.4504362475,
+          "p50_ms": 0.508726,
+          "p95_ms": 0.766696
+        },
+        "h2d_ms": {
+          "count": 400,
+          "mean_ms": 0.1554027996584773,
+          "p50_ms": 0.16524800658226013,
+          "p95_ms": 0.2881920039653778
+        },
+        "inference_ms": {
+          "count": 400,
+          "mean_ms": 34.87391765594482,
+          "p50_ms": 34.88796615600586,
+          "p95_ms": 35.18627166748047
+        },
+        "d2h_ms": {
+          "count": 400,
+          "mean_ms": 0.027937359963543712,
+          "p50_ms": 0.028031999245285988,
+          "p95_ms": 0.029952000826597214
+        },
+        "transfer_inference_ms": {
+          "count": 400,
+          "mean_ms": 36.3096821325,
+          "p50_ms": 36.297022,
+          "p95_ms": 36.630792
+        },
+        "postprocess_ms": {
+          "count": 400,
+          "mean_ms": 0.42393116999999997,
+          "p50_ms": 0.427614,
+          "p95_ms": 0.586247
+        },
+        "request_ms": {
+          "count": 400,
+          "mean_ms": 53.51767807,
+          "p50_ms": 53.906583,
+          "p95_ms": 79.879498
+        },
+        "upload_ms": {
+          "count": 400,
+          "mean_ms": 0.1554027996584773,
+          "p50_ms": 0.16524800658226013,
+          "p95_ms": 0.2881920039653778
+        },
+        "kernel_ms": {
+          "count": 400,
+          "mean_ms": 1.0642449575662614,
+          "p50_ms": 1.0621119737625122,
+          "p95_ms": 1.1173440217971802
+        },
+        "input_stage_ms": {
+          "count": 400,
+          "mean_ms": 1.234963519871235,
+          "p50_ms": 1.2366080284118652,
+          "p95_ms": 1.272063970565796
+        }
+      }
+    }
+  ],
+  "metrics": {
+    "decode_ms": {
+      "count": 800,
+      "mean_ms": 16.28877041625,
+      "p50_ms": 16.406168,
+      "p95_ms": 42.483684
+    },
+    "preprocess_ms": {
+      "count": 800,
+      "mean_ms": 0.00021269125,
+      "p50_ms": 0.000192,
+      "p95_ms": 0.000352
+    },
+    "prepare_ms": {
+      "count": 800,
+      "mean_ms": 0.4500099875,
+      "p50_ms": 0.510374,
+      "p95_ms": 0.768809
+    },
+    "h2d_ms": {
+      "count": 800,
+      "mean_ms": 0.15505059972405433,
+      "p50_ms": 0.1650879979133606,
+      "p95_ms": 0.2881599962711334
+    },
+    "inference_ms": {
+      "count": 800,
+      "mean_ms": 34.8863303899765,
+      "p50_ms": 34.932064056396484,
+      "p95_ms": 35.18912124633789
+    },
+    "d2h_ms": {
+      "count": 800,
+      "mean_ms": 0.028141759946011008,
+      "p50_ms": 0.028255999088287354,
+      "p95_ms": 0.03017600066959858
+    },
+    "transfer_inference_ms": {
+      "count": 800,
+      "mean_ms": 36.30993634125,
+      "p50_ms": 36.319466,
+      "p95_ms": 36.61486
+    },
+    "postprocess_ms": {
+      "count": 800,
+      "mean_ms": 0.423080725,
+      "p50_ms": 0.429433,
+      "p95_ms": 0.58484
+    },
+    "request_ms": {
+      "count": 800,
+      "mean_ms": 53.48460004,
+      "p50_ms": 53.889375,
+      "p95_ms": 79.860394
+    },
+    "upload_ms": {
+      "count": 800,
+      "mean_ms": 0.15505059972405433,
+      "p50_ms": 0.1650879979133606,
+      "p95_ms": 0.2881599962711334
+    },
+    "kernel_ms": {
+      "count": 800,
+      "mean_ms": 1.065190039128065,
+      "p50_ms": 1.0620479583740234,
+      "p95_ms": 1.1189759969711304
+    },
+    "input_stage_ms": {
+      "count": 800,
+      "mean_ms": 1.2352912387251853,
+      "p50_ms": 1.2357759475708008,
+      "p95_ms": 1.2732800245285034
+    }
+  },
+  "throughput_requests_per_second": 18.69156377721924,
+  "resource_metrics": {
+    "gpu_mhz_min": {
+      "count": 379,
+      "minimum": 509.0,
+      "mean": 908.0580474934037,
+      "maximum": 917.0
+    },
+    "gpu_mhz_max": {
+      "count": 379,
+      "minimum": 509.0,
+      "mean": 908.0580474934037,
+      "maximum": 917.0
+    },
+    "cpu_mhz_min": {
+      "count": 379,
+      "minimum": 364.0,
+      "mean": 718.1108179419525,
+      "maximum": 729.0
+    },
+    "cpu_mhz_max": {
+      "count": 379,
+      "minimum": 729.0,
+      "mean": 760.6490765171504,
+      "maximum": 1344.0
+    },
+    "emc_mhz": {
+      "count": 379,
+      "minimum": 3199.0,
+      "mean": 3199.0,
+      "maximum": 3199.0
+    },
+    "cpu_temperature_c": {
+      "count": 379,
+      "minimum": 55.562,
+      "mean": 55.986728232189975,
+      "maximum": 56.437
+    },
+    "gpu_temperature_c": {
+      "count": 379,
+      "minimum": 57.437,
+      "mean": 59.0664511873351,
+      "maximum": 59.937
+    },
+    "board_power_w": {
+      "count": 379,
+      "minimum": 12.379,
+      "mean": 15.378055408970978,
+      "maximum": 15.914
+    },
+    "ram_used_mb": {
+      "count": 379,
+      "minimum": 1749.0,
+      "mean": 1995.1213720316623,
+      "maximum": 2028.0
+    },
+    "ram_total_mb": {
+      "count": 379,
+      "minimum": 7485.0,
+      "mean": 7485.0,
+      "maximum": 7485.0
+    },
+    "cpu_util_percent": {
+      "count": 379,
+      "minimum": 4.5,
+      "mean": 8.675901495162709,
+      "maximum": 23.666666666666668
+    },
+    "gpu_util_percent": {
+      "count": 379,
+      "minimum": 0.0,
+      "mean": 68.36147757255937,
+      "maximum": 99.0
+    },
+    "emc_util_percent": {
+      "count": 379,
+      "minimum": 22.0,
+      "mean": 24.78627968337731,
+      "maximum": 25.0
+    },
+    "cpu_listed_cores": {
+      "count": 379,
+      "minimum": 6,
+      "mean": 6.0,
+      "maximum": 6
+    }
+  },
+  "power_mode": {
+    "name": "25W",
+    "id": 1
+  },
+  "telemetry": {
+    "samples": 379,
+    "interval_ms": 100,
+    "timestamp_resolution_seconds": 1,
+    "window": "timestamp second overlaps measured loop; <=1 second boundary uncertainty",
+    "aggregation": "sample-count weighted; same fixed sampling interval",
+    "cpu": "system-wide busy percentage averaged across all listed cores; offline cores contribute zero",
+    "ram": "system RAM used/total; shared CPU/GPU memory, not process RSS or isolated GPU allocation"
+  },
+  "per_image": [
+    {
+      "image": "0000001_02999_d_0000005.jpg",
+      "requests": 50,
+      "decode_ms_mean": 42.37444702,
+      "inference_ms_mean": 34.956294250488284,
+      "request_ms_mean": 79.9251336
+    },
+    {
+      "image": "0000021_00000_d_0000001.jpg",
+      "requests": 50,
+      "decode_ms_mean": 6.76198398,
+      "inference_ms_mean": 34.77218162536621,
+      "request_ms_mean": 43.3956307
+    },
+    {
+      "image": "0000026_00000_d_0000024.jpg",
+      "requests": 50,
+      "decode_ms_mean": 15.829470240000001,
+      "inference_ms_mean": 34.879459075927734,
+      "request_ms_mean": 52.88039232
+    },
+    {
+      "image": "0000055_00714_d_0000110.jpg",
+      "requests": 50,
+      "decode_ms_mean": 5.82325382,
+      "inference_ms_mean": 34.839915618896484,
+      "request_ms_mean": 42.778783940000004
+    },
+    {
+      "image": "0000117_03096_d_0000091.jpg",
+      "requests": 50,
+      "decode_ms_mean": 13.87763218,
+      "inference_ms_mean": 34.97062271118164,
+      "request_ms_mean": 51.28488762
+    },
+    {
+      "image": "0000193_02725_d_0000118.jpg",
+      "requests": 50,
+      "decode_ms_mean": 10.053938500000001,
+      "inference_ms_mean": 34.81775054931641,
+      "request_ms_mean": 46.8981263
+    },
+    {
+      "image": "0000242_01475_d_0000007.jpg",
+      "requests": 50,
+      "decode_ms_mean": 9.78665352,
+      "inference_ms_mean": 34.83221153259277,
+      "request_ms_mean": 46.82610928
+    },
+    {
+      "image": "0000249_03900_d_0000011.jpg",
+      "requests": 50,
+      "decode_ms_mean": 10.254758180000001,
+      "inference_ms_mean": 34.894612579345704,
+      "request_ms_mean": 47.27191906
+    },
+    {
+      "image": "0000276_00401_d_0000509.jpg",
+      "requests": 50,
+      "decode_ms_mean": 18.46961086,
+      "inference_ms_mean": 34.7826277923584,
+      "request_ms_mean": 55.613448500000004
+    },
+    {
+      "image": "0000277_03201_d_0000554.jpg",
+      "requests": 50,
+      "decode_ms_mean": 16.374491579999997,
+      "inference_ms_mean": 34.998313446044925,
+      "request_ms_mean": 53.83163638
+    },
+    {
+      "image": "0000287_01401_d_0000766.jpg",
+      "requests": 50,
+      "decode_ms_mean": 18.23474586,
+      "inference_ms_mean": 34.81395065307617,
+      "request_ms_mean": 55.45665965999999
+    },
+    {
+      "image": "0000289_05001_d_0000836.jpg",
+      "requests": 50,
+      "decode_ms_mean": 18.853997500000002,
+      "inference_ms_mean": 34.97091186523438,
+      "request_ms_mean": 56.30575006
+    },
+    {
+      "image": "0000295_00600_d_0000024.jpg",
+      "requests": 50,
+      "decode_ms_mean": 19.86179158,
+      "inference_ms_mean": 34.78666473388672,
+      "request_ms_mean": 57.21431754
+    },
+    {
+      "image": "0000316_00801_d_0000523.jpg",
+      "requests": 50,
+      "decode_ms_mean": 20.42532976,
+      "inference_ms_mean": 34.864894790649416,
+      "request_ms_mean": 57.59924573999999
+    },
+    {
+      "image": "0000330_02001_d_0000810.jpg",
+      "requests": 50,
+      "decode_ms_mean": 16.46450994,
+      "inference_ms_mean": 35.0029248046875,
+      "request_ms_mean": 53.90563696
+    },
+    {
+      "image": "0000335_04117_d_0000064.jpg",
+      "requests": 50,
+      "decode_ms_mean": 17.17371214,
+      "inference_ms_mean": 34.99795021057129,
+      "request_ms_mean": 54.565922979999996
+    }
+  ],
+  "decode_request_pearson": 0.9994989821790187,
+  "limitations": [
+    "No fresh Jetson compatibility probe or trtexec-only run; board disconnected.",
+    "CUDA-event inference bracket in existing application is available; standalone trtexec baseline is pending.",
+    "No actual per-layer timings or Nsight trace: Inspector has graph metadata only.",
+    "System-wide load/RAM do not isolate the inference process; RSS and engine GPU allocations not recorded.",
+    "Only two rounds, 16 fixed JPEG images; not video FPS, full dataset throughput, or long-run stability.",
+    "GPU event child timers overlap host transfer_inference_ms; do not add them again.",
+    "Python full-split AP against best.pt remains pending; existing full FP16 quality reference is TRT FP32."
+  ],
+  "full_local_results": "/home/zls/workspace/Jetson-VisDrone/outputs/model_fp16_analysis_20261021/baseline",
+  "full_json_sha256": "bd730e82697ac3eb76a38c35917c1c5e08fd8ccd69cf98ae2d49311dc6caaeb2"
+}

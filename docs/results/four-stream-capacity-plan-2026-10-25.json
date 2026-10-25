@@ -1,0 +1,227 @@
+{
+  "status": "stage1_collected_capacity_below_target_timing_review_open",
+  "created_utc": "2026-10-25T05:41:40.345717+00:00",
+  "scope": "Stage1 capacity and bottleneck analysis; self-developed C++ TensorRT primary, DeepStream compatibility/reference preparation",
+  "models": [
+    "fresh_fp16",
+    "A",
+    "B"
+  ],
+  "batch_sizes": [
+    1,
+    2,
+    4
+  ],
+  "contexts": [
+    1,
+    2
+  ],
+  "optional_context4": "Only if evidence warrants",
+  "input_shape_per_sample": [
+    3,
+    640,
+    640
+  ],
+  "deployment_workload": {
+    "streams": 4,
+    "width": 1280,
+    "height": 720,
+    "codec": "H264",
+    "fps_each": 24,
+    "source": "local VID sequences encoded for fixed-clock simulated real time",
+    "latency_origin": "scheduled frame release"
+  },
+  "targets": {
+    "base_fps": 96,
+    "capacity_fps": 115,
+    "mean_ms": 150,
+    "p95_ms": 200,
+    "p99_ms": 300,
+    "dropped_frames": 0,
+    "base_hours": 1,
+    "excellent_hours": 24
+  },
+  "quantization": {
+    "recalibration": false,
+    "precision_masks_changed": false,
+    "scale_changes": false
+  },
+  "historical_85_timing_cause_resolved": false,
+  "phase2_video_implementation_authorized": false,
+  "current": "36 rounds, 9 Profiles and 2 successful Nsight traces collected; 921 timing anomalies retained, so final data acceptance failed. 3600 subsequent diagnostic records did not reproduce the transient. See result JSON.",
+  "date": "2026-10-25",
+  "phase": "stage1_collected_review_open",
+  "engine_reuse": "Reuse current FP16/A/B batch1; build six fixed batch2/4 derivatives on Jetson",
+  "formal_settings": {
+    "configurations": 18,
+    "balanced_reverse_passes": 2,
+    "rounds": 36,
+    "minimum_batches_each": 400,
+    "minimum_duration_ms": 10000,
+    "warmup_ms": 2000,
+    "minimum_warmup_batches": 50,
+    "poll_sleep_us": 50,
+    "monitor_interval_ms": 100,
+    "CUDA_graph": false,
+    "nvtx_verbosity": "none",
+    "profiler_attached": false
+  },
+  "precision_preservation": {
+    "reshape_shape_constants_changed_each": 15,
+    "weights_and_scales_byte_identical": true,
+    "qdq_nodes_byte_identical": true,
+    "recalibrated": false
+  },
+  "host_screen_status": "FP32 near-equivalent; A/B host ORT numerical changes under batch2/4 require native review",
+  "board_capabilities": {
+    "platform": "Orin Nano Super engineering developer kit",
+    "power_mode": "25W id1",
+    "gstreamer_decoder_present": true,
+    "nsys": "2025.6.3",
+    "deepstream_installed": false
+  },
+  "quality_rules": {
+    "AP_loss_pp": 0.5,
+    "AP50_loss_pp": 1,
+    "class_AP_loss_pp": 2,
+    "FP16_abs_AP_delta_pp": 0.1
+  },
+  "video_acceptance": false,
+  "offline_guard_tests_passed": 13,
+  "private_caller_dependency_smoke": "pass; 12 files including all transitive imports",
+  "scorer_regression": {
+    "status": "pass",
+    "scope": "Offline scorer regression only",
+    "image_count": 548,
+    "metrics_exact": true,
+    "prediction_files_byte_identical": 548,
+    "reference_metrics_sha256": "64ff605c424b7b1fca678081b1a86e5950b1afb89bce181f6a14c24fe1f964bc",
+    "scorer_sha256": "36d0619429d4afb6a224c99834b142429e1cfc0c45a732a2e724fbc17807d08e",
+    "new_inference": false,
+    "quality_acceptance_for_new_batch": false
+  },
+  "runtime_nvtx_choice": {
+    "formal": "none",
+    "nsight_only": "detailed",
+    "engine_inspector_preserved": true,
+    "source_revision_before_first_compilation": true
+  },
+  "native_quality": [
+    {
+      "label": "fresh_fp16",
+      "batch": 1,
+      "AP_percent": 28.51915353217666,
+      "AP50_percent": 48.419367661839736,
+      "AP_delta_from_current_batch1_FP16_pp": 0.0,
+      "AP_delta_from_same_batch_FP16_pp": 0.0,
+      "worst_class_delta_from_current_batch1_FP16_pp": 0.0,
+      "quality_pass": true,
+      "context1_and_2_smoke_pass": true,
+      "engine_sha256": "5ebd7bdde7c9f382b5566927a599e48c51edb96594fc04272ae667a1c76143a3"
+    },
+    {
+      "label": "fresh_fp16",
+      "batch": 2,
+      "AP_percent": 28.380307902877206,
+      "AP50_percent": 48.37795352181834,
+      "AP_delta_from_current_batch1_FP16_pp": -0.13884562929945554,
+      "AP_delta_from_same_batch_FP16_pp": 0.0,
+      "worst_class_delta_from_current_batch1_FP16_pp": -0.23071809228966123,
+      "quality_pass": false,
+      "context1_and_2_smoke_pass": true,
+      "engine_sha256": "c82c69240866d1d6b87a674976c43ac015064e0db3f612e64b5c72b2bfb68a32"
+    },
+    {
+      "label": "fresh_fp16",
+      "batch": 4,
+      "AP_percent": 28.534703085764974,
+      "AP50_percent": 48.432879828923575,
+      "AP_delta_from_current_batch1_FP16_pp": 0.015549553588312115,
+      "AP_delta_from_same_batch_FP16_pp": 0.0,
+      "worst_class_delta_from_current_batch1_FP16_pp": -0.02898572482421813,
+      "quality_pass": true,
+      "context1_and_2_smoke_pass": true,
+      "engine_sha256": "1bc84ef8d775395dd18d3fb56e52bb7c913ef7472a130c8f4f615c62de0f1e21"
+    },
+    {
+      "label": "A",
+      "batch": 1,
+      "AP_percent": 28.0758939921833,
+      "AP50_percent": 47.99363276764256,
+      "AP_delta_from_current_batch1_FP16_pp": -0.44325953999336254,
+      "AP_delta_from_same_batch_FP16_pp": -0.44325953999336254,
+      "worst_class_delta_from_current_batch1_FP16_pp": -0.8079053062476915,
+      "quality_pass": true,
+      "context1_and_2_smoke_pass": true,
+      "engine_sha256": "1f86f0f5a8ce49b70c8697a5870ff500e708a0e5cf8eb59e50fbb587c583cb6f"
+    },
+    {
+      "label": "A",
+      "batch": 2,
+      "AP_percent": 28.138916544377157,
+      "AP50_percent": 48.04659407538377,
+      "AP_delta_from_current_batch1_FP16_pp": -0.38023698779950377,
+      "AP_delta_from_same_batch_FP16_pp": -0.24139135850004823,
+      "worst_class_delta_from_current_batch1_FP16_pp": -0.6059152589424577,
+      "quality_pass": true,
+      "context1_and_2_smoke_pass": true,
+      "engine_sha256": "ed4dc342987bd79026e1443f9be7df6f8dad354b72994636ffaa247900d4c8d3"
+    },
+    {
+      "label": "A",
+      "batch": 4,
+      "AP_percent": 28.11497158323994,
+      "AP50_percent": 48.08267610804723,
+      "AP_delta_from_current_batch1_FP16_pp": -0.40418194893672155,
+      "AP_delta_from_same_batch_FP16_pp": -0.41973150252503366,
+      "worst_class_delta_from_current_batch1_FP16_pp": -0.6350532513891727,
+      "quality_pass": true,
+      "context1_and_2_smoke_pass": true,
+      "engine_sha256": "43c3d7e4a9b0878d0e102333551e1dddc7a11c6e0951fd7eb452806c98d1132e"
+    },
+    {
+      "label": "B",
+      "batch": 1,
+      "AP_percent": 28.043876907971192,
+      "AP50_percent": 48.019214705546375,
+      "AP_delta_from_current_batch1_FP16_pp": -0.47527662420546735,
+      "AP_delta_from_same_batch_FP16_pp": -0.47527662420546735,
+      "worst_class_delta_from_current_batch1_FP16_pp": -0.8179516767333417,
+      "quality_pass": true,
+      "context1_and_2_smoke_pass": true,
+      "engine_sha256": "3910731f57c2e7c14650b497a3108c5bb59aca7b349cc175daf62ccd5d24f9f3"
+    },
+    {
+      "label": "B",
+      "batch": 2,
+      "AP_percent": 28.067218284028385,
+      "AP50_percent": 48.021917176543994,
+      "AP_delta_from_current_batch1_FP16_pp": -0.45193524814827746,
+      "AP_delta_from_same_batch_FP16_pp": -0.3130896188488219,
+      "worst_class_delta_from_current_batch1_FP16_pp": -1.19641739042059,
+      "quality_pass": true,
+      "context1_and_2_smoke_pass": true,
+      "engine_sha256": "d8c881bb005223f41ea8e0888dce30f074022c6b7585528ff7f359d199d1d713"
+    },
+    {
+      "label": "B",
+      "batch": 4,
+      "AP_percent": 28.116036242793886,
+      "AP50_percent": 48.1161840574059,
+      "AP_delta_from_current_batch1_FP16_pp": -0.40311728938277613,
+      "AP_delta_from_same_batch_FP16_pp": -0.41866684297108825,
+      "worst_class_delta_from_current_batch1_FP16_pp": -0.7629044633133852,
+      "quality_pass": true,
+      "context1_and_2_smoke_pass": true,
+      "engine_sha256": "3d81748d258435493f4c15abdc328d67c4654dec89388483ca754435becccc20"
+    }
+  ],
+  "quality_gate_sha256": "db9122a7d00306c4a9c19bbb7222414853297416a1e1e7c5aacc8872b2ac5a92",
+  "quality_eligible_configurations": 16,
+  "diagnostic_only_configurations": 2,
+  "formal_measurement_finished": true,
+  "actual_measured_batches": 14644,
+  "actual_measured_images": 33844,
+  "strict_interval_failures": 921,
+  "stage1_timing_accepted": false
+}

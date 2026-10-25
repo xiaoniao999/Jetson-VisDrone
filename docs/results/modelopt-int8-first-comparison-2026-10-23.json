@@ -1,0 +1,1001 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-10-23T05:56:46.837421+00:00",
+  "status": "first_candidate_rejected_quality; pure_speed_measured; application_audit_failed",
+  "deployment_accepted": false,
+  "quality_accepted": false,
+  "complete_performance_accepted": false,
+  "batches": {
+    "host": "modelopt_int8_20261023_v1",
+    "board": "modelopt_int8_board_20261023_v1",
+    "performance": "modelopt_int8_performance_20261023_v1"
+  },
+  "identity": {
+    "base_fp32_onnx_sha256": "0fa60b36521d04ca65b6647dcb12c760f0eb0656dd8f891f41ef9cc458122847",
+    "qdq_onnx_sha256": "58a79be844e439b4a9529b4f20cb28f31126a6851b306d9373c7ed3c72a6dcba",
+    "int8_engine_sha256": "7f73e2c4e4ec535efee717da2c90b83dcb1c7a84f90c2c69d58f5fce0522e658",
+    "reference_fp16_engine_sha256": "561dc85a3f279875dcf8751236ed4c09bebba2f6b5d860daa54961e7fc07870b",
+    "engine_bytes": 59277452
+  },
+  "host_quantization": {
+    "device": "RTX 2070 SUPER; CC7.5; 8192MiB",
+    "versions": {
+      "nvidia-modelopt": "0.47.0",
+      "onnx": "1.21.0",
+      "onnxruntime-gpu": "1.24.4",
+      "numpy": "2.5.2",
+      "opencv-python": "4.11.0.86",
+      "ultralytics": "8.4.163",
+      "torch": "2.14.0+cpu"
+    },
+    "parameters": {
+      "quantize_mode": "int8",
+      "calibration_method": "entropy",
+      "calibration_eps": [
+        "cuda:0"
+      ],
+      "high_precision_dtype": "fp16",
+      "direct_io_types": false,
+      "opset": 19,
+      "autotune": false,
+      "calibrate_per_node": false,
+      "simplify": false,
+      "passes": [
+        "concat_elimination"
+      ],
+      "keep_intermediate_files": true,
+      "use_external_data_format": false,
+      "use_zero_point": false,
+      "dq_only": false,
+      "target_dla": false,
+      "disable_mha_qdq": false,
+      "mha_accumulation_dtype": "fp16"
+    },
+    "calibration_count": 256,
+    "seed": 20261022,
+    "selection_sha256": "01d82211ad791bbf7615250d32f68258eacc9f81cf78bca287a831c1695fc0e4",
+    "calibration_tensor_sha256": "c23742f713e8da29d628d6b79c421619c5dd8f2f766645612a2e75534466be81",
+    "calibration_split": "DET-train",
+    "evaluation_disjoint_images_checked": 2158,
+    "reader_batches_consumed": 256,
+    "unique_calibration_indices": 256,
+    "actual_gpu_evidence": "Real model and three calibration-session profiles each include CUDA 166 Conv and 6 MatMul; provider listing alone was not used",
+    "graph": {
+      "nodes": 1358,
+      "node_types": {
+        "Cast": 2,
+        "Constant": 34,
+        "QuantizeLinear": 363,
+        "DequantizeLinear": 363,
+        "Conv": 166,
+        "Sigmoid": 148,
+        "Mul": 153,
+        "Split": 12,
+        "Add": 42,
+        "Concat": 32,
+        "MaxPool": 3,
+        "Reshape": 15,
+        "Transpose": 6,
+        "MatMul": 6,
+        "Softmax": 3,
+        "Resize": 2,
+        "Shape": 1,
+        "Gather": 1,
+        "Div": 2,
+        "Slice": 2,
+        "Sub": 2
+      },
+      "conv_weights_int8_output_channel_count": 166
+    },
+    "metadata_restoration": {
+      "raw_modelopt_sha256": "d5598959fb69ebbdfecbf8c756ceeec6697fbcc9c1a6b1b2fc2133c4276b7a87",
+      "final_sha256": "58a79be844e439b4a9529b4f20cb28f31126a6851b306d9373c7ed3c72a6dcba",
+      "graph_sha256_before": "e3c3eb9744e5a4878f62fd5ef4e2690080854e990f1d92cd15dd4913d319a32b",
+      "graph_sha256_after": "e3c3eb9744e5a4878f62fd5ef4e2690080854e990f1d92cd15dd4913d319a32b",
+      "restored_metadata_keys": [
+        "names"
+      ],
+      "computation_and_scales_changed": false
+    },
+    "input_write_incident": {
+      "status": "accepted_input_restored_byte_for_byte",
+      "accepted_sha256": "0fa60b36521d04ca65b6647dcb12c760f0eb0656dd8f891f41ef9cc458122847",
+      "modelopt_written_sha256": "d16364b4f31ac717f7baff37c04e173a32117befc975c2af340f9934c9e2519d",
+      "recovery_source": "Read-only retrieval of unchanged Jetson models/visdrone-yolo26x.onnx",
+      "changed_file_preserved": "modelopt_mutated_input.onnx",
+      "future_quantizer_input": "Private writable batch copy; source hash checked before and in finally"
+    }
+  },
+  "native_engine": {
+    "device": {
+      "device_index": 0,
+      "name": "Orin",
+      "compute_major": 8,
+      "compute_minor": 7,
+      "cuda_architecture": "87",
+      "runtime_version": 13020,
+      "driver_version": 13020
+    },
+    "build_profile": "explicit_int8_qdq_modelopt_fp16_fp32_io_no_tf32",
+    "command": [
+      "/usr/bin/trtexec",
+      "--onnx=/home/zhang/Jetson-VisDrone/outputs/modelopt_int8_board_20261023_v1/package/model.onnx",
+      "--saveEngine=/home/zhang/Jetson-VisDrone/outputs/modelopt_int8_board_20261023_v1/engine/model.engine",
+      "--stronglyTyped",
+      "--noTF32",
+      "--skipInference",
+      "--profilingVerbosity=detailed",
+      "--exportLayerInfo=/home/zhang/Jetson-VisDrone/outputs/modelopt_int8_board_20261023_v1/engine/layers.json",
+      "--memPoolSize=workspace:2048M"
+    ],
+    "int8_tensor_format_entries": 342,
+    "int8_compute_format_entries": 169,
+    "compute_format_types": {
+      "CaskConvolution": 165,
+      "CaskJitConv": 1,
+      "gemm": 3
+    },
+    "caveat": "Inspector formats do not establish precision of every fused instruction or accumulator; skipped Myelin tactics are retained in build.log, final build/load/inference succeeded"
+  },
+  "correctness": {
+    "four_fixed_inputs": {
+      "status": "jetson_native_load_and_four_fixed_inputs_passed",
+      "engine_sha256": "7f73e2c4e4ec535efee717da2c90b83dcb1c7a84f90c2c69d58f5fce0522e658",
+      "runner_sha256": "0fd478e94c50bd9f440e504731b16224b3a50fc7c2f93485ea17025a72b2ec55",
+      "cases": [
+        {
+          "name": "scene",
+          "input_max_abs": 0.0,
+          "raw_sha256": "63c6190c37b335e44c6a9a7f5c7982da7b85eeeffa72810877abab671b6002be",
+          "input_sha256": "fb88950526dea91625439cca38aad35f6a6317795b1b46fa8f340b2708b09322"
+        },
+        {
+          "name": "wide_odd",
+          "input_max_abs": 0.0,
+          "raw_sha256": "8482c38915054b8ba8caf0a2b6eae0f4672bf63699a51611021a317095978794",
+          "input_sha256": "3aee46254297685596d672de6365bc78af4a4d4bf9161e22e553c6530d8b7717"
+        },
+        {
+          "name": "tall_odd",
+          "input_max_abs": 0.0,
+          "raw_sha256": "f8298f457d684f9032291ec8535c60a8c15edc2bbd9c272a741274e2a1406766",
+          "input_sha256": "e30c06a9fed45a727cd52ad13449577c8b3a4542093a82d01cc41ab2c74ff7e7"
+        },
+        {
+          "name": "blank",
+          "input_max_abs": 0.0,
+          "raw_sha256": "f184327fa79b8b19922475268bd6184267f44e66fe4acd0c8e065d5af4527b9b",
+          "input_sha256": "d4e05bfc32af71b56bac53465531642c4a5824f39e042c89f34ffbc4884a7966"
+        }
+      ],
+      "quality_accepted": false,
+      "performance_measured": false
+    },
+    "val_smoke_input_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "raw_shape": [
+      1,
+      15,
+      8400
+    ],
+    "input_shape": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "io_dtype": "float32"
+  },
+  "quality": {
+    "val": {
+      "status": "review_required",
+      "scope": "full_split",
+      "split": "val",
+      "image_count": 548,
+      "protocol": "visdrone-det-toolkit-0054457-python-port",
+      "matlab_parity_verified": false,
+      "reference": {
+        "AP": 0.28507260933165685,
+        "AP50": 0.48426118832009024,
+        "AP75": 0.2822717309395473,
+        "AR1": 0.01116569557358257,
+        "AR10": 0.08308114848088659,
+        "AR100": 0.34614161970569124,
+        "AR500": 0.38405174858037244
+      },
+      "candidate": {
+        "AP": 0.2132095405007127,
+        "AP50": 0.41356418266875766,
+        "AP75": 0.2019291812347484,
+        "AR1": 0.006856428002865304,
+        "AR10": 0.06611657801476754,
+        "AR100": 0.27686913552644365,
+        "AR500": 0.3336251701469588
+      },
+      "candidate_minus_reference_pp": {
+        "AP": -7.186306883094415,
+        "AP50": -7.069700565133258,
+        "AP75": -8.034254970479893,
+        "AR1": -0.4309267570717266,
+        "AR10": -1.6964570466119044,
+        "AR100": -6.927248417924758,
+        "AR500": -5.042657843341364
+      },
+      "per_class_delta_pp": {
+        "1": {
+          "name": "pedestrian",
+          "AP": -9.49356245381486,
+          "AP50": -14.252614416259334,
+          "AP75": -10.899652488626097,
+          "AR1": 0.007951834601840251,
+          "AR10": -0.4680222651368853,
+          "AR100": -7.564466659093494,
+          "AR500": -5.030103373849815
+        },
+        "2": {
+          "name": "people",
+          "AP": -6.224861441206973,
+          "AP50": -10.052463766312481,
+          "AP75": -6.336060016985156,
+          "AR1": -0.021492770613520906,
+          "AR10": -0.3536537710042989,
+          "AR100": -6.184056271981245,
+          "AR500": -4.241891363813998
+        },
+        "3": {
+          "name": "bicycle",
+          "AP": -2.934720338130861,
+          "AP50": -3.578840030746669,
+          "AP75": -3.2689084098257397,
+          "AR1": -0.007824726134585288,
+          "AR10": -0.1408450704225351,
+          "AR100": -3.7793427230046985,
+          "AR500": -2.496087636932703
+        },
+        "4": {
+          "name": "car",
+          "AP": -12.242668397020628,
+          "AP50": -5.768707991825462,
+          "AP75": -13.22035235251563,
+          "AR1": -0.2260695378451857,
+          "AR10": -3.5512948919731,
+          "AR100": -10.543711546716262,
+          "AR500": -8.935470024323921
+        },
+        "5": {
+          "name": "van",
+          "AP": -5.761448806965442,
+          "AP50": -1.9977711514717833,
+          "AP75": -5.808822986204892,
+          "AR1": -0.7856056766345667,
+          "AR10": -2.9853015712113518,
+          "AR100": -5.397871262037496,
+          "AR500": -4.125696908261528
+        },
+        "6": {
+          "name": "truck",
+          "AP": -6.443461751305247,
+          "AP50": -4.017488104655698,
+          "AP75": -6.849994174065394,
+          "AR1": -1.470588235294118,
+          "AR10": -4.184491978609628,
+          "AR100": -6.965240641711229,
+          "AR500": -4.973262032085557
+        },
+        "7": {
+          "name": "tricycle",
+          "AP": -4.702021639514359,
+          "AP50": -4.080409065456925,
+          "AP75": -6.548880110431221,
+          "AR1": 0.057471264367816174,
+          "AR10": -1.4367816091954033,
+          "AR100": -5.823754789272032,
+          "AR500": -3.8122605363984654
+        },
+        "8": {
+          "name": "awning-tricycle",
+          "AP": -3.3203341320947835,
+          "AP50": -3.641069946356279,
+          "AP75": -4.107430824216459,
+          "AR1": -0.3977272727272727,
+          "AR10": -1.4015151515151523,
+          "AR100": -4.299242424242419,
+          "AR500": -4.602272727272727
+        },
+        "9": {
+          "name": "bus",
+          "AP": -8.317906555467298,
+          "AP50": -2.63095395357803,
+          "AP75": -5.992268860189526,
+          "AR1": -5.263157894736842,
+          "AR10": -7.935222672064776,
+          "AR100": -7.975708502024287,
+          "AR500": -6.032388663967608
+        },
+        "10": {
+          "name": "motor",
+          "AP": -8.301066761509276,
+          "AP50": -11.290925987400446,
+          "AP75": -10.650768869683148,
+          "AR1": -0.02662843097091356,
+          "AR10": 0.29086439983613266,
+          "AR100": -8.484227775501846,
+          "AR500": -5.2519459238017205
+        }
+      },
+      "violations": [
+        {
+          "metric": "AP",
+          "delta_pp": -7.186306883094415,
+          "maximum_drop_pp": 0.5
+        },
+        {
+          "metric": "AP50",
+          "delta_pp": -7.069700565133258,
+          "maximum_drop_pp": 1.0
+        },
+        {
+          "category": "1",
+          "name": "pedestrian",
+          "metric": "AP",
+          "delta_pp": -9.49356245381486,
+          "maximum_drop_pp": 2.0
+        },
+        {
+          "category": "2",
+          "name": "people",
+          "metric": "AP",
+          "delta_pp": -6.224861441206973,
+          "maximum_drop_pp": 2.0
+        },
+        {
+          "category": "3",
+          "name": "bicycle",
+          "metric": "AP",
+          "delta_pp": -2.934720338130861,
+          "maximum_drop_pp": 2.0
+        },
+        {
+          "category": "4",
+          "name": "car",
+          "metric": "AP",
+          "delta_pp": -12.242668397020628,
+          "maximum_drop_pp": 2.0
+        },
+        {
+          "category": "5",
+          "name": "van",
+          "metric": "AP",
+          "delta_pp": -5.761448806965442,
+          "maximum_drop_pp": 2.0
+        },
+        {
+          "category": "6",
+          "name": "truck",
+          "metric": "AP",
+          "delta_pp": -6.443461751305247,
+          "maximum_drop_pp": 2.0
+        },
+        {
+          "category": "7",
+          "name": "tricycle",
+          "metric": "AP",
+          "delta_pp": -4.702021639514359,
+          "maximum_drop_pp": 2.0
+        },
+        {
+          "category": "8",
+          "name": "awning-tricycle",
+          "metric": "AP",
+          "delta_pp": -3.3203341320947835,
+          "maximum_drop_pp": 2.0
+        },
+        {
+          "category": "9",
+          "name": "bus",
+          "metric": "AP",
+          "delta_pp": -8.317906555467298,
+          "maximum_drop_pp": 2.0
+        },
+        {
+          "category": "10",
+          "name": "motor",
+          "metric": "AP",
+          "delta_pp": -8.301066761509276,
+          "maximum_drop_pp": 2.0
+        }
+      ],
+      "targets": {
+        "AP_max_drop_pp": 0.5,
+        "AP50_max_drop_pp": 1.0,
+        "per_class_AP_max_drop_pp": 2.0
+      },
+      "threshold_origin": "Project first-version targets explained before user confirmed this step; not official thresholds",
+      "engine_sha256": {
+        "fp16": "561dc85a3f279875dcf8751236ed4c09bebba2f6b5d860daa54961e7fc07870b",
+        "int8": "7f73e2c4e4ec535efee717da2c90b83dcb1c7a84f90c2c69d58f5fce0522e658"
+      },
+      "evidence_sha256": {
+        "reference": {
+          "run.json": "b2c6c4fd66810dc4a9a15bcdbe8047533120e005d9a3f668989a618699a7d5e4",
+          "metrics.json": "ecc009bed61405792ad6d00f1d72e227ead37a664d5d1e4a0d471ce946183489",
+          "images.jsonl": "5cc6265ec36dac32ca16b0bd561b8cf763ac68bdebb5df149a8a25f5a71fa8d6"
+        },
+        "candidate": {
+          "run.json": "259a0989dd87e37d160b6bfa221cc9d95dc2820b63125b66e9cfed4a4f6807b2",
+          "metrics.json": "24cc1adb3b500746b3665fcc9ea49fcae480fc1152937c49b8a73821f3480e26",
+          "images.jsonl": "f6c32e28f3fa783bd8e8124d8d19b69039c99580323a7d2b860287a9f327f605"
+        }
+      }
+    },
+    "test_dev": {
+      "status": "not_run",
+      "reason": "Val failed; keep final evaluation independent of calibration changes"
+    },
+    "native_pt_full_reference_verified": false,
+    "matlab_parity_verified": false,
+    "diagnostics": {
+      "status": "read_only_diagnostics_completed",
+      "scope": "full_val_diagnostic_only",
+      "raw_anchor_selection": "FP16 maximum class score >=0.25; compare the same output anchor indices before NMS",
+      "active_anchor_count": 140466,
+      "active_anchor_class_argmax_agreement": 0.9783292754118434,
+      "raw_error": {
+        "coordinate_abs_640_pixels": {
+          "count": 561864,
+          "mean": 0.8783559037835446,
+          "p50": 0.546875,
+          "p95": 2.609375,
+          "maximum": 189.78125,
+          "minimum": 0.0
+        },
+        "score_abs": {
+          "count": 1545126,
+          "mean": 0.007782908822828664,
+          "p50": 3.3974647521972656e-06,
+          "p95": 0.04100543260574341,
+          "maximum": 0.9239509105682373,
+          "minimum": 0.0
+        },
+        "signed_width_change_640_pixels": {
+          "count": 140466,
+          "mean": 0.2268842526839235,
+          "p50": 0.0390625,
+          "p95": 3.375,
+          "maximum": 122.515625,
+          "minimum": -71.3125
+        },
+        "signed_height_change_640_pixels": {
+          "count": 140466,
+          "mean": 0.301858940731209,
+          "p50": 0.22265625,
+          "p95": 2.53125,
+          "maximum": 189.78125,
+          "minimum": -33.59375
+        }
+      },
+      "quality_prediction_rows_confidence_at_least_025": {
+        "fp16": {
+          "total": 34172,
+          "mean_per_image": 62.35766423357664
+        },
+        "int8": {
+          "total": 52790,
+          "mean_per_image": 96.33211678832117
+        }
+      },
+      "subset_rules": {
+        "dense_images": "At least 100 ordinary GT objects in official categories 1..10 after ignored-region filtering",
+        "small_object_heavy_images": "At least 20 ordinary GT and at least 50% have projected area <32^2 at 640 letterbox; image subset AP, NOT object-size-specific AP"
+      },
+      "subsets": {
+        "dense_images": {
+          "fp16": {
+            "AP": 0.2617819713427416,
+            "AP50": 0.44911052815007657,
+            "AP75": 0.2589209994404157,
+            "AR500": 0.3522886966496771,
+            "image_count": 111
+          },
+          "int8": {
+            "AP": 0.19578787357891858,
+            "AP50": 0.3805858688927486,
+            "AP75": 0.1873173798555629,
+            "AR500": 0.30159352381269794,
+            "image_count": 111
+          },
+          "candidate_minus_reference_pp": {
+            "AP": -6.599409776382304,
+            "AP50": -6.852465925732798,
+            "AP75": -7.160361958485279,
+            "AR500": -5.069517283697916
+          }
+        },
+        "small_object_heavy_images": {
+          "fp16": {
+            "AP": 0.2808428398841022,
+            "AP50": 0.47895115932517934,
+            "AP75": 0.27775319774124485,
+            "AR500": 0.3797060641639964,
+            "image_count": 479
+          },
+          "int8": {
+            "AP": 0.20997393466391742,
+            "AP50": 0.4088405281036336,
+            "AP75": 0.19763857668748955,
+            "AR500": 0.3299623244539262,
+            "image_count": 479
+          },
+          "candidate_minus_reference_pp": {
+            "AP": -7.086890522018477,
+            "AP50": -7.011063122154576,
+            "AP75": -8.01146210537553,
+            "AR500": -4.974373971007018
+          }
+        }
+      },
+      "evidence_sha256": {
+        "fp16": {
+          "export_manifest": "33c83ac068c50116a83e05316c8fab4a5d6fc0f1320e6e85f65f1f1d6072770a",
+          "score_manifest": "5cc6265ec36dac32ca16b0bd561b8cf763ac68bdebb5df149a8a25f5a71fa8d6"
+        },
+        "int8": {
+          "export_manifest": "a7c996eeda160eb81960a31788bb51d94ddd5e43d949e622956e38b89ab8a925",
+          "score_manifest": "f6c32e28f3fa783bd8e8124d8d19b69039c99580323a7d2b860287a9f327f605"
+        }
+      },
+      "caller_sha256": "cf28283e04e67f9da2d0768fdd430c676b5bdc21f4ad8f06a272cd479502dfdb",
+      "limitations": [
+        "Image subsets overlap and include all objects; no official AP_small or new acceptance threshold",
+        "Raw output error does not identify a causal layer or prove calibration method is the cause",
+        "High-confidence rows belong to quality NMS/max_det=8400, not the deployment max_det=300 path",
+        "No test-dev input or annotations used; no model, scale or Engine changed"
+      ]
+    }
+  },
+  "performance": {
+    "diagnostic_due_to_failed_quality": true,
+    "pure": {
+      "status": "audited",
+      "grouped": {
+        "fp16": {
+          "latency": {
+            "count": 1600,
+            "mean_ms": 34.877421437500004,
+            "p50_ms": 34.7012,
+            "p95_ms": 35.3271
+          },
+          "samples": 1600,
+          "telemetry_samples": 416,
+          "telemetry": {
+            "gpu_mhz_min": {
+              "count": 416,
+              "minimum": 900.0,
+              "mean": 908.2331730769231,
+              "maximum": 914.0
+            },
+            "gpu_mhz_max": {
+              "count": 416,
+              "minimum": 900.0,
+              "mean": 908.2331730769231,
+              "maximum": 914.0
+            },
+            "cpu_mhz_min": {
+              "count": 416,
+              "minimum": 364.0,
+              "mean": 719.3822115384615,
+              "maximum": 729.0
+            },
+            "cpu_mhz_max": {
+              "count": 416,
+              "minimum": 729.0,
+              "mean": 731.21875,
+              "maximum": 1113.0
+            },
+            "emc_mhz": {
+              "count": 416,
+              "minimum": 3199.0,
+              "mean": 3199.0,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 416,
+              "minimum": 47.156,
+              "mean": 53.579836538461535,
+              "maximum": 57.093
+            },
+            "gpu_temperature_c": {
+              "count": 416,
+              "minimum": 49.281,
+              "mean": 57.09187259615385,
+              "maximum": 61.062
+            },
+            "board_power_w": {
+              "count": 416,
+              "minimum": 19.52,
+              "mean": 19.72795673076923,
+              "maximum": 19.877
+            },
+            "ram_used_mb": {
+              "count": 416,
+              "minimum": 1805.0,
+              "mean": 1843.0288461538462,
+              "maximum": 1903.0
+            },
+            "ram_total_mb": {
+              "count": 416,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 416,
+              "minimum": 6.0,
+              "mean": 9.250801282051283,
+              "maximum": 14.0
+            },
+            "gpu_util_percent": {
+              "count": 416,
+              "minimum": 98.0,
+              "mean": 98.99278846153847,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 416,
+              "minimum": 33.0,
+              "mean": 37.58894230769231,
+              "maximum": 38.0
+            },
+            "cpu_listed_cores": {
+              "count": 416,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          },
+          "process_rss_mib": {
+            "count": 477,
+            "minimum": 800.23046875,
+            "mean": 803.1638577699161,
+            "maximum": 804.7578125
+          },
+          "power_mode": {
+            "name": "25W",
+            "id": 1
+          }
+        },
+        "int8": {
+          "latency": {
+            "count": 1600,
+            "mean_ms": 23.399055812500002,
+            "p50_ms": 23.4009,
+            "p95_ms": 23.4316
+          },
+          "samples": 1600,
+          "telemetry_samples": 261,
+          "telemetry": {
+            "gpu_mhz_min": {
+              "count": 261,
+              "minimum": 906.0,
+              "mean": 909.6283524904214,
+              "maximum": 913.0
+            },
+            "gpu_mhz_max": {
+              "count": 261,
+              "minimum": 906.0,
+              "mean": 909.6283524904214,
+              "maximum": 913.0
+            },
+            "cpu_mhz_min": {
+              "count": 261,
+              "minimum": 729.0,
+              "mean": 729.0,
+              "maximum": 729.0
+            },
+            "cpu_mhz_max": {
+              "count": 261,
+              "minimum": 729.0,
+              "mean": 729.0,
+              "maximum": 729.0
+            },
+            "emc_mhz": {
+              "count": 261,
+              "minimum": 3199.0,
+              "mean": 3199.0,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 261,
+              "minimum": 50.031,
+              "mean": 53.367555555555555,
+              "maximum": 56.875
+            },
+            "gpu_temperature_c": {
+              "count": 261,
+              "minimum": 52.5,
+              "mean": 56.36768965517241,
+              "maximum": 60.406
+            },
+            "board_power_w": {
+              "count": 261,
+              "minimum": 16.229,
+              "mean": 16.394555555555556,
+              "maximum": 16.477
+            },
+            "ram_used_mb": {
+              "count": 261,
+              "minimum": 1870.0,
+              "mean": 1897.6053639846743,
+              "maximum": 1927.0
+            },
+            "ram_total_mb": {
+              "count": 261,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 261,
+              "minimum": 7.5,
+              "mean": 10.167305236270753,
+              "maximum": 14.0
+            },
+            "gpu_util_percent": {
+              "count": 261,
+              "minimum": 98.0,
+              "mean": 98.56704980842912,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 261,
+              "minimum": 24.0,
+              "mean": 25.766283524904214,
+              "maximum": 26.0
+            },
+            "cpu_listed_cores": {
+              "count": 261,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          },
+          "process_rss_mib": {
+            "count": 299,
+            "minimum": 754.58984375,
+            "mean": 757.0841738085285,
+            "maximum": 759.49609375
+          },
+          "power_mode": {
+            "name": "25W",
+            "id": 1
+          }
+        },
+        "mean_latency_reduction_percent": 32.910591299213785
+      },
+      "warmup_ms": 2000,
+      "minimum_iterations_per_round": 400,
+      "actual_iterations_per_engine": 1600,
+      "round_order": [
+        "fp16",
+        "int8",
+        "int8",
+        "fp16",
+        "int8",
+        "fp16",
+        "fp16",
+        "int8"
+      ],
+      "streams": 1,
+      "fixed_input": "One real scene FP32 tensor, no transfers; not full pipeline or video FPS",
+      "monitoring_interval_ms": 100,
+      "formal_interior_windows": [
+        {
+          "round": "01_fp16",
+          "precision": "fp16",
+          "start_unix_ns": 1792734421000000000,
+          "end_unix_ns": 1792734433000000000,
+          "method": "Conservative inner subset of formal GPU interval using process launch/exit bounds and GPU elapsed timestamps; rounded inward to full seconds plus 250ms guard",
+          "assumptions": "CUDA event milliseconds represent elapsed wall duration; no wall-clock step; not an exact absolute GPU timeline mapping",
+          "scope": "Formal interior subset only; not all formal iterations and not startup/warmup"
+        },
+        {
+          "round": "02_int8",
+          "precision": "int8",
+          "start_unix_ns": 1792734438000000000,
+          "end_unix_ns": 1792734446000000000,
+          "method": "Conservative inner subset of formal GPU interval using process launch/exit bounds and GPU elapsed timestamps; rounded inward to full seconds plus 250ms guard",
+          "assumptions": "CUDA event milliseconds represent elapsed wall duration; no wall-clock step; not an exact absolute GPU timeline mapping",
+          "scope": "Formal interior subset only; not all formal iterations and not startup/warmup"
+        },
+        {
+          "round": "03_int8",
+          "precision": "int8",
+          "start_unix_ns": 1792734451000000000,
+          "end_unix_ns": 1792734458000000000,
+          "method": "Conservative inner subset of formal GPU interval using process launch/exit bounds and GPU elapsed timestamps; rounded inward to full seconds plus 250ms guard",
+          "assumptions": "CUDA event milliseconds represent elapsed wall duration; no wall-clock step; not an exact absolute GPU timeline mapping",
+          "scope": "Formal interior subset only; not all formal iterations and not startup/warmup"
+        },
+        {
+          "round": "04_fp16",
+          "precision": "fp16",
+          "start_unix_ns": 1792734463000000000,
+          "end_unix_ns": 1792734475000000000,
+          "method": "Conservative inner subset of formal GPU interval using process launch/exit bounds and GPU elapsed timestamps; rounded inward to full seconds plus 250ms guard",
+          "assumptions": "CUDA event milliseconds represent elapsed wall duration; no wall-clock step; not an exact absolute GPU timeline mapping",
+          "scope": "Formal interior subset only; not all formal iterations and not startup/warmup"
+        },
+        {
+          "round": "05_int8",
+          "precision": "int8",
+          "start_unix_ns": 1792734481000000000,
+          "end_unix_ns": 1792734488000000000,
+          "method": "Conservative inner subset of formal GPU interval using process launch/exit bounds and GPU elapsed timestamps; rounded inward to full seconds plus 250ms guard",
+          "assumptions": "CUDA event milliseconds represent elapsed wall duration; no wall-clock step; not an exact absolute GPU timeline mapping",
+          "scope": "Formal interior subset only; not all formal iterations and not startup/warmup"
+        },
+        {
+          "round": "06_fp16",
+          "precision": "fp16",
+          "start_unix_ns": 1792734493000000000,
+          "end_unix_ns": 1792734505000000000,
+          "method": "Conservative inner subset of formal GPU interval using process launch/exit bounds and GPU elapsed timestamps; rounded inward to full seconds plus 250ms guard",
+          "assumptions": "CUDA event milliseconds represent elapsed wall duration; no wall-clock step; not an exact absolute GPU timeline mapping",
+          "scope": "Formal interior subset only; not all formal iterations and not startup/warmup"
+        },
+        {
+          "round": "07_fp16",
+          "precision": "fp16",
+          "start_unix_ns": 1792734510000000000,
+          "end_unix_ns": 1792734522000000000,
+          "method": "Conservative inner subset of formal GPU interval using process launch/exit bounds and GPU elapsed timestamps; rounded inward to full seconds plus 250ms guard",
+          "assumptions": "CUDA event milliseconds represent elapsed wall duration; no wall-clock step; not an exact absolute GPU timeline mapping",
+          "scope": "Formal interior subset only; not all formal iterations and not startup/warmup"
+        },
+        {
+          "round": "08_int8",
+          "precision": "int8",
+          "start_unix_ns": 1792734527000000000,
+          "end_unix_ns": 1792734535000000000,
+          "method": "Conservative inner subset of formal GPU interval using process launch/exit bounds and GPU elapsed timestamps; rounded inward to full seconds plus 250ms guard",
+          "assumptions": "CUDA event milliseconds represent elapsed wall duration; no wall-clock step; not an exact absolute GPU timeline mapping",
+          "scope": "Formal interior subset only; not all formal iterations and not startup/warmup"
+        }
+      ],
+      "process_lifetime": {
+        "fp16": {
+          "maximum_observed_hwm_mib": 804.76953125,
+          "scope": "Observed process lifetime high-water mark, includes startup/warmup, not isolated GPU memory"
+        },
+        "int8": {
+          "maximum_observed_hwm_mib": 759.5859375,
+          "scope": "Observed process lifetime high-water mark, includes startup/warmup, not isolated GPU memory"
+        }
+      },
+      "caveats": [
+        "Pure trtexec uses a fixed real tensor, managed I/O and enqueue-ahead; not blocking application throughput",
+        "Application uses sixteen warm-cache JPEGs decoded each request; not video FPS",
+        "Formal monitoring covers conservative interior subsets only; system RAM/load is not process-exclusive memory",
+        "Quantization quality is recorded separately; speed does not imply quality acceptance",
+        "Four short rounds per Engine per scope; no long-term stability/significance/no-throttling claim"
+      ],
+      "review_identity": {
+        "collector_caller_sha256": {
+          "analyze_cuda_benchmark.py": "a3a7202ca2c7f6821c40c7e40f102b46d58be15ff92dd280612ec97b8d09c605",
+          "analyze_fp16_project.py": "6fb7c25b39002b8628692ff63005e37f779d6c0fccd6d8b8fb17218bad8f23da",
+          "compare_cuda_preprocess.py": "d18d2bf507e40131f262da54bb8d4839d9e387b191917a325aa3676c1f8682c4",
+          "compare_image_detection.py": "90b73aee301a1394e4be46dfc2e904c9f945b5b93b0a2ece5e5ed5b66dd856a1",
+          "compare_multi_image.py": "2acc32b93088aade8f5d798a7dffffd8abfc67afa7b6c58dba30134ee7e2c62a",
+          "fp16_engine_profile.py": "afde8b137b07292f654ffa5453dfd5363d547cca7519d6d9811ec4314fcfac57",
+          "modelopt_int8_board.py": "ad05f8f39e45b30dcd611663d1a2f38977deb2d74f033055b541f4d7dc54684a",
+          "modelopt_int8_performance.py": "21c3086d19460c691c68c1d0399201b18c92bd21470a9d9be5bda0b5ee3f5cb1",
+          "modelopt_int8_quality.py": "c695ea41f985b2020ce4261801864ab011de3bf8c4e2286f681c1170de9a2aae",
+          "trt_quality.py": "2fe0c3a081de06c135dff08d1df3dd56110e3d5aa39becfa1d8bae10e5e83b58",
+          "visdrone_contract.py": "39eeb3eaf73facbdcc21b9d20cd48119e1131808d53528315f0be060bfd3fd7e"
+        },
+        "host_reviewer_caller_sha256": "3634752dd7b1c3c251b5e06691342854afb9e22e4c3a14330da7b319264d5668",
+        "raw_manifest_sha256": "cfaec22b6675e7d5a96d2f62f3972ec2e2cb9821059e03d835d3db5269c1d2fb",
+        "raw_manifest_entries_verified": 235,
+        "original_raw_artifacts_unchanged": true,
+        "strict_audit_status": "failed",
+        "pure_review_status": "pure_scope_audited_application_not_accepted"
+      },
+      "trt_memory_log_observations_by_round": {
+        "01_fp16": [
+          "[10/23/2026-13:46:58] [I] Device Global Memory: 7485 MiB",
+          "[10/23/2026-13:46:58] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +1, GPU +54, now: CPU 1, GPU 160 (MiB)",
+          "[10/23/2026-13:46:58] [I] Created execution context with device memory size: 53.9062 MiB"
+        ],
+        "02_int8": [
+          "[10/23/2026-13:47:15] [I] Device Global Memory: 7485 MiB",
+          "[10/23/2026-13:47:15] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +1, GPU +30, now: CPU 1, GPU 84 (MiB)",
+          "[10/23/2026-13:47:15] [I] Created execution context with device memory size: 29.9316 MiB"
+        ],
+        "03_int8": [
+          "[10/23/2026-13:47:27] [I] Device Global Memory: 7485 MiB",
+          "[10/23/2026-13:47:28] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +1, GPU +30, now: CPU 1, GPU 84 (MiB)",
+          "[10/23/2026-13:47:28] [I] Created execution context with device memory size: 29.9316 MiB"
+        ],
+        "04_fp16": [
+          "[10/23/2026-13:47:40] [I] Device Global Memory: 7485 MiB",
+          "[10/23/2026-13:47:40] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +1, GPU +54, now: CPU 1, GPU 160 (MiB)",
+          "[10/23/2026-13:47:40] [I] Created execution context with device memory size: 53.9062 MiB"
+        ],
+        "05_int8": [
+          "[10/23/2026-13:47:57] [I] Device Global Memory: 7485 MiB",
+          "[10/23/2026-13:47:57] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +1, GPU +30, now: CPU 1, GPU 84 (MiB)",
+          "[10/23/2026-13:47:57] [I] Created execution context with device memory size: 29.9316 MiB"
+        ],
+        "06_fp16": [
+          "[10/23/2026-13:48:09] [I] Device Global Memory: 7485 MiB",
+          "[10/23/2026-13:48:10] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +1, GPU +54, now: CPU 1, GPU 160 (MiB)",
+          "[10/23/2026-13:48:10] [I] Created execution context with device memory size: 53.9062 MiB"
+        ],
+        "07_fp16": [
+          "[10/23/2026-13:48:26] [I] Device Global Memory: 7485 MiB",
+          "[10/23/2026-13:48:27] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +1, GPU +54, now: CPU 1, GPU 160 (MiB)",
+          "[10/23/2026-13:48:27] [I] Created execution context with device memory size: 53.9062 MiB"
+        ],
+        "08_int8": [
+          "[10/23/2026-13:48:43] [I] Device Global Memory: 7485 MiB",
+          "[10/23/2026-13:48:44] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +1, GPU +30, now: CPU 1, GPU 84 (MiB)",
+          "[10/23/2026-13:48:44] [I] Created execution context with device memory size: 29.9316 MiB"
+        ]
+      },
+      "memory_log_scope": "Reported allocation changes/context sizes; not isolated GPU allocation peaks"
+    },
+    "application": {
+      "status": "strict_audit_failed_not_accepted",
+      "rounds_collected": 8,
+      "requests_collected": 3200,
+      "requests_per_engine": 1600,
+      "issue": "CPU transfer_inference_ms shorter than CUDA input_stage + inference + d2h beyond existing 0.01ms check",
+      "affected_requests": 85,
+      "affected_rounds": {
+        "04_fp16": 83,
+        "05_int8": 2
+      },
+      "maximum_gap_ms": 0.13093901226794458,
+      "cause": "Unresolved; synchronized single-stream implementation checked, no timing formula changed",
+      "full_pipeline_speedup_claimed": false,
+      "raw_artifacts_retained": true
+    }
+  },
+  "preservation": {
+    "status": "pass",
+    "accepted_core_files_verified": 27,
+    "core_mismatches": [],
+    "old_fp16_measurement_files_verified": 81,
+    "old_measurement_mismatches": [],
+    "accepted_fp32_onnx_sha256": "0fa60b36521d04ca65b6647dcb12c760f0eb0656dd8f891f41ef9cc458122847",
+    "original_environment_freeze_unchanged": true,
+    "scope": "After full val and read-only diagnostics; original ONNX was restored following the earlier ModelOpt input-write incident"
+  },
+  "evidence_sha256": {
+    "outputs/modelopt_int8_20261023_v1/quantized/configuration.json": "062ad0ca10aa96f9d550b9bbefcdc1b28fe4692352cf6d94edc9caf5468475ba",
+    "outputs/modelopt_int8_20261023_v1/quantized/inspection.json": "744788660191d94b867f478a1546e68ea7f67ee294085d41af09a61c912e3941",
+    "outputs/modelopt_int8_20261023_v1/quantized/session_audit.json": "0691297709b75bc2affe45a3e070a5a92f718e5436c896d4d10116b3de5f3262",
+    "outputs/modelopt_int8_board_20261023_v1/pulled/engine/engine.json": "911f89b44886a14b844d27321b647825695babc647154347176107a463b87445",
+    "outputs/modelopt_int8_board_20261023_v1/scores/val_full/metrics.json": "24cc1adb3b500746b3665fcc9ea49fcae480fc1152937c49b8a73821f3480e26",
+    "outputs/modelopt_int8_board_20261023_v1/comparisons/val/comparison.json": "81a6ad625d422082197acef6b30802c94e479cc41e43a148cf315dfca5ce8af8",
+    "outputs/modelopt_int8_board_20261023_v1/val_diagnostics/diagnostics.json": "482940d4fe91dfd85b9aea982acdf53551a81e4e8df023b9a5fe6986daa943f1",
+    "outputs/modelopt_int8_performance_20261023_v1/pulled/board_session.log": "499e4d19dab971506a2805c9af9aab3abf3b4a7c2c74fef3895a5b2076e9c075",
+    "outputs/modelopt_int8_performance_20261023_v1/pulled/measurement/artifact_sha256.json": "cfaec22b6675e7d5a96d2f62f3972ec2e2cb9821059e03d835d3db5269c1d2fb",
+    "outputs/modelopt_int8_performance_20261023_v1/timing_boundary_issues.json": "6fc5c6728a288069e8e11c543c7e86abac869ba02491feed64665f3281d80eea",
+    "outputs/modelopt_int8_performance_20261023_v1/pure_review/summary.json": "3943c36fe3068928634b2a94deee6dd298f24cb911c1206f09e8de024d4551fb",
+    "outputs/modelopt_int8_performance_20261023_v1/pure_review/review_identity.json": "5660031f02df3b69b399fb1a821a4118ed657b4383c7413b90d3af625ff5092b"
+  },
+  "next_step": {
+    "approval_required_for_new_experiment": true,
+    "accuracy": "Locate layer-output error and scale/saturation before changing one calibration or precision factor; do not blindly exclude all Detect",
+    "performance": "Resolve CPU/CUDA timing discrepancy with a private diagnostic before accepting end-to-end comparison; preserve current failed batch"
+  }
+}

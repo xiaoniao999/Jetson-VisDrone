@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "date": "2026-10-19",
+  "created_utc": "2026-10-19T07:09:09.254796+00:00",
+  "status": "local_pipeline_tools_ready_real_jetson_measurements_pending",
+  "stages": [
+    "Python/PyTorch FP32",
+    "C++/TensorRT FP32 CPU preprocess",
+    "C++/TensorRT FP32 CUDA preprocess",
+    "C++/TensorRT mixed FP16 CUDA preprocess"
+  ],
+  "source_reuse": "Original YOLO.predict library workflow; unchanged existing C++ detection program and CUDA kernels",
+  "attribution": "Python to C++ includes framework/backend/postprocess/memory changes; subsequent steps isolate preprocess then precision",
+  "host_full_regression": "passed",
+  "focused_pipeline_tests": 11,
+  "focused_ssh_runner_tests": 4,
+  "host_log_sha256": "ce3e3fd6ce3284dc8e912409fc8c9895a6a22a1c0eda2ce126841df2baf92926",
+  "focused_logs_sha256": {
+    "pipeline_tests.log": "75b8aff14d887442cd3282204386efaf45510ffdd56ee95f0c8f7851a921a7cf",
+    "runner_tests.log": "c16e84f9e8124150d51da4e6a66280f710855671ec2ab966461b8ee1193d8b1f"
+  },
+  "real_pytorch_cpu_regression": {
+    "passed": true,
+    "scope": "CPU numeric regression only, not GPU speed evidence",
+    "checks": [
+      {
+        "name": "scene",
+        "max_abs_error": 0.0,
+        "detection_count": 99
+      },
+      {
+        "name": "wide_odd",
+        "max_abs_error": 0.0,
+        "detection_count": 95
+      },
+      {
+        "name": "tall_odd",
+        "max_abs_error": 0.0,
+        "detection_count": 12
+      },
+      {
+        "name": "blank",
+        "max_abs_error": 0.0,
+        "detection_count": 0
+      }
+    ],
+    "run_sha256": "2e329048cfc910b392650a10839cfa23fc3959115c1d867aecbf6539acf3d730"
+  },
+  "workload": {
+    "real_image_count": 16,
+    "source": "DET-val",
+    "manifest_sha256": "1cf70fdf0855d9ad0b272cdf61fd2428f98845618c0ea9d35ec3272f7997cb43",
+    "dimensions": [
+      [
+        960,
+        540
+      ],
+      [
+        1360,
+        765
+      ],
+      [
+        1920,
+        1080
+      ]
+    ]
+  },
+  "formal_plan": {
+    "warmup_per_round": 50,
+    "repeat": 25,
+    "requests_per_round": 400,
+    "abc_rounds": 6,
+    "abc_requests": 2400,
+    "abcd_rounds": 8,
+    "abcd_requests": 3200
+  },
+  "existing_fp16_jobs_source_compatible": [
+    "val",
+    "test-dev"
+  ],
+  "real_jetson_python_benchmark_executed": false,
+  "real_jetson_unified_benchmark_executed": false,
+  "python_full_split_AP_verified": false,
+  "matlab_runtime_parity_verified": false,
+  "source_sha256": {
+    "docs/optimization-benchmark.md": "bcffc6670077f302a654e10ec09c5e1ec97d0638936efcf98e4983a2e6500245",
+    "tests/pipeline_benchmark_test.py": "9a0a4976e045885b28a3f678378cb286aabc2587d7efe75951b66557bf276519",
+    "tests/pipeline_runner_test.py": "562031087528fe032f1ca1fd66427af817a5ba6babc9066ffba2d0c802c0e78a",
+    "tests/python_pipeline_roundtrip.py": "1c689f6b24a75ebf4815515627fb4afe3eccc0f56969e93720f0e6da54e52c62",
+    "tools/analyze_cuda_benchmark.py": "a3a7202ca2c7f6821c40c7e40f102b46d58be15ff92dd280612ec97b8d09c605",
+    "tools/benchmark_python.py": "e7f0675caf374745c50822458544c6638df5202a7fe8b0c8f7b1c1bf6c95b1e1",
+    "tools/compare_cuda_preprocess.py": "d18d2bf507e40131f262da54bb8d4839d9e387b191917a325aa3676c1f8682c4",
+    "tools/pipeline_benchmark.py": "af7b7e712ae657d6a03937273dec7bde6f9de563d508cceab248b777180f4479",
+    "tools/precision_benchmark.py": "9ff8fa0eaeed15090b226d6e30726d8b108d711a1f9862a9f07129f9ea8dc418",
+    "tools/run_pipeline_benchmark.sh": "763b8e3375db15c8df12026f2a12994961cf33b5f34206999372c99e119d776c",
+    "tools/test_host.sh": "119d8bd362604f3764d00629e0ab8be2cf2afb5f5ec2b898a5f922f8c0d68955"
+  }
+}

@@ -197,8 +197,13 @@ def analyze_round(root, entry, plan):
     session = directory / 'session'
     summary = read_json(session / 'summary.json')
     count = plan['requests_per_round']
+    filenames = plan.get('image_filenames', [name + '.png' for name in CASES])
+    images = [Path(filename).stem for filename in filenames]
+    image_count = plan['image_count']
+    require(len(filenames) == image_count and len(set(images)) == image_count
+            and all(Path(name).name == name for name in filenames), 'Invalid round image names')
     for key, expected in [('version', 1), ('executor_load_count', 1), ('warmup_iterations', plan['warmup']),
-                          ('repeat', plan['repeat']), ('image_count', 4), ('measured_requests', count)]:
+                          ('repeat', plan['repeat']), ('image_count', image_count), ('measured_requests', count)]:
         require(type(summary.get(key)) is int and summary[key] == expected,
                 f'{name}: {key}: expected {expected}, got {summary.get(key)!r}')
     require(summary.get('preprocess_backend') == backend, f'{name}: backend mismatch')
@@ -212,13 +217,13 @@ def analyze_round(root, entry, plan):
     rows = read_rows(session / 'timings.csv', COLUMNS)
     require(len(rows) == count, f'{name}: expected {count} request rows, got {len(rows)}')
     values = {metric: [] for metric in (*METRICS, COMPARABLE)}
-    per_image = {image: {metric: [] for metric in values} for image in CASES}
+    per_image = {image: {metric: [] for metric in values} for image in images}
     for index, row in enumerate(rows):
-        for key, wanted in [('request_index', index), ('repeat_index', index // 4), ('image_index', index % 4)]:
+        for key, wanted in [('request_index', index), ('repeat_index', index // image_count), ('image_index', index % image_count)]:
             require(row[key] == str(wanted), f'{name}: request {index}: wrong {key}')
-        image = CASES[index % 4]
+        image = images[index % image_count]
         # Paths belong to the inference machine. Do not open or resolve them.
-        require(Path(row['image_path']).name == image + '.png', f'{name}: request {index}: wrong image basename')
+        require(Path(row['image_path']).name == filenames[index % image_count], f'{name}: request {index}: wrong image basename')
         for metric in METRICS:
             value = finite_nonnegative(row[metric], f'{name}: request {index}: {metric}')
             values[metric].append(value)
@@ -238,10 +243,10 @@ def analyze_round(root, entry, plan):
             close(summary['metrics'][metric][statistic], expected[statistic], f'{name}: {metric}.{statistic}')
     cuda_stats = None
     if backend == 'cuda':
-        check_cuda_timings(session, summary, plan['repeat'])
+        check_cuda_timings(session, summary, plan['repeat'], image_count=image_count)
         cuda_rows = read_rows(session / 'cuda_timings.csv', ('request_index', *CUDA_METRICS))
         for index, row in enumerate(cuda_rows):
-            image = CASES[index % 4]
+            image = images[index % image_count]
             for metric in CUDA_METRICS:
                 value = finite_nonnegative(row[metric], f'{name}: {metric}')
                 values.setdefault(metric, []).append(value)
