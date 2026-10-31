@@ -1,0 +1,539 @@
+{
+  "status": "model3_native_qualified_local_and_hardware_ready_awaiting_interactive_sudo",
+  "study": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_conv3_20261028_v1",
+  "parent_engine_sha256": "30b8339b6c938743ef0484b2a94a96089e47327daf3d1a1c9d6f64784d8dda3f",
+  "derivation": {
+    "status": "exact_original_graph_and_stride2_ledger_pass",
+    "parent_sha256": "a96f7f400dbb68beab0a3079116d0333c53da03251c7650b01e757e238a12ba3",
+    "target": "/model.3/conv/Conv",
+    "shapes": {
+      "/model.2/cv2/act/Mul_output_0_QuantizeLinear_Output": [
+        4,
+        384,
+        160,
+        160
+      ],
+      "/model.3/act/Mul_output_0_QuantizeLinear_Output": [
+        4,
+        384,
+        80,
+        80
+      ],
+      "/model.2/Concat_output_0_QuantizeLinear_Output": [
+        4,
+        384,
+        160,
+        160
+      ],
+      "/model.4/cv2/act/Mul_output_0_QuantizeLinear_Output": [
+        4,
+        768,
+        80,
+        80
+      ]
+    },
+    "graphs": {
+      "conv": {
+        "sha256": "f35499ccbf26e5e6f2b8522e5f4627f68415d3e5cc70a361948b579c23181e69",
+        "source_input": "/model.2/cv2/act/Mul_output_0_QuantizeLinear_Output",
+        "source_output": "/model.3/act/Mul_output_0_QuantizeLinear_Output",
+        "input": "a",
+        "output": "out",
+        "nodes": 7,
+        "Conv": [
+          "/model.3/conv/Conv"
+        ],
+        "initializers_byteexact": true,
+        "no_new_QDQ": true
+      },
+      "neighborhood": {
+        "sha256": "b9c8a2b95f1e5685fa22aab993ee7100c1d4500e3675c41e3b12d8a982ac6d93",
+        "source_input": "/model.2/Concat_output_0_QuantizeLinear_Output",
+        "source_output": "/model.4/cv2/act/Mul_output_0_QuantizeLinear_Output",
+        "input": "images",
+        "output": "out",
+        "nodes": 131,
+        "Conv": [
+          "/model.2/cv2/conv/Conv",
+          "/model.3/conv/Conv",
+          "/model.4/cv1/conv/Conv",
+          "/model.4/m.0/cv1/conv/Conv",
+          "/model.4/m.0/cv2/conv/Conv",
+          "/model.4/m.0/m/m.0/cv1/conv/Conv",
+          "/model.4/m.0/m/m.0/cv2/conv/Conv",
+          "/model.4/m.0/m/m.1/cv1/conv/Conv",
+          "/model.4/m.0/m/m.1/cv2/conv/Conv",
+          "/model.4/m.0/cv3/conv/Conv",
+          "/model.4/m.1/cv1/conv/Conv",
+          "/model.4/m.1/cv2/conv/Conv",
+          "/model.4/m.1/m/m.0/cv1/conv/Conv",
+          "/model.4/m.1/m/m.0/cv2/conv/Conv",
+          "/model.4/m.1/m/m.1/cv1/conv/Conv",
+          "/model.4/m.1/m/m.1/cv2/conv/Conv",
+          "/model.4/m.1/cv3/conv/Conv",
+          "/model.4/cv2/conv/Conv"
+        ],
+        "initializers_byteexact": true,
+        "no_new_QDQ": true
+      }
+    },
+    "ledger": {
+      "logical_GEMM": {
+        "M": 25600,
+        "N": 384,
+        "K": 3456
+      },
+      "MACs_per_image": 8493465600,
+      "MACs_per_batch": 33973862400,
+      "integer_multiply_add_ops_per_batch": 67947724800,
+      "input_bytes": 39321600,
+      "output_bytes": 9830400,
+      "native_INT8_weight_bytes": 1327104,
+      "ONNX_source_weight_bytes": 2654208,
+      "bias_bytes": 768,
+      "minimum_payload_bytes": 50479104,
+      "valid_spatial_taps_per_image": 57121,
+      "dense_spatial_taps_per_image": 57600,
+      "valid_input_MACs_per_batch": 33691336704,
+      "padding_zero_MACs_per_batch": 282525696,
+      "one_axis_input_use_histogram": {
+        "1": 81,
+        "2": 79
+      },
+      "mean_spatial_reuse_per_input_pixel": 2.2312890625,
+      "maximum_spatial_reuse_per_input_pixel": 4,
+      "ideal_explicit_im2col_INT8_bytes": 88473600,
+      "original_tile": {
+        "spatial": 128,
+        "output_channels": 128,
+        "K": 64,
+        "stages": 4,
+        "warps": [
+          2,
+          2,
+          1
+        ]
+      },
+      "proposed_tile_unchanged": true,
+      "predicted_CTA_count": 600,
+      "predicted_tensor_IMMA_count": 8294400,
+      "falsification": [
+        "Grid and IMMA predictions must be checked against actual mapping/counters; name alone is insufficient.",
+        "Original and candidate both use implicit GEMM; do not claim that candidate removes an explicit im2col buffer.",
+        "Spatial reuse is algorithmic opportunity, not actual cache/DRAM traffic. Dedicated iterator may reduce address/predicate work, but can also increase registers or instruction cost.",
+        "Same tile/warps/stages does not prove same instructions/register allocation. Actual SASS, local memory, shared memory and scheduling are required.",
+        "A 3x3 specialization does not imply an intra-CTA spatial stencil reuse implementation; verify source/SASS/counters.",
+        "Builder timing is exploratory, not same-round performance evidence or an efficiency roofline."
+      ]
+    },
+    "graph_intervention": false,
+    "neighborhood": "m2 cv2 producer + m3 target + complete m4 consumer,18Conv",
+    "boundary_reason": "m4 cv1 Q is propagated across Split/Concat. Retain whole m4 instead of inventing a Q output or timing only half its output.",
+    "precision_gates_unchanged": true
+  },
+  "candidate": {
+    "target": "/model.3/conv/Conv",
+    "key": "0xf039035526ae19f6e4847c0b92684596",
+    "reference": {
+      "kernel": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_swish",
+      "hash": "0x698ab7d6de17ffeb",
+      "cost_ms": 2.37636,
+      "runner": "model.3.conv.weight + model.3.conv.weight_QuantizeLinear + /model.3/conv/Conv + PWN(/model.3/act/Sigmoid, /model.3/act/Mul) (CaskConvolution[0x80000009])"
+    },
+    "candidate": {
+      "kernel": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3_swish",
+      "hash": "0x01cd56dfbdb5c0ee",
+      "cost_ms": 2.39305,
+      "runner": "model.3.conv.weight + model.3.conv.weight_QuantizeLinear + /model.3/conv/Conv + PWN(/model.3/act/Sigmoid, /model.3/act/Mul) (CaskConvolution[0x80000009])"
+    },
+    "one_factor": "generic implicit GEMM versus t1r3s3 specialization, same128x128x64/stage4/2x2warps, unchanged weights/scales/fusion/CHW32",
+    "candidate_count": 1,
+    "cache_must_already_contain_key": true,
+    "expected_speedup": null,
+    "reason": "Highest-ranked distinct 3x3 specialization; inspect indexing/predicates/SASS/pipeline instead of assuming tile/occupancy benefit.",
+    "local_minimum_reduction_percent": 5.0,
+    "all_four_pairs_faster": true,
+    "conditional_full_model": true
+  },
+  "prior_integrity": {
+    "status": "pass",
+    "checks": {
+      "files_sha256": 1089,
+      "public_results_sha256": 3,
+      "public_sources_sha256": 4,
+      "P3_files_sha256": 8872,
+      "P3_public_results_sha256": 5,
+      "P3_public_sources_sha256": 9
+    },
+    "previous_manifest_sha256": "bdaed8d8e5aeb3cc6295c3498fd9e92e4f3418a2f0791eb512f17c80506cdeb1",
+    "P3_manifest_sha256": "f67ef8c678ff27d0374d9855104b1232adf6f54a6908d765ae12c1959a684e73"
+  },
+  "native_cache": {
+    "status": "native18Conv_cache_extended_needs_runtime_review",
+    "cache_sha256": "3f263f98102a73e557689866c040953075139daecedb3eee2527919fb8646325",
+    "engine_sha256": "a14c2e275a1d6e40ad92ae28442e39441ba36fa4e9160575aa65fb24315eff5d",
+    "old_keys": 595,
+    "new_keys": 1145,
+    "original_target_key_reused_byteexact": true,
+    "candidate_performance_measured": false,
+    "new_NCU_collected": false
+  },
+  "new_formal_performance": false,
+  "new_NCU": false,
+  "new_full_val": false,
+  "precision_gates": {
+    "AP_loss_pp": 0.5,
+    "AP50_loss_pp": 1.0,
+    "per_class_AP_loss_pp": 2.0
+  },
+  "target": {
+    "streams": 4,
+    "resolution": [
+      1280,
+      720
+    ],
+    "codec": "H264",
+    "FPS_per_stream": 15,
+    "total_FPS": 60,
+    "excellent_capacity_FPS": 72
+  },
+  "limitations": [
+    "Old Builder costs are exploratory and not current same-round formal performance.",
+    "Prior model2 cv2 hardware data are not model3 hardware evidence.",
+    "Generic build-Inspector Int8/Half without context is not evidence of a specific physical format. Actual context inspection is required."
+  ],
+  "native_review": {
+    "status": "pass",
+    "local_correctness_pass": true,
+    "conv_count": 18,
+    "conv_tactic_changes": 1,
+    "all_runtime_layers": 39,
+    "only_two_target_Tactic_fields_changed": true,
+    "cache_entries": 1145,
+    "cache_changed_keys": [
+      "0xf039035526ae19f6e4847c0b92684596"
+    ],
+    "original_reference_18_conv_verified": true,
+    "full_model_quality_pass": false,
+    "results": {
+      "generated": {
+        "bytes": 19660800,
+        "mismatches": 0,
+        "reference_sha256": "97202b26afe70cc4c323de9b30a3a84aaed3ecba9f81c2bf581ab601941b52d6",
+        "candidate_sha256": "97202b26afe70cc4c323de9b30a3a84aaed3ecba9f81c2bf581ab601941b52d6"
+      },
+      "real": {
+        "bytes": 19660800,
+        "mismatches": 0,
+        "reference_sha256": "ea4e85343b94ee03d6efa7247f3552f76cf00d6f7d97a70f4108a87f5a57dbc2",
+        "candidate_sha256": "ea4e85343b94ee03d6efa7247f3552f76cf00d6f7d97a70f4108a87f5a57dbc2"
+      },
+      "generated_conv": {
+        "bytes": 9830400,
+        "mismatches": 0,
+        "reference_sha256": "74a3bd37b5d177b6a0759f754fb7cc35173b20c17a81a51a41c3e0b0e83949d4",
+        "candidate_sha256": "74a3bd37b5d177b6a0759f754fb7cc35173b20c17a81a51a41c3e0b0e83949d4"
+      },
+      "real_conv": {
+        "bytes": 9830400,
+        "mismatches": 0,
+        "reference_sha256": "24b7edf1b7c09295cf1eb731a4a1b75ee6644eadb32f0f3e1f0df3a02f895ca5",
+        "candidate_sha256": "24b7edf1b7c09295cf1eb731a4a1b75ee6644eadb32f0f3e1f0df3a02f895ca5"
+      }
+    },
+    "runtime_changes": [
+      {
+        "layer": "model.3.conv.weight + model.3.conv.weight_QuantizeLinear + /model.3/conv/Conv + PWN(/model.3/act/Sigmoid, /model.3/act/Mul)",
+        "fields": [
+          "TacticName",
+          "TacticValue"
+        ],
+        "before": "0x698ab7d6de17ffeb",
+        "after": "0x01cd56dfbdb5c0ee"
+      }
+    ],
+    "all_four_engines": {
+      "baseline_locked_v2": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv3_20261028_v1/baseline_locked_v2/model.engine",
+        "sha256": "e3d997cb8bcfd34d69206bf69a0877aaf5926cba7d2131363b5888568e8547c3"
+      },
+      "candidate_tactic_v2": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv3_20261028_v1/candidate_tactic_v2/model.engine",
+        "sha256": "4c68583ab41f90f1999efc4fec8b4f1140724d2ac6d85583a685e7b4143b71c7"
+      },
+      "conv_reference_v2": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv3_20261028_v1/conv_reference_v2/model.engine",
+        "sha256": "9dcd3536e995ff1f849b41990b84fcda675cebe9fe71847dca5305dd53ce27eb"
+      },
+      "conv_candidate_v2": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv3_20261028_v1/conv_candidate_v2/model.engine",
+        "sha256": "747d0a4134b726b2ad9a36da3ce52217f53e6f7b6d030197c30bff1c69a6978e"
+      }
+    },
+    "checker_interface_repaired": true,
+    "limits": [
+      "Local target/neighborhood equality does not prove complete548val or throughput.",
+      "Native fixtures reused from unchanged producer graph; not claimed original serialized Engine intermediate bitidentity."
+    ]
+  },
+  "measurement_identity": {
+    "libraries": {
+      "input_pack": {
+        "scope": "Original RAW Runtime plus native input-quantize/CHW32-pack version1 Plugin; same preload on both Engines, no Runtime recompile.",
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+        "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
+        "plugin_name": "VisDroneInputQuantizePack",
+        "plugin_version": "1",
+        "plugin_namespace": "JetsonVisDrone",
+        "local_timing_review_sha256": "f5d07bd11f085ca41dea032cd7bced8044d977b1ac66649dda1854fe9e085fee",
+        "local_correctness_scope": "Generated/real quantization and full preparation+Conv neighborhood exact.",
+        "local_process_memory_available": true
+      },
+      "concat_pack": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "sha256": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+        "source_sha256": "adf3d316e7e4d734fe3a158fa6566691432139c6b5b8eaad6ec63d2195b66e4e",
+        "version": "1"
+      },
+      "concat_pack_m1": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "sha256": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+        "source_sha256": "70ad846a93d8107d10d0f7e83b4ce1c7748c2eec35646495ce2530c43f555fda",
+        "plugin_name": "VisDroneConcatQuantizePackM1",
+        "version": "1",
+        "scale": 0.085205078125
+      },
+      "p3_layout": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "sha256": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
+        "source_sha256": "6a8c072fae07e7732277925b07a9c16611f8a371a81db64a079c257fa3730501",
+        "plugin_name": "VisDroneP3Layout",
+        "version": "1",
+        "plugin_namespace": "JetsonVisDrone"
+      }
+    },
+    "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+    "checker_path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv3_20261028_v1/build_diagnostic/check_cv2",
+    "checker_sha256": "7c73281027d20b24b574867a8894b4e4a9165a04ea0bea4789d065db7eb62fe9",
+    "engines": {
+      "reference": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv3_20261028_v1/baseline_locked_v2/model.engine",
+        "sha256": "e3d997cb8bcfd34d69206bf69a0877aaf5926cba7d2131363b5888568e8547c3",
+        "onnx_sha256": "b9c8a2b95f1e5685fa22aab993ee7100c1d4500e3675c41e3b12d8a982ac6d93"
+      },
+      "packed": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv3_20261028_v1/candidate_tactic_v2/model.engine",
+        "sha256": "4c68583ab41f90f1999efc4fec8b4f1140724d2ac6d85583a685e7b4143b71c7",
+        "onnx_sha256": "b9c8a2b95f1e5685fa22aab993ee7100c1d4500e3675c41e3b12d8a982ac6d93"
+      }
+    },
+    "properties": {
+      "name": "Orin",
+      "runtime": 13020,
+      "driver": 13020,
+      "trt_header": "10.16.2.10",
+      "major": 8,
+      "minor": 7,
+      "multiProcessorCount": 8,
+      "totalGlobalMem": 7849050112,
+      "memoryBusWidth": 128,
+      "l2CacheSize": 4194304,
+      "sharedMemPerBlock": 49152,
+      "sharedMemPerBlockOptin": 166912,
+      "sharedMemPerMultiprocessor": 167936,
+      "reservedSharedMemPerBlock": 1024,
+      "textureAlignment": 512,
+      "integrated": 1,
+      "warpSize": 32,
+      "regsPerBlock": 65536,
+      "maxThreadsPerBlock": 1024
+    },
+    "trtexec_sha256": "94a5b196c4706ad2277841573c66381431115a11bb7dbaae3242ef523ec1ecf5"
+  },
+  "bounded_diagnostics": {
+    "status": "bounded_profiler_start_stop_diagnostics_qualified",
+    "checker_path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv3_20261028_v1/build_diagnostic/check_cv2",
+    "checker_sha256": "7c73281027d20b24b574867a8894b4e4a9165a04ea0bea4789d065db7eb62fe9",
+    "source_sha256": "57802f7cafa92bb6d1f0266b4f63de242b72e5b6a49b8ec899671b202ba82cb0",
+    "cases": {
+      "reference": {
+        "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv3_20261028_v1/baseline_locked_v2/model.engine",
+        "engine_sha256": "e3d997cb8bcfd34d69206bf69a0877aaf5926cba7d2131363b5888568e8547c3",
+        "input_directory": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv3_20261028_v1/real_neighborhood",
+        "inputs_sha256": {
+          "images": "473117355d9c89797908541084a3b461e223c945120b32e702511b02e1ccaf7f"
+        },
+        "output_sha256": {
+          "out": "ea4e85343b94ee03d6efa7247f3552f76cf00d6f7d97a70f4108a87f5a57dbc2"
+        },
+        "meta": {
+          "scope": "native_fixture_execution_no_performance",
+          "io": [
+            {
+              "name": "images",
+              "input": true,
+              "dtype": 2,
+              "format": 5,
+              "physical_bytes": 39321600,
+              "logical_shape": [
+                4,
+                384,
+                160,
+                160
+              ],
+              "strides": [
+                307200,
+                25600,
+                160,
+                1
+              ]
+            },
+            {
+              "name": "out",
+              "input": false,
+              "dtype": 2,
+              "format": 5,
+              "physical_bytes": 19660800,
+              "logical_shape": [
+                4,
+                768,
+                80,
+                80
+              ],
+              "strides": [
+                153600,
+                6400,
+                80,
+                1
+              ]
+            }
+          ],
+          "diagnostic": true,
+          "warm_batches": 166,
+          "warm_RAW_seconds": 2.00348,
+          "formal_batches": 1,
+          "output_bytes": 19660800
+        }
+      },
+      "packed": {
+        "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv3_20261028_v1/candidate_tactic_v2/model.engine",
+        "engine_sha256": "4c68583ab41f90f1999efc4fec8b4f1140724d2ac6d85583a685e7b4143b71c7",
+        "input_directory": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv3_20261028_v1/real_neighborhood",
+        "inputs_sha256": {
+          "images": "473117355d9c89797908541084a3b461e223c945120b32e702511b02e1ccaf7f"
+        },
+        "output_sha256": {
+          "out": "ea4e85343b94ee03d6efa7247f3552f76cf00d6f7d97a70f4108a87f5a57dbc2"
+        },
+        "meta": {
+          "scope": "native_fixture_execution_no_performance",
+          "io": [
+            {
+              "name": "images",
+              "input": true,
+              "dtype": 2,
+              "format": 5,
+              "physical_bytes": 39321600,
+              "logical_shape": [
+                4,
+                384,
+                160,
+                160
+              ],
+              "strides": [
+                307200,
+                25600,
+                160,
+                1
+              ]
+            },
+            {
+              "name": "out",
+              "input": false,
+              "dtype": 2,
+              "format": 5,
+              "physical_bytes": 19660800,
+              "logical_shape": [
+                4,
+                768,
+                80,
+                80
+              ],
+              "strides": [
+                153600,
+                6400,
+                80,
+                1
+              ]
+            }
+          ],
+          "diagnostic": true,
+          "warm_batches": 169,
+          "warm_RAW_seconds": 2.00561,
+          "formal_batches": 1,
+          "output_bytes": 19660800
+        }
+      }
+    },
+    "performance_claim": false,
+    "full_model_quality_pass": false,
+    "original_source_otherwise_identical": true,
+    "profile_from_start_required": "off",
+    "NCU_actual_boundary_verified": false
+  },
+  "actual_entry_preflight": {
+    "modelopt_conv3_local": {
+      "returncode": 0,
+      "stdout": "{\"status\": \"pass\", \"assets_verified\": 102, \"no_inference\": true, \"no_sudo\": true}\n",
+      "stderr": ""
+    },
+    "modelopt_conv3_counters": {
+      "returncode": 0,
+      "stdout": "{\"status\": \"counter_preflight_pass\", \"assets_verified\": 102, \"hardware_cases\": 4, \"metrics\": 38, \"no_inference\": true, \"no_sudo\": true}\n",
+      "stderr": ""
+    },
+    "actual_sudo_noninteractive": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "sudo: 需要密码\n"
+    },
+    "no_measurement_directories": true
+  },
+  "tool_guards_passed": 26,
+  "caller_dependency_closure": {
+    "status": "all_local_imports_closed",
+    "roots": [
+      "modelopt_conv3_local",
+      "modelopt_conv3_counters"
+    ],
+    "modules": [
+      "analyze_cuda_benchmark",
+      "analyze_fp16_project",
+      "compare_cuda_preprocess",
+      "compare_image_detection",
+      "compare_multi_image",
+      "export_ncu_report",
+      "fp16_engine_profile",
+      "modelopt_capacity",
+      "modelopt_capacity_collect",
+      "modelopt_capacity_trace",
+      "modelopt_conv3_counters",
+      "modelopt_conv3_local",
+      "modelopt_input_pack_local",
+      "score_visdrone_official",
+      "trt_quality",
+      "visdrone_contract",
+      "visdrone_metrics",
+      "visdrone_official_metrics"
+    ],
+    "count": 18
+  },
+  "LOCAL_READY_sha256": "3a20eb21583195265d1fef8fdbe4f39c39a53dc5dbccddad980972bc8a5ec535",
+  "adopted": false,
+  "native_source_failures_retained": [
+    "Initial offline m4 output384-channel assumption rejected by ONNX assertion before extraction; actual768 corrected.",
+    "Initial pre-context build-Inspector format comparison had only generic dtype; execution-context export resolved physical formats without rebuilding original capture.",
+    "Initial CPU cache hash comparison differed only by leading zero; int(base16) preserves exact tactic identity. No successful GPU work repeated."
+  ]
+}

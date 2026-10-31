@@ -1,0 +1,1182 @@
+{
+  "status": "native_concat_full_val_pass_formal_measurement_ready",
+  "date": "2026-10-28",
+  "study": "modelopt_concat_20261027_v1",
+  "engine_identity": {
+    "inputpack_l5": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/engines/packed_l5/model.engine",
+      "sha256": "ca0d49b40c3331342fbcd06b7ba31f95d13f446be9a0d92d28c1339f26d75b9c",
+      "onnx_sha256": "c1ae43da6939c9911c7b65ba3ac97bea7a53e99e32fff53f5363aa7cda26c204",
+      "label": "inputpack_l5",
+      "batch": 4,
+      "builder_level": 5,
+      "tiling_level": 0,
+      "workspace_mib": 2048,
+      "max_aux_streams": 0,
+      "tactic_shared_memory_limit_bytes": null,
+      "quality_accepted": false,
+      "performance_accepted": false,
+      "runtime_extension_sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00"
+    },
+    "concat_l5": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/full_model/engines/concat_l5/model.engine",
+      "sha256": "e568f1962c9b01191f24d419cd73c8f22be94466d0acb985c32c758896c05455",
+      "onnx_sha256": "c9c1f590883856233a776e25911f0ff1262a991ba0e1b8c9e060cb730330bffb",
+      "label": "concat_l5",
+      "batch": 4,
+      "builder_level": 5,
+      "tiling_level": 0,
+      "workspace_mib": 2048,
+      "max_aux_streams": 0,
+      "tactic_shared_memory_limit_bytes": null,
+      "quality_accepted": false,
+      "performance_accepted": false,
+      "runtime_extension_assets": {
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb"
+      }
+    }
+  },
+  "quality": {
+    "scope": "native_concat_full_val_and_context_smoke",
+    "split": "val",
+    "image_count": 548,
+    "models": {
+      "inputpack_l5": {
+        "enqueue": {
+          "quality_pass": true,
+          "input_checks_pass": true,
+          "context_checks": {
+            "1": {
+              "pass_check": true,
+              "raw_bitexact_context1_and_2": true,
+              "images": 8
+            },
+            "2": {
+              "pass_check": true,
+              "raw_bitexact_context1_and_2": true,
+              "images": 8
+            }
+          },
+          "metrics": {
+            "AP": 0.2812177962219799,
+            "AP50": 0.48088976702710085,
+            "AP75": 0.27828992445007883,
+            "per_class": {
+              "1": {
+                "name": "pedestrian",
+                "gt_count": 8803,
+                "ordinary_gt_count": 8803,
+                "ignored_gt_count": 0,
+                "recall_denominator": 8803,
+                "image_occurrence_count": 520,
+                "AP": 0.2699238732927014,
+                "AP50": 0.5625263834249766,
+                "AP75": 0.2177027020785035,
+                "AR1": 0.0021469953424968764,
+                "AR10": 0.027263432920595253,
+                "AR100": 0.30495285698057484,
+                "AR500": 0.36192207202090193,
+                "aggregation_weight": 0.13911182450508294
+              },
+              "2": {
+                "name": "people",
+                "gt_count": 5118,
+                "ordinary_gt_count": 5118,
+                "ignored_gt_count": 0,
+                "recall_denominator": 5118,
+                "image_occurrence_count": 482,
+                "AP": 0.1761760346546134,
+                "AP50": 0.4217807078805723,
+                "AP75": 0.11197899564341254,
+                "AR1": 0.00021492770613520905,
+                "AR10": 0.011449785072293866,
+                "AR100": 0.2430636967565455,
+                "AR500": 0.28685033216100037,
+                "aggregation_weight": 0.12894596040663456
+              },
+              "3": {
+                "name": "bicycle",
+                "gt_count": 1278,
+                "ordinary_gt_count": 1278,
+                "ignored_gt_count": 0,
+                "recall_denominator": 1278,
+                "image_occurrence_count": 364,
+                "AP": 0.10174464042785149,
+                "AP50": 0.21446058983626884,
+                "AP75": 0.08053372011699743,
+                "AR1": 0.0007042253521126761,
+                "AR10": 0.008059467918622849,
+                "AR100": 0.15923317683881064,
+                "AR500": 0.22190923317683875,
+                "aggregation_weight": 0.09737827715355805
+              },
+              "4": {
+                "name": "car",
+                "gt_count": 13978,
+                "ordinary_gt_count": 13978,
+                "ignored_gt_count": 0,
+                "recall_denominator": 13978,
+                "image_occurrence_count": 515,
+                "AP": 0.5909452231460882,
+                "AP50": 0.8373978821757672,
+                "AP75": 0.6619942682879842,
+                "AR1": 0.026312777221347835,
+                "AR10": 0.23246530261840037,
+                "AR100": 0.630598082701388,
+                "AR500": 0.653798826727715,
+                "aggregation_weight": 0.13777421080791868
+              },
+              "5": {
+                "name": "van",
+                "gt_count": 1973,
+                "ordinary_gt_count": 1973,
+                "ignored_gt_count": 0,
+                "recall_denominator": 1973,
+                "image_occurrence_count": 421,
+                "AP": 0.3105561441139172,
+                "AP50": 0.4168833658002946,
+                "AP75": 0.36293981541455045,
+                "AR1": 0.017790167257982766,
+                "AR10": 0.14247339077546883,
+                "AR100": 0.383476938672073,
+                "AR500": 0.40334515965534723,
+                "aggregation_weight": 0.1126270733012306
+              },
+              "6": {
+                "name": "truck",
+                "gt_count": 748,
+                "ordinary_gt_count": 748,
+                "ignored_gt_count": 0,
+                "recall_denominator": 748,
+                "image_occurrence_count": 265,
+                "AP": 0.29282275766792465,
+                "AP50": 0.43314101189357584,
+                "AP75": 0.31975841612831757,
+                "AR1": 0.023395721925133686,
+                "AR10": 0.14946524064171124,
+                "AR100": 0.3530748663101604,
+                "AR500": 0.38288770053475946,
+                "aggregation_weight": 0.07089352594970573
+              },
+              "7": {
+                "name": "tricycle",
+                "gt_count": 1044,
+                "ordinary_gt_count": 1044,
+                "ignored_gt_count": 0,
+                "recall_denominator": 1044,
+                "image_occurrence_count": 337,
+                "AP": 0.1953579828543219,
+                "AP50": 0.345313095363731,
+                "AP75": 0.20486304675416303,
+                "AR1": 0.003544061302681992,
+                "AR10": 0.051628352490421456,
+                "AR100": 0.2901340996168582,
+                "AR500": 0.33735632183908043,
+                "aggregation_weight": 0.09015516318887105
+              },
+              "8": {
+                "name": "awning-tricycle",
+                "gt_count": 528,
+                "ordinary_gt_count": 528,
+                "ignored_gt_count": 0,
+                "recall_denominator": 528,
+                "image_occurrence_count": 219,
+                "AP": 0.10490305559491363,
+                "AP50": 0.16124481793304596,
+                "AP75": 0.11273900950067968,
+                "AR1": 0.010227272727272729,
+                "AR10": 0.049810606060606055,
+                "AR100": 0.18522727272727274,
+                "AR500": 0.21666666666666665,
+                "aggregation_weight": 0.058587479935794544
+              },
+              "9": {
+                "name": "bus",
+                "gt_count": 247,
+                "ordinary_gt_count": 247,
+                "ignored_gt_count": 0,
+                "recall_denominator": 247,
+                "image_occurrence_count": 130,
+                "AP": 0.4780249133651602,
+                "AP50": 0.6418407282228645,
+                "AP75": 0.5665454787290418,
+                "AR1": 0.04939271255060729,
+                "AR10": 0.18421052631578946,
+                "AR100": 0.5040485829959515,
+                "AR500": 0.5234817813765182,
+                "aggregation_weight": 0.034777956126270736
+              },
+              "10": {
+                "name": "motor",
+                "gt_count": 4882,
+                "ordinary_gt_count": 4882,
+                "ignored_gt_count": 0,
+                "recall_denominator": 4882,
+                "image_occurrence_count": 485,
+                "AP": 0.2582437213143019,
+                "AP50": 0.5505519102254617,
+                "AP75": 0.2018843086339011,
+                "AR1": 0.0010036870135190497,
+                "AR10": 0.017820565342072922,
+                "AR100": 0.3446743138058173,
+                "AR500": 0.3898402294141745,
+                "aggregation_weight": 0.1297485286249331
+              }
+            }
+          },
+          "engine_sha256": "ca0d49b40c3331342fbcd06b7ba31f95d13f446be9a0d92d28c1339f26d75b9c",
+          "runtime_extension_assets": {
+            "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+            "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb"
+          },
+          "comparison_FP16_batch1": {
+            "all_quality_targets_pass": true,
+            "candidate_minus_reference_pp": {
+              "AP": -0.39737390997867106,
+              "AP50": -0.33039095912965055
+            },
+            "per_class": {
+              "1": {
+                "name": "pedestrian",
+                "AP_delta_pp": -0.6823992378293287
+              },
+              "2": {
+                "name": "people",
+                "AP_delta_pp": -0.28637426253763365
+              },
+              "3": {
+                "name": "bicycle",
+                "AP_delta_pp": -0.350426859212008
+              },
+              "4": {
+                "name": "car",
+                "AP_delta_pp": -0.6313109514908044
+              },
+              "5": {
+                "name": "van",
+                "AP_delta_pp": -0.10980857707291736
+              },
+              "6": {
+                "name": "truck",
+                "AP_delta_pp": -0.3667770469293785
+              },
+              "7": {
+                "name": "tricycle",
+                "AP_delta_pp": 0.16818199885137441
+              },
+              "8": {
+                "name": "awning-tricycle",
+                "AP_delta_pp": 0.004971765642550197
+              },
+              "9": {
+                "name": "bus",
+                "AP_delta_pp": -0.3132900585518017
+              },
+              "10": {
+                "name": "motor",
+                "AP_delta_pp": -0.8524459274389051
+              }
+            },
+            "thresholds_pp": {
+              "AP": 0.5,
+              "AP50": 1.0,
+              "per_class_AP": 2.0
+            }
+          },
+          "comparison_FP16_batch4": {
+            "all_quality_targets_pass": true,
+            "candidate_minus_reference_pp": {
+              "AP": -0.4129234635669832,
+              "AP50": -0.3439031262134906
+            },
+            "per_class": {
+              "1": {
+                "name": "pedestrian",
+                "AP_delta_pp": -0.6639991554718505
+              },
+              "2": {
+                "name": "people",
+                "AP_delta_pp": -0.28639095002900294
+              },
+              "3": {
+                "name": "bicycle",
+                "AP_delta_pp": -0.3214411343877899
+              },
+              "4": {
+                "name": "car",
+                "AP_delta_pp": -0.6416059653592043
+              },
+              "5": {
+                "name": "van",
+                "AP_delta_pp": -0.15612814112674345
+              },
+              "6": {
+                "name": "truck",
+                "AP_delta_pp": -0.4379546998572237
+              },
+              "7": {
+                "name": "tricycle",
+                "AP_delta_pp": 0.14494620209768994
+              },
+              "8": {
+                "name": "awning-tricycle",
+                "AP_delta_pp": -0.05514823179955802
+              },
+              "9": {
+                "name": "bus",
+                "AP_delta_pp": -0.32069557108653224
+              },
+              "10": {
+                "name": "motor",
+                "AP_delta_pp": -0.8784480478390921
+              }
+            },
+            "thresholds_pp": {
+              "AP": 0.5,
+              "AP50": 1.0,
+              "per_class_AP": 2.0
+            }
+          },
+          "AP_delta_inputpack_l5_pp": 0.0,
+          "full_548_raw_metadata_bitexact_inputpack_l5": true,
+          "input_checks": [
+            {
+              "image": "0000001_02999_d_0000005.jpg",
+              "contexts": 1,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000021_00000_d_0000001.jpg",
+              "contexts": 1,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000026_00000_d_0000024.jpg",
+              "contexts": 1,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000153_01201_d_0000001.jpg",
+              "contexts": 1,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000242_06010_d_0000017.jpg",
+              "contexts": 1,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000276_03801_d_0000526.jpg",
+              "contexts": 1,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000289_01601_d_0000819.jpg",
+              "contexts": 1,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000312_02401_d_0000426.jpg",
+              "contexts": 1,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000001_02999_d_0000005.jpg",
+              "contexts": 2,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000021_00000_d_0000001.jpg",
+              "contexts": 2,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000026_00000_d_0000024.jpg",
+              "contexts": 2,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000153_01201_d_0000001.jpg",
+              "contexts": 2,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000242_06010_d_0000017.jpg",
+              "contexts": 2,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000276_03801_d_0000526.jpg",
+              "contexts": 2,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000289_01601_d_0000819.jpg",
+              "contexts": 2,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000312_02401_d_0000426.jpg",
+              "contexts": 2,
+              "max_abs": 0.0
+            }
+          ],
+          "evidence_files": {
+            "quality/inputpack_l5/smoke_context1/artifact_sha256.json": "5a1eaf7478082153847ebc53779c42deedd2dad911273eea1fa3186159fb41e8",
+            "quality/inputpack_l5/smoke_context2/artifact_sha256.json": "a1b56c451a1f4b9f6cd7c077ca75df66478f133fa93a1fa6d974832ae18b33e9",
+            "quality/inputpack_l5/full_context1/artifact_sha256.json": "77bdf5ca6e99d6797fbec566f4bd916c8b258d3fa40d80712fea1652bf33af8b",
+            "scores/inputpack_l5/metrics.json": "d4d36eb28926a56aed36b7e55ad1955de6b75cbbdf68d8408d10c7e0e2e200fd",
+            "scores/inputpack_l5/run.json": "176cbf4a34ad4fc30e9e6de249400d33a26c3b738c287704e7f8f4ab81b22d99"
+          }
+        }
+      },
+      "concat_l5": {
+        "enqueue": {
+          "quality_pass": true,
+          "input_checks_pass": true,
+          "context_checks": {
+            "1": {
+              "pass_check": true,
+              "raw_bitexact_context1_and_2": true,
+              "images": 8
+            },
+            "2": {
+              "pass_check": true,
+              "raw_bitexact_context1_and_2": true,
+              "images": 8
+            }
+          },
+          "metrics": {
+            "AP": 0.2812087854267035,
+            "AP50": 0.4808978127131221,
+            "AP75": 0.27838309473594003,
+            "per_class": {
+              "1": {
+                "name": "pedestrian",
+                "gt_count": 8803,
+                "ordinary_gt_count": 8803,
+                "ignored_gt_count": 0,
+                "recall_denominator": 8803,
+                "image_occurrence_count": 520,
+                "AP": 0.269915416265007,
+                "AP50": 0.5624894125679869,
+                "AP75": 0.2178709507537253,
+                "AR1": 0.0021469953424968764,
+                "AR10": 0.027263432920595253,
+                "AR100": 0.3049642167442917,
+                "AR500": 0.3619334317846189,
+                "aggregation_weight": 0.13911182450508294
+              },
+              "2": {
+                "name": "people",
+                "gt_count": 5118,
+                "ordinary_gt_count": 5118,
+                "ignored_gt_count": 0,
+                "recall_denominator": 5118,
+                "image_occurrence_count": 482,
+                "AP": 0.1761631840581635,
+                "AP50": 0.42181761477059593,
+                "AP75": 0.11200909238904273,
+                "AR1": 0.00021492770613520905,
+                "AR10": 0.011430246189917937,
+                "AR100": 0.24300508010941768,
+                "AR500": 0.2868698710433763,
+                "aggregation_weight": 0.12894596040663456
+              },
+              "3": {
+                "name": "bicycle",
+                "gt_count": 1278,
+                "ordinary_gt_count": 1278,
+                "ignored_gt_count": 0,
+                "recall_denominator": 1278,
+                "image_occurrence_count": 364,
+                "AP": 0.10172242879819379,
+                "AP50": 0.21446238045003213,
+                "AP75": 0.08053392898869402,
+                "AR1": 0.0007042253521126761,
+                "AR10": 0.008059467918622849,
+                "AR100": 0.15923317683881064,
+                "AR500": 0.2217527386541471,
+                "aggregation_weight": 0.09737827715355805
+              },
+              "4": {
+                "name": "car",
+                "gt_count": 13978,
+                "ordinary_gt_count": 13978,
+                "ignored_gt_count": 0,
+                "recall_denominator": 13978,
+                "image_occurrence_count": 515,
+                "AP": 0.5909490757400395,
+                "AP50": 0.8374547944025232,
+                "AP75": 0.6620328378563252,
+                "AR1": 0.026312777221347835,
+                "AR10": 0.23246530261840032,
+                "AR100": 0.6306195449992846,
+                "AR500": 0.653805980827014,
+                "aggregation_weight": 0.13777421080791868
+              },
+              "5": {
+                "name": "van",
+                "gt_count": 1973,
+                "ordinary_gt_count": 1973,
+                "ignored_gt_count": 0,
+                "recall_denominator": 1973,
+                "image_occurrence_count": 421,
+                "AP": 0.3105486738478316,
+                "AP50": 0.4168833658002946,
+                "AP75": 0.36293981541455045,
+                "AR1": 0.017790167257982766,
+                "AR10": 0.14247339077546883,
+                "AR100": 0.3834262544348708,
+                "AR500": 0.40329447541814495,
+                "aggregation_weight": 0.1126270733012306
+              },
+              "6": {
+                "name": "truck",
+                "gt_count": 748,
+                "ordinary_gt_count": 748,
+                "ignored_gt_count": 0,
+                "recall_denominator": 748,
+                "image_occurrence_count": 265,
+                "AP": 0.29282275766792465,
+                "AP50": 0.43314101189357584,
+                "AP75": 0.31975841612831757,
+                "AR1": 0.023395721925133686,
+                "AR10": 0.14946524064171124,
+                "AR100": 0.3530748663101604,
+                "AR500": 0.38288770053475946,
+                "aggregation_weight": 0.07089352594970573
+              },
+              "7": {
+                "name": "tricycle",
+                "gt_count": 1044,
+                "ordinary_gt_count": 1044,
+                "ignored_gt_count": 0,
+                "recall_denominator": 1044,
+                "image_occurrence_count": 337,
+                "AP": 0.19536974530855578,
+                "AP50": 0.3453148941860373,
+                "AP75": 0.20545086600579585,
+                "AR1": 0.003544061302681992,
+                "AR10": 0.051628352490421456,
+                "AR100": 0.2901340996168582,
+                "AR500": 0.33735632183908043,
+                "aggregation_weight": 0.09015516318887105
+              },
+              "8": {
+                "name": "awning-tricycle",
+                "gt_count": 528,
+                "ordinary_gt_count": 528,
+                "ignored_gt_count": 0,
+                "recall_denominator": 528,
+                "image_occurrence_count": 219,
+                "AP": 0.10490305559491363,
+                "AP50": 0.16124481793304596,
+                "AP75": 0.11273900950067968,
+                "AR1": 0.010227272727272729,
+                "AR10": 0.049810606060606055,
+                "AR100": 0.18522727272727274,
+                "AR500": 0.21666666666666665,
+                "aggregation_weight": 0.058587479935794544
+              },
+              "9": {
+                "name": "bus",
+                "gt_count": 247,
+                "ordinary_gt_count": 247,
+                "ignored_gt_count": 0,
+                "recall_denominator": 247,
+                "image_occurrence_count": 130,
+                "AP": 0.4778693574733982,
+                "AP50": 0.6418407282228645,
+                "AP75": 0.5665454787290418,
+                "AR1": 0.04939271255060729,
+                "AR10": 0.18421052631578946,
+                "AR100": 0.5036437246963563,
+                "AR500": 0.5230769230769231,
+                "aggregation_weight": 0.034777956126270736
+              },
+              "10": {
+                "name": "motor",
+                "gt_count": 4882,
+                "ordinary_gt_count": 4882,
+                "ignored_gt_count": 0,
+                "recall_denominator": 4882,
+                "image_occurrence_count": 485,
+                "AP": 0.2582486976799347,
+                "AP50": 0.5505538539691401,
+                "AP75": 0.20194253572925544,
+                "AR1": 0.0010036870135190497,
+                "AR10": 0.017820565342072922,
+                "AR100": 0.3446947972142565,
+                "AR500": 0.3898811962310528,
+                "aggregation_weight": 0.1297485286249331
+              }
+            }
+          },
+          "engine_sha256": "e568f1962c9b01191f24d419cd73c8f22be94466d0acb985c32c758896c05455",
+          "runtime_extension_assets": {
+            "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+            "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb"
+          },
+          "comparison_FP16_batch1": {
+            "all_quality_targets_pass": true,
+            "candidate_minus_reference_pp": {
+              "AP": -0.3982749895063087,
+              "AP50": -0.32958639052752536
+            },
+            "per_class": {
+              "1": {
+                "name": "pedestrian",
+                "AP_delta_pp": -0.6832449405987706
+              },
+              "2": {
+                "name": "people",
+                "AP_delta_pp": -0.28765932218262347
+              },
+              "3": {
+                "name": "bicycle",
+                "AP_delta_pp": -0.3526480221777775
+              },
+              "4": {
+                "name": "car",
+                "AP_delta_pp": -0.6309256920956741
+              },
+              "5": {
+                "name": "van",
+                "AP_delta_pp": -0.1105556036814781
+              },
+              "6": {
+                "name": "truck",
+                "AP_delta_pp": -0.3667770469293785
+              },
+              "7": {
+                "name": "tricycle",
+                "AP_delta_pp": 0.16935824427476154
+              },
+              "8": {
+                "name": "awning-tricycle",
+                "AP_delta_pp": 0.004971765642550197
+              },
+              "9": {
+                "name": "bus",
+                "AP_delta_pp": -0.32884564772799885
+              },
+              "10": {
+                "name": "motor",
+                "AP_delta_pp": -0.851948290875626
+              }
+            },
+            "thresholds_pp": {
+              "AP": 0.5,
+              "AP50": 1.0,
+              "per_class_AP": 2.0
+            }
+          },
+          "comparison_FP16_batch4": {
+            "all_quality_targets_pass": true,
+            "candidate_minus_reference_pp": {
+              "AP": -0.4138245430946208,
+              "AP50": -0.34309855761136543
+            },
+            "per_class": {
+              "1": {
+                "name": "pedestrian",
+                "AP_delta_pp": -0.6648448582412925
+              },
+              "2": {
+                "name": "people",
+                "AP_delta_pp": -0.28767600967399276
+              },
+              "3": {
+                "name": "bicycle",
+                "AP_delta_pp": -0.3236622973535594
+              },
+              "4": {
+                "name": "car",
+                "AP_delta_pp": -0.641220705964074
+              },
+              "5": {
+                "name": "van",
+                "AP_delta_pp": -0.1568751677353042
+              },
+              "6": {
+                "name": "truck",
+                "AP_delta_pp": -0.4379546998572237
+              },
+              "7": {
+                "name": "tricycle",
+                "AP_delta_pp": 0.14612244752107706
+              },
+              "8": {
+                "name": "awning-tricycle",
+                "AP_delta_pp": -0.05514823179955802
+              },
+              "9": {
+                "name": "bus",
+                "AP_delta_pp": -0.3362511602627294
+              },
+              "10": {
+                "name": "motor",
+                "AP_delta_pp": -0.877950411275813
+              }
+            },
+            "thresholds_pp": {
+              "AP": 0.5,
+              "AP50": 1.0,
+              "per_class_AP": 2.0
+            }
+          },
+          "AP_delta_inputpack_l5_pp": -0.0009010795276376271,
+          "full_548_raw_metadata_bitexact_inputpack_l5": false,
+          "input_checks": [
+            {
+              "image": "0000001_02999_d_0000005.jpg",
+              "contexts": 1,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000021_00000_d_0000001.jpg",
+              "contexts": 1,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000026_00000_d_0000024.jpg",
+              "contexts": 1,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000153_01201_d_0000001.jpg",
+              "contexts": 1,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000242_06010_d_0000017.jpg",
+              "contexts": 1,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000276_03801_d_0000526.jpg",
+              "contexts": 1,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000289_01601_d_0000819.jpg",
+              "contexts": 1,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000312_02401_d_0000426.jpg",
+              "contexts": 1,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000001_02999_d_0000005.jpg",
+              "contexts": 2,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000021_00000_d_0000001.jpg",
+              "contexts": 2,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000026_00000_d_0000024.jpg",
+              "contexts": 2,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000153_01201_d_0000001.jpg",
+              "contexts": 2,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000242_06010_d_0000017.jpg",
+              "contexts": 2,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000276_03801_d_0000526.jpg",
+              "contexts": 2,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000289_01601_d_0000819.jpg",
+              "contexts": 2,
+              "max_abs": 0.0
+            },
+            {
+              "image": "0000312_02401_d_0000426.jpg",
+              "contexts": 2,
+              "max_abs": 0.0
+            }
+          ],
+          "evidence_files": {
+            "quality/concat_l5/smoke_context1/artifact_sha256.json": "8266f73e31aed8504136357bd211deca81ed542b6f1fce367b547264c82e5a33",
+            "quality/concat_l5/smoke_context2/artifact_sha256.json": "8c0d1a72daeb1842a7fd4fe5cc03b70e56092259939fb8f27d4b2c47ebdbee2f",
+            "quality/concat_l5/full_context1/artifact_sha256.json": "3f5e76a0e1825ca1880bff02d6b209e8da294162ea1f9e5e77caa91c46ee2c98",
+            "scores/concat_l5/metrics.json": "fd6c4989c13589cb9d6f66abb0749597d60dcb01d7e830f3fb04dbc4fd8b61bf",
+            "scores/concat_l5/run.json": "1ee338abb38ab03e38970da7f44c41db880da480950ce6bce3a151935a4d22fa"
+          }
+        }
+      }
+    },
+    "runtime_extensions": {
+      "input_pack": {
+        "scope": "Original RAW Runtime plus native input-quantize/CHW32-pack version1 Plugin; same preload on both Engines, no Runtime recompile.",
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+        "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
+        "plugin_name": "VisDroneInputQuantizePack",
+        "plugin_version": "1",
+        "plugin_namespace": "JetsonVisDrone",
+        "local_timing_review_sha256": "f5d07bd11f085ca41dea032cd7bced8044d977b1ac66649dda1854fe9e085fee",
+        "local_correctness_scope": "Generated/real quantization and full preparation+Conv neighborhood exact.",
+        "local_process_memory_available": true
+      },
+      "concat_pack": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "sha256": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+        "source_sha256": "adf3d316e7e4d734fe3a158fa6566691432139c6b5b8eaad6ec63d2195b66e4e",
+        "version": "1"
+      }
+    },
+    "runtime_extension_assets": {
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb"
+    },
+    "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+    "runner_sha256": "7bf4bc8e2450ffa932b8830d659c005f147ab6cd9f833efaec53f61c04e56f9f",
+    "source_sha256": {
+      "CMakeLists.txt": "5c4bd5cab199044ad31f6d915003a950d54fdb89ef4952194f251328a6f160e0",
+      "src/cuda_device_info.cpp": "cd3e06be0ca106572e800d69132d36ae51d3d5a0f4c03951981390b5d15517be",
+      "src/cuda_image_preprocess.cu": "2b16dd88da183299992c6527bcd82d61688d75e2d408bc0ead8e18bf8d396408",
+      "src/cuda_image_preprocess.hpp": "a038416ccba474d1008e2051a0a06acde7b1e978fcc0caf82444a5376a7b807d",
+      "src/cuda_preprocess_math.hpp": "91b3d654ca851dd55a0340da653c7f75be7ff665df8dd7d5b67d9c7956db78e6",
+      "src/detect.cpp": "fa3590c7b21b14f065198a82aa3176045e42035b0a870677535d8798e7d1860d",
+      "src/detect_images.cpp": "f5470301ec807ef226fb32ece1427859ce4b93e8218600df73e99c94ca9c906d",
+      "src/detection_output.hpp": "91faed77e43558d1d6c94d040c3ccddcdd281b839a3a29f09af2472c9b8ceb91",
+      "src/image_preprocess.hpp": "4034a87e732b2a83b318b2b0ee35b2031ea0a1644edea1745a8f384a838f625f",
+      "src/image_sequence.hpp": "1f1a53e6f7a75f69b079becfed875a2681d7c1d93e5feceb30a7342229772a66",
+      "src/raw_quality_output.hpp": "09f6d386167603de76b3c6a750394c6fbf3d337e4e73c08e2a8a283ed1158a9f",
+      "src/trt_raw.cpp": "e3293f981554da134628929dded8f5b3a204f56399dc4c7353c07877a5decc27",
+      "src/yolo_postprocess.hpp": "efafce9b447db8f6944bce98acb1299cfd3a43b356c3f2628934213db1c5fb2a",
+      "runtime/buffer_pool.cpp": "b523e4c37bcd9582ac5eecd623d9931c55ded16a44d710ca600b088b7751481f",
+      "runtime/cuda_check.hpp": "4d752df7fcdde58820562bbd8f4efb15aefad3f93b28c027706e502277d00f8d",
+      "runtime/tensorrt_executor.cpp": "4996e8ee955e7839a36d8dbdd820b2ad881ef44ba454a13278255d30d9866bfa",
+      "include/jetson_visdrone/buffer_pool.hpp": "19a0f0955a00f7f0614de670d56afd7b5d85d3218d162c8e36fdf80b7be4a013",
+      "include/jetson_visdrone/tensorrt_executor.hpp": "145da473aa89e100e313efa6fdf7c9087ea25535b1850ec3195d594f60a2af31",
+      "include/jetson_visdrone/tensorrt_executor_cuda.hpp": "a6894a6b52e11c35d1cf83523760bec3febf79caaa2cd66bc6f7d437832acdc4",
+      "tools/trt_quality.py": "2fe0c3a081de06c135dff08d1df3dd56110e3d5aa39becfa1d8bae10e5e83b58",
+      "tools/score_trt_quality.py": "0f5b6e488c550f935439248628177a97bfc8437534ec94800314a52a1031358b",
+      "tools/evaluate_visdrone.py": "974129374e7a87d999b67d729ae4c8492beb5a47bf7f758921d818d24e14af82",
+      "tools/visdrone_contract.py": "39eeb3eaf73facbdcc21b9d20cd48119e1131808d53528315f0be060bfd3fd7e",
+      "tools/visdrone_metrics.py": "5125f696e188778287ced8b76d62d6bee7cd6610f981b120e7b1549134daed34",
+      "tools/visdrone_official_metrics.py": "e168e545f13ed88c97b115b15a52b16838cc8153ee229ccb47f8c211cfbe8d21",
+      "tools/score_visdrone_official.py": "44b714901c7ceef6af1e549e22c33a28768c8be83ba1ea07eb170e03d1493aa2",
+      "tools/compare_visdrone_quality.py": "211892b9a1f63355c07e05dc508997fb554e3f719b170d199c5a324f60ae5803"
+    },
+    "new_source_sha256": {
+      "source_raw_v2/CMakeLists.txt": "2b4e9f1ff06df6478e5202ae829aaa753bcaaee82db0d9725686dd2b7e5eae38",
+      "source_raw_v2/runner.cpp": "95e1882bc2135817b682f0477a352ccd8a4d30cb88ba1be960d4f2c34b75f1f1"
+    },
+    "input4_sha256": "c964b81914f4cd492d4af3d92d9b549db830b0d484f58d37bb02bdffff976814",
+    "native_budgets": {
+      "inputpack_l5": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      },
+      "concat_l5": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      }
+    },
+    "performance_accepted": false,
+    "video_accepted": false
+  },
+  "quality_rows": [
+    {
+      "label": "inputpack_l5",
+      "AP_percent": 28.12177962219799,
+      "AP50_percent": 48.088976702710085,
+      "quality_pass": true,
+      "raw548_exact": true,
+      "engine_sha256": "ca0d49b40c3331342fbcd06b7ba31f95d13f446be9a0d92d28c1339f26d75b9c"
+    },
+    {
+      "label": "concat_l5",
+      "AP_percent": 28.12087854267035,
+      "AP50_percent": 48.08978127131221,
+      "quality_pass": true,
+      "raw548_exact": false,
+      "engine_sha256": "e568f1962c9b01191f24d419cd73c8f22be94466d0acb985c32c758896c05455"
+    }
+  ],
+  "native_budgets": {
+    "inputpack_l5": {
+      "total_macs": 96986419200,
+      "macs_by_status": {
+        "int8_input_weight_formats": 87853824000,
+        "ambiguous_multiple_layers": 92160000,
+        "opaque_or_mixed": 184320000,
+        "fp16_input_weight_formats": 8856115200
+      },
+      "counts_by_status": {
+        "int8_input_weight_formats": 142,
+        "ambiguous_multiple_layers": 3,
+        "opaque_or_mixed": 3,
+        "fp16_input_weight_formats": 24
+      },
+      "fraction_by_status": {
+        "int8_input_weight_formats": 0.9058363503330578,
+        "ambiguous_multiple_layers": 0.0009502361336792193,
+        "opaque_or_mixed": 0.0019004722673584386,
+        "fp16_input_weight_formats": 0.09131294126590457
+      }
+    },
+    "concat_l5": {
+      "total_macs": 96986419200,
+      "macs_by_status": {
+        "int8_input_weight_formats": 87853824000,
+        "ambiguous_multiple_layers": 92160000,
+        "opaque_or_mixed": 184320000,
+        "fp16_input_weight_formats": 8856115200
+      },
+      "counts_by_status": {
+        "int8_input_weight_formats": 142,
+        "ambiguous_multiple_layers": 3,
+        "opaque_or_mixed": 3,
+        "fp16_input_weight_formats": 24
+      },
+      "fraction_by_status": {
+        "int8_input_weight_formats": 0.9058363503330578,
+        "ambiguous_multiple_layers": 0.0009502361336792193,
+        "opaque_or_mixed": 0.0019004722673584386,
+        "fp16_input_weight_formats": 0.09131294126590457
+      }
+    }
+  },
+  "graph_guard": {
+    "status": "pass",
+    "candidate_graph_sha256": "c9c1f590883856233a776e25911f0ff1262a991ba0e1b8c9e060cb730330bffb",
+    "exact_reproduction_of_qualified_single_boundary_rewrite": true,
+    "all_initializers_byteexact": true,
+    "all_Conv_MatMul_byteexact": true,
+    "external_ports_byteexact": true,
+    "useful_MACs_unchanged": true,
+    "extra_zero_MACs": 0,
+    "original_nodes": 1191,
+    "candidate_nodes": 1191,
+    "plugins": [
+      {
+        "name": "images_QuantizePackPlugin",
+        "type": "VisDroneInputQuantizePack",
+        "domain": "jetson_visdrone"
+      },
+      {
+        "name": "/model.2/m.0/ConcatQuantizePackPlugin",
+        "type": "VisDroneConcatQuantizePack",
+        "domain": "jetson_visdrone"
+      }
+    ]
+  },
+  "build_inspector_comparison": {
+    "scope": "Same-level Inspector exact original metadata mapping; before is accepted inputpack ca0d49 Engine, not old355435 Builder5. Fused layers, not primitive CUDA kernels. All compiler spillover retained.",
+    "control_inspector_sha256": "1f03c1e1fa945bff60683333f9bb92641fdad15e7c7dc9189598ab1cbb304352",
+    "candidate_inspector_sha256": "da06397813256590b153273fd391c5d55c41df4cbf19ba1f06bca2884ce7d889",
+    "before_layer_types": {
+      "PluginV3": 1,
+      "CaskConvolution": 159,
+      "Reformat": 129,
+      "NoOp": 35,
+      "kgen": 105,
+      "CaskPooling": 3,
+      "CaskJitConv": 7,
+      "Scale": 3,
+      "Shuffle": 7,
+      "gemm": 6,
+      "Resize": 2,
+      "Constant": 3
+    },
+    "after_layer_types": {
+      "PluginV3": 2,
+      "CaskConvolution": 159,
+      "Reformat": 125,
+      "kgen": 105,
+      "NoOp": 44,
+      "CaskPooling": 3,
+      "CaskJitConv": 7,
+      "Scale": 3,
+      "Shuffle": 7,
+      "gemm": 6,
+      "Resize": 2,
+      "Constant": 3
+    },
+    "original_compute_nodes": 172,
+    "selected_compute_nodes": 7,
+    "selected_tactic_changes": 0,
+    "outside_tactic_changes": 12,
+    "outside_native_signature_changes": 22,
+    "unresolved_or_multiple": [
+      "/model.10/m/m.0/attn/MatMul",
+      "/model.10/m/m.1/attn/MatMul",
+      "/model.22/m.0/m.0.1/attn/MatMul"
+    ],
+    "extra_zero_MACs": 0,
+    "extra_zero_MACs_evidence": "Full graph guard: initializer/Conv/MatMul byteexact; no channel padding or added matrix compute."
+  },
+  "full_original_quality_thresholds_unchanged": true,
+  "full_performance_qualified": false,
+  "adopted": false,
+  "formal_preparation": {
+    "required_inputs_verified": 25,
+    "manifest_files_verified": 43,
+    "caller_modules": [
+      "analyze_cuda_benchmark",
+      "analyze_fp16_project",
+      "compare_cuda_preprocess",
+      "compare_image_detection",
+      "compare_multi_image",
+      "fp16_engine_profile",
+      "modelopt_capacity",
+      "modelopt_capacity_collect",
+      "modelopt_capacity_trace",
+      "modelopt_clock_observer",
+      "modelopt_concat_study",
+      "modelopt_optimization",
+      "modelopt_tactic_collect",
+      "modelopt_tactic_study",
+      "score_visdrone_official",
+      "trt_quality",
+      "visdrone_contract",
+      "visdrone_metrics",
+      "visdrone_official_metrics"
+    ],
+    "host_bindings": 46,
+    "board_bindings": 43,
+    "actual_board_entry": {
+      "status": "actual_collection_preflight_pass",
+      "asset_files_verified": 70,
+      "formal_rounds": 16,
+      "profiles": 2,
+      "counter_cases": 0,
+      "measurement_created": false,
+      "inference_started": false,
+      "sudo_requested": false
+    },
+    "new_study_guards": 9,
+    "formal_rounds": 16,
+    "separate_profiles": 2,
+    "new_counters": 0
+  },
+  "parameter_choice": {
+    "scope": "single_full_model_concat_packing_candidate_after_local_screen",
+    "control": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/engines/packed_l5/model.engine",
+      "sha256": "ca0d49b40c3331342fbcd06b7ba31f95d13f446be9a0d92d28c1339f26d75b9c",
+      "onnx_sha256": "c1ae43da6939c9911c7b65ba3ac97bea7a53e99e32fff53f5363aa7cda26c204",
+      "label": "packed_l5",
+      "batch": 4,
+      "builder_level": 5,
+      "tiling_level": 0,
+      "workspace_mib": 2048,
+      "max_aux_streams": 0,
+      "tactic_shared_memory_limit_bytes": null,
+      "quality_accepted": false,
+      "performance_accepted": false,
+      "runtime_extension_sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00"
+    },
+    "runtime_extensions": {
+      "input_pack": {
+        "scope": "Original RAW Runtime plus native input-quantize/CHW32-pack version1 Plugin; same preload on both Engines, no Runtime recompile.",
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+        "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
+        "plugin_name": "VisDroneInputQuantizePack",
+        "plugin_version": "1",
+        "plugin_namespace": "JetsonVisDrone",
+        "local_timing_review_sha256": "f5d07bd11f085ca41dea032cd7bced8044d977b1ac66649dda1854fe9e085fee",
+        "local_correctness_scope": "Generated/real quantization and full preparation+Conv neighborhood exact.",
+        "local_process_memory_available": true
+      },
+      "concat_pack": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "sha256": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+        "source_sha256": "adf3d316e7e4d734fe3a158fa6566691432139c6b5b8eaad6ec63d2195b66e4e",
+        "version": "1"
+      }
+    },
+    "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+    "build_command": [
+      "/usr/bin/trtexec",
+      "--onnx=/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/full_model/graph/model.onnx",
+      "--saveEngine=/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/full_model/engines/concat_l5/model.engine",
+      "--stronglyTyped",
+      "--noTF32",
+      "--skipInference",
+      "--profilingVerbosity=detailed",
+      "--exportLayerInfo=/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/full_model/engines/concat_l5/layers.json",
+      "--memPoolSize=workspace:2048M",
+      "--avgTiming=8",
+      "--builderOptimizationLevel=5",
+      "--tilingOptimizationLevel=0",
+      "--maxAuxStreams=0"
+    ],
+    "trtexec_sha256": "94a5b196c4706ad2277841573c66381431115a11bb7dbaae3242ef523ec1ecf5",
+    "local_review_sha256": "a3708d3ace18a5282e09c908da532df010aa5d92c519ea1e1e44d68797591e98",
+    "full_graph_sha256": "c9c1f590883856233a776e25911f0ff1262a991ba0e1b8c9e060cb730330bffb",
+    "parent_graph_sha256": "c1ae43da6939c9911c7b65ba3ac97bea7a53e99e32fff53f5363aa7cda26c204",
+    "original_builder_parameters_unchanged": true,
+    "full_val_required": true,
+    "precision_gates_unchanged": true,
+    "no_concurrent_gpu_worker": true,
+    "full_model_adopted": false
+  },
+  "preparation_failures_retained": [
+    "Profile whole-process resource helper mismatch, repaired offline in private copy.",
+    "Checker executable mode lost at host staging, restored0755 without content change; failed126 raw preserved.",
+    "First full-study schema fixture inherited nonempty old metrics; guard rejected; fixture repaired without weakening guard.",
+    "One manually typed preflight LD_PRELOAD had Visdrone instead ofVisDrone; environment guard rejected before measurement/inference; actual retry reads bound config."
+  ],
+  "limitations": [
+    "Full548 candidate AP differs slightly;12 outside-block Tactic changes remain, so do not uniquely attribute AP or future whole-model timing to the Plugin.",
+    "Three ambiguous original MatMul mappings remain explicit; useful MAC precision is not ISA execution utilization.",
+    "The earlier local screen and C1 single-kernel diagnostics do not prove C2 whole-engine or four-stream performance.",
+    "Old85/921 causes and compatibility warning causes remain open; original failures unchanged."
+  ],
+  "interactive_entry": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/run_full.sh"
+}

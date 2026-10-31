@@ -1,0 +1,4763 @@
+{
+  "status": "actual_full_context_layout_and_math_diff_not_timing",
+  "reformats": {
+    "removed": [
+      {
+        "Name": "/model.16/m.0/Concat_output_0_QuantizeLinear_clone_0",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.16/m.0/m/m.1/Add_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.16/m.0/Concat_output_0_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "QDQ",
+        "TacticValue": "0x00000000000003ea",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: /model.16/m.0/Concat_output_0_QuantizeLinear]"
+      },
+      {
+        "Name": "/model.16/m.0/cv1/act/Mul_output_0_DequantizeLinear_clone_1",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.16/m.0/cv1/act/Mul_output_0_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.16/m.0/cv1/act/Mul_output_0_DequantizeLinear_Output_clone_1",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "QDQ",
+        "TacticValue": "0x0000000000000000",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: /model.16/m.0/cv1/act/Mul_output_0_DequantizeLinear]"
+      },
+      {
+        "Name": "/model.16/m.0/m/m.0/Add_output_0_DequantizeLinear_clone_1",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.16/m.0/m/m.0/Add_output_0_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.16/m.0/m/m.0/Add_output_0_DequantizeLinear_Output_clone_1",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "QDQ",
+        "TacticValue": "0x0000000000000000",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: /model.16/m.0/m/m.0/Add_output_0_DequantizeLinear]"
+      },
+      {
+        "Name": "/model.16/m.0/m/m.0/Add_output_0_QuantizeLinear",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.16/m.0/m/m.0/Add_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.16/m.0/m/m.0/Add_output_0_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "QDQ",
+        "TacticValue": "0x00000000000003ea",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: /model.16/m.0/m/m.0/Add_output_0_QuantizeLinear]"
+      },
+      {
+        "Name": "/model.16/m.1/Concat_output_0_QuantizeLinear_clone_0",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.16/m.1/m/m.1/Add_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.16/m.1/Concat_output_0_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "QDQ",
+        "TacticValue": "0x00000000000003ea",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: /model.16/m.1/Concat_output_0_QuantizeLinear]"
+      },
+      {
+        "Name": "/model.16/m.1/cv1/act/Mul_output_0_DequantizeLinear_clone_1",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.16/m.1/cv1/act/Mul_output_0_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.16/m.1/cv1/act/Mul_output_0_DequantizeLinear_Output_clone_1",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "QDQ",
+        "TacticValue": "0x0000000000000000",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: /model.16/m.1/cv1/act/Mul_output_0_DequantizeLinear]"
+      },
+      {
+        "Name": "/model.16/m.1/m/m.0/Add_output_0_DequantizeLinear_clone_1",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.16/m.1/m/m.0/Add_output_0_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.16/m.1/m/m.0/Add_output_0_DequantizeLinear_Output_clone_1",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "QDQ",
+        "TacticValue": "0x0000000000000000",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: /model.16/m.1/m/m.0/Add_output_0_DequantizeLinear]"
+      },
+      {
+        "Name": "/model.16/m.1/m/m.0/Add_output_0_QuantizeLinear",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.16/m.1/m/m.0/Add_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.16/m.1/m/m.0/Add_output_0_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "QDQ",
+        "TacticValue": "0x00000000000003ea",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: /model.16/m.1/m/m.0/Add_output_0_QuantizeLinear]"
+      },
+      {
+        "Name": "Reformatting CopyNode for Input Tensor 0 to /model.23/cv2.0/cv2.0.1/conv/Conv + PWN(/model.23/cv2.0/cv2.0.1/act/Sigmoid, /model.23/cv2.0/cv2.0.1/act/Mul)",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.23/cv2.0/cv2.0.0/act/Mul_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "Reformatted Input Tensor 0 to /model.23/cv2.0/cv2.0.1/conv/Conv + PWN(/model.23/cv2.0/cv2.0.1/act/Sigmoid, /model.23/cv2.0/cv2.0.1/act/Mul)",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "REFORMAT",
+        "TacticValue": "0x00000000000003ea",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/model.16/m.0/m/m.0/cv2/act/Sigmoid, /model.16/m.0/m/m.0/cv2/act/Mul), /model.16/m.0/m/m.0/Add)",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.16/m.0/m/m.0/cv2/conv/Conv_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "Reformatted Input Tensor 0 to PWN(PWN(/model.16/m.0/m/m.0/cv2/act/Sigmoid, /model.16/m.0/m/m.0/cv2/act/Mul), /model.16/m.0/m/m.0/Add)",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "REFORMAT",
+        "TacticValue": "0x00000000000003ea",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/model.16/m.0/m/m.1/cv2/act/Sigmoid, /model.16/m.0/m/m.1/cv2/act/Mul), /model.16/m.0/m/m.1/Add)",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.16/m.0/m/m.1/cv2/conv/Conv_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "Reformatted Input Tensor 0 to PWN(PWN(/model.16/m.0/m/m.1/cv2/act/Sigmoid, /model.16/m.0/m/m.1/cv2/act/Mul), /model.16/m.0/m/m.1/Add)",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "REFORMAT",
+        "TacticValue": "0x00000000000003ea",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/model.16/m.1/m/m.0/cv2/act/Sigmoid, /model.16/m.1/m/m.0/cv2/act/Mul), /model.16/m.1/m/m.0/Add)",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.16/m.1/m/m.0/cv2/conv/Conv_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "Reformatted Input Tensor 0 to PWN(PWN(/model.16/m.1/m/m.0/cv2/act/Sigmoid, /model.16/m.1/m/m.0/cv2/act/Mul), /model.16/m.1/m/m.0/Add)",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "REFORMAT",
+        "TacticValue": "0x00000000000003ea",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/model.16/m.1/m/m.1/cv2/act/Sigmoid, /model.16/m.1/m/m.1/cv2/act/Mul), /model.16/m.1/m/m.1/Add)",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.16/m.1/m/m.1/cv2/conv/Conv_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "Reformatted Input Tensor 0 to PWN(PWN(/model.16/m.1/m/m.1/cv2/act/Sigmoid, /model.16/m.1/m/m.1/cv2/act/Mul), /model.16/m.1/m/m.1/Add)",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "REFORMAT",
+        "TacticValue": "0x00000000000003ea",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/model.8/m.0/m/m.0/cv2/act/Sigmoid, /model.8/m.0/m/m.0/cv2/act/Mul), /model.8/m.0/m/m.0/Add)",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.8/m.0/m/m.0/cv2/conv/Conv_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              192,
+              20,
+              20
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "Reformatted Input Tensor 0 to PWN(PWN(/model.8/m.0/m/m.0/cv2/act/Sigmoid, /model.8/m.0/m/m.0/cv2/act/Mul), /model.8/m.0/m/m.0/Add)",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              192,
+              20,
+              20
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "REFORMAT",
+        "TacticValue": "0x00000000000003ea",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/model.8/m.0/m/m.1/cv2/act/Sigmoid, /model.8/m.0/m/m.1/cv2/act/Mul), /model.8/m.0/m/m.1/Add)",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.8/m.0/m/m.1/cv2/conv/Conv_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              192,
+              20,
+              20
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "Reformatted Input Tensor 0 to PWN(PWN(/model.8/m.0/m/m.1/cv2/act/Sigmoid, /model.8/m.0/m/m.1/cv2/act/Mul), /model.8/m.0/m/m.1/Add)",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              192,
+              20,
+              20
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "REFORMAT",
+        "TacticValue": "0x00000000000003ea",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/model.8/m.1/m/m.0/cv2/act/Sigmoid, /model.8/m.1/m/m.0/cv2/act/Mul), /model.8/m.1/m/m.0/Add)",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.8/m.1/m/m.0/cv2/conv/Conv_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              192,
+              20,
+              20
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "Reformatted Input Tensor 0 to PWN(PWN(/model.8/m.1/m/m.0/cv2/act/Sigmoid, /model.8/m.1/m/m.0/cv2/act/Mul), /model.8/m.1/m/m.0/Add)",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              192,
+              20,
+              20
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "REFORMAT",
+        "TacticValue": "0x00000000000003ea",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/model.8/m.1/m/m.1/cv2/act/Sigmoid, /model.8/m.1/m/m.1/cv2/act/Mul), /model.8/m.1/m/m.1/Add)",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.8/m.1/m/m.1/cv2/conv/Conv_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              192,
+              20,
+              20
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "Reformatted Input Tensor 0 to PWN(PWN(/model.8/m.1/m/m.1/cv2/act/Sigmoid, /model.8/m.1/m/m.1/cv2/act/Mul), /model.8/m.1/m/m.1/Add)",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              192,
+              20,
+              20
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "REFORMAT",
+        "TacticValue": "0x00000000000003ea",
+        "StreamId": 0,
+        "Metadata": ""
+      }
+    ],
+    "added": [
+      {
+        "Name": "/model.23/Reshape_2_copy_output",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.23/Reshape_2_copy_output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              4,
+              400
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.23/Concat_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              4,
+              400
+            ],
+            "Format/Datatype": "Row major linear FP16 format"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "CONCAT",
+        "TacticValue": "0x00000000000003e8",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: /model.23/Reshape_2]"
+      },
+      {
+        "Name": "Reformatting CopyNode for Output Tensor 0 to model.23.cv2.0.0.conv.weight + model.23.cv2.0.0.conv.weight_QuantizeLinear + /model.23/cv2.0/cv2.0.0/conv/Conv + PWN(/model.23/cv2.0/cv2.0.0/act/Sigmoid, /model.23/cv2.0/cv2.0.0/act/Mul)",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "Reformatted Output Tensor 0 to model.23.cv2.0.0.conv.weight + model.23.cv2.0.0.conv.weight_QuantizeLinear + /model.23/cv2.0/cv2.0.0/conv/Conv + PWN(/model.23/cv2.0/cv2.0.0/act/Sigmoid, /model.23/cv2.0/cv2.0.0/act/Mul)",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.23/cv2.0/cv2.0.0/act/Mul_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 4 == 0"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "REFORMAT",
+        "TacticValue": "0x00000000000003ea",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "Reformatting CopyNode for Output Tensor 0 to model.8.m.0.m.0.cv2.conv.weight + model.8.m.0.m.0.cv2.conv.weight_QuantizeLinear + /model.8/m.0/m/m.0/cv2/conv/Conv",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "Reformatted Output Tensor 0 to model.8.m.0.m.0.cv2.conv.weight + model.8.m.0.m.0.cv2.conv.weight_QuantizeLinear + /model.8/m.0/m/m.0/cv2/conv/Conv",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              192,
+              20,
+              20
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.8/m.0/m/m.0/cv2/conv/Conv_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              192,
+              20,
+              20
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "REFORMAT",
+        "TacticValue": "0x00000000000003ea",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "Reformatting CopyNode for Output Tensor 0 to model.8.m.0.m.1.cv2.conv.weight + model.8.m.0.m.1.cv2.conv.weight_QuantizeLinear + /model.8/m.0/m/m.1/cv2/conv/Conv",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "Reformatted Output Tensor 0 to model.8.m.0.m.1.cv2.conv.weight + model.8.m.0.m.1.cv2.conv.weight_QuantizeLinear + /model.8/m.0/m/m.1/cv2/conv/Conv",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              192,
+              20,
+              20
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.8/m.0/m/m.1/cv2/conv/Conv_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              192,
+              20,
+              20
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "REFORMAT",
+        "TacticValue": "0x00000000000003ea",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "Reformatting CopyNode for Output Tensor 0 to model.8.m.1.m.0.cv2.conv.weight + model.8.m.1.m.0.cv2.conv.weight_QuantizeLinear + /model.8/m.1/m/m.0/cv2/conv/Conv",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "Reformatted Output Tensor 0 to model.8.m.1.m.0.cv2.conv.weight + model.8.m.1.m.0.cv2.conv.weight_QuantizeLinear + /model.8/m.1/m/m.0/cv2/conv/Conv",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              192,
+              20,
+              20
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.8/m.1/m/m.0/cv2/conv/Conv_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              192,
+              20,
+              20
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "REFORMAT",
+        "TacticValue": "0x00000000000003ea",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "Reformatting CopyNode for Output Tensor 0 to model.8.m.1.m.1.cv2.conv.weight + model.8.m.1.m.1.cv2.conv.weight_QuantizeLinear + /model.8/m.1/m/m.1/cv2/conv/Conv",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "Reformatted Output Tensor 0 to model.8.m.1.m.1.cv2.conv.weight + model.8.m.1.m.1.cv2.conv.weight_QuantizeLinear + /model.8/m.1/m/m.1/cv2/conv/Conv",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              192,
+              20,
+              20
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.8/m.1/m/m.1/cv2/conv/Conv_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              192,
+              20,
+              20
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "REFORMAT",
+        "TacticValue": "0x00000000000003ea",
+        "StreamId": 0,
+        "Metadata": ""
+      }
+    ],
+    "common_format_or_implementation_changes": [
+      {
+        "name": "/model.2/m.0/m/m.0/Add_output_0_QuantizeLinear",
+        "before": {
+          "LayerType": "Reformat",
+          "ParameterType": "Reformat",
+          "Origin": "QDQ",
+          "TacticValue": "0x00000000000003ea",
+          "Inputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                48,
+                160,
+                160
+              ],
+              "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+            }
+          ],
+          "Outputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                48,
+                160,
+                160
+              ],
+              "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+            }
+          ]
+        },
+        "after": {
+          "LayerType": "Reformat",
+          "ParameterType": "Reformat",
+          "Origin": "QDQ",
+          "TacticValue": "0x00000000000003ea",
+          "Inputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                48,
+                160,
+                160
+              ],
+              "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+            }
+          ],
+          "Outputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                48,
+                160,
+                160
+              ],
+              "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+            }
+          ]
+        }
+      },
+      {
+        "name": "/model.2/m.1/m/m.0/Add_output_0_QuantizeLinear",
+        "before": {
+          "LayerType": "Reformat",
+          "ParameterType": "Reformat",
+          "Origin": "QDQ",
+          "TacticValue": "0x00000000000003ea",
+          "Inputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                48,
+                160,
+                160
+              ],
+              "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+            }
+          ],
+          "Outputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                48,
+                160,
+                160
+              ],
+              "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+            }
+          ]
+        },
+        "after": {
+          "LayerType": "Reformat",
+          "ParameterType": "Reformat",
+          "Origin": "QDQ",
+          "TacticValue": "0x00000000000003ea",
+          "Inputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                48,
+                160,
+                160
+              ],
+              "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+            }
+          ],
+          "Outputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                48,
+                160,
+                160
+              ],
+              "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+            }
+          ]
+        }
+      },
+      {
+        "name": "/model.22/m.0/m.0.0/Add_output_0_QuantizeLinear",
+        "before": {
+          "LayerType": "Reformat",
+          "ParameterType": "Reformat",
+          "Origin": "QDQ",
+          "TacticValue": "0x00000000000003ea",
+          "Inputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                384,
+                20,
+                20
+              ],
+              "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+            }
+          ],
+          "Outputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                384,
+                20,
+                20
+              ],
+              "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+            }
+          ]
+        },
+        "after": {
+          "LayerType": "Reformat",
+          "ParameterType": "Reformat",
+          "Origin": "QDQ",
+          "TacticValue": "0x00000000000003ea",
+          "Inputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                384,
+                20,
+                20
+              ],
+              "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+            }
+          ],
+          "Outputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                384,
+                20,
+                20
+              ],
+              "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+            }
+          ]
+        }
+      },
+      {
+        "name": "/model.23/Reshape_1_copy_output",
+        "before": {
+          "LayerType": "Reformat",
+          "ParameterType": "Reformat",
+          "Origin": "CONCAT",
+          "TacticValue": "0x0000000000000000",
+          "Inputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                4,
+                1600
+              ],
+              "Format/Datatype": "Row major linear FP16 format"
+            }
+          ],
+          "Outputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                4,
+                1600
+              ],
+              "Format/Datatype": "Row major linear FP16 format"
+            }
+          ]
+        },
+        "after": {
+          "LayerType": "Reformat",
+          "ParameterType": "Reformat",
+          "Origin": "CONCAT",
+          "TacticValue": "0x00000000000003e8",
+          "Inputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                4,
+                1600
+              ],
+              "Format/Datatype": "Row major linear FP16 format"
+            }
+          ],
+          "Outputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                4,
+                1600
+              ],
+              "Format/Datatype": "Row major linear FP16 format"
+            }
+          ]
+        }
+      },
+      {
+        "name": "/model.23/Reshape_5_copy_output",
+        "before": {
+          "LayerType": "Reformat",
+          "ParameterType": "Reformat",
+          "Origin": "CONCAT",
+          "TacticValue": "0x0000000000000000",
+          "Inputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                11,
+                400
+              ],
+              "Format/Datatype": "Row major linear FP16 format"
+            }
+          ],
+          "Outputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                11,
+                400
+              ],
+              "Format/Datatype": "Row major linear FP16 format"
+            }
+          ]
+        },
+        "after": {
+          "LayerType": "Reformat",
+          "ParameterType": "Reformat",
+          "Origin": "CONCAT",
+          "TacticValue": "0x00000000000003e8",
+          "Inputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                11,
+                400
+              ],
+              "Format/Datatype": "Row major linear FP16 format"
+            }
+          ],
+          "Outputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                11,
+                400
+              ],
+              "Format/Datatype": "Row major linear FP16 format"
+            }
+          ]
+        }
+      },
+      {
+        "name": "/model.8/m.0/m/m.0/Add_output_0_QuantizeLinear",
+        "before": {
+          "LayerType": "Reformat",
+          "ParameterType": "Reformat",
+          "Origin": "QDQ",
+          "TacticValue": "0x00000000000003ea",
+          "Inputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                192,
+                20,
+                20
+              ],
+              "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+            }
+          ],
+          "Outputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                192,
+                20,
+                20
+              ],
+              "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+            }
+          ]
+        },
+        "after": {
+          "LayerType": "Reformat",
+          "ParameterType": "Reformat",
+          "Origin": "QDQ",
+          "TacticValue": "0x00000000000003ea",
+          "Inputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                192,
+                20,
+                20
+              ],
+              "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+            }
+          ],
+          "Outputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                192,
+                20,
+                20
+              ],
+              "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+            }
+          ]
+        }
+      },
+      {
+        "name": "/model.8/m.1/m/m.0/Add_output_0_QuantizeLinear",
+        "before": {
+          "LayerType": "Reformat",
+          "ParameterType": "Reformat",
+          "Origin": "QDQ",
+          "TacticValue": "0x00000000000003ea",
+          "Inputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                192,
+                20,
+                20
+              ],
+              "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+            }
+          ],
+          "Outputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                192,
+                20,
+                20
+              ],
+              "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+            }
+          ]
+        },
+        "after": {
+          "LayerType": "Reformat",
+          "ParameterType": "Reformat",
+          "Origin": "QDQ",
+          "TacticValue": "0x00000000000003ea",
+          "Inputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                192,
+                20,
+                20
+              ],
+              "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+            }
+          ],
+          "Outputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                192,
+                20,
+                20
+              ],
+              "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+            }
+          ]
+        }
+      },
+      {
+        "name": "/model.9/Add_output_0_QuantizeLinear",
+        "before": {
+          "LayerType": "Reformat",
+          "ParameterType": "Reformat",
+          "Origin": "QDQ",
+          "TacticValue": "0x00000000000003ea",
+          "Inputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                768,
+                20,
+                20
+              ],
+              "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+            }
+          ],
+          "Outputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                768,
+                20,
+                20
+              ],
+              "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+            }
+          ]
+        },
+        "after": {
+          "LayerType": "Reformat",
+          "ParameterType": "Reformat",
+          "Origin": "QDQ",
+          "TacticValue": "0x00000000000003ea",
+          "Inputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                768,
+                20,
+                20
+              ],
+              "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+            }
+          ],
+          "Outputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                768,
+                20,
+                20
+              ],
+              "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/model.9/cv2/act/Sigmoid, /model.9/cv2/act/Mul), /model.9/Add)",
+        "before": {
+          "LayerType": "Reformat",
+          "ParameterType": "Reformat",
+          "Origin": "REFORMAT",
+          "TacticValue": "0x00000000000003ea",
+          "Inputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                768,
+                20,
+                20
+              ],
+              "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+            }
+          ],
+          "Outputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                768,
+                20,
+                20
+              ],
+              "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+            }
+          ]
+        },
+        "after": {
+          "LayerType": "Reformat",
+          "ParameterType": "Reformat",
+          "Origin": "REFORMAT",
+          "TacticValue": "0x00000000000003ea",
+          "Inputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                768,
+                20,
+                20
+              ],
+              "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+            }
+          ],
+          "Outputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                768,
+                20,
+                20
+              ],
+              "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Reformatting CopyNode for Output Tensor 0 to model.23.cv2.2.0.conv.weight + model.23.cv2.2.0.conv.weight_QuantizeLinear + /model.23/cv2.2/cv2.2.0/conv/Conv + PWN(/model.23/cv2.2/cv2.2.0/act/Sigmoid, /model.23/cv2.2/cv2.2.0/act/Mul)",
+        "before": {
+          "LayerType": "Reformat",
+          "ParameterType": "Reformat",
+          "Origin": "REFORMAT",
+          "TacticValue": "0x00000000000003e8",
+          "Inputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                96,
+                20,
+                20
+              ],
+              "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+            }
+          ],
+          "Outputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                96,
+                20,
+                20
+              ],
+              "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+            }
+          ]
+        },
+        "after": {
+          "LayerType": "Reformat",
+          "ParameterType": "Reformat",
+          "Origin": "REFORMAT",
+          "TacticValue": "0x00000000000003e8",
+          "Inputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                96,
+                20,
+                20
+              ],
+              "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+            }
+          ],
+          "Outputs": [
+            {
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                96,
+                20,
+                20
+              ],
+              "Format/Datatype": "Channel major FP16 format where channel % 4 == 0"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "matched_nonConv_math_changes": [],
+  "unmatched_before_math_groups": [
+    {
+      "onnx_nodes": [
+        "/model.16/m.0/m/m.0/Add",
+        "/model.16/m.0/m/m.0/cv2/act/Mul",
+        "/model.16/m.0/m/m.0/cv2/act/Sigmoid"
+      ],
+      "layers": [
+        {
+          "Name": "__myl_CastCastMulTanhMulAddMulAddCast_myl251_0",
+          "LayerType": "kgen",
+          "Inputs": [
+            {
+              "Name": "Reformatted Input Tensor 0 to PWN(PWN(/model.16/m.0/m/m.0/cv2/act/Sigmoid, /model.16/m.0/m/m.0/cv2/act/Mul), /model.16/m.0/m/m.0/Add)",
+              "Dimensions": [
+                4,
+                96,
+                80,
+                80
+              ],
+              "Format/Datatype": "Half"
+            },
+            {
+              "Name": "/model.16/m.0/cv1/act/Mul_output_0_DequantizeLinear_Output_clone_1",
+              "Dimensions": [
+                4,
+                96,
+                80,
+                80
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/model.16/m.0/m/m.0/Add_output_0",
+              "Dimensions": [
+                4,
+                96,
+                80,
+                80
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "TacticName": "__myl_CastCastMulTanhMulAddMulAddCast_0xb5648934cdc3e51af7e3bbe788a1057c",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /model.16/m.0/m/m.0/cv2/act/Sigmoid]\u001e[ONNX Layer: /model.16/m.0/m/m.0/cv2/act/Mul]\u001e[ONNX Layer: /model.16/m.0/m/m.0/Add]"
+        }
+      ]
+    },
+    {
+      "onnx_nodes": [
+        "/model.16/m.0/m/m.1/Add",
+        "/model.16/m.0/m/m.1/cv2/act/Mul",
+        "/model.16/m.0/m/m.1/cv2/act/Sigmoid"
+      ],
+      "layers": [
+        {
+          "Name": "__myl_CastCastMulTanhMulAddMulAddCast_myl257_0",
+          "LayerType": "kgen",
+          "Inputs": [
+            {
+              "Name": "Reformatted Input Tensor 0 to PWN(PWN(/model.16/m.0/m/m.1/cv2/act/Sigmoid, /model.16/m.0/m/m.1/cv2/act/Mul), /model.16/m.0/m/m.1/Add)",
+              "Dimensions": [
+                4,
+                96,
+                80,
+                80
+              ],
+              "Format/Datatype": "Half"
+            },
+            {
+              "Name": "/model.16/m.0/m/m.0/Add_output_0_DequantizeLinear_Output_clone_1",
+              "Dimensions": [
+                4,
+                96,
+                80,
+                80
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/model.16/m.0/m/m.1/Add_output_0",
+              "Dimensions": [
+                4,
+                96,
+                80,
+                80
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "TacticName": "__myl_CastCastMulTanhMulAddMulAddCast_0xb5648934cdc3e51af7e3bbe788a1057c",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /model.16/m.0/m/m.1/cv2/act/Sigmoid]\u001e[ONNX Layer: /model.16/m.0/m/m.1/cv2/act/Mul]\u001e[ONNX Layer: /model.16/m.0/m/m.1/Add]"
+        }
+      ]
+    },
+    {
+      "onnx_nodes": [
+        "/model.16/m.1/m/m.0/Add",
+        "/model.16/m.1/m/m.0/cv2/act/Mul",
+        "/model.16/m.1/m/m.0/cv2/act/Sigmoid"
+      ],
+      "layers": [
+        {
+          "Name": "__myl_CastCastMulTanhMulAddMulAddCast_myl266_0",
+          "LayerType": "kgen",
+          "Inputs": [
+            {
+              "Name": "Reformatted Input Tensor 0 to PWN(PWN(/model.16/m.1/m/m.0/cv2/act/Sigmoid, /model.16/m.1/m/m.0/cv2/act/Mul), /model.16/m.1/m/m.0/Add)",
+              "Dimensions": [
+                4,
+                96,
+                80,
+                80
+              ],
+              "Format/Datatype": "Half"
+            },
+            {
+              "Name": "/model.16/m.1/cv1/act/Mul_output_0_DequantizeLinear_Output_clone_1",
+              "Dimensions": [
+                4,
+                96,
+                80,
+                80
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/model.16/m.1/m/m.0/Add_output_0",
+              "Dimensions": [
+                4,
+                96,
+                80,
+                80
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "TacticName": "__myl_CastCastMulTanhMulAddMulAddCast_0xb5648934cdc3e51af7e3bbe788a1057c",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /model.16/m.1/m/m.0/cv2/act/Sigmoid]\u001e[ONNX Layer: /model.16/m.1/m/m.0/cv2/act/Mul]\u001e[ONNX Layer: /model.16/m.1/m/m.0/Add]"
+        }
+      ]
+    },
+    {
+      "onnx_nodes": [
+        "/model.16/m.1/m/m.1/Add",
+        "/model.16/m.1/m/m.1/cv2/act/Mul",
+        "/model.16/m.1/m/m.1/cv2/act/Sigmoid"
+      ],
+      "layers": [
+        {
+          "Name": "__myl_CastCastMulTanhMulAddMulAddCast_myl272_0",
+          "LayerType": "kgen",
+          "Inputs": [
+            {
+              "Name": "Reformatted Input Tensor 0 to PWN(PWN(/model.16/m.1/m/m.1/cv2/act/Sigmoid, /model.16/m.1/m/m.1/cv2/act/Mul), /model.16/m.1/m/m.1/Add)",
+              "Dimensions": [
+                4,
+                96,
+                80,
+                80
+              ],
+              "Format/Datatype": "Half"
+            },
+            {
+              "Name": "/model.16/m.1/m/m.0/Add_output_0_DequantizeLinear_Output_clone_1",
+              "Dimensions": [
+                4,
+                96,
+                80,
+                80
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "Outputs": [
+            {
+              "Name": "/model.16/m.1/m/m.1/Add_output_0",
+              "Dimensions": [
+                4,
+                96,
+                80,
+                80
+              ],
+              "Format/Datatype": "Half"
+            }
+          ],
+          "TacticName": "__myl_CastCastMulTanhMulAddMulAddCast_0xb5648934cdc3e51af7e3bbe788a1057c",
+          "StreamId": 0,
+          "Metadata": "[ONNX Layer: /model.16/m.1/m/m.1/cv2/act/Sigmoid]\u001e[ONNX Layer: /model.16/m.1/m/m.1/cv2/act/Mul]\u001e[ONNX Layer: /model.16/m.1/m/m.1/Add]"
+        }
+      ]
+    }
+  ],
+  "unmatched_after_math_groups": [],
+  "NoOp_is_not_copy_savings": true,
+  "full_Performance_not_measured": true,
+  "kgen_without_ONNX_metadata": {
+    "before": [
+      {
+        "Name": "__myl_Resh_myl40_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.2/Split_output_1",
+            "Dimensions": [
+              4,
+              3,
+              160,
+              5120
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.2/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              3,
+              160,
+              5120
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xc260debf258a67decadacb3c05ac8e80",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl41_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.2/Split_output_1",
+            "Dimensions": [
+              4,
+              3,
+              160,
+              5120
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.2/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              3,
+              160,
+              5120
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xc260debf258a67decadacb3c05ac8e80",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl53_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.4/m.0/Concat_/model.4/m.0/m/m.1/Add_output_0_clone_0",
+            "Dimensions": [
+              4,
+              3,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.4/m.0/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              3,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x311a7a1a3bcdf8ad81f1573408ae5789",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl63_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.4/m.1/Concat_/model.4/m.1/m/m.1/Add_output_0_clone_0",
+            "Dimensions": [
+              4,
+              3,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.4/m.1/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              3,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x311a7a1a3bcdf8ad81f1573408ae5789",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl65_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.4/Split_output_1",
+            "Dimensions": [
+              4,
+              6,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.4/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              6,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xd680970fac8ad1f77ecd0a2debc9a1ed",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl66_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.4/Split_output_1",
+            "Dimensions": [
+              4,
+              6,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.4/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              6,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xd680970fac8ad1f77ecd0a2debc9a1ed",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl100_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.6/Split_output_1",
+            "Dimensions": [
+              4,
+              12,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.6/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x17f4db76ec97d0ef7c543751d7d7dae0",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl101_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.6/Split_output_1",
+            "Dimensions": [
+              4,
+              12,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.6/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x17f4db76ec97d0ef7c543751d7d7dae0",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl135_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.8/Split_output_1",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.8/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x2448feeda9f15e5c2487300a756f5018",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl136_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.8/Split_output_1",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.8/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x2448feeda9f15e5c2487300a756f5018",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl142_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.9/m/MaxPool_output_0",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.9/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xb31289911a2ae5de615625a4c2b14220",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl143_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.9/m_1/MaxPool_output_0",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.9/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xb31289911a2ae5de615625a4c2b14220",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl144_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.9/m_2/MaxPool_output_0",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.9/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xb31289911a2ae5de615625a4c2b14220",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_MulMinMaxRounCast_myl152_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/cv1/act/Mul_output_0",
+            "Dimensions": [
+              4,
+              24,
+              20,
+              640
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/Split_output_1",
+            "Dimensions": [
+              4,
+              24,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_MulMinMaxRounCast_0xe1286fad4a11e05145d35098e897a5d4",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl153_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/Split_output_1",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/Split_output_1_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xed6314395853dda5906f89b1649691fb",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl160_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/m/m.0/attn/Reshape_output_0",
+            "Dimensions": [
+              4,
+              6,
+              32,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/m/m.0/attn/Split_output_1",
+            "Dimensions": [
+              4,
+              6,
+              32,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_Move_0x030438dc8fa3cfdbb7450dd1bf9ec313",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_MulMinMaxRounCast_myl163_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/m/m.0/attn/Reshape_output_0",
+            "Dimensions": [
+              4,
+              6,
+              128,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/m/m.0/attn/Split_output_2",
+            "Dimensions": [
+              4,
+              6,
+              128,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_MulMinMaxRounCast_0xa7d48c0aaf8617888445e92452e52276",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl164_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/m/m.0/attn/Split_output_2",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/m/m.0/attn/Reshape_2_copy_input",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Move_0x677a7269fa4ffcf80f239a69d06ad9ca",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_CastMulCast_myl168_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/m/m.0/attn/Split_output_2",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/m/m.0/attn/Split_output_2_DequantizeLinear_Output_clone_1",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_CastMulCast_0x6e0a11f6906ba6191fcbd66614668499",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl183_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/m/m.1/attn/Reshape_output_0",
+            "Dimensions": [
+              4,
+              6,
+              32,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/m/m.1/attn/Split_output_1",
+            "Dimensions": [
+              4,
+              6,
+              32,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_Move_0x030438dc8fa3cfdbb7450dd1bf9ec313",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_MulMinMaxRounCast_myl186_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/m/m.1/attn/Reshape_output_0",
+            "Dimensions": [
+              4,
+              6,
+              128,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/m/m.1/attn/Split_output_2",
+            "Dimensions": [
+              4,
+              6,
+              128,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_MulMinMaxRounCast_0xa7d48c0aaf8617888445e92452e52276",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl187_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/m/m.1/attn/Split_output_2",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/m/m.1/attn/Reshape_2_copy_input",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Move_0x677a7269fa4ffcf80f239a69d06ad9ca",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_CastMulCast_myl191_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/m/m.1/attn/Split_output_2",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/m/m.1/attn/Split_output_2_DequantizeLinear_Output_clone_1",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_CastMulCast_0x6e0a11f6906ba6191fcbd66614668499",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_MulMinMaxRounCast_myl200_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/cv1/act/Mul_output_0",
+            "Dimensions": [
+              4,
+              24,
+              20,
+              640
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/Split_output_0",
+            "Dimensions": [
+              4,
+              24,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_MulMinMaxRounCast_0xe1286fad4a11e05145d35098e897a5d4",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl201_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/Split_output_0",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xccac932782311f2e85b12abb0cf195a6",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl202_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/Concat_/model.10/m/m.1/Add_1_output_0_clone_1",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x1b2a5d31ebeefbdc9c245cafe4859adf",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_MulMinMaxRounCast_myl204_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/cv2/act/Mul_output_0",
+            "Dimensions": [
+              4,
+              24,
+              20,
+              640
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.11/Resize_output_0",
+            "Dimensions": [
+              4,
+              24,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_MulMinMaxRounCast_0xe1286fad4a11e05145d35098e897a5d4",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl206_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.12/Concat_/model.11/Resize_output_0_clone_0",
+            "Dimensions": [
+              4,
+              24,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.12/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              24,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xa376d8c478013fc6eb2a0ec76bf2a747",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl238_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.13/Split_output_1",
+            "Dimensions": [
+              4,
+              12,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.13/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x17f4db76ec97d0ef7c543751d7d7dae0",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl239_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.13/Split_output_1",
+            "Dimensions": [
+              4,
+              12,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.13/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x17f4db76ec97d0ef7c543751d7d7dae0",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_MulMinMaxRounCast_myl241_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.13/cv2/act/Mul_output_0",
+            "Dimensions": [
+              4,
+              24,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.14/Resize_output_0",
+            "Dimensions": [
+              4,
+              24,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_MulMinMaxRounCast_0xc78bbb545a1e650361b011bccc1807ec",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl243_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.15/Concat_/model.14/Resize_output_0_clone_0",
+            "Dimensions": [
+              4,
+              24,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.15/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              24,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xb2ccbc438afb4ec2f28823f878fff9e1",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl275_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.16/Split_output_1",
+            "Dimensions": [
+              4,
+              6,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.16/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              6,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xd680970fac8ad1f77ecd0a2debc9a1ed",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl276_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.16/Split_output_1",
+            "Dimensions": [
+              4,
+              6,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.16/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              6,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xd680970fac8ad1f77ecd0a2debc9a1ed",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl292_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.23/Reshape_3_copy_output",
+            "Dimensions": [
+              4,
+              11,
+              6400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.23/Concat_1_output_0",
+            "Dimensions": [
+              4,
+              11,
+              6400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_Move_0x8a85524d517cc3993cf9f98e3e212ed1",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl300_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.23/Reshape_copy_output",
+            "Dimensions": [
+              4,
+              4,
+              6400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.23/Concat_output_0",
+            "Dimensions": [
+              4,
+              4,
+              6400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_Move_0x31002e13463a468d7df4742853b3267d",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_MulMinMaxRounCastResh_myl301_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.13/cv2/act/Mul_output_0",
+            "Dimensions": [
+              4,
+              24,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.18/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              24,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_MulMinMaxRounCastResh_0xe38754cdbbdfaaa20795e384aca43368",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl338_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.19/cv1/act/Mul_output_0",
+            "Dimensions": [
+              4,
+              384,
+              40,
+              40
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.19/Concat_output_0",
+            "Dimensions": [
+              4,
+              384,
+              40,
+              40
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_Move_0x76adb8de76e8a1fbecb205e3d90e3b41",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl339_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.19/cv1/act/Mul_output_0",
+            "Dimensions": [
+              4,
+              384,
+              40,
+              40
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.19/Concat_output_0",
+            "Dimensions": [
+              4,
+              384,
+              40,
+              40
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_Move_0x76adb8de76e8a1fbecb205e3d90e3b41",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl362_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.23/Reshape_4_copy_output",
+            "Dimensions": [
+              4,
+              11,
+              1600
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.23/Concat_1_output_0",
+            "Dimensions": [
+              4,
+              11,
+              1600
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_Move_0xf701f11e0bd84cf18b0861111be1ffe2",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_MulMinMaxRounCastResh_myl363_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/cv2/act/Mul_output_0",
+            "Dimensions": [
+              4,
+              24,
+              20,
+              640
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.21/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              24,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_MulMinMaxRounCastResh_0xc1d4be9f7d388b7c949a44896d792569",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl377_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.22/m.0/m.0.1/attn/Reshape_output_0",
+            "Dimensions": [
+              4,
+              6,
+              32,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.22/m.0/m.0.1/attn/Split_output_1",
+            "Dimensions": [
+              4,
+              6,
+              32,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_Move_0x030438dc8fa3cfdbb7450dd1bf9ec313",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_MulMinMaxRounCast_myl380_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.22/m.0/m.0.1/attn/Reshape_output_0",
+            "Dimensions": [
+              4,
+              6,
+              128,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.22/m.0/m.0.1/attn/Split_output_2",
+            "Dimensions": [
+              4,
+              6,
+              128,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_MulMinMaxRounCast_0xa7d48c0aaf8617888445e92452e52276",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl381_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.22/m.0/m.0.1/attn/Split_output_2",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.22/m.0/m.0.1/attn/Reshape_2_copy_input",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Move_0x677a7269fa4ffcf80f239a69d06ad9ca",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_CastMulCast_myl385_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.22/m.0/m.0.1/attn/Split_output_2",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.22/m.0/m.0.1/attn/Split_output_2_DequantizeLinear_Output_clone_1",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_CastMulCast_0x6e0a11f6906ba6191fcbd66614668499",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl394_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.22/Split_output_1",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.22/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x540f00219ab96bc1cde82e64a482ee44",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl395_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.22/Split_output_1",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.22/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x540f00219ab96bc1cde82e64a482ee44",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl396_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.22/Concat_/model.22/m.0/m.0.1/Add_1_output_0_clone_2",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.22/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x5f08bb747d50c491bef4387aed003f54",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl419_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.23/Reshape_2_copy_output",
+            "Dimensions": [
+              4,
+              4,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.23/Concat_output_0",
+            "Dimensions": [
+              4,
+              4,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_Move_0x4248a98619f98791c5a02b195961a884",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl428_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.23/Mul_2_output_0",
+            "Dimensions": [
+              4,
+              4,
+              8400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "output0_pre_cast",
+            "Dimensions": [
+              4,
+              4,
+              8400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_Move_0x602e4a0280372c13bbc6101e48b74e65",
+        "StreamId": 0,
+        "Metadata": ""
+      }
+    ],
+    "after": [
+      {
+        "Name": "__myl_Resh_myl44_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.2/Split_output_1",
+            "Dimensions": [
+              4,
+              3,
+              160,
+              5120
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.2/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              3,
+              160,
+              5120
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xc260debf258a67decadacb3c05ac8e80",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl45_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.2/Split_output_1",
+            "Dimensions": [
+              4,
+              3,
+              160,
+              5120
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.2/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              3,
+              160,
+              5120
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xc260debf258a67decadacb3c05ac8e80",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl57_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.4/m.0/Concat_/model.4/m.0/m/m.1/Add_output_0_clone_0",
+            "Dimensions": [
+              4,
+              3,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.4/m.0/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              3,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x311a7a1a3bcdf8ad81f1573408ae5789",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl67_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.4/m.1/Concat_/model.4/m.1/m/m.1/Add_output_0_clone_0",
+            "Dimensions": [
+              4,
+              3,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.4/m.1/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              3,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x311a7a1a3bcdf8ad81f1573408ae5789",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl69_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.4/Split_output_1",
+            "Dimensions": [
+              4,
+              6,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.4/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              6,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xd680970fac8ad1f77ecd0a2debc9a1ed",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl70_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.4/Split_output_1",
+            "Dimensions": [
+              4,
+              6,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.4/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              6,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xd680970fac8ad1f77ecd0a2debc9a1ed",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl104_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.6/Split_output_1",
+            "Dimensions": [
+              4,
+              12,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.6/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x17f4db76ec97d0ef7c543751d7d7dae0",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl105_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.6/Split_output_1",
+            "Dimensions": [
+              4,
+              12,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.6/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x17f4db76ec97d0ef7c543751d7d7dae0",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl143_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.8/Split_output_1",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.8/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x2448feeda9f15e5c2487300a756f5018",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl144_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.8/Split_output_1",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.8/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x2448feeda9f15e5c2487300a756f5018",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl150_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.9/m/MaxPool_output_0",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.9/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xb31289911a2ae5de615625a4c2b14220",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl151_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.9/m_1/MaxPool_output_0",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.9/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xb31289911a2ae5de615625a4c2b14220",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl152_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.9/m_2/MaxPool_output_0",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.9/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xb31289911a2ae5de615625a4c2b14220",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_MulMinMaxRounCast_myl159_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/cv1/act/Mul_output_0",
+            "Dimensions": [
+              4,
+              24,
+              20,
+              640
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/Split_output_1",
+            "Dimensions": [
+              4,
+              24,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_MulMinMaxRounCast_0xe1286fad4a11e05145d35098e897a5d4",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl160_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/Split_output_1",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/Split_output_1_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xed6314395853dda5906f89b1649691fb",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl167_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/m/m.0/attn/Reshape_output_0",
+            "Dimensions": [
+              4,
+              6,
+              32,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/m/m.0/attn/Split_output_1",
+            "Dimensions": [
+              4,
+              6,
+              32,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_Move_0x030438dc8fa3cfdbb7450dd1bf9ec313",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_MulMinMaxRounCast_myl170_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/m/m.0/attn/Reshape_output_0",
+            "Dimensions": [
+              4,
+              6,
+              128,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/m/m.0/attn/Split_output_2",
+            "Dimensions": [
+              4,
+              6,
+              128,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_MulMinMaxRounCast_0xa7d48c0aaf8617888445e92452e52276",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl171_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/m/m.0/attn/Split_output_2",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/m/m.0/attn/Reshape_2_copy_input",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Move_0x677a7269fa4ffcf80f239a69d06ad9ca",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_CastMulCast_myl175_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/m/m.0/attn/Split_output_2",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/m/m.0/attn/Split_output_2_DequantizeLinear_Output_clone_1",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_CastMulCast_0x6e0a11f6906ba6191fcbd66614668499",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl190_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/m/m.1/attn/Reshape_output_0",
+            "Dimensions": [
+              4,
+              6,
+              32,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/m/m.1/attn/Split_output_1",
+            "Dimensions": [
+              4,
+              6,
+              32,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_Move_0x030438dc8fa3cfdbb7450dd1bf9ec313",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_MulMinMaxRounCast_myl193_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/m/m.1/attn/Reshape_output_0",
+            "Dimensions": [
+              4,
+              6,
+              128,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/m/m.1/attn/Split_output_2",
+            "Dimensions": [
+              4,
+              6,
+              128,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_MulMinMaxRounCast_0xa7d48c0aaf8617888445e92452e52276",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl194_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/m/m.1/attn/Split_output_2",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/m/m.1/attn/Reshape_2_copy_input",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Move_0x677a7269fa4ffcf80f239a69d06ad9ca",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_CastMulCast_myl198_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/m/m.1/attn/Split_output_2",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/m/m.1/attn/Split_output_2_DequantizeLinear_Output_clone_1",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_CastMulCast_0x6e0a11f6906ba6191fcbd66614668499",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_MulMinMaxRounCast_myl207_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/cv1/act/Mul_output_0",
+            "Dimensions": [
+              4,
+              24,
+              20,
+              640
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/Split_output_0",
+            "Dimensions": [
+              4,
+              24,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_MulMinMaxRounCast_0xe1286fad4a11e05145d35098e897a5d4",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl208_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/Split_output_0",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xccac932782311f2e85b12abb0cf195a6",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl209_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/Concat_/model.10/m/m.1/Add_1_output_0_clone_1",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.10/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x1b2a5d31ebeefbdc9c245cafe4859adf",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_MulMinMaxRounCast_myl211_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/cv2/act/Mul_output_0",
+            "Dimensions": [
+              4,
+              24,
+              20,
+              640
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.11/Resize_output_0",
+            "Dimensions": [
+              4,
+              24,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_MulMinMaxRounCast_0xe1286fad4a11e05145d35098e897a5d4",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl213_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.12/Concat_/model.11/Resize_output_0_clone_0",
+            "Dimensions": [
+              4,
+              24,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.12/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              24,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xa376d8c478013fc6eb2a0ec76bf2a747",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl245_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.13/Split_output_1",
+            "Dimensions": [
+              4,
+              12,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.13/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x17f4db76ec97d0ef7c543751d7d7dae0",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl246_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.13/Split_output_1",
+            "Dimensions": [
+              4,
+              12,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.13/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x17f4db76ec97d0ef7c543751d7d7dae0",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_MulMinMaxRounCast_myl248_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.13/cv2/act/Mul_output_0",
+            "Dimensions": [
+              4,
+              24,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.14/Resize_output_0",
+            "Dimensions": [
+              4,
+              24,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_MulMinMaxRounCast_0xc78bbb545a1e650361b011bccc1807ec",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl250_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.15/Concat_/model.14/Resize_output_0_clone_0",
+            "Dimensions": [
+              4,
+              24,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.15/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              24,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xb2ccbc438afb4ec2f28823f878fff9e1",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl260_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.16/m.0/Concat_/model.16/m.0/m/m.1/Add_output_0_clone_0",
+            "Dimensions": [
+              4,
+              3,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.16/m.0/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              3,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x311a7a1a3bcdf8ad81f1573408ae5789",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl270_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.16/m.1/Concat_/model.16/m.1/m/m.1/Add_output_0_clone_0",
+            "Dimensions": [
+              4,
+              3,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.16/m.1/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              3,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x311a7a1a3bcdf8ad81f1573408ae5789",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl272_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.16/Split_output_1",
+            "Dimensions": [
+              4,
+              6,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.16/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              6,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xd680970fac8ad1f77ecd0a2debc9a1ed",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl273_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.16/Split_output_1",
+            "Dimensions": [
+              4,
+              6,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.16/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              6,
+              80,
+              2560
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0xd680970fac8ad1f77ecd0a2debc9a1ed",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl289_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.23/Reshape_3_copy_output",
+            "Dimensions": [
+              4,
+              11,
+              6400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.23/Concat_1_output_0",
+            "Dimensions": [
+              4,
+              11,
+              6400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_Move_0x8a85524d517cc3993cf9f98e3e212ed1",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl298_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.23/Reshape_copy_output",
+            "Dimensions": [
+              4,
+              4,
+              6400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.23/Concat_output_0",
+            "Dimensions": [
+              4,
+              4,
+              6400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_Move_0x31002e13463a468d7df4742853b3267d",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_MulMinMaxRounCastResh_myl299_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.13/cv2/act/Mul_output_0",
+            "Dimensions": [
+              4,
+              24,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.18/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              24,
+              40,
+              1280
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_MulMinMaxRounCastResh_0xe38754cdbbdfaaa20795e384aca43368",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl336_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.19/cv1/act/Mul_output_0",
+            "Dimensions": [
+              4,
+              384,
+              40,
+              40
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.19/Concat_output_0",
+            "Dimensions": [
+              4,
+              384,
+              40,
+              40
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_Move_0x76adb8de76e8a1fbecb205e3d90e3b41",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl337_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.19/cv1/act/Mul_output_0",
+            "Dimensions": [
+              4,
+              384,
+              40,
+              40
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.19/Concat_output_0",
+            "Dimensions": [
+              4,
+              384,
+              40,
+              40
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_Move_0x76adb8de76e8a1fbecb205e3d90e3b41",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl360_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.23/Reshape_4_copy_output",
+            "Dimensions": [
+              4,
+              11,
+              1600
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.23/Concat_1_output_0",
+            "Dimensions": [
+              4,
+              11,
+              1600
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_Move_0xf701f11e0bd84cf18b0861111be1ffe2",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_MulMinMaxRounCastResh_myl361_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.10/cv2/act/Mul_output_0",
+            "Dimensions": [
+              4,
+              24,
+              20,
+              640
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.21/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              24,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_MulMinMaxRounCastResh_0xc1d4be9f7d388b7c949a44896d792569",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl377_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.22/m.0/m.0.1/attn/Reshape_output_0",
+            "Dimensions": [
+              4,
+              6,
+              32,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.22/m.0/m.0.1/attn/Split_output_1",
+            "Dimensions": [
+              4,
+              6,
+              32,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_Move_0x030438dc8fa3cfdbb7450dd1bf9ec313",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_MulMinMaxRounCast_myl380_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.22/m.0/m.0.1/attn/Reshape_output_0",
+            "Dimensions": [
+              4,
+              6,
+              128,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.22/m.0/m.0.1/attn/Split_output_2",
+            "Dimensions": [
+              4,
+              6,
+              128,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_MulMinMaxRounCast_0xa7d48c0aaf8617888445e92452e52276",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl381_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.22/m.0/m.0.1/attn/Split_output_2",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.22/m.0/m.0.1/attn/Reshape_2_copy_input",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Move_0x677a7269fa4ffcf80f239a69d06ad9ca",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_CastMulCast_myl385_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.22/m.0/m.0.1/attn/Split_output_2",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.22/m.0/m.0.1/attn/Split_output_2_DequantizeLinear_Output_clone_1",
+            "Dimensions": [
+              4,
+              6,
+              64,
+              400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_CastMulCast_0x6e0a11f6906ba6191fcbd66614668499",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl394_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.22/Split_output_1",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.22/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x540f00219ab96bc1cde82e64a482ee44",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl395_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.22/Split_output_1",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.22/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x540f00219ab96bc1cde82e64a482ee44",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Resh_myl396_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.22/Concat_/model.22/m.0/m.0.1/Add_1_output_0_clone_2",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.22/Concat_output_0_QuantizeLinear_Output",
+            "Dimensions": [
+              4,
+              12,
+              20,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "TacticName": "__myl_Resh_0x5f08bb747d50c491bef4387aed003f54",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_Move_myl427_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "/model.23/Mul_2_output_0",
+            "Dimensions": [
+              4,
+              4,
+              8400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "output0_pre_cast",
+            "Dimensions": [
+              4,
+              4,
+              8400
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_Move_0x602e4a0280372c13bbc6101e48b74e65",
+        "StreamId": 0,
+        "Metadata": ""
+      }
+    ]
+  },
+  "nonConv_matching_is_partial_not_unchanged_proof": true,
+  "new_full_CUDA_mapping_not_collected": true
+}

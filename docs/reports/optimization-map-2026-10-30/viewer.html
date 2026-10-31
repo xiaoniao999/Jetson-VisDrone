@@ -1,0 +1,1291 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YOLO26x 优化全景图</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#20334b;font:15px system-ui,"Microsoft YaHei",sans-serif}header{padding:15px 22px;background:#152c46;color:#fff}header strong{font-size:22px}nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;align-items:center}button,select{padding:8px 13px;border:1px solid #b4c5d7;border-radius:7px;background:white;color:#20334b;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #488ed4}#view{height:70vh;min-height:380px;overflow:auto;cursor:grab;border-top:1px solid #cdd8e5;border-bottom:1px solid #cdd8e5;background:#dde5ee;touch-action:pan-x pan-y}#canvas{transform-origin:0 0}svg{display:block}.map-node:hover rect{stroke:#2677bb;stroke-width:3}#detail{padding:15px 22px;max-width:1300px}#detail h2{margin:0 0 10px;font-size:19px}#detail p{margin:8px 0;line-height:1.6}#path{overflow-wrap:anywhere;color:#526a83}.hint{margin-left:auto;font-size:13px}a{color:#2563a5}label{display:flex;gap:8px;align-items:center}
+</style><header><strong>YOLO26x 优化过程 · 全景图</strong>　2026-10-30记录快照</header><nav><button id="fit">适合宽度</button><button id="one">原尺寸</button><button id="minus" aria-label="缩小">−</button><label>缩放<input id="zoom" type="range" min="18" max="150" value="38"><span id="pct"></span></label><button id="plus" aria-label="放大">＋</button><select id="phase" aria-label="跳到阶段"></select><span class="hint">拖动平移 · 点击任一节点看完整文字与出处</span></nav><div id="view" tabindex="0" aria-label="可滚动的优化全景图"><div id="size"><div id="canvas"><svg xmlns="http://www.w3.org/2000/svg" width="3000" height="10125" viewBox="0 0 3000 10125" role="img"><title>YOLO26x Jetson 优化判断全景图</title><desc>34步优化，每步包括问题、指标、判断、干预、结果；按日期分阶段。精度否决、性能否决和预算停止分别标记。</desc>
+<rect x="0" y="0" width="3000" height="220" rx="0" fill="#152c46"/>
+<text x="70" y="87" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="52" fill="#ffffff">YOLO26x · Jetson 深度优化判断全景图</text>
+<text x="72" y="153" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="27" fill="#d7e3f0">截至 2026-10-30 ｜ Orin Nano Super 8GB ｜ 640×640 ｜ ModelOpt混合精度 ｜ 当前C1主评估</text>
+<text x="70" y="272" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="27" fill="#24354a">目标：4路720p × 15 FPS；总检测≥60 FPS，优秀容量≥72 FPS。模型容量通过仍不等于视频系统验收。</text>
+<text x="70" y="325" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">采用路径：FP16 → 混合INT8 B → Builder5 → InputPacking（当时C2限定）→ Concat m.0 → m.1</text>
+<text x="70" y="370" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">                     → P3布局 → copy4_l5（C1）→ s2d_l5（当前C1参照）；红/紫分支未进入采用链。</text>
+<rect x="70" y="411" width="25" height="25" rx="5" fill="#dcf2e8" stroke="#17724e"/>
+<text x="108" y="430" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#17724e">采用 / 推进主线</text>
+<rect x="545" y="411" width="25" height="25" rx="5" fill="#fbe7e5" stroke="#ac342d"/>
+<text x="583" y="430" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#ac342d">否决候选</text>
+<rect x="1020" y="411" width="25" height="25" rx="5" fill="#e8e9fb" stroke="#5b53a4"/>
+<text x="1058" y="430" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#5b53a4">取证 / 正确性</text>
+<rect x="1495" y="411" width="25" height="25" rx="5" fill="#fff0d6" stroke="#966000"/>
+<text x="1533" y="430" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#966000">限定保留 / 权衡</text>
+<rect x="1970" y="411" width="25" height="25" rx="5" fill="#eee8f7" stroke="#73538e"/>
+<text x="2008" y="430" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#73538e">预算停止 / 未实施</text>
+<rect x="2445" y="411" width="25" height="25" rx="5" fill="#e7edf5" stroke="#48627c"/>
+<text x="2483" y="430" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#48627c">当前待补证据</text>
+<text x="70" y="497" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">读法：每行从左到右沿箭头看；向下是研究顺序，不表示该候选被采用。点击节点可在缩放版中查看记录出处。</text>
+<rect x="69" y="555" width="440" height="63" rx="10" fill="#e2e9f2"/>
+<text x="86" y="595" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">① 发现了什么问题</text>
+<rect x="547" y="555" width="610" height="63" rx="10" fill="#e2e9f2"/>
+<text x="564" y="595" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">② 看了哪些指标 / 数据</text>
+<rect x="1195" y="555" width="610" height="63" rx="10" fill="#e2e9f2"/>
+<text x="1212" y="595" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">③ 如何推理 / 形成假设</text>
+<rect x="1843" y="555" width="610" height="63" rx="10" fill="#e2e9f2"/>
+<text x="1860" y="595" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">④ 做了什么单因素干预</text>
+<rect x="2491" y="555" width="440" height="63" rx="10" fill="#e2e9f2"/>
+<text x="2508" y="595" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">⑤ 得出什么 / 是否保留</text>
+<rect x="54" y="650" width="2892" height="60" rx="10" fill="#243f5d"/>
+<text x="75" y="690" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="30" fill="#ffffff">A · 建立可信基线</text>
+<g class="map-node" data-row="0" style="cursor:pointer"><title>01 输入契约与环境：相同图片出现不同检测数量
+记录：docs/performance-optimization.md</title>
+<rect x="69" y="735" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="774" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">01 输入契约与环境</text>
+<text x="87" y="817" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">相同图片出现不同检测数量</text>
+</g>
+<path d="M513,843 L541,843" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,843.0 530.5,848.8 530.5,837.2" fill="#aab9ca"/>
+<g class="map-node" data-row="0" style="cursor:pointer"><title>01 输入契约与环境：输入像素、raw可重复性；主机重放板端输入
+记录：docs/performance-optimization.md</title>
+<rect x="547" y="735" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="774" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="817" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">输入像素、raw可重复性；主机重放板端输入</text>
+</g>
+<path d="M1161,843 L1189,843" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,843.0 1178.5,848.8 1178.5,837.2" fill="#aab9ca"/>
+<g class="map-node" data-row="0" style="cursor:pointer"><title>01 输入契约与环境：相同输入差异可复现输出偏差，先排查预处理
+记录：docs/performance-optimization.md</title>
+<rect x="1195" y="735" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="774" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="817" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">相同输入差异可复现输出偏差，先排查预处理</text>
+</g>
+<path d="M1809,843 L1837,843" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,843.0 1826.5,848.8 1826.5,837.2" fill="#aab9ca"/>
+<g class="map-node" data-row="0" style="cursor:pointer"><title>01 输入契约与环境：隔离验证OpenCV版本与letterbox；固定阈值/颜色/尺度
+记录：docs/performance-optimization.md</title>
+<rect x="1843" y="735" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="774" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="817" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">隔离验证OpenCV版本与letterbox；固定阈值/颜色/尺度</text>
+</g>
+<path d="M2457,843 L2485,843" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,843.0 2474.5,848.8 2474.5,837.2" fill="#aab9ca"/>
+<g class="map-node" data-row="0" style="cursor:pointer"><title>01 输入契约与环境：恢复输入一致；这是正确性修复，不计速度收益
+记录：docs/performance-optimization.md</title>
+<rect x="2491" y="735" width="440" height="215" rx="14" fill="#e8e9fb" stroke="#d3dde9"/>
+<text x="2509" y="774" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">取证 / 正确性</text>
+<text x="2509" y="817" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">恢复输入一致；这是正确性修复，不计</text>
+<text x="2509" y="852" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">速度收益</text>
+</g>
+<path d="M97,955 L97,980" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,980.0 91.2,969.5 102.8,969.5" fill="#aab9ca"/>
+<g class="map-node" data-row="1" style="cursor:pointer"><title>02 Python → C++：框架与完整图片请求成本偏高
+记录：docs/performance-optimization.md</title>
+<rect x="69" y="985" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="1024" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">02 Python → C++</text>
+<text x="87" y="1067" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">框架与完整图片请求成本偏高</text>
+</g>
+<path d="M513,1093 L541,1093" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,1093.0 530.5,1098.8 530.5,1087.2" fill="#aab9ca"/>
+<g class="map-node" data-row="1" style="cursor:pointer"><title>02 Python → C++：同轮16张JPEG；请求Mean/P95，解码/预处理/推理分段
+记录：docs/performance-optimization.md</title>
+<rect x="547" y="985" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="1024" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="1067" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">同轮16张JPEG；请求Mean/P95，解码/预处理/推理分</text>
+<text x="565" y="1102" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">段</text>
+</g>
+<path d="M1161,1093 L1189,1093" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,1093.0 1178.5,1098.8 1178.5,1087.2" fill="#aab9ca"/>
+<g class="map-node" data-row="1" style="cursor:pointer"><title>02 Python → C++：区分运行时开销与模型计算；不能用纯推理替代应用
+记录：docs/performance-optimization.md</title>
+<rect x="1195" y="985" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="1024" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="1067" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">区分运行时开销与模型计算；不能用纯推理替代应用</text>
+</g>
+<path d="M1809,1093 L1837,1093" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,1093.0 1826.5,1098.8 1826.5,1087.2" fill="#aab9ca"/>
+<g class="map-node" data-row="1" style="cursor:pointer"><title>02 Python → C++：同输入/后处理，对照PyTorch与C++ TensorRT
+记录：docs/performance-optimization.md</title>
+<rect x="1843" y="985" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="1024" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="1067" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">同输入/后处理，对照PyTorch与C++ TensorRT</text>
+</g>
+<path d="M2457,1093 L2485,1093" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,1093.0 2474.5,1098.8 2474.5,1087.2" fill="#aab9ca"/>
+<g class="map-node" data-row="1" style="cursor:pointer"><title>02 Python → C++：建立C++ Runtime基线；后续不再重复测同一迁移
+记录：docs/performance-optimization.md</title>
+<rect x="2491" y="985" width="440" height="215" rx="14" fill="#dcf2e8" stroke="#d3dde9"/>
+<text x="2509" y="1024" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">采用 / 推进主线</text>
+<text x="2509" y="1067" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">建立C++ Runtime基线；后续不再重复</text>
+<text x="2509" y="1102" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">测同一迁移</text>
+</g>
+<path d="M97,1205 L97,1230" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,1230.0 91.2,1219.5 102.8,1219.5" fill="#aab9ca"/>
+<g class="map-node" data-row="2" style="cursor:pointer"><title>03 CUDA预处理：CPU resize/归一化存在可迁移工作
+记录：docs/performance-optimization.md</title>
+<rect x="69" y="1235" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="1274" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">03 CUDA预处理</text>
+<text x="87" y="1317" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">CPU resize/归一化存在可迁移工作</text>
+</g>
+<path d="M513,1343 L541,1343" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,1343.0 530.5,1348.8 530.5,1337.2" fill="#aab9ca"/>
+<g class="map-node" data-row="2" style="cursor:pointer"><title>03 CUDA预处理：输入数值容差；完整图片请求；GPU推理占主要时间
+记录：docs/performance-optimization.md</title>
+<rect x="547" y="1235" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="1274" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="1317" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">输入数值容差；完整图片请求；GPU推理占主要时间</text>
+</g>
+<path d="M1161,1343 L1189,1343" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,1343.0 1178.5,1348.8 1178.5,1337.2" fill="#aab9ca"/>
+<g class="map-node" data-row="2" style="cursor:pointer"><title>03 CUDA预处理：预处理加速的整体收益受推理占比限制
+记录：docs/performance-optimization.md</title>
+<rect x="1195" y="1235" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="1274" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="1317" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">预处理加速的整体收益受推理占比限制</text>
+</g>
+<path d="M1809,1343 L1837,1343" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,1343.0 1826.5,1348.8 1826.5,1337.2" fill="#aab9ca"/>
+<g class="map-node" data-row="2" style="cursor:pointer"><title>03 CUDA预处理：CUDA letterbox/归一化，保持坐标与输入契约
+记录：docs/performance-optimization.md</title>
+<rect x="1843" y="1235" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="1274" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="1317" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">CUDA letterbox/归一化，保持坐标与输入契约</text>
+</g>
+<path d="M2457,1343 L2485,1343" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,1343.0 2474.5,1348.8 2474.5,1337.2" fill="#aab9ca"/>
+<g class="map-node" data-row="2" style="cursor:pointer"><title>03 CUDA预处理：验证完整请求改善；继续优化计算占比更高的推理
+记录：docs/performance-optimization.md</title>
+<rect x="2491" y="1235" width="440" height="215" rx="14" fill="#dcf2e8" stroke="#d3dde9"/>
+<text x="2509" y="1274" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">采用 / 推进主线</text>
+<text x="2509" y="1317" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">验证完整请求改善；继续优化计算占比</text>
+<text x="2509" y="1352" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">更高的推理</text>
+</g>
+<path d="M97,1455 L97,1480" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,1480.0 91.2,1469.5 102.8,1469.5" fill="#aab9ca"/>
+<g class="map-node" data-row="3" style="cursor:pointer"><title>04 FP32 → mixed FP16：推理是当前主要耗时
+记录：docs/performance-optimization.md</title>
+<rect x="69" y="1485" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="1524" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">04 FP32 → mixed FP16</text>
+<text x="87" y="1567" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">推理是当前主要耗时</text>
+</g>
+<path d="M513,1593 L541,1593" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,1593.0 530.5,1598.8 530.5,1587.2" fill="#aab9ca"/>
+<g class="map-node" data-row="3" style="cursor:pointer"><title>04 FP32 → mixed FP16：全量精度、逐类AP；同轮四阶段请求对照
+记录：docs/performance-optimization.md</title>
+<rect x="547" y="1485" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="1524" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="1567" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">全量精度、逐类AP；同轮四阶段请求对照</text>
+</g>
+<path d="M1161,1593 L1189,1593" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,1593.0 1178.5,1598.8 1178.5,1587.2" fill="#aab9ca"/>
+<g class="map-node" data-row="3" style="cursor:pointer"><title>04 FP32 → mixed FP16：允许低精度TensorRT计算，但必须先过质量线
+记录：docs/performance-optimization.md</title>
+<rect x="1195" y="1485" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="1524" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="1567" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">允许低精度TensorRT计算，但必须先过质量线</text>
+</g>
+<path d="M1809,1593 L1837,1593" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,1593.0 1826.5,1598.8 1826.5,1587.2" fill="#aab9ca"/>
+<g class="map-node" data-row="3" style="cursor:pointer"><title>04 FP32 → mixed FP16：同一模型构建mixed FP16/FP32 Engine
+记录：docs/performance-optimization.md</title>
+<rect x="1843" y="1485" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="1524" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="1567" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">同一模型构建mixed FP16/FP32 Engine</text>
+</g>
+<path d="M2457,1593 L2485,1593" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,1593.0 2474.5,1598.8 2474.5,1587.2" fill="#aab9ca"/>
+<g class="map-node" data-row="3" style="cursor:pointer"><title>04 FP32 → mixed FP16：FP16成为质量/性能参照；不降低640输入
+记录：docs/performance-optimization.md</title>
+<rect x="2491" y="1485" width="440" height="215" rx="14" fill="#dcf2e8" stroke="#d3dde9"/>
+<text x="2509" y="1524" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">采用 / 推进主线</text>
+<text x="2509" y="1567" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">FP16成为质量/性能参照；不降低640输</text>
+<text x="2509" y="1602" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">入</text>
+</g>
+<path d="M97,1705 L97,1730" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,1730.0 91.2,1719.5 102.8,1719.5" fill="#aab9ca"/>
+<g class="map-node" data-row="4" style="cursor:pointer"><title>05 拆开测量范围：应用耗时无法定位Engine内部
+记录：docs/performance-optimization.md</title>
+<rect x="69" y="1735" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="1774" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">05 拆开测量范围</text>
+<text x="87" y="1817" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">应用耗时无法定位Engine内部</text>
+</g>
+<path d="M513,1843 L541,1843" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,1843.0 530.5,1848.8 530.5,1837.2" fill="#aab9ca"/>
+<g class="map-node" data-row="4" style="cursor:pointer"><title>05 拆开测量范围：独立trtexec、Inspector、逐层Profile；真实固定tensor
+记录：docs/performance-optimization.md</title>
+<rect x="547" y="1735" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="1774" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="1817" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">独立trtexec、Inspector、逐层Profile；真实固定tensor</text>
+</g>
+<path d="M1161,1843 L1189,1843" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,1843.0 1178.5,1848.8 1178.5,1837.2" fill="#aab9ca"/>
+<g class="map-node" data-row="4" style="cursor:pointer"><title>05 拆开测量范围：纯GPU/应用请求/插桩Profile属于不同口径
+记录：docs/performance-optimization.md</title>
+<rect x="1195" y="1735" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="1774" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="1817" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">纯GPU/应用请求/插桩Profile属于不同口径</text>
+</g>
+<path d="M1809,1843 L1837,1843" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,1843.0 1826.5,1848.8 1826.5,1837.2" fill="#aab9ca"/>
+<g class="map-node" data-row="4" style="cursor:pointer"><title>05 拆开测量范围：分别保存吞吐、层耗时、资源；不拼接成单条FPS曲线
+记录：docs/performance-optimization.md</title>
+<rect x="1843" y="1735" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="1774" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="1817" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">分别保存吞吐、层耗时、资源；不拼接成单条FPS曲线</text>
+</g>
+<path d="M2457,1843 L2485,1843" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,1843.0 2474.5,1848.8 2474.5,1837.2" fill="#aab9ca"/>
+<g class="map-node" data-row="4" style="cursor:pointer"><title>05 拆开测量范围：建立Engine级基线，开始ModelOpt INT8
+记录：docs/performance-optimization.md</title>
+<rect x="2491" y="1735" width="440" height="215" rx="14" fill="#e8e9fb" stroke="#d3dde9"/>
+<text x="2509" y="1774" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">取证 / 正确性</text>
+<text x="2509" y="1817" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">建立Engine级基线，开始ModelOpt IN</text>
+<text x="2509" y="1852" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">T8</text>
+</g>
+<rect x="54" y="1985" width="2892" height="60" rx="10" fill="#243f5d"/>
+<text x="75" y="2025" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="30" fill="#ffffff">B · 量化与可用容量</text>
+<g class="map-node" data-row="5" style="cursor:pointer"><title>06 首版ModelOpt INT8：更低精度可能提速，却损伤检测精度
+记录：docs/performance-optimization.md</title>
+<rect x="69" y="2070" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="2109" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">06 首版ModelOpt INT8</text>
+<text x="87" y="2152" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">更低精度可能提速，却损伤检测精度</text>
+</g>
+<path d="M513,2178 L541,2178" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,2178.0 530.5,2183.8 530.5,2172.2" fill="#aab9ca"/>
+<g class="map-node" data-row="5" style="cursor:pointer"><title>06 首版ModelOpt INT8：548 val：FP16 AP 28.5073% → INT8 AP 21.3210%
+记录：docs/performance-optimization.md</title>
+<rect x="547" y="2070" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="2109" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="2152" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">548 val：FP16 AP 28.5073% → INT8 AP 21.3210%</text>
+</g>
+<path d="M1161,2178 L1189,2178" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,2178.0 1178.5,2183.8 1178.5,2172.2" fill="#aab9ca"/>
+<g class="map-node" data-row="5" style="cursor:pointer"><title>06 首版ModelOpt INT8：精度损失约7.1863pp，不能用速度覆盖精度失败
+记录：docs/performance-optimization.md</title>
+<rect x="1195" y="2070" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="2109" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="2152" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">精度损失约7.1863pp，不能用速度覆盖精度失败</text>
+</g>
+<path d="M1809,2178 L1837,2178" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,2178.0 1826.5,2183.8 1826.5,2172.2" fill="#aab9ca"/>
+<g class="map-node" data-row="5" style="cursor:pointer"><title>06 首版ModelOpt INT8：主机GPU量化/校准；Jetson原生构建与完整val
+记录：docs/performance-optimization.md</title>
+<rect x="1843" y="2070" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="2109" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="2152" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">主机GPU量化/校准；Jetson原生构建与完整val</text>
+</g>
+<path d="M2457,2178 L2485,2178" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,2178.0 2474.5,2183.8 2474.5,2172.2" fill="#aab9ca"/>
+<g class="map-node" data-row="5" style="cursor:pointer"><title>06 首版ModelOpt INT8：精度否决；性能仅作诊断，转敏感度分析
+记录：docs/performance-optimization.md</title>
+<rect x="2491" y="2070" width="440" height="215" rx="14" fill="#fbe7e5" stroke="#d3dde9"/>
+<text x="2509" y="2109" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">否决候选</text>
+<text x="2509" y="2152" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">精度否决；性能仅作诊断，转敏感度分</text>
+<text x="2509" y="2187" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">析</text>
+</g>
+<path d="M97,2290 L97,2315" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,2315.0 91.2,2304.5 102.8,2304.5" fill="#aab9ca"/>
+<g class="map-node" data-row="6" style="cursor:pointer"><title>07 敏感度与误差传播：哪些量化边界影响框/类别分数？
+记录：docs/reports/quantization-error-propagation-2026-10-23.md</title>
+<rect x="69" y="2320" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="2359" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">07 敏感度与误差传播</text>
+<text x="87" y="2402" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">哪些量化边界影响框/类别分数？</text>
+</g>
+<path d="M513,2428 L541,2428" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,2428.0 530.5,2433.8 530.5,2422.2" fill="#aab9ca"/>
+<g class="map-node" data-row="6" style="cursor:pointer"><title>07 敏感度与误差传播：分组回退、框与分数误差、逐类AP恢复；固定原尺度
+记录：docs/reports/quantization-error-propagation-2026-10-23.md</title>
+<rect x="547" y="2320" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="2359" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="2402" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">分组回退、框与分数误差、逐类AP恢复；固定原尺度</text>
+</g>
+<path d="M1161,2428 L1189,2428" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,2428.0 1178.5,2433.8 1178.5,2422.2" fill="#aab9ca"/>
+<g class="map-node" data-row="6" style="cursor:pointer"><title>07 敏感度与误差传播：区分回归/分类及输入/权重敏感位置
+记录：docs/reports/quantization-error-propagation-2026-10-23.md</title>
+<rect x="1195" y="2320" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="2359" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="2402" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">区分回归/分类及输入/权重敏感位置</text>
+</g>
+<path d="M1809,2428 L1837,2428" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,2428.0 1826.5,2433.8 1826.5,2422.2" fill="#aab9ca"/>
+<g class="map-node" data-row="6" style="cursor:pointer"><title>07 敏感度与误差传播：先筛查，再做条件组合；不是逐层结果简单相加
+记录：docs/reports/quantization-error-propagation-2026-10-23.md</title>
+<rect x="1843" y="2320" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="2359" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="2402" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">先筛查，再做条件组合；不是逐层结果简单相加</text>
+</g>
+<path d="M2457,2428 L2485,2428" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,2428.0 2474.5,2433.8 2474.5,2422.2" fill="#aab9ca"/>
+<g class="map-node" data-row="6" style="cursor:pointer"><title>07 敏感度与误差传播：形成合格混合精度候选；保留敏感FP16位置
+记录：docs/reports/quantization-error-propagation-2026-10-23.md</title>
+<rect x="2491" y="2320" width="440" height="215" rx="14" fill="#dcf2e8" stroke="#d3dde9"/>
+<text x="2509" y="2359" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">采用 / 推进主线</text>
+<text x="2509" y="2402" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">形成合格混合精度候选；保留敏感FP16</text>
+<text x="2509" y="2437" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">位置</text>
+</g>
+<path d="M97,2540 L97,2565" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,2565.0 91.2,2554.5 102.8,2554.5" fill="#aab9ca"/>
+<g class="map-node" data-row="7" style="cursor:pointer"><title>08 A/B：精度与INT8代价：AP相近时，哪版更值得部署？
+记录：docs/performance-optimization.md</title>
+<rect x="69" y="2570" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="2609" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">08 A/B：精度与INT8代价</text>
+<text x="87" y="2652" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">AP相近时，哪版更值得部署？</text>
+</g>
+<path d="M513,2678 L541,2678" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,2678.0 530.5,2683.8 530.5,2672.2" fill="#aab9ca"/>
+<g class="map-node" data-row="7" style="cursor:pointer"><title>08 A/B：精度与INT8代价：A/B AP均过线；实际INT8 MAC约85.48%/90.58%
+记录：docs/performance-optimization.md</title>
+<rect x="547" y="2570" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="2609" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="2652" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">A/B AP均过线；实际INT8 MAC约85.48%/90.58%</text>
+</g>
+<path d="M1161,2678 L1189,2678" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,2678.0 1178.5,2683.8 1178.5,2672.2" fill="#aab9ca"/>
+<g class="map-node" data-row="7" style="cursor:pointer"><title>08 A/B：精度与INT8代价：更高INT8比例不自动更快：还受Reformat/Tactic影响
+记录：docs/performance-optimization.md</title>
+<rect x="1195" y="2570" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="2609" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="2652" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">更高INT8比例不自动更快：还受Reformat/Tactic影响</text>
+</g>
+<path d="M1809,2678 L1837,2678" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,2678.0 1826.5,2683.8 1826.5,2672.2" fill="#aab9ca"/>
+<g class="map-node" data-row="7" style="cursor:pointer"><title>08 A/B：精度与INT8代价：比较AP、计算份额、RSS和原生Engine；保持双参照
+记录：docs/performance-optimization.md</title>
+<rect x="1843" y="2570" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="2609" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="2652" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">比较AP、计算份额、RSS和原生Engine；保持双参照</text>
+</g>
+<path d="M2457,2678 L2485,2678" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,2678.0 2474.5,2683.8 2474.5,2672.2" fill="#aab9ca"/>
+<g class="map-node" data-row="7" style="cursor:pointer"><title>08 A/B：精度与INT8代价：B为较低FP16代价研究主线；A为速度对照
+记录：docs/performance-optimization.md</title>
+<rect x="2491" y="2570" width="440" height="215" rx="14" fill="#dcf2e8" stroke="#d3dde9"/>
+<text x="2509" y="2609" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">采用 / 推进主线</text>
+<text x="2509" y="2652" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">B为较低FP16代价研究主线；A为速度对</text>
+<text x="2509" y="2687" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">照</text>
+</g>
+<path d="M97,2790 L97,2815" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,2815.0 91.2,2804.5 102.8,2804.5" fill="#aab9ca"/>
+<g class="map-node" data-row="8" style="cursor:pointer"><title>09 计时可信度与长测：出现CPU/CUDA区间包含异常
+记录：docs/performance-optimization.md</title>
+<rect x="69" y="2820" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="2859" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">09 计时可信度与长测</text>
+<text x="87" y="2902" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">出现CPU/CUDA区间包含异常</text>
+</g>
+<path d="M513,2928 L541,2928" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,2928.0 530.5,2933.8 530.5,2922.2" fill="#aab9ca"/>
+<g class="map-node" data-row="8" style="cursor:pointer"><title>09 计时可信度与长测：85/921历史异常；RAW/ARM与Event边界、资源和持续运行
+记录：docs/performance-optimization.md</title>
+<rect x="547" y="2820" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="2859" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="2902" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">85/921历史异常；RAW/ARM与Event边界、资源和持续</text>
+<text x="565" y="2937" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">运行</text>
+</g>
+<path d="M1161,2928 L1189,2928" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,2928.0 1178.5,2933.8 1178.5,2922.2" fill="#aab9ca"/>
+<g class="map-node" data-row="8" style="cursor:pointer"><title>09 计时可信度与长测：先识别跨时钟机制；旧样本不能被事后全部洗白
+记录：docs/performance-optimization.md</title>
+<rect x="1195" y="2820" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="2859" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="2902" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">先识别跨时钟机制；旧样本不能被事后全部洗白</text>
+</g>
+<path d="M1809,2928 L1837,2928" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,2928.0 1826.5,2933.8 1826.5,2922.2" fill="#aab9ca"/>
+<g class="map-node" data-row="8" style="cursor:pointer"><title>09 计时可信度与长测：新增RAW时钟审计；缺陷与性能分开归档
+记录：docs/performance-optimization.md</title>
+<rect x="1843" y="2820" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="2859" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="2902" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">新增RAW时钟审计；缺陷与性能分开归档</text>
+</g>
+<path d="M2457,2928 L2485,2928" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,2928.0 2474.5,2933.8 2474.5,2922.2" fill="#aab9ca"/>
+<g class="map-node" data-row="8" style="cursor:pointer"><title>09 计时可信度与长测：新批按RAW验收；历史逐条原因及兼容问题仍开放
+记录：docs/performance-optimization.md</title>
+<rect x="2491" y="2820" width="440" height="215" rx="14" fill="#e8e9fb" stroke="#d3dde9"/>
+<text x="2509" y="2859" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">取证 / 正确性</text>
+<text x="2509" y="2902" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">新批按RAW验收；历史逐条原因及兼容</text>
+<text x="2509" y="2937" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">问题仍开放</text>
+</g>
+<path d="M97,3040 L97,3065" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,3065.0 91.2,3054.5 102.8,3054.5" fill="#aab9ca"/>
+<g class="map-node" data-row="9" style="cursor:pointer"><title>10 Batch / Context容量：四路目标需要模型容量与余量
+记录：docs/performance-optimization.md</title>
+<rect x="69" y="3070" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="3109" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">10 Batch / Context容量</text>
+<text x="87" y="3152" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">四路目标需要模型容量与余量</text>
+</g>
+<path d="M513,3178 L541,3178" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,3178.0 530.5,3183.8 530.5,3172.2" fill="#aab9ca"/>
+<g class="map-node" data-row="9" style="cursor:pointer"><title>10 Batch / Context容量：Batch1/2/4，C1/C2；吞吐、批尾延迟、RSS、精度
+记录：docs/performance-optimization.md</title>
+<rect x="547" y="3070" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="3109" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="3152" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">Batch1/2/4，C1/C2；吞吐、批尾延迟、RSS、精度</text>
+</g>
+<path d="M1161,3178 L1189,3178" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,3178.0 1178.5,3183.8 1178.5,3172.2" fill="#aab9ca"/>
+<g class="map-node" data-row="9" style="cursor:pointer"><title>10 Batch / Context容量：并发吞吐增益要对照尾延迟/内存；部分配置质量失败
+记录：docs/performance-optimization.md</title>
+<rect x="1195" y="3070" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="3109" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="3152" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">并发吞吐增益要对照尾延迟/内存；部分配置质量失败</text>
+</g>
+<path d="M1809,3178 L1837,3178" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,3178.0 1826.5,3183.8 1826.5,3172.2" fill="#aab9ca"/>
+<g class="map-node" data-row="9" style="cursor:pointer"><title>10 Batch / Context容量：原生构建、逐配置质量资格与同轮容量
+记录：docs/performance-optimization.md</title>
+<rect x="1843" y="3070" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="3109" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="3152" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">原生构建、逐配置质量资格与同轮容量</text>
+</g>
+<path d="M2457,3178 L2485,3178" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,3178.0 2474.5,3183.8 2474.5,3172.2" fill="#aab9ca"/>
+<g class="map-node" data-row="9" style="cursor:pointer"><title>10 Batch / Context容量：后续B4；历史C2主线，用户后改C1主评估/C2容量对照
+记录：docs/performance-optimization.md</title>
+<rect x="2491" y="3070" width="440" height="215" rx="14" fill="#e8e9fb" stroke="#d3dde9"/>
+<text x="2509" y="3109" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">取证 / 正确性</text>
+<text x="2509" y="3152" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">后续B4；历史C2主线，用户后改C1主</text>
+<text x="2509" y="3187" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">评估/C2容量对照</text>
+</g>
+<path d="M97,3290 L97,3315" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,3315.0 91.2,3304.5 102.8,3304.5" fill="#aab9ca"/>
+<g class="map-node" data-row="10" style="cursor:pointer"><title>11 Graph / Tiling：提交API开销与计算开销混在一起
+记录：docs/performance-optimization.md</title>
+<rect x="69" y="3320" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="3359" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">11 Graph / Tiling</text>
+<text x="87" y="3402" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">提交API开销与计算开销混在一起</text>
+</g>
+<path d="M513,3428 L541,3428" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,3428.0 530.5,3433.8 530.5,3422.2" fill="#aab9ca"/>
+<g class="map-node" data-row="10" style="cursor:pointer"><title>11 Graph / Tiling：Graph降低提交开销；C1/C2整体收益方向不同
+记录：docs/performance-optimization.md</title>
+<rect x="547" y="3320" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="3359" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="3402" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">Graph降低提交开销；C1/C2整体收益方向不同</text>
+</g>
+<path d="M1161,3428 L1189,3428" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,3428.0 1178.5,3433.8 1178.5,3422.2" fill="#aab9ca"/>
+<g class="map-node" data-row="10" style="cursor:pointer"><title>11 Graph / Tiling：CPU提交变快不等于GPU计算吞吐相同比例提升
+记录：docs/performance-optimization.md</title>
+<rect x="1195" y="3320" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="3359" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="3402" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">CPU提交变快不等于GPU计算吞吐相同比例提升</text>
+</g>
+<path d="M1809,3428 L1837,3428" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,3428.0 1826.5,3433.8 1826.5,3422.2" fill="#aab9ca"/>
+<g class="map-node" data-row="10" style="cursor:pointer"><title>11 Graph / Tiling：同一Engine Graph对照；独立tiling=1对照
+记录：docs/performance-optimization.md</title>
+<rect x="1843" y="3320" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="3359" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="3402" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">同一Engine Graph对照；独立tiling=1对照</text>
+</g>
+<path d="M2457,3428 L2485,3428" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,3428.0 2474.5,3433.8 2474.5,3422.2" fill="#aab9ca"/>
+<g class="map-node" data-row="10" style="cursor:pointer"><title>11 Graph / Tiling：不做无依据全局扫描；Graph收益限定配置，不普遍化
+记录：docs/performance-optimization.md</title>
+<rect x="2491" y="3320" width="440" height="215" rx="14" fill="#fff0d6" stroke="#d3dde9"/>
+<text x="2509" y="3359" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">限定保留 / 权衡</text>
+<text x="2509" y="3402" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">不做无依据全局扫描；Graph收益限定</text>
+<text x="2509" y="3437" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">配置，不普遍化</text>
+</g>
+<path d="M97,3540 L97,3565" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,3565.0 91.2,3554.5 102.8,3554.5" fill="#aab9ca"/>
+<g class="map-node" data-row="11" style="cursor:pointer"><title>12 Builder Level 5：原生候选搜索是否仍有收益？
+记录：docs/performance-optimization.md</title>
+<rect x="69" y="3570" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="3609" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">12 Builder Level 5</text>
+<text x="87" y="3652" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">原生候选搜索是否仍有收益？</text>
+</g>
+<path d="M513,3678 L541,3678" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,3678.0 530.5,3683.8 530.5,3672.2" fill="#aab9ca"/>
+<g class="map-node" data-row="11" style="cursor:pointer"><title>12 Builder Level 5：同轮C1/C2、完整val、Inspector与Profile
+记录：docs/performance-optimization.md</title>
+<rect x="547" y="3570" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="3609" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="3652" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">同轮C1/C2、完整val、Inspector与Profile</text>
+</g>
+<path d="M1161,3678 L1189,3678" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,3678.0 1178.5,3683.8 1178.5,3672.2" fill="#aab9ca"/>
+<g class="map-node" data-row="11" style="cursor:pointer"><title>12 Builder Level 5：需要以原生实际结果确认，不能只看Builder等级
+记录：docs/performance-optimization.md</title>
+<rect x="1195" y="3570" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="3609" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="3652" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">需要以原生实际结果确认，不能只看Builder等级</text>
+</g>
+<path d="M1809,3678 L1837,3678" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,3678.0 1826.5,3683.8 1826.5,3672.2" fill="#aab9ca"/>
+<g class="map-node" data-row="11" style="cursor:pointer"><title>12 Builder Level 5：固定其他参数，Builder3→5
+记录：docs/performance-optimization.md</title>
+<rect x="1843" y="3570" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="3609" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="3652" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">固定其他参数，Builder3→5</text>
+</g>
+<path d="M2457,3678 L2485,3678" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,3678.0 2474.5,3683.8 2474.5,3672.2" fill="#aab9ca"/>
+<g class="map-node" data-row="11" style="cursor:pointer"><title>12 Builder Level 5：Level5通过本轮质量/性能要求，成为后续参照
+记录：docs/performance-optimization.md</title>
+<rect x="2491" y="3570" width="440" height="215" rx="14" fill="#dcf2e8" stroke="#d3dde9"/>
+<text x="2509" y="3609" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">采用 / 推进主线</text>
+<text x="2509" y="3652" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">Level5通过本轮质量/性能要求，成为后</text>
+<text x="2509" y="3687" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">续参照</text>
+</g>
+<path d="M97,3790 L97,3815" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,3815.0 91.2,3804.5 102.8,3804.5" fill="#aab9ca"/>
+<g class="map-node" data-row="12" style="cursor:pointer"><title>13 shared上限64 KiB：高shared可能限制驻留CTA
+记录：docs/performance-optimization.md</title>
+<rect x="69" y="3820" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="3859" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">13 shared上限64 KiB</text>
+<text x="87" y="3902" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">高shared可能限制驻留CTA</text>
+</g>
+<path d="M513,3928 L541,3928" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,3928.0 530.5,3933.8 530.5,3922.2" fill="#aab9ca"/>
+<g class="map-node" data-row="12" style="cursor:pointer"><title>13 shared上限64 KiB：实际REG/shared/CTA；Conv分账；Reformat绝对成本
+记录：docs/performance-optimization.md</title>
+<rect x="547" y="3820" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="3859" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="3902" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">实际REG/shared/CTA；Conv分账；Reformat绝对成本</text>
+</g>
+<path d="M1161,3928 L1189,3928" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,3928.0 1178.5,3933.8 1178.5,3922.2" fill="#aab9ca"/>
+<g class="map-node" data-row="12" style="cursor:pointer"><title>13 shared上限64 KiB：占用率变好仍可能损失原生卷积效率
+记录：docs/performance-optimization.md</title>
+<rect x="1195" y="3820" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="3859" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="3902" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">占用率变好仍可能损失原生卷积效率</text>
+</g>
+<path d="M1809,3928 L1837,3928" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,3928.0 1826.5,3933.8 1826.5,3922.2" fill="#aab9ca"/>
+<g class="map-node" data-row="12" style="cursor:pointer"><title>13 shared上限64 KiB：只限制tactic shared上限，其余条件保持
+记录：docs/performance-optimization.md</title>
+<rect x="1843" y="3820" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="3859" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="3902" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">只限制tactic shared上限，其余条件保持</text>
+</g>
+<path d="M2457,3928 L2485,3928" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,3928.0 2474.5,3933.8 2474.5,3922.2" fill="#aab9ca"/>
+<g class="map-node" data-row="12" style="cursor:pointer"><title>13 shared上限64 KiB：完整模型退化，否决；Reformat占比降不代表搬运改善
+记录：docs/performance-optimization.md</title>
+<rect x="2491" y="3820" width="440" height="215" rx="14" fill="#fbe7e5" stroke="#d3dde9"/>
+<text x="2509" y="3859" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">否决候选</text>
+<text x="2509" y="3902" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">完整模型退化，否决；Reformat占比降</text>
+<text x="2509" y="3937" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">不代表搬运改善</text>
+</g>
+<rect x="54" y="4070" width="2892" height="60" rx="10" fill="#243f5d"/>
+<text x="75" y="4110" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="30" fill="#ffffff">C · 图、量化边界与搬运</text>
+<g class="map-node" data-row="13" style="cursor:pointer"><title>14 全图审计与优先级：Reformat多，究竟该改哪里？
+记录：docs/performance-optimization.md</title>
+<rect x="69" y="4155" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="4194" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">14 全图审计与优先级</text>
+<text x="87" y="4237" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">Reformat多，究竟该改哪里？</text>
+</g>
+<path d="M513,4263 L541,4263" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,4263.0 530.5,4268.8 530.5,4257.2" fill="#aab9ca"/>
+<g class="map-node" data-row="13" style="cursor:pointer"><title>14 全图审计与优先级：约130 RF；原独立Profile约20.27%层时间；Q/DQ尺度与邻接
+记录：docs/performance-optimization.md</title>
+<rect x="547" y="4155" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="4194" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="4237" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">约130 RF；原独立Profile约20.27%层时间；Q/DQ尺度</text>
+<text x="565" y="4272" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">与邻接</text>
+</g>
+<path d="M1161,4263 L1189,4263" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,4263.0 1178.5,4268.8 1178.5,4257.2" fill="#aab9ca"/>
+<g class="map-node" data-row="13" style="cursor:pointer"><title>14 全图审计与优先级：按实际成本和可消除性排序；ONNX≠融合层≠Kernel
+记录：docs/performance-optimization.md</title>
+<rect x="1195" y="4155" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="4194" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="4237" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">按实际成本和可消除性排序；ONNX≠融合层≠Kernel</text>
+</g>
+<path d="M1809,4263 L1837,4263" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,4263.0 1826.5,4268.8 1826.5,4257.2" fill="#aab9ca"/>
+<g class="map-node" data-row="13" style="cursor:pointer"><title>14 全图审计与优先级：完整图→Engine层→CUDA映射；核对数据格式
+记录：docs/performance-optimization.md</title>
+<rect x="1843" y="4155" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="4194" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="4237" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">完整图→Engine层→CUDA映射；核对数据格式</text>
+</g>
+<path d="M2457,4263 L2485,4263" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,4263.0 2474.5,4268.8 2474.5,4257.2" fill="#aab9ca"/>
+<g class="map-node" data-row="13" style="cursor:pointer"><title>14 全图审计与优先级：没有证据可随意删除Q/DQ；选择具体生产者—消费者边界
+记录：docs/performance-optimization.md</title>
+<rect x="2491" y="4155" width="440" height="215" rx="14" fill="#e8e9fb" stroke="#d3dde9"/>
+<text x="2509" y="4194" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">取证 / 正确性</text>
+<text x="2509" y="4237" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">没有证据可随意删除Q/DQ；选择具体生</text>
+<text x="2509" y="4272" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">产者—消费者边界</text>
+</g>
+<path d="M97,4375 L97,4400" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,4400.0 91.2,4389.5 102.8,4389.5" fill="#aab9ca"/>
+<g class="map-node" data-row="14" style="cursor:pointer"><title>15 C48 → C64补零：物理padding和布局转换可疑
+记录：docs/performance-optimization.md</title>
+<rect x="69" y="4405" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="4444" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">15 C48 → C64补零</text>
+<text x="87" y="4487" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">物理padding和布局转换可疑</text>
+</g>
+<path d="M513,4513 L541,4513" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,4513.0 530.5,4518.8 530.5,4507.2" fill="#aab9ca"/>
+<g class="map-node" data-row="14" style="cursor:pointer"><title>15 C48 → C64补零：候选AP相对FP16 b4损失0.5233pp；原阈值0.5pp
+记录：docs/performance-optimization.md</title>
+<rect x="547" y="4405" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="4444" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="4487" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">候选AP相对FP16 b4损失0.5233pp；原阈值0.5pp</text>
+</g>
+<path d="M1161,4513 L1189,4513" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,4513.0 1178.5,4518.8 1178.5,4507.2" fill="#aab9ca"/>
+<g class="map-node" data-row="14" style="cursor:pointer"><title>15 C48 → C64补零：数学等价图仍可能改变有限精度实现与Tactic
+记录：docs/performance-optimization.md</title>
+<rect x="1195" y="4405" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="4444" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="4487" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">数学等价图仍可能改变有限精度实现与Tactic</text>
+</g>
+<path d="M1809,4513 L1837,4513" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,4513.0 1826.5,4518.8 1826.5,4507.2" fill="#aab9ca"/>
+<g class="map-node" data-row="14" style="cursor:pointer"><title>15 C48 → C64补零：独立补零图、Builder5、548 val；只做诊断性能
+记录：docs/performance-optimization.md</title>
+<rect x="1843" y="4405" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="4444" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="4487" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">独立补零图、Builder5、548 val；只做诊断性能</text>
+</g>
+<path d="M2457,4513 L2485,4513" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,4513.0 2474.5,4518.8 2474.5,4507.2" fill="#aab9ca"/>
+<g class="map-node" data-row="14" style="cursor:pointer"><title>15 C48 → C64补零：精度否决；不因AP50/逐类线通过而放行
+记录：docs/performance-optimization.md</title>
+<rect x="2491" y="4405" width="440" height="215" rx="14" fill="#fbe7e5" stroke="#d3dde9"/>
+<text x="2509" y="4444" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">否决候选</text>
+<text x="2509" y="4487" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">精度否决；不因AP50/逐类线通过而放</text>
+<text x="2509" y="4522" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">行</text>
+</g>
+<path d="M97,4625 L97,4650" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,4650.0 91.2,4639.5 102.8,4639.5" fill="#aab9ca"/>
+<g class="map-node" data-row="15" style="cursor:pointer"><title>16 FP16残差算术融合：SiLU/残差/量化边界存在中间工作
+记录：docs/performance-optimization.md</title>
+<rect x="69" y="4655" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="4694" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">16 FP16残差算术融合</text>
+<text x="87" y="4737" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">SiLU/残差/量化边界存在中间工作</text>
+</g>
+<path d="M513,4763 L541,4763" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,4763.0 530.5,4768.8 530.5,4757.2" fill="#aab9ca"/>
+<g class="map-node" data-row="15" style="cursor:pointer"><title>16 FP16残差算术融合：原生Half舍入、逐值输出；Profile及完整C1/C2
+记录：docs/performance-optimization.md</title>
+<rect x="547" y="4655" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="4694" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="4737" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">原生Half舍入、逐值输出；Profile及完整C1/C2</text>
+</g>
+<path d="M1161,4763 L1189,4763" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,4763.0 1178.5,4768.8 1178.5,4757.2" fill="#aab9ca"/>
+<g class="map-node" data-row="15" style="cursor:pointer"><title>16 FP16残差算术融合：融合要保留原语义；局部省工作可能被块外成本抵消
+记录：docs/performance-optimization.md</title>
+<rect x="1195" y="4655" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="4694" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="4737" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">融合要保留原语义；局部省工作可能被块外成本抵消</text>
+</g>
+<path d="M1809,4763 L1837,4763" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,4763.0 1826.5,4768.8 1826.5,4757.2" fill="#aab9ca"/>
+<g class="map-node" data-row="15" style="cursor:pointer"><title>16 FP16残差算术融合：自定义残差量化Plugin，保持卷积与尺度
+记录：docs/performance-optimization.md</title>
+<rect x="1843" y="4655" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="4694" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="4737" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">自定义残差量化Plugin，保持卷积与尺度</text>
+</g>
+<path d="M2457,4763 L2485,4763" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,4763.0 2474.5,4768.8 2474.5,4757.2" fill="#aab9ca"/>
+<g class="map-node" data-row="15" style="cursor:pointer"><title>16 FP16残差算术融合：数值/质量过，但整模型无可信净收益：否决
+记录：docs/performance-optimization.md</title>
+<rect x="2491" y="4655" width="440" height="215" rx="14" fill="#fbe7e5" stroke="#d3dde9"/>
+<text x="2509" y="4694" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">否决候选</text>
+<text x="2509" y="4737" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">数值/质量过，但整模型无可信净收益：</text>
+<text x="2509" y="4772" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">否决</text>
+</g>
+<path d="M97,4875 L97,4900" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,4900.0 91.2,4889.5 102.8,4889.5" fill="#aab9ca"/>
+<g class="map-node" data-row="16" style="cursor:pointer"><title>17 固定形状寻址：原Plugin运行时除模成本可疑
+记录：docs/performance-optimization.md</title>
+<rect x="69" y="4905" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="4944" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">17 固定形状寻址</text>
+<text x="87" y="4987" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">原Plugin运行时除模成本可疑</text>
+</g>
+<path d="M513,5013 L541,5013" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,5013.0 530.5,5018.8 530.5,5007.2" fill="#aab9ca"/>
+<g class="map-node" data-row="16" style="cursor:pointer"><title>17 固定形状寻址：静态SASS减少、REG19→17；局部与完整模型分开测
+记录：docs/performance-optimization.md</title>
+<rect x="547" y="4905" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="4944" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="4987" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">静态SASS减少、REG19→17；局部与完整模型分开测</text>
+</g>
+<path d="M1161,5013 L1189,5013" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,5013.0 1178.5,5018.8 1178.5,5007.2" fill="#aab9ca"/>
+<g class="map-node" data-row="16" style="cursor:pointer"><title>17 固定形状寻址：静态指令少不等于动态执行或整模型等比例加速
+记录：docs/performance-optimization.md</title>
+<rect x="1195" y="4905" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="4944" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="4987" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">静态指令少不等于动态执行或整模型等比例加速</text>
+</g>
+<path d="M1809,5013 L1837,5013" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,5013.0 1826.5,5018.8 1826.5,5007.2" fill="#aab9ca"/>
+<g class="map-node" data-row="16" style="cursor:pointer"><title>17 固定形状寻址：C48/160×160常量寻址，保持算术
+记录：docs/performance-optimization.md</title>
+<rect x="1843" y="4905" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="4944" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="4987" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">C48/160×160常量寻址，保持算术</text>
+</g>
+<path d="M2457,5013 L2485,5013" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,5013.0 2474.5,5018.8 2474.5,5007.2" fill="#aab9ca"/>
+<g class="map-node" data-row="16" style="cursor:pointer"><title>17 固定形状寻址：局部改善没有兑现整模型收益：否决
+记录：docs/performance-optimization.md</title>
+<rect x="2491" y="4905" width="440" height="215" rx="14" fill="#fbe7e5" stroke="#d3dde9"/>
+<text x="2509" y="4944" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">否决候选</text>
+<text x="2509" y="4987" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">局部改善没有兑现整模型收益：否决</text>
+</g>
+<path d="M97,5125 L97,5150" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,5150.0 91.2,5139.5 102.8,5139.5" fill="#aab9ca"/>
+<g class="map-node" data-row="17" style="cursor:pointer"><title>18 输入量化＋packing：首层输入量化与CHW32准备存在多段搬运
+记录：docs/performance-optimization.md</title>
+<rect x="69" y="5155" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="5194" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">18 输入量化＋packing</text>
+<text x="87" y="5237" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">首层输入量化与CHW32准备存在多段搬</text>
+<text x="87" y="5272" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">运</text>
+</g>
+<path d="M513,5263 L541,5263" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,5263.0 530.5,5268.8 530.5,5257.2" fill="#aab9ca"/>
+<g class="map-node" data-row="17" style="cursor:pointer"><title>18 输入量化＋packing：完整“输入准备＋卷积”逐值/计时；val与C1/C2尾部
+记录：docs/performance-optimization.md</title>
+<rect x="547" y="5155" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="5194" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="5237" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">完整“输入准备＋卷积”逐值/计时；val与C1/C2尾部</text>
+</g>
+<path d="M1161,5263 L1189,5263" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,5263.0 1178.5,5268.8 1178.5,5257.2" fill="#aab9ca"/>
+<g class="map-node" data-row="17" style="cursor:pointer"><title>18 输入量化＋packing：直接生成正确物理布局，减少中间准备
+记录：docs/performance-optimization.md</title>
+<rect x="1195" y="5155" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="5194" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="5237" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">直接生成正确物理布局，减少中间准备</text>
+</g>
+<path d="M1809,5263 L1837,5263" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,5263.0 1826.5,5268.8 1826.5,5257.2" fill="#aab9ca"/>
+<g class="map-node" data-row="17" style="cursor:pointer"><title>18 输入量化＋packing：InputPacking v1 Plugin；量化公式/全部padding保持
+记录：docs/performance-optimization.md</title>
+<rect x="1843" y="5155" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="5194" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="5237" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">InputPacking v1 Plugin；量化公式/全部padding保持</text>
+</g>
+<path d="M2457,5263 L2485,5263" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,5263.0 2474.5,5268.8 2474.5,5257.2" fill="#aab9ca"/>
+<g class="map-node" data-row="17" style="cursor:pointer"><title>18 输入量化＋packing：历史仅C2收益确立并保留；不能写成当时C1已受益
+记录：docs/performance-optimization.md</title>
+<rect x="2491" y="5155" width="440" height="215" rx="14" fill="#fff0d6" stroke="#d3dde9"/>
+<text x="2509" y="5194" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">限定保留 / 权衡</text>
+<text x="2509" y="5237" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">历史仅C2收益确立并保留；不能写成当</text>
+<text x="2509" y="5272" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">时C1已受益</text>
+</g>
+<path d="M97,5375 L97,5400" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,5400.0 91.2,5389.5 102.8,5389.5" fill="#aab9ca"/>
+<g class="map-node" data-row="18" style="cursor:pointer"><title>19 Concat m.0融合：混合精度分支到Concat/Q存在中间准备
+记录：docs/performance-optimization.md</title>
+<rect x="69" y="5405" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="5444" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">19 Concat m.0融合</text>
+<text x="87" y="5487" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">混合精度分支到Concat/Q存在中间准备</text>
+</g>
+<path d="M513,5513 L541,5513" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,5513.0 530.5,5518.8 530.5,5507.2" fill="#aab9ca"/>
+<g class="map-node" data-row="18" style="cursor:pointer"><title>19 Concat m.0融合：half oracle、尺度、全邻域；NCU与完整模型
+记录：docs/performance-optimization.md</title>
+<rect x="547" y="5405" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="5444" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="5487" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">half oracle、尺度、全邻域；NCU与完整模型</text>
+</g>
+<path d="M1161,5513 L1189,5513" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,5513.0 1178.5,5518.8 1178.5,5507.2" fill="#aab9ca"/>
+<g class="map-node" data-row="18" style="cursor:pointer"><title>19 Concat m.0融合：把分支量化和CHW32拼接合并，保留原舍入
+记录：docs/performance-optimization.md</title>
+<rect x="1195" y="5405" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="5444" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="5487" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">把分支量化和CHW32拼接合并，保留原舍入</text>
+</g>
+<path d="M1809,5513 L1837,5513" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,5513.0 1826.5,5518.8 1826.5,5507.2" fill="#aab9ca"/>
+<g class="map-node" data-row="18" style="cursor:pointer"><title>19 Concat m.0融合：专用ConcatQuantizePack；完整上下文验证
+记录：docs/performance-optimization.md</title>
+<rect x="1843" y="5405" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="5444" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="5487" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">专用ConcatQuantizePack；完整上下文验证</text>
+</g>
+<path d="M2457,5513 L2485,5513" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,5513.0 2474.5,5518.8 2474.5,5507.2" fill="#aab9ca"/>
+<g class="map-node" data-row="18" style="cursor:pointer"><title>19 Concat m.0融合：局部→val→整模型验收通过，更新研究参照
+记录：docs/performance-optimization.md</title>
+<rect x="2491" y="5405" width="440" height="215" rx="14" fill="#dcf2e8" stroke="#d3dde9"/>
+<text x="2509" y="5444" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">采用 / 推进主线</text>
+<text x="2509" y="5487" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">局部→val→整模型验收通过，更新研究</text>
+<text x="2509" y="5522" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">参照</text>
+</g>
+<path d="M97,5625 L97,5650" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,5650.0 91.2,5639.5 102.8,5639.5" fill="#aab9ca"/>
+<g class="map-node" data-row="19" style="cursor:pointer"><title>20 Concat m.1融合：相邻m.1有相似结构，但不能照搬收益
+记录：docs/performance-optimization.md</title>
+<rect x="69" y="5655" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="5694" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">20 Concat m.1融合</text>
+<text x="87" y="5737" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">相邻m.1有相似结构，但不能照搬收益</text>
+</g>
+<path d="M513,5763 L541,5763" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,5763.0 530.5,5768.8 530.5,5757.2" fill="#aab9ca"/>
+<g class="map-node" data-row="19" style="cursor:pointer"><title>20 Concat m.1融合：独立scale/oracle；15Conv Tactic；完整C1/C2
+记录：docs/performance-optimization.md</title>
+<rect x="547" y="5655" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="5694" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="5737" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">独立scale/oracle；15Conv Tactic；完整C1/C2</text>
+</g>
+<path d="M1161,5763 L1189,5763" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,5763.0 1178.5,5768.8 1178.5,5757.2" fill="#aab9ca"/>
+<g class="map-node" data-row="19" style="cursor:pointer"><title>20 Concat m.1融合：结构相似只支持提出假设；尺度与融合上下文需独立核准
+记录：docs/performance-optimization.md</title>
+<rect x="1195" y="5655" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="5694" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="5737" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">结构相似只支持提出假设；尺度与融合上下文需独立核</text>
+<text x="1213" y="5772" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">准</text>
+</g>
+<path d="M1809,5763 L1837,5763" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,5763.0 1826.5,5768.8 1826.5,5757.2" fill="#aab9ca"/>
+<g class="map-node" data-row="19" style="cursor:pointer"><title>20 Concat m.1融合：独立Plugin/量化尺度，重复局部到整模型闭环
+记录：docs/performance-optimization.md</title>
+<rect x="1843" y="5655" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="5694" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="5737" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">独立Plugin/量化尺度，重复局部到整模型闭环</text>
+</g>
+<path d="M2457,5763 L2485,5763" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,5763.0 2474.5,5768.8 2474.5,5757.2" fill="#aab9ca"/>
+<g class="map-node" data-row="19" style="cursor:pointer"><title>20 Concat m.1融合：整模型通过；注意块外Tactic改变，不能唯一归因Plugin
+记录：docs/performance-optimization.md</title>
+<rect x="2491" y="5655" width="440" height="215" rx="14" fill="#dcf2e8" stroke="#d3dde9"/>
+<text x="2509" y="5694" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">采用 / 推进主线</text>
+<text x="2509" y="5737" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">整模型通过；注意块外Tactic改变，不</text>
+<text x="2509" y="5772" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">能唯一归因Plugin</text>
+</g>
+<path d="M97,5875 L97,5900" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,5900.0 91.2,5889.5 102.8,5889.5" fill="#aab9ca"/>
+<g class="map-node" data-row="20" style="cursor:pointer"><title>21 InputPacking 16B线程映射：32B/线程写入，能否改善warp合并访问？
+记录：docs/reports/cuda-kernel-performance-analysis.md</title>
+<rect x="69" y="5905" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="5944" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">21 InputPacking 16B线程映射</text>
+<text x="87" y="5987" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">32B/线程写入，能否改善warp合并访问</text>
+<text x="87" y="6022" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">？</text>
+</g>
+<path d="M513,6013 L541,6013" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,6013.0 530.5,6018.8 530.5,6007.2" fill="#aab9ca"/>
+<g class="map-node" data-row="20" style="cursor:pointer"><title>21 InputPacking 16B线程映射：L1写sector减半；load请求翻倍；warp指令约1.98倍
+记录：docs/reports/cuda-kernel-performance-analysis.md</title>
+<rect x="547" y="5905" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="5944" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="5987" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">L1写sector减半；load请求翻倍；warp指令约1.98倍</text>
+</g>
+<path d="M1161,6013 L1189,6013" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,6013.0 1178.5,6018.8 1178.5,6007.2" fill="#aab9ca"/>
+<g class="map-node" data-row="20" style="cursor:pointer"><title>21 InputPacking 16B线程映射：活跃lane减少、更多读取/循环抵消合并写入收益
+记录：docs/reports/cuda-kernel-performance-analysis.md</title>
+<rect x="1195" y="5905" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="5944" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="5987" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">活跃lane减少、更多读取/循环抵消合并写入收益</text>
+</g>
+<path d="M1809,6013 L1837,6013" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,6013.0 1826.5,6018.8 1826.5,6007.2" fill="#aab9ca"/>
+<g class="map-node" data-row="20" style="cursor:pointer"><title>21 InputPacking 16B线程映射：仅改每线程16B片；公式/尺寸/卷积保持
+记录：docs/reports/cuda-kernel-performance-analysis.md</title>
+<rect x="1843" y="5905" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="5944" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="5987" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">仅改每线程16B片；公式/尺寸/卷积保持</text>
+</g>
+<path d="M2457,6013 L2485,6013" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,6013.0 2474.5,6018.8 2474.5,6007.2" fill="#aab9ca"/>
+<g class="map-node" data-row="20" style="cursor:pointer"><title>21 InputPacking 16B线程映射：完整首层邻域四配对均慢：否决，保留v1
+记录：docs/reports/cuda-kernel-performance-analysis.md</title>
+<rect x="2491" y="5905" width="440" height="215" rx="14" fill="#fbe7e5" stroke="#d3dde9"/>
+<text x="2509" y="5944" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">否决候选</text>
+<text x="2509" y="5987" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">完整首层邻域四配对均慢：否决，保留v</text>
+<text x="2509" y="6022" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">1</text>
+</g>
+<path d="M97,6125 L97,6150" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,6150.0 91.2,6139.5 102.8,6139.5" fill="#aab9ca"/>
+<g class="map-node" data-row="21" style="cursor:pointer"><title>22 Detect P3布局专用化：纯布局copy与共享消费者成本偏高
+记录：docs/performance-optimization.md</title>
+<rect x="69" y="6155" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="6194" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">22 Detect P3布局专用化</text>
+<text x="87" y="6237" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">纯布局copy与共享消费者成本偏高</text>
+</g>
+<path d="M513,6263 L541,6263" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,6263.0 530.5,6268.8 530.5,6257.2" fill="#aab9ca"/>
+<g class="map-node" data-row="21" style="cursor:pointer"><title>22 Detect P3布局专用化：逐warp地址、实际sector/shared；完整10Conv与全模型
+记录：docs/performance-optimization.md</title>
+<rect x="547" y="6155" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="6194" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="6237" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">逐warp地址、实际sector/shared；完整10Conv与全模</text>
+<text x="565" y="6272" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">型</text>
+</g>
+<path d="M1161,6263 L1189,6263" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,6263.0 1178.5,6268.8 1178.5,6257.2" fill="#aab9ca"/>
+<g class="map-node" data-row="21" style="cursor:pointer"><title>22 Detect P3布局专用化：必须计入cls/reg/neck全部消费者；不能只测copy
+记录：docs/performance-optimization.md</title>
+<rect x="1195" y="6155" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="6194" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="6237" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">必须计入cls/reg/neck全部消费者；不能只测copy</text>
+</g>
+<path d="M1809,6263 L1837,6263" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,6263.0 1826.5,6268.8 1826.5,6257.2" fill="#aab9ca"/>
+<g class="map-node" data-row="21" style="cursor:pointer"><title>22 Detect P3布局专用化：保持原生卷积，专用P3布局搬运
+记录：docs/performance-optimization.md</title>
+<rect x="1843" y="6155" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="6194" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="6237" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">保持原生卷积，专用P3布局搬运</text>
+</g>
+<path d="M2457,6263 L2485,6263" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,6263.0 2474.5,6268.8 2474.5,6257.2" fill="#aab9ca"/>
+<g class="map-node" data-row="21" style="cursor:pointer"><title>22 Detect P3布局专用化：质量与整模型通过，进入P3研究参照
+记录：docs/performance-optimization.md</title>
+<rect x="2491" y="6155" width="440" height="215" rx="14" fill="#dcf2e8" stroke="#d3dde9"/>
+<text x="2509" y="6194" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">采用 / 推进主线</text>
+<text x="2509" y="6237" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">质量与整模型通过，进入P3研究参照</text>
+</g>
+<rect x="54" y="6405" width="2892" height="60" rx="10" fill="#243f5d"/>
+<text x="75" y="6445" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="30" fill="#ffffff">D · Tensor Core与CUDA硬件推理</text>
+<g class="map-node" data-row="22" style="cursor:pointer"><title>23 model.2 cv2局部Tactic：1×1卷积仍是热点
+记录：outputs/modelopt_conv2_20261028_v1/local_result.md</title>
+<rect x="69" y="6490" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="6529" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">23 model.2 cv2局部Tactic</text>
+<text x="87" y="6572" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">1×1卷积仍是热点</text>
+</g>
+<path d="M513,6598 L541,6598" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,6598.0 530.5,6603.8 530.5,6592.2" fill="#aab9ca"/>
+<g class="map-node" data-row="22" style="cursor:pointer"><title>23 model.2 cv2局部Tactic：实际IMMA相同；改tile后输入请求/实际L1读增加
+记录：outputs/modelopt_conv2_20261028_v1/local_result.md</title>
+<rect x="547" y="6490" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="6529" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="6572" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">实际IMMA相同；改tile后输入请求/实际L1读增加</text>
+</g>
+<path d="M1161,6598 L1189,6598" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,6598.0 1178.5,6603.8 1178.5,6592.2" fill="#aab9ca"/>
+<g class="map-node" data-row="22" style="cursor:pointer"><title>23 model.2 cv2局部Tactic：增加权重复用会牺牲输入复用，总量可能更坏
+记录：outputs/modelopt_conv2_20261028_v1/local_result.md</title>
+<rect x="1195" y="6490" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="6529" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="6572" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">增加权重复用会牺牲输入复用，总量可能更坏</text>
+</g>
+<path d="M1809,6598 L1837,6598" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,6598.0 1826.5,6603.8 1826.5,6592.2" fill="#aab9ca"/>
+<g class="map-node" data-row="22" style="cursor:pointer"><title>23 model.2 cv2局部Tactic：Editable Timing Cache只改1 key；相邻实现锁定
+记录：outputs/modelopt_conv2_20261028_v1/local_result.md</title>
+<rect x="1843" y="6490" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="6529" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="6572" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">Editable Timing Cache只改1 key；相邻实现锁定</text>
+</g>
+<path d="M2457,6598 L2485,6598" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,6598.0 2474.5,6603.8 2474.5,6592.2" fill="#aab9ca"/>
+<g class="map-node" data-row="22" style="cursor:pointer"><title>23 model.2 cv2局部Tactic：完整17Conv四组都更慢：否决，不继续完整模型
+记录：outputs/modelopt_conv2_20261028_v1/local_result.md</title>
+<rect x="2491" y="6490" width="440" height="215" rx="14" fill="#fbe7e5" stroke="#d3dde9"/>
+<text x="2509" y="6529" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">否决候选</text>
+<text x="2509" y="6572" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">完整17Conv四组都更慢：否决，不继续</text>
+<text x="2509" y="6607" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">完整模型</text>
+</g>
+<path d="M97,6710 L97,6735" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,6735.0 91.2,6724.5 102.8,6724.5" fill="#aab9ca"/>
+<g class="map-node" data-row="23" style="cursor:pointer"><title>24 model.3专用3×3 Tactic：专用寻址或许减少整数工作
+记录：outputs/modelopt_conv3_20261028_v1/local_result.md</title>
+<rect x="69" y="6740" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="6779" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">24 model.3专用3×3 Tactic</text>
+<text x="87" y="6822" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">专用寻址或许减少整数工作</text>
+</g>
+<path d="M513,6848 L541,6848" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,6848.0 530.5,6853.8 530.5,6842.2" fill="#aab9ca"/>
+<g class="map-node" data-row="23" style="cursor:pointer"><title>24 model.3专用3×3 Tactic：相同IMMA/REG/shared/流量；动态整数指令减少
+记录：outputs/modelopt_conv3_20261028_v1/local_result.md</title>
+<rect x="547" y="6740" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="6779" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="6822" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">相同IMMA/REG/shared/流量；动态整数指令减少</text>
+</g>
+<path d="M1161,6848 L1189,6848" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,6848.0 1178.5,6853.8 1178.5,6842.2" fill="#aab9ca"/>
+<g class="map-node" data-row="23" style="cursor:pointer"><title>24 model.3专用3×3 Tactic：整数优化兑现，不代表Tensor供给和净收益足够
+记录：outputs/modelopt_conv3_20261028_v1/local_result.md</title>
+<rect x="1195" y="6740" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="6779" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="6822" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">整数优化兑现，不代表Tensor供给和净收益足够</text>
+</g>
+<path d="M1809,6848 L1837,6848" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,6848.0 1826.5,6853.8 1826.5,6842.2" fill="#aab9ca"/>
+<g class="map-node" data-row="23" style="cursor:pointer"><title>24 model.3专用3×3 Tactic：只改目标Tactic；完整原18Conv对照
+记录：outputs/modelopt_conv3_20261028_v1/local_result.md</title>
+<rect x="1843" y="6740" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="6779" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="6822" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">只改目标Tactic；完整原18Conv对照</text>
+</g>
+<path d="M2457,6848 L2485,6848" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,6848.0 2474.5,6853.8 2474.5,6842.2" fill="#aab9ca"/>
+<g class="map-node" data-row="23" style="cursor:pointer"><title>24 model.3专用3×3 Tactic：四配对快但仅约1.56%改善，未过5%晋级线
+记录：outputs/modelopt_conv3_20261028_v1/local_result.md</title>
+<rect x="2491" y="6740" width="440" height="215" rx="14" fill="#fbe7e5" stroke="#d3dde9"/>
+<text x="2509" y="6779" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">否决候选</text>
+<text x="2509" y="6822" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">四配对快但仅约1.56%改善，未过5%晋</text>
+<text x="2509" y="6857" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">级线</text>
+</g>
+<path d="M97,6960 L97,6985" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,6985.0 91.2,6974.5 102.8,6974.5" fill="#aab9ca"/>
+<g class="map-node" data-row="24" style="cursor:pointer"><title>25 model.5输入/权重复用：stride2卷积的复用取舍能否改善局部性？
+记录：outputs/modelopt_conv5_20261028_v1/hardware_result.md</title>
+<rect x="69" y="6990" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="7029" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">25 model.5输入/权重复用</text>
+<text x="87" y="7072" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">stride2卷积的复用取舍能否改善局部性</text>
+<text x="87" y="7107" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">？</text>
+</g>
+<path d="M513,7098 L541,7098" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,7098.0 530.5,7103.8 530.5,7092.2" fill="#aab9ca"/>
+<g class="map-node" data-row="24" style="cursor:pointer"><title>25 model.5输入/权重复用：REG降低但仍1CTA限制；L2读略增；Tensor活跃下降
+记录：outputs/modelopt_conv5_20261028_v1/hardware_result.md</title>
+<rect x="547" y="6990" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="7029" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="7072" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">REG降低但仍1CTA限制；L2读略增；Tensor活跃下降</text>
+</g>
+<path d="M1161,7098 L1189,7098" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,7098.0 1178.5,7103.8 1178.5,7092.2" fill="#aab9ca"/>
+<g class="map-node" data-row="24" style="cursor:pointer"><title>25 model.5输入/权重复用：少几个寄存器未跨驻留阈值；一项流量减少不够
+记录：outputs/modelopt_conv5_20261028_v1/hardware_result.md</title>
+<rect x="1195" y="6990" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="7029" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="7072" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">少几个寄存器未跨驻留阈值；一项流量减少不够</text>
+</g>
+<path d="M1809,7098 L1837,7098" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,7098.0 1826.5,7103.8 1826.5,7092.2" fill="#aab9ca"/>
+<g class="map-node" data-row="24" style="cursor:pointer"><title>25 model.5输入/权重复用：只切换有依据的输入/权重tile取舍
+记录：outputs/modelopt_conv5_20261028_v1/hardware_result.md</title>
+<rect x="1843" y="6990" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="7029" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="7072" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">只切换有依据的输入/权重tile取舍</text>
+</g>
+<path d="M2457,7098 L2485,7098" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,7098.0 2474.5,7103.8 2474.5,7092.2" fill="#aab9ca"/>
+<g class="map-node" data-row="24" style="cursor:pointer"><title>25 model.5输入/权重复用：完整18Conv四组都更慢：否决
+记录：outputs/modelopt_conv5_20261028_v1/hardware_result.md</title>
+<rect x="2491" y="6990" width="440" height="215" rx="14" fill="#fbe7e5" stroke="#d3dde9"/>
+<text x="2509" y="7029" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">否决候选</text>
+<text x="2509" y="7072" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">完整18Conv四组都更慢：否决</text>
+</g>
+<path d="M97,7210 L97,7235" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,7235.0 91.2,7224.5 102.8,7224.5" fill="#aab9ca"/>
+<g class="map-node" data-row="25" style="cursor:pointer"><title>26 单处FP16布局copy：CHW32→HWC8原生copy指令/请求偏多
+记录：outputs/modelopt_fp16_layout_20261029_v1/hardware_result.md</title>
+<rect x="69" y="7240" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="7279" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">26 单处FP16布局copy</text>
+<text x="87" y="7322" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">CHW32→HWC8原生copy指令/请求偏</text>
+<text x="87" y="7357" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">多</text>
+</g>
+<path d="M513,7348 L541,7348" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,7348.0 530.5,7353.8 530.5,7342.2" fill="#aab9ca"/>
+<g class="map-node" data-row="25" style="cursor:pointer"><title>26 单处FP16布局copy：读写requests减少；L1字节不变；实际REG40→16
+记录：outputs/modelopt_fp16_layout_20261029_v1/hardware_result.md</title>
+<rect x="547" y="7240" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="7279" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="7322" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">读写requests减少；L1字节不变；实际REG40→16</text>
+</g>
+<path d="M1161,7348 L1189,7348" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,7348.0 1178.5,7353.8 1178.5,7342.2" fill="#aab9ca"/>
+<g class="map-node" data-row="25" style="cursor:pointer"><title>26 单处FP16布局copy：同字节搬运可减少指令，但单处占比可能不足
+记录：outputs/modelopt_fp16_layout_20261029_v1/hardware_result.md</title>
+<rect x="1195" y="7240" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="7279" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="7322" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">同字节搬运可减少指令，但单处占比可能不足</text>
+</g>
+<path d="M1809,7348 L1837,7348" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,7348.0 1826.5,7353.8 1826.5,7342.2" fill="#aab9ca"/>
+<g class="map-node" data-row="25" style="cursor:pointer"><title>26 单处FP16布局copy：每线程16B直接copy；全部Half位型/邻域逐位一致
+记录：outputs/modelopt_fp16_layout_20261029_v1/hardware_result.md</title>
+<rect x="1843" y="7240" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="7279" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="7322" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">每线程16B直接copy；全部Half位型/邻域逐位一致</text>
+</g>
+<path d="M2457,7348 L2485,7348" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,7348.0 2474.5,7353.8 2474.5,7342.2" fill="#aab9ca"/>
+<g class="map-node" data-row="25" style="cursor:pointer"><title>26 单处FP16布局copy：局部未达5%：不晋级；不把低REG当成功
+记录：outputs/modelopt_fp16_layout_20261029_v1/hardware_result.md</title>
+<rect x="2491" y="7240" width="440" height="215" rx="14" fill="#fbe7e5" stroke="#d3dde9"/>
+<text x="2509" y="7279" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">否决候选</text>
+<text x="2509" y="7322" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">局部未达5%：不晋级；不把低REG当成</text>
+<text x="2509" y="7357" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">功</text>
+</g>
+<path d="M97,7460 L97,7485" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,7485.0 91.2,7474.5 102.8,7474.5" fill="#aab9ca"/>
+<g class="map-node" data-row="26" style="cursor:pointer"><title>27 四处C48同类copy：单处收益不足，规则可覆盖同类位置？
+记录：outputs/modelopt_fp16_family_20261029_v1/ENGINEERING_DECISION.json</title>
+<rect x="69" y="7490" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="7529" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">27 四处C48同类copy</text>
+<text x="87" y="7572" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">单处收益不足，规则可覆盖同类位置？</text>
+</g>
+<path d="M513,7598 L541,7598" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,7598.0 530.5,7603.8 530.5,7592.2" fill="#aab9ca"/>
+<g class="map-node" data-row="26" style="cursor:pointer"><title>27 四处C48同类copy：四处逐值一致；15Conv不变；完整C1尾延迟/RSS
+记录：outputs/modelopt_fp16_family_20261029_v1/ENGINEERING_DECISION.json</title>
+<rect x="547" y="7490" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="7529" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="7572" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">四处逐值一致；15Conv不变；完整C1尾延迟/RSS</text>
+</g>
+<path d="M1161,7598 L1189,7598" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,7598.0 1178.5,7603.8 1178.5,7592.2" fill="#aab9ca"/>
+<g class="map-node" data-row="26" style="cursor:pointer"><title>27 四处C48同类copy：扩大真实受益范围，再按整模型判断，不外推单核倍率
+记录：outputs/modelopt_fp16_family_20261029_v1/ENGINEERING_DECISION.json</title>
+<rect x="1195" y="7490" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="7529" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="7572" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">扩大真实受益范围，再按整模型判断，不外推单核倍率</text>
+</g>
+<path d="M1809,7598 L1837,7598" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,7598.0 1826.5,7603.8 1826.5,7592.2" fill="#aab9ca"/>
+<g class="map-node" data-row="26" style="cursor:pointer"><title>27 四处C48同类copy：同一库规则覆盖四copy；全val与同轮C1/C2
+记录：outputs/modelopt_fp16_family_20261029_v1/ENGINEERING_DECISION.json</title>
+<rect x="1843" y="7490" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="7529" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="7572" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">同一库规则覆盖四copy；全val与同轮C1/C2</text>
+</g>
+<path d="M2457,7598 L2485,7598" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,7598.0 2474.5,7603.8 2474.5,7592.2" fill="#aab9ca"/>
+<g class="map-node" data-row="26" style="cursor:pointer"><title>27 四处C48同类copy：C1正式验收通过，采用copy4_l5；块外6Tactic变化保留
+记录：outputs/modelopt_fp16_family_20261029_v1/ENGINEERING_DECISION.json</title>
+<rect x="2491" y="7490" width="440" height="215" rx="14" fill="#dcf2e8" stroke="#d3dde9"/>
+<text x="2509" y="7529" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">采用 / 推进主线</text>
+<text x="2509" y="7572" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">C1正式验收通过，采用copy4_l5；块外</text>
+<text x="2509" y="7607" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">6Tactic变化保留</text>
+</g>
+<path d="M97,7710 L97,7735" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,7735.0 91.2,7724.5 102.8,7724.5" fill="#aab9ca"/>
+<g class="map-node" data-row="27" style="cursor:pointer"><title>28 model.3空间复用Plugin：3×3/s2输入空间重叠值得去重
+记录：outputs/modelopt_conv3_reuse_20261029_v1/hardware_result.md</title>
+<rect x="69" y="7740" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="7779" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">28 model.3空间复用Plugin</text>
+<text x="87" y="7822" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">3×3/s2输入空间重叠值得去重</text>
+</g>
+<path d="M513,7848 L541,7848" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,7848.0 530.5,7853.8 530.5,7842.2" fill="#aab9ca"/>
+<g class="map-node" data-row="27" style="cursor:pointer"><title>28 model.3空间复用Plugin：L1读下降但L2读增加；warp工作约3倍；Tensor活跃明显低
+记录：outputs/modelopt_conv3_reuse_20261029_v1/hardware_result.md</title>
+<rect x="547" y="7740" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="7779" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="7822" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">L1读下降但L2读增加；warp工作约3倍；Tensor活跃明</text>
+<text x="565" y="7857" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">显低</text>
+</g>
+<path d="M1161,7848 L1189,7848" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,7848.0 1178.5,7853.8 1178.5,7842.2" fill="#aab9ca"/>
+<g class="map-node" data-row="27" style="cursor:pointer"><title>28 model.3空间复用Plugin：少取部分输入，被寻址/shared/依赖工作抵消
+记录：outputs/modelopt_conv3_reuse_20261029_v1/hardware_result.md</title>
+<rect x="1195" y="7740" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="7779" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="7822" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">少取部分输入，被寻址/shared/依赖工作抵消</text>
+</g>
+<path d="M1809,7848 L1837,7848" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,7848.0 1826.5,7853.8 1826.5,7842.2" fill="#aab9ca"/>
+<g class="map-node" data-row="27" style="cursor:pointer"><title>28 model.3空间复用Plugin：自研空间staging＋IMMA，保持原数学与18Conv
+记录：outputs/modelopt_conv3_reuse_20261029_v1/hardware_result.md</title>
+<rect x="1843" y="7740" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="7779" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="7822" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">自研空间staging＋IMMA，保持原数学与18Conv</text>
+</g>
+<path d="M2457,7848 L2485,7848" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,7848.0 2474.5,7853.8 2474.5,7842.2" fill="#aab9ca"/>
+<g class="map-node" data-row="27" style="cursor:pointer"><title>28 model.3空间复用Plugin：原生数值过，四组邻域都慢：否决
+记录：outputs/modelopt_conv3_reuse_20261029_v1/hardware_result.md</title>
+<rect x="2491" y="7740" width="440" height="215" rx="14" fill="#fbe7e5" stroke="#d3dde9"/>
+<text x="2509" y="7779" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">否决候选</text>
+<text x="2509" y="7822" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">原生数值过，四组邻域都慢：否决</text>
+</g>
+<path d="M97,7960 L97,7985" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,7985.0 91.2,7974.5 102.8,7974.5" fill="#aab9ca"/>
+<g class="map-node" data-row="28" style="cursor:pointer"><title>29 地址/metadata预计算：慢Plugin循环内metadata读取偏多
+记录：outputs/modelopt_conv3_address_20261029_v1/hardware_result.md</title>
+<rect x="69" y="7990" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="8029" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">29 地址/metadata预计算</text>
+<text x="87" y="8072" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">慢Plugin循环内metadata读取偏多</text>
+</g>
+<path d="M513,8098 L541,8098" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,8098.0 530.5,8103.8 530.5,8092.2" fill="#aab9ca"/>
+<g class="map-node" data-row="28" style="cursor:pointer"><title>29 地址/metadata预计算：shared读wavefront减少；REG186→229；L1字节保持
+记录：outputs/modelopt_conv3_address_20261029_v1/hardware_result.md</title>
+<rect x="547" y="7990" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="8029" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="8072" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">shared读wavefront减少；REG186→229；L1字节保持</text>
+</g>
+<path d="M1161,8098 L1189,8098" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,8098.0 1178.5,8103.8 1178.5,8092.2" fill="#aab9ca"/>
+<g class="map-node" data-row="28" style="cursor:pointer"><title>29 地址/metadata预计算：假设部分兑现，但预算低估select/解码与保留寻址
+记录：outputs/modelopt_conv3_address_20261029_v1/hardware_result.md</title>
+<rect x="1195" y="7990" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="8029" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="8072" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">假设部分兑现，但预算低估select/解码与保留寻址</text>
+</g>
+<path d="M1809,8098 L1837,8098" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,8098.0 1826.5,8103.8 1826.5,8092.2" fill="#aab9ca"/>
+<g class="map-node" data-row="28" style="cursor:pointer"><title>29 地址/metadata预计算：几何地址移出MMA循环；固定tile/stage/cache
+记录：outputs/modelopt_conv3_address_20261029_v1/hardware_result.md</title>
+<rect x="1843" y="7990" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="8029" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="8072" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">几何地址移出MMA循环；固定tile/stage/cache</text>
+</g>
+<path d="M2457,8098 L2485,8098" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,8098.0 2474.5,8103.8 2474.5,8092.2" fill="#aab9ca"/>
+<g class="map-node" data-row="28" style="cursor:pointer"><title>29 地址/metadata预计算：快于旧慢Plugin却仍慢于原生：否决并停止分支
+记录：outputs/modelopt_conv3_address_20261029_v1/hardware_result.md</title>
+<rect x="2491" y="7990" width="440" height="215" rx="14" fill="#fbe7e5" stroke="#d3dde9"/>
+<text x="2509" y="8029" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">否决候选</text>
+<text x="2509" y="8072" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">快于旧慢Plugin却仍慢于原生：否决并</text>
+<text x="2509" y="8107" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">停止分支</text>
+</g>
+<rect x="54" y="8240" width="2892" height="60" rx="10" fill="#243f5d"/>
+<text x="75" y="8280" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="30" fill="#ffffff">E · 先减少真正的执行工作</text>
+<g class="map-node" data-row="29" style="cursor:pointer"><title>30 model.1原生取证：低occupancy是否意味着免费加速？
+记录：docs/reports/cuda-kernel-performance-analysis.md</title>
+<rect x="69" y="8325" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="8364" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">30 model.1原生取证</text>
+<text x="87" y="8407" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">低occupancy是否意味着免费加速？</text>
+</g>
+<path d="M513,8433 L541,8433" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,8433.0 530.5,8438.8 530.5,8427.2" fill="#aab9ca"/>
+<g class="map-node" data-row="29" style="cursor:pointer"><title>30 model.1原生取证：REG254/alloc256、shared81920、2CTA、local0；矩阵尾部仅少量
+记录：docs/reports/cuda-kernel-performance-analysis.md</title>
+<rect x="547" y="8325" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="8364" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="8407" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">REG254/alloc256、shared81920、2CTA、local0；矩阵</text>
+<text x="565" y="8442" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">尾部仅少量</text>
+</g>
+<path d="M1161,8433 L1189,8433" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,8433.0 1178.5,8438.8 1178.5,8427.2" fill="#aab9ca"/>
+<g class="map-node" data-row="29" style="cursor:pointer"><title>30 model.1原生取证：仅消除尾部的邻域预算不足以支持5%线
+记录：docs/reports/cuda-kernel-performance-analysis.md</title>
+<rect x="1195" y="8325" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="8364" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="8407" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">仅消除尾部的邻域预算不足以支持5%线</text>
+</g>
+<path d="M1809,8433 L1837,8433" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,8433.0 1826.5,8438.8 1826.5,8427.2" fill="#aab9ca"/>
+<g class="map-node" data-row="29" style="cursor:pointer"><title>30 model.1原生取证：Profile＋映射＋38指标/SASS；不盲猜最近Tactic
+记录：docs/reports/cuda-kernel-performance-analysis.md</title>
+<rect x="1843" y="8325" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="8364" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="8407" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">Profile＋映射＋38指标/SASS；不盲猜最近Tactic</text>
+</g>
+<path d="M2457,8433 L2485,8433" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,8433.0 2474.5,8438.8 2474.5,8427.2" fill="#aab9ca"/>
+<g class="map-node" data-row="29" style="cursor:pointer"><title>30 model.1原生取证：证据不足：不选候选、不做无依据GPU实验
+记录：docs/reports/cuda-kernel-performance-analysis.md</title>
+<rect x="2491" y="8325" width="440" height="215" rx="14" fill="#eee8f7" stroke="#d3dde9"/>
+<text x="2509" y="8364" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">预算停止 / 未实施</text>
+<text x="2509" y="8407" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">证据不足：不选候选、不做无依据GPU</text>
+<text x="2509" y="8442" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">实验</text>
+</g>
+<path d="M97,8545 L97,8570" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,8570.0 91.2,8559.5 102.8,8559.5" fill="#aab9ca"/>
+<g class="map-node" data-row="30" style="cursor:pointer"><title>31 model.0空间相位重排：首层实际矩阵工作远高于原有用MAC
+记录：outputs/modelopt_conv0_20261029_v1/hardware_result.md</title>
+<rect x="69" y="8575" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="8614" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">31 model.0空间相位重排</text>
+<text x="87" y="8657" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">首层实际矩阵工作远高于原有用MAC</text>
+</g>
+<path d="M513,8683 L541,8683" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,8683.0 530.5,8688.8 530.5,8677.2" fill="#aab9ca"/>
+<g class="map-node" data-row="30" style="cursor:pointer"><title>31 model.0空间相位重排：实际IMMA 4,096,000→1,638,400；REG/shared保持
+记录：outputs/modelopt_conv0_20261029_v1/hardware_result.md</title>
+<rect x="547" y="8575" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="8614" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="8657" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">实际IMMA 4,096,000→1,638,400；REG/shared保持</text>
+</g>
+<path d="M1161,8683 L1189,8683" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,8683.0 1178.5,8688.8 1178.5,8677.2" fill="#aab9ca"/>
+<g class="map-node" data-row="30" style="cursor:pointer"><title>31 model.0空间相位重排：减少的是无效矩阵工作；Tensor活跃下降未必坏
+记录：outputs/modelopt_conv0_20261029_v1/hardware_result.md</title>
+<rect x="1195" y="8575" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="8614" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="8657" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">减少的是无效矩阵工作；Tensor活跃下降未必坏</text>
+</g>
+<path d="M1809,8683 L1837,8683" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,8683.0 1826.5,8688.8 1826.5,8677.2" fill="#aab9ca"/>
+<g class="map-node" data-row="30" style="cursor:pointer"><title>31 model.0空间相位重排：2×2像素→12通道；重索引卷积；保留640全部像素
+记录：outputs/modelopt_conv0_20261029_v1/hardware_result.md</title>
+<rect x="1843" y="8575" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="8614" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="8657" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">2×2像素→12通道；重索引卷积；保留640全部像素</text>
+</g>
+<path d="M2457,8683 L2485,8683" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,8683.0 2474.5,8688.8 2474.5,8677.2" fill="#aab9ca"/>
+<g class="map-node" data-row="30" style="cursor:pointer"><title>31 model.0空间相位重排：局部、548val、整模型C1验收通过：采用s2d_l5
+记录：outputs/modelopt_conv0_20261029_v1/hardware_result.md</title>
+<rect x="2491" y="8575" width="440" height="215" rx="14" fill="#dcf2e8" stroke="#d3dde9"/>
+<text x="2509" y="8614" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">采用 / 推进主线</text>
+<text x="2509" y="8657" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">局部、548val、整模型C1验收通过：采</text>
+<text x="2509" y="8692" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">用s2d_l5</text>
+</g>
+<path d="M97,8795 L97,8820" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,8820.0 91.2,8809.5 102.8,8809.5" fill="#aab9ca"/>
+<g class="map-node" data-row="31" style="cursor:pointer"><title>32 P3 depthwise＋SiLU融合：DW与独立FP16激活之间有中间读写
+记录：outputs/modelopt_p3_dw_20261030_v1/candidate_hardware_result.md</title>
+<rect x="69" y="8825" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="8864" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">32 P3 depthwise＋SiLU融合</text>
+<text x="87" y="8907" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">DW与独立FP16激活之间有中间读写</text>
+</g>
+<path d="M513,8933 L541,8933" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,8933.0 530.5,8938.8 530.5,8927.2" fill="#aab9ca"/>
+<g class="map-node" data-row="31" style="cursor:pointer"><title>32 P3 depthwise＋SiLU融合：原生helper/main和Myelin别名；候选有DP4A与IMAD，非纯scalar
+记录：outputs/modelopt_p3_dw_20261030_v1/candidate_hardware_result.md</title>
+<rect x="547" y="8825" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="8864" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="8907" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">原生helper/main和Myelin别名；候选有DP4A与IMAD，</text>
+<text x="565" y="8942" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">非纯scalar</text>
+</g>
+<path d="M1161,8933 L1189,8933" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,8933.0 1178.5,8938.8 1178.5,8927.2" fill="#aab9ca"/>
+<g class="map-node" data-row="31" style="cursor:pointer"><title>32 P3 depthwise＋SiLU融合：减少中间流量却新增参数请求/shared/整数与同步工作
+记录：outputs/modelopt_p3_dw_20261030_v1/candidate_hardware_result.md</title>
+<rect x="1195" y="8825" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="8864" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="8907" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">减少中间流量却新增参数请求/shared/整数与同步工作</text>
+</g>
+<path d="M1809,8933 L1837,8933" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,8933.0 1826.5,8938.8 1826.5,8927.2" fill="#aab9ca"/>
+<g class="map-node" data-row="31" style="cursor:pointer"><title>32 P3 depthwise＋SiLU融合：halo shared DW＋SiLU，严格保留Half舍入与原9Conv
+记录：outputs/modelopt_p3_dw_20261030_v1/candidate_hardware_result.md</title>
+<rect x="1843" y="8825" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="8864" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="8907" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">halo shared DW＋SiLU，严格保留Half舍入与原9Conv</text>
+</g>
+<path d="M2457,8933 L2485,8933" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,8933.0 2474.5,8938.8 2474.5,8927.2" fill="#aab9ca"/>
+<g class="map-node" data-row="31" style="cursor:pointer"><title>32 P3 depthwise＋SiLU融合：逐位过，完整10Conv四组都慢：否决，保留s2d
+记录：outputs/modelopt_p3_dw_20261030_v1/candidate_hardware_result.md</title>
+<rect x="2491" y="8825" width="440" height="215" rx="14" fill="#fbe7e5" stroke="#d3dde9"/>
+<text x="2509" y="8864" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">否决候选</text>
+<text x="2509" y="8907" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">逐位过，完整10Conv四组都慢：否决，</text>
+<text x="2509" y="8942" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">保留s2d</text>
+</g>
+<path d="M97,9045 L97,9070" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,9070.0 91.2,9059.5 102.8,9059.5" fill="#aab9ca"/>
+<g class="map-node" data-row="32" style="cursor:pointer"><title>33 P3参数shared复用预算：参数约83%读sector，看似优化空间巨大
+记录：outputs/modelopt_p3_param_20261030_v1/budget.md</title>
+<rect x="69" y="9075" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="9114" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">33 P3参数shared复用预算</text>
+<text x="87" y="9157" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">参数约83%读sector，看似优化空间巨</text>
+<text x="87" y="9192" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">大</text>
+</g>
+<path d="M513,9183 L541,9183" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,9183.0 530.5,9188.8 530.5,9177.2" fill="#aab9ca"/>
+<g class="map-node" data-row="32" style="cursor:pointer"><title>33 P3参数shared复用预算：参数load只约2.62%动态warp指令；标量LDS并不删除指令
+记录：outputs/modelopt_p3_param_20261030_v1/budget.md</title>
+<rect x="547" y="9075" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="9114" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="9157" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">参数load只约2.62%动态warp指令；标量LDS并不删除</text>
+<text x="565" y="9192" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">指令</text>
+</g>
+<path d="M1161,9183 L1189,9183" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,9183.0 1178.5,9188.8 1178.5,9177.2" fill="#aab9ca"/>
+<g class="map-node" data-row="32" style="cursor:pointer"><title>33 P3参数shared复用预算：流量占比≠执行成本；新增shared/寄存器/同步有代价
+记录：outputs/modelopt_p3_param_20261030_v1/budget.md</title>
+<rect x="1195" y="9075" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="9114" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="9157" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">流量占比≠执行成本；新增shared/寄存器/同步有代价</text>
+</g>
+<path d="M1809,9183 L1837,9183" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,9183.0 1826.5,9188.8 1826.5,9177.2" fill="#aab9ca"/>
+<g class="map-node" data-row="32" style="cursor:pointer"><title>33 P3参数shared复用预算：先枚举bank与发射工作预算，不先编译/测GPU
+记录：outputs/modelopt_p3_param_20261030_v1/budget.md</title>
+<rect x="1843" y="9075" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="9114" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="9157" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">先枚举bank与发射工作预算，不先编译/测GPU</text>
+</g>
+<path d="M2457,9183 L2485,9183" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,9183.0 2474.5,9188.8 2474.5,9177.2" fill="#aab9ca"/>
+<g class="map-node" data-row="32" style="cursor:pointer"><title>33 P3参数shared复用预算：依据不足：预算阶段停止；不是实测失败或不可能证明
+记录：outputs/modelopt_p3_param_20261030_v1/budget.md</title>
+<rect x="2491" y="9075" width="440" height="215" rx="14" fill="#eee8f7" stroke="#d3dde9"/>
+<text x="2509" y="9114" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">预算停止 / 未实施</text>
+<text x="2509" y="9157" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">依据不足：预算阶段停止；不是实测失</text>
+<text x="2509" y="9192" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">败或不可能证明</text>
+</g>
+<path d="M97,9295 L97,9320" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="97.0,9320.0 91.2,9309.5 102.8,9309.5" fill="#aab9ca"/>
+<g class="map-node" data-row="33" style="cursor:pointer"><title>34 当前：model.4图与布局：需要寻找更大范围实际工作可削减的位置
+记录：outputs/modelopt_m4_20261030_v1/CURRENT_PHASE.json</title>
+<rect x="69" y="9325" width="440" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="87" y="9364" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">34 当前：model.4图与布局</text>
+<text x="87" y="9407" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">需要寻找更大范围实际工作可削减的位</text>
+<text x="87" y="9442" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">置</text>
+</g>
+<path d="M513,9433 L541,9433" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="541.0,9433.0 530.5,9438.8 530.5,9427.2" fill="#aab9ca"/>
+<g class="map-node" data-row="33" style="cursor:pointer"><title>34 当前：model.4图与布局：原模块16Conv；固定邻域19Conv；复用425-Kernel映射
+记录：outputs/modelopt_m4_20261030_v1/CURRENT_PHASE.json</title>
+<rect x="547" y="9325" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="565" y="9364" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标与作用域</text>
+<text x="565" y="9407" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">原模块16Conv；固定邻域19Conv；复用425-Kernel映</text>
+<text x="565" y="9442" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">射</text>
+</g>
+<path d="M1161,9433 L1189,9433" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1189.0,9433.0 1178.5,9438.8 1178.5,9427.2" fill="#aab9ca"/>
+<g class="map-node" data-row="33" style="cursor:pointer"><title>34 当前：model.4图与布局：先核准生产者/全部消费者与热点实现，缺证据不选机制
+记录：outputs/modelopt_m4_20261030_v1/CURRENT_PHASE.json</title>
+<rect x="1195" y="9325" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1213" y="9364" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">解释与限制</text>
+<text x="1213" y="9407" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">先核准生产者/全部消费者与热点实现，缺证据不选机制</text>
+</g>
+<path d="M1809,9433 L1837,9433" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="1837.0,9433.0 1826.5,9438.8 1826.5,9427.2" fill="#aab9ca"/>
+<g class="map-node" data-row="33" style="cursor:pointer"><title>34 当前：model.4图与布局：离线图/布局账本已做；仍缺三个原生目标硬件报告
+记录：outputs/modelopt_m4_20261030_v1/CURRENT_PHASE.json</title>
+<rect x="1843" y="9325" width="610" height="215" rx="14" fill="#ffffff" stroke="#d3dde9"/>
+<text x="1861" y="9364" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">唯一干预 / 验证</text>
+<text x="1861" y="9407" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">离线图/布局账本已做；仍缺三个原生目标硬件报告</text>
+</g>
+<path d="M2457,9433 L2485,9433" fill="none" stroke="#aab9ca" stroke-width="3"/><polygon points="2485.0,9433.0 2474.5,9438.8 2474.5,9427.2" fill="#aab9ca"/>
+<g class="map-node" data-row="33" style="cursor:pointer"><title>34 当前：model.4图与布局：当前取证阶段：未选候选，未有新收益
+记录：outputs/modelopt_m4_20261030_v1/CURRENT_PHASE.json</title>
+<rect x="2491" y="9325" width="440" height="215" rx="14" fill="#e7edf5" stroke="#d3dde9"/>
+<text x="2509" y="9364" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">当前待补证据</text>
+<text x="2509" y="9407" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">当前取证阶段：未选候选，未有新收益</text>
+</g>
+<rect x="54" y="9585" width="2892" height="495" rx="14" fill="#e4ebf5"/>
+<text x="78" y="9644" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="35" fill="#24354a">所有新候选的共同出口：先正确，再局部，最后整模型</text>
+<text x="78" y="9708" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">原生生成 / 真实数值资格 → 完整邻域均值改善≥5%且四配对更快 → Builder5独立Engine → 548 val / 原逐类线</text>
+<path d="M110,9755 L650,9755" fill="none" stroke="#17724e" stroke-width="3"/><polygon points="650.0,9755.0 639.5,9760.8 639.5,9749.2" fill="#17724e"/>
+<text x="680" y="9757" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">C1整模型吞吐＋RAW/GPU P95/P99＋RSS/HWM＋温功频率；C2只作容量代价对照</text>
+<text x="78" y="9820" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">精度失败 → 不采用；局部失败 → 不做无必要全模型；预算不足 → 可在实现前停止。历史阶段按当时门槛解读。</text>
+<text x="78" y="9880" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#24354a">指标不能单看：更多INT8、更多Occupancy、更少sector、更多Tensor活跃、更少静态指令，都不自动等于更快。</text>
+<text x="78" y="9933" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">计时口径：应用请求 / Engine容量 / 完整邻域 / 独立Profile / NCU分开。各轮变化不可连乘，插桩时间不可拼接。</text>
+<text x="78" y="9978" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">图中只列判断所需AP/工作量和结论；绝对FPS、时间、温功频率与窗口请读原记录。原精度线未降低，视频与长期稳定仍待验收。</text>
+<text x="78" y="10021" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#24354a">记录保留政策：历史原始张量已按用户要求清理；方法、参数、日志、指标、失败原因及本图出处继续留存。</text>
+</svg></div></div></div><section id="detail" aria-live="polite"><h2>每行从左向右：问题 → 指标 → 判断 → 干预 → 结果</h2><p>绿色为采用/推进，红色为实测或精度否决，紫色为取证或预算停止。向下为研究顺序，失败候选不进入采用链。</p><p>点击节点查看对应记录；这里只展示留存结论，不重跑实验。</p></section><script>
+const DATA=[{"phase": "A · 建立可信基线", "name": "01 输入契约与环境", "cells": ["相同图片出现不同检测数量", "输入像素、raw可重复性；主机重放板端输入", "相同输入差异可复现输出偏差，先排查预处理", "隔离验证OpenCV版本与letterbox；固定阈值/颜色/尺度", "恢复输入一致；这是正确性修复，不计速度收益"], "status": "evidence", "source": "docs/performance-optimization.md", "y": 735}, {"phase": "A · 建立可信基线", "name": "02 Python → C++", "cells": ["框架与完整图片请求成本偏高", "同轮16张JPEG；请求Mean/P95，解码/预处理/推理分段", "区分运行时开销与模型计算；不能用纯推理替代应用", "同输入/后处理，对照PyTorch与C++ TensorRT", "建立C++ Runtime基线；后续不再重复测同一迁移"], "status": "adopt", "source": "docs/performance-optimization.md", "y": 985}, {"phase": "A · 建立可信基线", "name": "03 CUDA预处理", "cells": ["CPU resize/归一化存在可迁移工作", "输入数值容差；完整图片请求；GPU推理占主要时间", "预处理加速的整体收益受推理占比限制", "CUDA letterbox/归一化，保持坐标与输入契约", "验证完整请求改善；继续优化计算占比更高的推理"], "status": "adopt", "source": "docs/performance-optimization.md", "y": 1235}, {"phase": "A · 建立可信基线", "name": "04 FP32 → mixed FP16", "cells": ["推理是当前主要耗时", "全量精度、逐类AP；同轮四阶段请求对照", "允许低精度TensorRT计算，但必须先过质量线", "同一模型构建mixed FP16/FP32 Engine", "FP16成为质量/性能参照；不降低640输入"], "status": "adopt", "source": "docs/performance-optimization.md", "y": 1485}, {"phase": "A · 建立可信基线", "name": "05 拆开测量范围", "cells": ["应用耗时无法定位Engine内部", "独立trtexec、Inspector、逐层Profile；真实固定tensor", "纯GPU/应用请求/插桩Profile属于不同口径", "分别保存吞吐、层耗时、资源；不拼接成单条FPS曲线", "建立Engine级基线，开始ModelOpt INT8"], "status": "evidence", "source": "docs/performance-optimization.md", "y": 1735}, {"phase": "B · 量化与可用容量", "name": "06 首版ModelOpt INT8", "cells": ["更低精度可能提速，却损伤检测精度", "548 val：FP16 AP 28.5073% → INT8 AP 21.3210%", "精度损失约7.1863pp，不能用速度覆盖精度失败", "主机GPU量化/校准；Jetson原生构建与完整val", "精度否决；性能仅作诊断，转敏感度分析"], "status": "reject", "source": "docs/performance-optimization.md", "y": 2070}, {"phase": "B · 量化与可用容量", "name": "07 敏感度与误差传播", "cells": ["哪些量化边界影响框/类别分数？", "分组回退、框与分数误差、逐类AP恢复；固定原尺度", "区分回归/分类及输入/权重敏感位置", "先筛查，再做条件组合；不是逐层结果简单相加", "形成合格混合精度候选；保留敏感FP16位置"], "status": "adopt", "source": "docs/reports/quantization-error-propagation-2026-10-23.md", "y": 2320}, {"phase": "B · 量化与可用容量", "name": "08 A/B：精度与INT8代价", "cells": ["AP相近时，哪版更值得部署？", "A/B AP均过线；实际INT8 MAC约85.48%/90.58%", "更高INT8比例不自动更快：还受Reformat/Tactic影响", "比较AP、计算份额、RSS和原生Engine；保持双参照", "B为较低FP16代价研究主线；A为速度对照"], "status": "adopt", "source": "docs/performance-optimization.md", "y": 2570}, {"phase": "B · 量化与可用容量", "name": "09 计时可信度与长测", "cells": ["出现CPU/CUDA区间包含异常", "85/921历史异常；RAW/ARM与Event边界、资源和持续运行", "先识别跨时钟机制；旧样本不能被事后全部洗白", "新增RAW时钟审计；缺陷与性能分开归档", "新批按RAW验收；历史逐条原因及兼容问题仍开放"], "status": "evidence", "source": "docs/performance-optimization.md", "y": 2820}, {"phase": "B · 量化与可用容量", "name": "10 Batch / Context容量", "cells": ["四路目标需要模型容量与余量", "Batch1/2/4，C1/C2；吞吐、批尾延迟、RSS、精度", "并发吞吐增益要对照尾延迟/内存；部分配置质量失败", "原生构建、逐配置质量资格与同轮容量", "后续B4；历史C2主线，用户后改C1主评估/C2容量对照"], "status": "evidence", "source": "docs/performance-optimization.md", "y": 3070}, {"phase": "B · 量化与可用容量", "name": "11 Graph / Tiling", "cells": ["提交API开销与计算开销混在一起", "Graph降低提交开销；C1/C2整体收益方向不同", "CPU提交变快不等于GPU计算吞吐相同比例提升", "同一Engine Graph对照；独立tiling=1对照", "不做无依据全局扫描；Graph收益限定配置，不普遍化"], "status": "mixed", "source": "docs/performance-optimization.md", "y": 3320}, {"phase": "B · 量化与可用容量", "name": "12 Builder Level 5", "cells": ["原生候选搜索是否仍有收益？", "同轮C1/C2、完整val、Inspector与Profile", "需要以原生实际结果确认，不能只看Builder等级", "固定其他参数，Builder3→5", "Level5通过本轮质量/性能要求，成为后续参照"], "status": "adopt", "source": "docs/performance-optimization.md", "y": 3570}, {"phase": "B · 量化与可用容量", "name": "13 shared上限64 KiB", "cells": ["高shared可能限制驻留CTA", "实际REG/shared/CTA；Conv分账；Reformat绝对成本", "占用率变好仍可能损失原生卷积效率", "只限制tactic shared上限，其余条件保持", "完整模型退化，否决；Reformat占比降不代表搬运改善"], "status": "reject", "source": "docs/performance-optimization.md", "y": 3820}, {"phase": "C · 图、量化边界与搬运", "name": "14 全图审计与优先级", "cells": ["Reformat多，究竟该改哪里？", "约130 RF；原独立Profile约20.27%层时间；Q/DQ尺度与邻接", "按实际成本和可消除性排序；ONNX≠融合层≠Kernel", "完整图→Engine层→CUDA映射；核对数据格式", "没有证据可随意删除Q/DQ；选择具体生产者—消费者边界"], "status": "evidence", "source": "docs/performance-optimization.md", "y": 4155}, {"phase": "C · 图、量化边界与搬运", "name": "15 C48 → C64补零", "cells": ["物理padding和布局转换可疑", "候选AP相对FP16 b4损失0.5233pp；原阈值0.5pp", "数学等价图仍可能改变有限精度实现与Tactic", "独立补零图、Builder5、548 val；只做诊断性能", "精度否决；不因AP50/逐类线通过而放行"], "status": "reject", "source": "docs/performance-optimization.md", "y": 4405}, {"phase": "C · 图、量化边界与搬运", "name": "16 FP16残差算术融合", "cells": ["SiLU/残差/量化边界存在中间工作", "原生Half舍入、逐值输出；Profile及完整C1/C2", "融合要保留原语义；局部省工作可能被块外成本抵消", "自定义残差量化Plugin，保持卷积与尺度", "数值/质量过，但整模型无可信净收益：否决"], "status": "reject", "source": "docs/performance-optimization.md", "y": 4655}, {"phase": "C · 图、量化边界与搬运", "name": "17 固定形状寻址", "cells": ["原Plugin运行时除模成本可疑", "静态SASS减少、REG19→17；局部与完整模型分开测", "静态指令少不等于动态执行或整模型等比例加速", "C48/160×160常量寻址，保持算术", "局部改善没有兑现整模型收益：否决"], "status": "reject", "source": "docs/performance-optimization.md", "y": 4905}, {"phase": "C · 图、量化边界与搬运", "name": "18 输入量化＋packing", "cells": ["首层输入量化与CHW32准备存在多段搬运", "完整“输入准备＋卷积”逐值/计时；val与C1/C2尾部", "直接生成正确物理布局，减少中间准备", "InputPacking v1 Plugin；量化公式/全部padding保持", "历史仅C2收益确立并保留；不能写成当时C1已受益"], "status": "mixed", "source": "docs/performance-optimization.md", "y": 5155}, {"phase": "C · 图、量化边界与搬运", "name": "19 Concat m.0融合", "cells": ["混合精度分支到Concat/Q存在中间准备", "half oracle、尺度、全邻域；NCU与完整模型", "把分支量化和CHW32拼接合并，保留原舍入", "专用ConcatQuantizePack；完整上下文验证", "局部→val→整模型验收通过，更新研究参照"], "status": "adopt", "source": "docs/performance-optimization.md", "y": 5405}, {"phase": "C · 图、量化边界与搬运", "name": "20 Concat m.1融合", "cells": ["相邻m.1有相似结构，但不能照搬收益", "独立scale/oracle；15Conv Tactic；完整C1/C2", "结构相似只支持提出假设；尺度与融合上下文需独立核准", "独立Plugin/量化尺度，重复局部到整模型闭环", "整模型通过；注意块外Tactic改变，不能唯一归因Plugin"], "status": "adopt", "source": "docs/performance-optimization.md", "y": 5655}, {"phase": "C · 图、量化边界与搬运", "name": "21 InputPacking 16B线程映射", "cells": ["32B/线程写入，能否改善warp合并访问？", "L1写sector减半；load请求翻倍；warp指令约1.98倍", "活跃lane减少、更多读取/循环抵消合并写入收益", "仅改每线程16B片；公式/尺寸/卷积保持", "完整首层邻域四配对均慢：否决，保留v1"], "status": "reject", "source": "docs/reports/cuda-kernel-performance-analysis.md", "y": 5905}, {"phase": "C · 图、量化边界与搬运", "name": "22 Detect P3布局专用化", "cells": ["纯布局copy与共享消费者成本偏高", "逐warp地址、实际sector/shared；完整10Conv与全模型", "必须计入cls/reg/neck全部消费者；不能只测copy", "保持原生卷积，专用P3布局搬运", "质量与整模型通过，进入P3研究参照"], "status": "adopt", "source": "docs/performance-optimization.md", "y": 6155}, {"phase": "D · Tensor Core与CUDA硬件推理", "name": "23 model.2 cv2局部Tactic", "cells": ["1×1卷积仍是热点", "实际IMMA相同；改tile后输入请求/实际L1读增加", "增加权重复用会牺牲输入复用，总量可能更坏", "Editable Timing Cache只改1 key；相邻实现锁定", "完整17Conv四组都更慢：否决，不继续完整模型"], "status": "reject", "source": "outputs/modelopt_conv2_20261028_v1/local_result.md", "y": 6490}, {"phase": "D · Tensor Core与CUDA硬件推理", "name": "24 model.3专用3×3 Tactic", "cells": ["专用寻址或许减少整数工作", "相同IMMA/REG/shared/流量；动态整数指令减少", "整数优化兑现，不代表Tensor供给和净收益足够", "只改目标Tactic；完整原18Conv对照", "四配对快但仅约1.56%改善，未过5%晋级线"], "status": "reject", "source": "outputs/modelopt_conv3_20261028_v1/local_result.md", "y": 6740}, {"phase": "D · Tensor Core与CUDA硬件推理", "name": "25 model.5输入/权重复用", "cells": ["stride2卷积的复用取舍能否改善局部性？", "REG降低但仍1CTA限制；L2读略增；Tensor活跃下降", "少几个寄存器未跨驻留阈值；一项流量减少不够", "只切换有依据的输入/权重tile取舍", "完整18Conv四组都更慢：否决"], "status": "reject", "source": "outputs/modelopt_conv5_20261028_v1/hardware_result.md", "y": 6990}, {"phase": "D · Tensor Core与CUDA硬件推理", "name": "26 单处FP16布局copy", "cells": ["CHW32→HWC8原生copy指令/请求偏多", "读写requests减少；L1字节不变；实际REG40→16", "同字节搬运可减少指令，但单处占比可能不足", "每线程16B直接copy；全部Half位型/邻域逐位一致", "局部未达5%：不晋级；不把低REG当成功"], "status": "reject", "source": "outputs/modelopt_fp16_layout_20261029_v1/hardware_result.md", "y": 7240}, {"phase": "D · Tensor Core与CUDA硬件推理", "name": "27 四处C48同类copy", "cells": ["单处收益不足，规则可覆盖同类位置？", "四处逐值一致；15Conv不变；完整C1尾延迟/RSS", "扩大真实受益范围，再按整模型判断，不外推单核倍率", "同一库规则覆盖四copy；全val与同轮C1/C2", "C1正式验收通过，采用copy4_l5；块外6Tactic变化保留"], "status": "adopt", "source": "outputs/modelopt_fp16_family_20261029_v1/ENGINEERING_DECISION.json", "y": 7490}, {"phase": "D · Tensor Core与CUDA硬件推理", "name": "28 model.3空间复用Plugin", "cells": ["3×3/s2输入空间重叠值得去重", "L1读下降但L2读增加；warp工作约3倍；Tensor活跃明显低", "少取部分输入，被寻址/shared/依赖工作抵消", "自研空间staging＋IMMA，保持原数学与18Conv", "原生数值过，四组邻域都慢：否决"], "status": "reject", "source": "outputs/modelopt_conv3_reuse_20261029_v1/hardware_result.md", "y": 7740}, {"phase": "D · Tensor Core与CUDA硬件推理", "name": "29 地址/metadata预计算", "cells": ["慢Plugin循环内metadata读取偏多", "shared读wavefront减少；REG186→229；L1字节保持", "假设部分兑现，但预算低估select/解码与保留寻址", "几何地址移出MMA循环；固定tile/stage/cache", "快于旧慢Plugin却仍慢于原生：否决并停止分支"], "status": "reject", "source": "outputs/modelopt_conv3_address_20261029_v1/hardware_result.md", "y": 7990}, {"phase": "E · 先减少真正的执行工作", "name": "30 model.1原生取证", "cells": ["低occupancy是否意味着免费加速？", "REG254/alloc256、shared81920、2CTA、local0；矩阵尾部仅少量", "仅消除尾部的邻域预算不足以支持5%线", "Profile＋映射＋38指标/SASS；不盲猜最近Tactic", "证据不足：不选候选、不做无依据GPU实验"], "status": "stop", "source": "docs/reports/cuda-kernel-performance-analysis.md", "y": 8325}, {"phase": "E · 先减少真正的执行工作", "name": "31 model.0空间相位重排", "cells": ["首层实际矩阵工作远高于原有用MAC", "实际IMMA 4,096,000→1,638,400；REG/shared保持", "减少的是无效矩阵工作；Tensor活跃下降未必坏", "2×2像素→12通道；重索引卷积；保留640全部像素", "局部、548val、整模型C1验收通过：采用s2d_l5"], "status": "adopt", "source": "outputs/modelopt_conv0_20261029_v1/hardware_result.md", "y": 8575}, {"phase": "E · 先减少真正的执行工作", "name": "32 P3 depthwise＋SiLU融合", "cells": ["DW与独立FP16激活之间有中间读写", "原生helper/main和Myelin别名；候选有DP4A与IMAD，非纯scalar", "减少中间流量却新增参数请求/shared/整数与同步工作", "halo shared DW＋SiLU，严格保留Half舍入与原9Conv", "逐位过，完整10Conv四组都慢：否决，保留s2d"], "status": "reject", "source": "outputs/modelopt_p3_dw_20261030_v1/candidate_hardware_result.md", "y": 8825}, {"phase": "E · 先减少真正的执行工作", "name": "33 P3参数shared复用预算", "cells": ["参数约83%读sector，看似优化空间巨大", "参数load只约2.62%动态warp指令；标量LDS并不删除指令", "流量占比≠执行成本；新增shared/寄存器/同步有代价", "先枚举bank与发射工作预算，不先编译/测GPU", "依据不足：预算阶段停止；不是实测失败或不可能证明"], "status": "stop", "source": "outputs/modelopt_p3_param_20261030_v1/budget.md", "y": 9075}, {"phase": "E · 先减少真正的执行工作", "name": "34 当前：model.4图与布局", "cells": ["需要寻找更大范围实际工作可削减的位置", "原模块16Conv；固定邻域19Conv；复用425-Kernel映射", "先核准生产者/全部消费者与热点实现，缺证据不选机制", "离线图/布局账本已做；仍缺三个原生目标硬件报告", "当前取证阶段：未选候选，未有新收益"], "status": "pending", "source": "outputs/modelopt_m4_20261030_v1/CURRENT_PHASE.json", "y": 9325}],G={"width": 3000, "height": 10125, "phases": {"A · 建立可信基线": 650, "B · 量化与可用容量": 1985, "C · 图、量化边界与搬运": 4070, "D · Tensor Core与CUDA硬件推理": 6405, "E · 先减少真正的执行工作": 8240}};
+const view=document.getElementById('view'),size=document.getElementById('size'),canvas=document.getElementById('canvas'),zoom=document.getElementById('zoom'),pct=document.getElementById('pct'),phase=document.getElementById('phase');let scale=.38;
+function setScale(v){v=Math.max(.18,Math.min(1.5,v));const ratio=v/scale;scale=v;canvas.style.transform='scale('+scale+')';size.style.width=G.width*scale+'px';size.style.height=G.height*scale+'px';view.scrollLeft*=ratio;view.scrollTop*=ratio;zoom.value=Math.round(scale*100);pct.textContent=Math.round(scale*100)+'%'}
+zoom.oninput=()=>setScale(Number(zoom.value)/100);document.getElementById('fit').onclick=()=>setScale((view.clientWidth-16)/G.width);document.getElementById('one').onclick=()=>setScale(1);document.getElementById('plus').onclick=()=>setScale(scale+.12);document.getElementById('minus').onclick=()=>setScale(scale-.12);
+Object.entries(G.phases).forEach(([n,y])=>{const o=document.createElement('option');o.textContent=n;o.value=y;phase.append(o)});phase.onchange=()=>view.scrollTop=Number(phase.value)*scale;
+let drag=null,moved=false;view.onpointerdown=e=>{if(e.button!==0||e.pointerType==='touch')return;drag={x:e.clientX,y:e.clientY,l:view.scrollLeft,t:view.scrollTop};moved=false};view.onpointermove=e=>{if(!drag||!e.buttons){drag=null;return}if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>5)moved=true;view.scrollLeft=drag.l-e.clientX+drag.x;view.scrollTop=drag.t-e.clientY+drag.y};window.addEventListener('pointerup',()=>drag=null);
+view.addEventListener('click',e=>{if(moved)return;const n=e.target.closest('.map-node');if(!n)return;const r=DATA[Number(n.dataset.row)],d=document.getElementById('detail');d.replaceChildren();const h=document.createElement('h2');h.textContent=r.name;d.append(h);['问题','指标','判断','干预','结果'].forEach((label,i)=>{const p=document.createElement('p');p.textContent=label+' → '+r.cells[i];d.append(p)});const path=document.createElement('p');path.id='path';path.textContent='留存记录：/home/zls/workspace/Jetson-VisDrone/'+r.source;d.append(path)});setScale((view.clientWidth-16)/G.width);
+</script></html>

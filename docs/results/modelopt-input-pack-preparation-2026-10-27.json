@@ -1,0 +1,407 @@
+{
+  "date": "2026-10-27",
+  "status": "completed_quality_pass_candidate_retained",
+  "user_authorized": true,
+  "scope": "Input quantization/CHW4-to-CHW32 packing fusion; complete preparation plus original stem Conv/SiLU/Q. Model-only YOLO26x640; full Engine not built.",
+  "derivation": {
+    "parent_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
+    "candidate_sha256": "c1ae43da6939c9911c7b65ba3ac97bea7a53e99e32fff53f5363aa7cda26c204",
+    "scale": 0.007843017578125,
+    "original_nodes": 1192,
+    "candidate_nodes": 1191,
+    "sole_factor": "Replace input Cast+Q with one native-behavior FP32-to-INT8-CHW32 quantize/pack Plugin; downstream DQ/Conv/learned values unchanged.",
+    "numeric_scope": "Native TensorRT boundary behavior, not a proof of ONNX Cast intermediate FP16 equivalence. Broad native equality and fullval required.",
+    "all_initializers_unchanged": true,
+    "useful_MACs_unchanged": true,
+    "added_zero_MACs": 0,
+    "input_contract": "FP32 LINEAR [4,3,640,640]",
+    "plugin_output": "INT8 CHW32 logicalC3/physicalC32; all29 padding channels written zero",
+    "local_output": "INT8 CHW32 [4,96,320,320] after original stem Conv/SiLU/Q"
+  },
+  "identity": {
+    "scope": "Complete original input preparation plus native stem Conv; local only.",
+    "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+    "library": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+      "sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+      "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
+      "version": "1"
+    },
+    "engines": {
+      "reference": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/stem_reference.engine",
+        "sha256": "c68075a29f98250a4b41532ba1d22ba21345c07e2479736c689b6e6244ecc863"
+      },
+      "packed": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/stem_packed.engine",
+        "sha256": "18471a692aa6a51b7d37d231506438c42a8bac376c28325cec5f6c83cb213f05"
+      }
+    },
+    "properties": {
+      "name": "Orin",
+      "runtime": 13020,
+      "driver": 13020,
+      "trt_header": "10.16.2.10",
+      "major": 8,
+      "minor": 7,
+      "multiProcessorCount": 8,
+      "totalGlobalMem": 7849050112,
+      "memoryBusWidth": 128,
+      "l2CacheSize": 4194304,
+      "sharedMemPerBlock": 49152,
+      "sharedMemPerBlockOptin": 166912,
+      "sharedMemPerMultiprocessor": 167936,
+      "reservedSharedMemPerBlock": 1024,
+      "textureAlignment": 512,
+      "integrated": 1,
+      "warpSize": 32,
+      "regsPerBlock": 65536,
+      "maxThreadsPerBlock": 1024
+    },
+    "trtexec_sha256": "94a5b196c4706ad2277841573c66381431115a11bb7dbaae3242ef523ec1ecf5"
+  },
+  "native_quantization_and_stem_proofs": {
+    "quant_reference_generated": {
+      "scope": "native_quantization_correctness_no_performance",
+      "logical_elements": 4915200,
+      "half_cast_float_division_mismatches": 27525,
+      "no_half_cast_mismatches": 0,
+      "half_cast_half_division_mismatches": 53985,
+      "padding_nonzero": 0
+    },
+    "quant_reference_real": {
+      "scope": "native_quantization_correctness_no_performance",
+      "logical_elements": 4915200,
+      "half_cast_float_division_mismatches": 668705,
+      "no_half_cast_mismatches": 0,
+      "half_cast_half_division_mismatches": 698362,
+      "padding_nonzero": 0
+    },
+    "quant_packed_generated": {
+      "scope": "native_quantization_correctness_no_performance",
+      "logical_elements": 4915200,
+      "half_cast_float_division_mismatches": 27525,
+      "no_half_cast_mismatches": 0,
+      "half_cast_half_division_mismatches": 53985,
+      "padding_nonzero": 0
+    },
+    "quant_packed_real": {
+      "scope": "native_quantization_correctness_no_performance",
+      "logical_elements": 4915200,
+      "half_cast_float_division_mismatches": 668705,
+      "no_half_cast_mismatches": 0,
+      "half_cast_half_division_mismatches": 698362,
+      "padding_nonzero": 0
+    },
+    "stem_real_correctness": {
+      "scope": "native_stem_correctness_no_performance",
+      "elements": 39321600,
+      "mismatches": 0,
+      "maximum_quantized_difference": 0
+    },
+    "stem_generated_correctness": {
+      "scope": "native_stem_correctness_no_performance",
+      "elements": 39321600,
+      "mismatches": 0,
+      "maximum_quantized_difference": 0
+    }
+  },
+  "local_inspector": {
+    "reference": {
+      "layer_types": [
+        "Reformat",
+        "NoOp",
+        "Reformat",
+        "CaskConvolution"
+      ],
+      "convolution": {
+        "Name": "model.0.conv.weight + model.0.conv.weight_QuantizeLinear + /model.0/conv/Conv + PWN(/model.0/act/Sigmoid, /model.0/act/Mul)",
+        "LayerType": "CaskConvolution",
+        "Inputs": [
+          {
+            "Name": "Reformatted Input Tensor 0 to model.0.conv.weight + model.0.conv.weight_QuantizeLinear + /model.0/conv/Conv + PWN(/model.0/act/Sigmoid, /model.0/act/Mul)",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              3,
+              640,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "out",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              320,
+              320
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "ParameterType": "Convolution",
+        "Kernel": [
+          3,
+          3
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          1,
+          1
+        ],
+        "PostPadding": [
+          1,
+          1
+        ],
+        "Stride": [
+          2,
+          2
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 96,
+        "Groups": 1,
+        "Weights": {
+          "Type": "Int8",
+          "Count": 2592
+        },
+        "Bias": {
+          "Type": "Float",
+          "Count": 96
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "SWISH",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3_swish",
+        "TacticValue": "0x01cd56dfbdb5c0ee",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: model.0.conv.weight_QuantizeLinear]\u001e[ONNX Layer: /model.0/conv/Conv]\u001e[ONNX Layer: /model.0/act/Sigmoid]\u001e[ONNX Layer: /model.0/act/Mul]\u001e[ONNX Layer: /model.0/act/Mul_output_0_QuantizeLinear]\u001e[ONNX Layer: images_DequantizeLinear]\u001e[ONNX Layer: model.0.conv.weight_DequantizeLinear]"
+      },
+      "inspector_sha256": "aab93cb0a8a74995db3a1c84428301d99e6e32b35ebbb36913f7a1cb9be90f44"
+    },
+    "packed": {
+      "layer_types": [
+        "PluginV3",
+        "CaskConvolution"
+      ],
+      "convolution": {
+        "Name": "model.0.conv.weight + model.0.conv.weight_QuantizeLinear + /model.0/conv/Conv + PWN(/model.0/act/Sigmoid, /model.0/act/Mul)",
+        "LayerType": "CaskConvolution",
+        "Inputs": [
+          {
+            "Name": "images_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              3,
+              640,
+              640
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "out",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              320,
+              320
+            ],
+            "Format/Datatype": "Int8"
+          }
+        ],
+        "ParameterType": "Convolution",
+        "Kernel": [
+          3,
+          3
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          1,
+          1
+        ],
+        "PostPadding": [
+          1,
+          1
+        ],
+        "Stride": [
+          2,
+          2
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 96,
+        "Groups": 1,
+        "Weights": {
+          "Type": "Int8",
+          "Count": 2592
+        },
+        "Bias": {
+          "Type": "Float",
+          "Count": 96
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "SWISH",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3_swish",
+        "TacticValue": "0x01cd56dfbdb5c0ee",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: model.0.conv.weight_QuantizeLinear]\u001e[ONNX Layer: /model.0/conv/Conv]\u001e[ONNX Layer: /model.0/act/Sigmoid]\u001e[ONNX Layer: /model.0/act/Mul]\u001e[ONNX Layer: /model.0/act/Mul_output_0_QuantizeLinear]\u001e[ONNX Layer: images_DequantizeLinear]\u001e[ONNX Layer: model.0.conv.weight_DequantizeLinear]"
+      },
+      "inspector_sha256": "b0d049a2893330d67a77e3fb297a5bcb1ef2fa1bb1e5f5978cc0538dc0884dd1"
+    }
+  },
+  "numeric_policy": {
+    "native_FP32_quantization_exact": true,
+    "intermediate_FP16_rounding_retained": false,
+    "reason": "Native Cast+Q reference equals FP32 quantization on both generated and actual input; introducing a half round differs. This is a measured TensorRT behavior match, not formal ONNX Cast equivalence."
+  },
+  "parameters": {
+    "threads_per_block": 256,
+    "maximum_blocks": 4096,
+    "architecture": "sm_87",
+    "optimization": "O3",
+    "fast_math": false,
+    "fmad": false,
+    "plugin_name": "VisDroneInputQuantizePack",
+    "plugin_version": "1",
+    "plugin_namespace": "JetsonVisDrone",
+    "input_scale": 0.007843017578125,
+    "shape": [
+      4,
+      3,
+      640,
+      640
+    ],
+    "physical_output_channels": 32,
+    "workspace_bytes": 0,
+    "shared_mutable_state": false,
+    "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c"
+  },
+  "parameter_reasons": [
+    "Retain256threads/4096block cap as a bounded initial implementation; no unrelated block-size search.",
+    "FP32 NCHW input is unchanged; output physicalC32 writes29 zero channels in the measured path, rather than treating padded preparation as free.",
+    "Two16-byte output stores per pixel group all3 useful channel bytes and zero padding; arithmetic rounding/scales remain measured native behavior.",
+    "Keep Builder5/tiling0/workspace2048MiB/avgTiming8/aux0/default shared-memory/noTF32/stronglyTyped for both local graphs.",
+    "Use exact same native stem Tactic found in both Inspectors; local overall equality holds on real and generated data.",
+    "Do not use fast-math or FMA contraction; broad native checks are the gate rather than an assumed quantizer formula."
+  ],
+  "memory_account": {
+    "scope": "Logical global-memory operand counts only, not measured DRAM traffic, peak allocation or cache bandwidth.",
+    "batch": 4,
+    "input_FP32_bytes": 19660800,
+    "old_CHW4_intermediate_bytes": 6553600,
+    "common_CHW32_output_bytes": 52428800,
+    "intermediate_logical_write_read_eliminated_bytes": 13107200,
+    "old_cast_was_NoOp_no_FP16_buffer_elimination_claim": true
+  },
+  "local_protocol": {
+    "rounds": 8,
+    "order": [
+      "reference",
+      "packed",
+      "packed",
+      "reference",
+      "reference",
+      "packed",
+      "packed",
+      "reference"
+    ],
+    "warmup_ms": 2000,
+    "duration_seconds": 10,
+    "minimum_exported_iterations": 400,
+    "actual_counts_pending": true,
+    "power_mode": "25W id1",
+    "nominal_monitor_interval_ms": 100,
+    "screening_gate": "Complete preparation-plus-Conv GPU mean reduction>=5% and every one of4 paired rounds lower. Short engineering screen, not statistical significance or full-Engine acceptance."
+  },
+  "sampler_proof": {
+    "status": "pass",
+    "scope": "CPU-only owned timeout/sleep child. Exact PPid/argv resolver and existing proc sampler; no GPU timing.",
+    "rss_positive": true,
+    "hwm_positive": true,
+    "module_sha256": "16404dad7b25b57f0d529ff2be5b0dfa918d0e4353140461afb8b82db8ecdac1",
+    "children_interface_present": false,
+    "sampled_pid": 303665,
+    "sampled_parent_pid": 303664,
+    "actual_sample": {
+      "unix_ns": 1793103957483613523,
+      "monotonic_ns": 124601269697679,
+      "rss_mib": 66.32421875,
+      "observed_lifetime_hwm_mib": 66.32421875,
+      "cpu_ticks": 2
+    }
+  },
+  "tool_checks_passed": 12,
+  "required_runtime_inputs": 66,
+  "host_bound_inputs_sources": 74,
+  "actual_board_assets_verified": 96,
+  "full_engine_built": true,
+  "fullval_complete": false,
+  "performance_measured": true,
+  "candidate_adopted": true,
+  "deployment_replaced": false,
+  "interactive_entry": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/run_local.sh",
+  "authentication_required": null,
+  "prior_evidence_preserved": {
+    "previous_files_verified": 3810,
+    "previous_public_results": 4,
+    "previous_sources": 10
+  },
+  "first_compile_failure": {
+    "reason": "Missingconst in required TensorRT getOutputDataTypes interface; fixed before any candidate Engine/inference.",
+    "frozen_files": 10,
+    "path": "native_qualified_pull/failures/const_override_attempt1/FROZEN.json"
+  },
+  "original_quality_gates_unchanged": true,
+  "useful_MACs_unchanged": true,
+  "added_zero_MACs": 0,
+  "limitations": [
+    "Local correctness is not full-model quality acceptance. No full Engine/val build before local screen passes.",
+    "Local trtexec managed I/O/noDataTransfers/enqueue-ahead is not blocking application request throughput or video E2E.",
+    "Fresh qualification pull is immutable; future measurement pulls have separate paths. Only explicit closed files will be frozen, excluding refreshable caches.",
+    "Historical85/921 and original control compatibility warning root causes remain unresolved.",
+    "No new training, video, replacement model, input resolution reduction or old NCU/global builder experiment."
+  ],
+  "local_qualification_frozen_files": 237,
+  "local_qualification_snapshot": "outputs/modelopt_stem_20261027_v1/LOCAL_QUALITY_FROZEN.json",
+  "local_performance_audited": true,
+  "local_result": "docs/results/modelopt-input-pack-local-performance-2026-10-27.json",
+  "full_engine_build_started": true,
+  "full_model_quality_pass": true,
+  "full_model_AP_percent": 28.12177962219799,
+  "full_native_result": "docs/results/modelopt-input-pack-native-quality-2026-10-27.json",
+  "full_model_performance_measured": true,
+  "full_model_performance_audited": true,
+  "remaining_measurement_processes": 0,
+  "final_result": "docs/results/modelopt-input-pack-performance-2026-10-27.json",
+  "adopted_contexts": [
+    2
+  ],
+  "context1_gain_established": false
+}

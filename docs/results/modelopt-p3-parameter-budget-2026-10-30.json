@@ -1,0 +1,678 @@
+{
+  "status": "budget_closed_not_supported_for_implementation",
+  "date": "2026-10-30",
+  "user_confirmed": "first_parameter_reuse_budget;at_most_one_candidate_only_if_supported",
+  "address_budget": {
+    "current_parameter_global_requests": 614400,
+    "current_parameter_L1_sectors": 2457600,
+    "current_parameter_L1_sector_bytes": 78643200,
+    "predicted_parameter_global_requests": 9600,
+    "predicted_parameter_L1_sectors": 38400,
+    "predicted_parameter_L1_sector_bytes": 1228800,
+    "predicted_all_global_requests": 47520,
+    "predicted_all_L1_read_sectors": 542592,
+    "parameter_request_reduction_percent": 98.4375,
+    "parameter_unique_bytes": 3072,
+    "scalar_shared_read_instructions": 614400,
+    "scalar_shared_ideal_added_wavefronts": 614400,
+    "wide_shared_read_instruction_scenario": 153600,
+    "cooperative_shared_store_instructions": 9600,
+    "scalar_bank_cases_enumerated": 2048,
+    "max_distinct_scalar_words_per_bank": 1,
+    "wide_shared_wavefronts": "unverified;must not apply scalar multicast result to wide transactions",
+    "barriers_before": 1,
+    "barriers_planned": 1,
+    "barrier_wait_cost": "may change even with unchanged barrier count;new staging precedes existing barrier"
+  },
+  "instruction_issue_budget": {
+    "current_dynamic_warp_instructions": 23475792.0,
+    "parameter_load_warp_instructions": 614400,
+    "parameter_load_instruction_share_percent": 2.617164098233619,
+    "current_kernel_ns": 1057792.0,
+    "current_SM_clock_hz": 1010867921.1035818,
+    "SM": 8,
+    "schedulers_per_SM": 4,
+    "maximum_issue_per_scheduler_from_actual_report": 1,
+    "elapsed_issue_estimate": 0.6860812989578112,
+    "recorded_issued_per_active_cycle": 0.687968932506303,
+    "scenarios": {
+      "same_instruction_work": {
+        "modeled_warp_instructions": 23475792.0,
+        "ideal_issue_floor_ms": 0.725731309387181,
+        "ideal_reduction_from_this_NCU_context_percent": 31.39187010421889
+      },
+      "scalar_LDS_replacement_minimum": {
+        "modeled_warp_instructions": 23494992.0,
+        "ideal_issue_floor_ms": 0.7263248587396472,
+        "ideal_reduction_from_this_NCU_context_percent": 31.335757999715707
+      },
+      "optimistic_four_wide_LDS_sites": {
+        "modeled_warp_instructions": 23034192.0,
+        "ideal_issue_floor_ms": 0.7120796742804558,
+        "ideal_reduction_from_this_NCU_context_percent": 32.6824485077921
+      },
+      "unrealistic_free_deletion_of_all_parameter_loads": {
+        "modeled_warp_instructions": 22861392.0,
+        "ideal_issue_floor_ms": 0.7067377301082589,
+        "ideal_reduction_from_this_NCU_context_percent": 33.18745744832076
+      }
+    },
+    "scope": "Counter-based idealized instruction-issue model at the SAME historical candidate NCU clock/context only. Assumes reported maximum IPC,unchanged non-parameter instruction work,and ideal issue. Not measured candidate latency,strict architectural limit for all compiler outputs,or a full-neighborhood prediction.",
+    "unmodeled_costs": [
+      "added address and predicate work",
+      "actual LDS/STS instruction widths and wavefronts",
+      "compiler register/live-range/packing changes",
+      "memory-result dependencies and barriers",
+      "pipeline-specific throughput and instruction fetch",
+      "variation between application replay passes"
+    ]
+  },
+  "resource_budget": {
+    "current_registers": 40,
+    "current_allocated_registers": 40,
+    "new_registers": "unknown;no compilation",
+    "current_static_shared": 3488,
+    "extra_shared_payload": 256,
+    "new_shared_payload": 3744,
+    "driver_shared": 1024,
+    "new_payload_plus_driver": 4768,
+    "current_shared_config": 65536,
+    "shared_payload_plus_driver_for6CTA": 28608,
+    "register_sensitivity": [
+      {
+        "assumed_allocated_registers_per_thread": 40,
+        "register_and_warp_CTA_limit": 6,
+        "warp_occupancy_ceiling_percent": 100.0
+      },
+      {
+        "assumed_allocated_registers_per_thread": 48,
+        "register_and_warp_CTA_limit": 5,
+        "warp_occupancy_ceiling_percent": 83.33333333333333
+      },
+      {
+        "assumed_allocated_registers_per_thread": 56,
+        "register_and_warp_CTA_limit": 4,
+        "warp_occupancy_ceiling_percent": 66.66666666666667
+      },
+      {
+        "assumed_allocated_registers_per_thread": 64,
+        "register_and_warp_CTA_limit": 4,
+        "warp_occupancy_ceiling_percent": 66.66666666666667
+      }
+    ],
+    "current_spill_local_read_sectors": 0,
+    "current_spill_local_write_sectors": 0,
+    "new_spill_status": "unknown;no candidate",
+    "scalar_LDS_extra_work_over_current_shared_wavefronts_percent": 43.2255368366843,
+    "scope": "Static payload and allocation sensitivity only;neither compiler register prediction nor new occupancy API measurement."
+  },
+  "independent_Profile_screen_budget": {
+    "scope": "Conditional additive instrumented Profile budget,not formal speedup or attainable bound. Assume all original non-target costs stay fixed;actual complete10Conv gate remains sole promotion rule.",
+    "reference_profile_sum_ms": 7.986120234604106,
+    "reference_target_sum_ms": 1.2489677419354839,
+    "current_candidate_target_ms": 1.2802894736842105,
+    "conditional_target_ms_for5percent": 0.8496617302052786,
+    "conditional_candidate_target_reduction_percent": 33.63518581776205,
+    "reference_resources": {
+      "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+      "telemetry": {
+        "timestamp_resolution_seconds": 1,
+        "interval_ms": 100,
+        "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+        "measured_loop_start_unix_ns": 1793344127934328768,
+        "measured_loop_end_unix_ns": 1793344134039378587,
+        "selected_samples": 57,
+        "all_samples": 57,
+        "first_selected_epoch_second": 1793344127,
+        "last_selected_epoch_second": 1793344134,
+        "metrics": {
+          "gpu_mhz_min": {
+            "count": 57,
+            "minimum": 1001.0,
+            "mean": 1010.4035087719299,
+            "maximum": 1019.0
+          },
+          "gpu_mhz_max": {
+            "count": 57,
+            "minimum": 1001.0,
+            "mean": 1010.4035087719299,
+            "maximum": 1019.0
+          },
+          "cpu_mhz_min": {
+            "count": 57,
+            "minimum": 364.0,
+            "mean": 679.2456140350877,
+            "maximum": 1728.0
+          },
+          "cpu_mhz_max": {
+            "count": 57,
+            "minimum": 729.0,
+            "mean": 1248.0350877192982,
+            "maximum": 1728.0
+          },
+          "emc_mhz": {
+            "count": 57,
+            "minimum": 2133.0,
+            "mean": 3161.59649122807,
+            "maximum": 3199.0
+          },
+          "cpu_temperature_c": {
+            "count": 57,
+            "minimum": 64.906,
+            "mean": 65.92449122807017,
+            "maximum": 66.812
+          },
+          "gpu_temperature_c": {
+            "count": 57,
+            "minimum": 66.218,
+            "mean": 68.88940350877193,
+            "maximum": 69.75
+          },
+          "board_power_w": {
+            "count": 57,
+            "minimum": 8.652,
+            "mean": 19.764140350877195,
+            "maximum": 22.026
+          },
+          "ram_used_mb": {
+            "count": 57,
+            "minimum": 1728.0,
+            "mean": 1841.1929824561403,
+            "maximum": 1865.0
+          },
+          "ram_total_mb": {
+            "count": 57,
+            "minimum": 7485.0,
+            "mean": 7485.0,
+            "maximum": 7485.0
+          },
+          "cpu_util_percent": {
+            "count": 57,
+            "minimum": 0.0,
+            "mean": 12.149122807017545,
+            "maximum": 36.833333333333336
+          },
+          "gpu_util_percent": {
+            "count": 57,
+            "minimum": 0.0,
+            "mean": 82.6842105263158,
+            "maximum": 99.0
+          },
+          "emc_util_percent": {
+            "count": 57,
+            "minimum": 20.0,
+            "mean": 37.64912280701754,
+            "maximum": 43.0
+          },
+          "cpu_listed_cores": {
+            "count": 57,
+            "minimum": 6,
+            "mean": 6.0,
+            "maximum": 6
+          }
+        }
+      },
+      "rss_mib": {
+        "count": 58,
+        "minimum": 187.4296875,
+        "mean": 451.89594558189657,
+        "maximum": 457.5546875
+      },
+      "observed_lifetime_hwm_mib": {
+        "count": 58,
+        "minimum": 187.4296875,
+        "mean": 451.89594558189657,
+        "maximum": 457.5546875
+      }
+    },
+    "candidate_resources": {
+      "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+      "telemetry": {
+        "timestamp_resolution_seconds": 1,
+        "interval_ms": 100,
+        "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+        "measured_loop_start_unix_ns": 1793344134718080621,
+        "measured_loop_end_unix_ns": 1793344140825270621,
+        "selected_samples": 57,
+        "all_samples": 57,
+        "first_selected_epoch_second": 1793344134,
+        "last_selected_epoch_second": 1793344140,
+        "metrics": {
+          "gpu_mhz_min": {
+            "count": 57,
+            "minimum": 996.0,
+            "mean": 1010.578947368421,
+            "maximum": 1019.0
+          },
+          "gpu_mhz_max": {
+            "count": 57,
+            "minimum": 996.0,
+            "mean": 1010.578947368421,
+            "maximum": 1019.0
+          },
+          "cpu_mhz_min": {
+            "count": 57,
+            "minimum": 363.0,
+            "mean": 649.438596491228,
+            "maximum": 729.0
+          },
+          "cpu_mhz_max": {
+            "count": 57,
+            "minimum": 729.0,
+            "mean": 1226.4736842105262,
+            "maximum": 1728.0
+          },
+          "emc_mhz": {
+            "count": 57,
+            "minimum": 2133.0,
+            "mean": 3142.8947368421054,
+            "maximum": 3199.0
+          },
+          "cpu_temperature_c": {
+            "count": 57,
+            "minimum": 65.062,
+            "mean": 66.15535087719299,
+            "maximum": 67.031
+          },
+          "gpu_temperature_c": {
+            "count": 57,
+            "minimum": 66.25,
+            "mean": 69.0901052631579,
+            "maximum": 69.937
+          },
+          "board_power_w": {
+            "count": 57,
+            "minimum": 8.572,
+            "mean": 19.492473684210523,
+            "maximum": 21.638
+          },
+          "ram_used_mb": {
+            "count": 57,
+            "minimum": 1707.0,
+            "mean": 1827.017543859649,
+            "maximum": 1847.0
+          },
+          "ram_total_mb": {
+            "count": 57,
+            "minimum": 7485.0,
+            "mean": 7485.0,
+            "maximum": 7485.0
+          },
+          "cpu_util_percent": {
+            "count": 57,
+            "minimum": 0.0,
+            "mean": 10.026315789473685,
+            "maximum": 21.0
+          },
+          "gpu_util_percent": {
+            "count": 57,
+            "minimum": 0.0,
+            "mean": 82.78947368421052,
+            "maximum": 99.0
+          },
+          "emc_util_percent": {
+            "count": 57,
+            "minimum": 21.0,
+            "mean": 33.96491228070175,
+            "maximum": 38.0
+          },
+          "cpu_listed_cores": {
+            "count": 57,
+            "minimum": 6,
+            "mean": 6.0,
+            "maximum": 6
+          }
+        }
+      },
+      "rss_mib": {
+        "count": 58,
+        "minimum": 187.21484375,
+        "mean": 452.1384698275862,
+        "maximum": 459.8203125
+      },
+      "observed_lifetime_hwm_mib": {
+        "count": 58,
+        "minimum": 187.21484375,
+        "mean": 454.1478313577586,
+        "maximum": 459.8203125
+      }
+    },
+    "reference_power_mode": {
+      "name": "25W",
+      "id": 1
+    },
+    "candidate_power_mode": {
+      "name": "25W",
+      "id": 1
+    }
+  },
+  "existing_NCU_resources": {
+    "telemetry": {
+      "timestamp_resolution_seconds": 1,
+      "interval_ms": 100,
+      "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+      "measured_loop_start_unix_ns": 1793347632619264089,
+      "measured_loop_end_unix_ns": 1793347721369827901,
+      "selected_samples": 757,
+      "all_samples": 757,
+      "first_selected_epoch_second": 1793347632,
+      "last_selected_epoch_second": 1793347721,
+      "metrics": {
+        "gpu_mhz_min": {
+          "count": 757,
+          "minimum": 1003.0,
+          "mean": 1014.0528401585204,
+          "maximum": 1019.0
+        },
+        "gpu_mhz_max": {
+          "count": 757,
+          "minimum": 1003.0,
+          "mean": 1014.0528401585204,
+          "maximum": 1019.0
+        },
+        "cpu_mhz_min": {
+          "count": 757,
+          "minimum": 365.0,
+          "mean": 846.0488771466314,
+          "maximum": 1728.0
+        },
+        "cpu_mhz_max": {
+          "count": 757,
+          "minimum": 729.0,
+          "mean": 1545.6961690885073,
+          "maximum": 1728.0
+        },
+        "emc_mhz": {
+          "count": 757,
+          "minimum": 2133.0,
+          "mean": 2358.310435931308,
+          "maximum": 3199.0
+        },
+        "cpu_temperature_c": {
+          "count": 757,
+          "minimum": 51.968,
+          "mean": 55.34111360634082,
+          "maximum": 58.062
+        },
+        "gpu_temperature_c": {
+          "count": 757,
+          "minimum": 53.031,
+          "mean": 57.532158520475555,
+          "maximum": 62.031
+        },
+        "board_power_w": {
+          "count": 757,
+          "minimum": 5.938,
+          "mean": 11.147169088507265,
+          "maximum": 21.754
+        },
+        "ram_used_mb": {
+          "count": 757,
+          "minimum": 1734.0,
+          "mean": 2133.0396301188903,
+          "maximum": 2309.0
+        },
+        "ram_total_mb": {
+          "count": 757,
+          "minimum": 7485.0,
+          "mean": 7485.0,
+          "maximum": 7485.0
+        },
+        "cpu_util_percent": {
+          "count": 757,
+          "minimum": 0.0,
+          "mean": 22.595772787318364,
+          "maximum": 51.0
+        },
+        "gpu_util_percent": {
+          "count": 757,
+          "minimum": 0.0,
+          "mean": 26.99339498018494,
+          "maximum": 96.0
+        },
+        "emc_util_percent": {
+          "count": 757,
+          "minimum": 0.0,
+          "mean": 13.360634081902246,
+          "maximum": 33.0
+        },
+        "cpu_listed_cores": {
+          "count": 757,
+          "minimum": 6,
+          "mean": 6.0,
+          "maximum": 6
+        }
+      }
+    },
+    "wrapper_process": {
+      "rss_mib": {
+        "count": 882,
+        "minimum": 0.26171875,
+        "mean": 5.810108418367347,
+        "maximum": 5.81640625
+      },
+      "observed_lifetime_hwm_mib": {
+        "count": 882,
+        "minimum": 0.26171875,
+        "mean": 5.868635735544218,
+        "maximum": 5.875
+      },
+      "scope": "Independent diagnostic wrapper process; not target Runtime RSS."
+    },
+    "power_mode": {
+      "name": "25W",
+      "id": 1
+    },
+    "scope": "Independent C1 application-replay diagnostics. Whole-process resources include loading/warmup/replay; wrapper RSS is not target Runtime RSS. Not formal FPS, DRAM bandwidth or C2 contention."
+  },
+  "observations": {
+    "sm__warps_active.avg.pct_of_peak_sustained_active": 97.15860026646882,
+    "smsp__warps_eligible.avg.per_cycle_active": 4.7194488532710785,
+    "smsp__inst_issued.avg.per_cycle_active": 0.687968932506303,
+    "l1tex__throughput.avg.pct_of_peak_sustained_elapsed": 36.509539525366414,
+    "lts__throughput.avg.pct_of_peak_sustained_elapsed": 15.891452401135355,
+    "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": 11.514808506186448,
+    "smsp__warp_issue_stalled_lg_throttle_per_warp_active.pct": 0.05552882557661531,
+    "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": 25.033739002162527,
+    "smsp__warp_issue_stalled_barrier_per_warp_active.pct": 12.558221110699932
+  },
+  "decision": {
+    "implement": false,
+    "compile": false,
+    "GPU_test": false,
+    "full_Engine": false,
+    "val": false,
+    "selected_reference": "s2d_l5/28c610",
+    "keep_original_precision": true,
+    "stop_this_parameter_staging_branch": true,
+    "reason": "Request savings are real in the address model,but a scalar LDS replacement retains the load instruction count and adds shared work. No evidenced conservative path to the original complete10Conv5percent screen;do not promote solely on sector savings.",
+    "not_a_proof_that_any_parameter_reuse_can_never_help": true
+  },
+  "method_limits": [
+    "Do not infer time from L1 byte or request fractions.",
+    "Do not add per-active-warp stall percentages into wall-time or idle-cycle fractions.",
+    "Profile33.6percent target requirement and NCU ideal floors are DIFFERENT contexts;do not subtract/compare absolute milliseconds or declare mathematical impossibility from their crossing.",
+    "Issue scenarios ignore pipeline/dependency costs and hold other instruction work fixed;new compiler code can change it.",
+    "Absence of sufficient upside evidence triggers the agreed stop condition;no measured negative candidate result is fabricated."
+  ],
+  "study": "modelopt_p3_param_20261030_v1",
+  "source_binding": {
+    "status": "parent_closed1989_verified_no_modification",
+    "parent_study": "modelopt_p3_dw_20261030_v1",
+    "parent_files_verified": 1989,
+    "parent_public_results_verified": 8,
+    "parent_public_sources_verified": 14,
+    "source_sha256": {
+      "outputs/modelopt_p3_dw_20261030_v1/candidate_hardware_analysis.json": "ae1a4cd63d0c5fa2115f73746a972302dc05e2b6060f4566e17b180b5fdadea0",
+      "outputs/modelopt_p3_dw_20261030_v1/candidate_hardware_result.md": "e02c68fbcf6688420f0e3050c459dd133a565ae2453cd13c6741a2aff8996035",
+      "outputs/modelopt_p3_dw_20261030_v1/counter_candidate_v1/STATIC_COST_LEDGER.json": "f102d4ca6fa9ba77dd97e1d3bf8ae3c660d9bb7bbb26b984c7c3e31ed356f997",
+      "outputs/modelopt_p3_dw_20261030_v1/candidate_hardware_raw_qualified/summary.json": "57dfba21873e014d384c361f88cae4743f8bdbc315ce3bba9b519d26fe31bdfa",
+      "outputs/modelopt_p3_dw_20261030_v1/candidate_hardware_raw_qualified/candidate_hardware/sass_review.json": "a46724d95597d73827242fe72f7cb84ee310e79783926ef30f3622e838db1318",
+      "outputs/modelopt_p3_dw_20261030_v1/local_profile_accounts.json": "4b4a0e79b3136d818b5fe74577e6ac435b0f05aeb70c815e392bb7d9d71a92ed",
+      "outputs/modelopt_p3_dw_20261030_v1/local_fusion_v1/independent_host_review/summary.json": "2749a2765407c3e17495608afb864b081d4b85cdb32e83a1945beb1eb4db5dcd",
+      "outputs/modelopt_p3_dw_20261030_v1/selected_parent.json": "356cd1e8047f34e82e91a5349bfa7c19a7427a4b36c805f54d6e77066cfe22fc",
+      "outputs/modelopt_p3_dw_20261030_v1/NEXT_POSITION_EVIDENCE.json": "aa197ea391aa037efc6c989a580a4f1d9444f44de1e062d8ede1cd26a697c643",
+      "outputs/modelopt_p3_dw_20261030_v1/NEXT_STEP_PROPOSAL.json": "520b732d14cedd23f09a6e594ebf43a19dbe8c9a4e26b7186ae8cbe18d1244aa",
+      "outputs/modelopt_p3_dw_20261030_v1/RESULT_FROZEN.json": "0a10858e00c66dec983243a52eb10da4a2d22f28ab57debb92d299fe28b2088b",
+      "outputs/modelopt_p3_dw_20261030_v1/RESULT_POST_EXIT_CHECK.json": "a3019d47c6a0dc7f21710a859c5b2519ad180d3f869858097b9303925669b6f3"
+    },
+    "core_source_sha256": {
+      "CMakeLists.txt": "5c4bd5cab199044ad31f6d915003a950d54fdb89ef4952194f251328a6f160e0",
+      "src/cuda_device_info.cpp": "cd3e06be0ca106572e800d69132d36ae51d3d5a0f4c03951981390b5d15517be",
+      "src/cuda_image_preprocess.cu": "2b16dd88da183299992c6527bcd82d61688d75e2d408bc0ead8e18bf8d396408",
+      "src/cuda_image_preprocess.hpp": "a038416ccba474d1008e2051a0a06acde7b1e978fcc0caf82444a5376a7b807d",
+      "src/cuda_preprocess_math.hpp": "91b3d654ca851dd55a0340da653c7f75be7ff665df8dd7d5b67d9c7956db78e6",
+      "src/detect.cpp": "fa3590c7b21b14f065198a82aa3176045e42035b0a870677535d8798e7d1860d",
+      "src/detect_images.cpp": "f5470301ec807ef226fb32ece1427859ce4b93e8218600df73e99c94ca9c906d",
+      "src/detection_output.hpp": "91faed77e43558d1d6c94d040c3ccddcdd281b839a3a29f09af2472c9b8ceb91",
+      "src/image_preprocess.hpp": "4034a87e732b2a83b318b2b0ee35b2031ea0a1644edea1745a8f384a838f625f",
+      "src/image_sequence.hpp": "1f1a53e6f7a75f69b079becfed875a2681d7c1d93e5feceb30a7342229772a66",
+      "src/raw_quality_output.hpp": "09f6d386167603de76b3c6a750394c6fbf3d337e4e73c08e2a8a283ed1158a9f",
+      "src/trt_raw.cpp": "e3293f981554da134628929dded8f5b3a204f56399dc4c7353c07877a5decc27",
+      "src/yolo_postprocess.hpp": "efafce9b447db8f6944bce98acb1299cfd3a43b356c3f2628934213db1c5fb2a",
+      "runtime/buffer_pool.cpp": "b523e4c37bcd9582ac5eecd623d9931c55ded16a44d710ca600b088b7751481f",
+      "runtime/cuda_check.hpp": "4d752df7fcdde58820562bbd8f4efb15aefad3f93b28c027706e502277d00f8d",
+      "runtime/tensorrt_executor.cpp": "4996e8ee955e7839a36d8dbdd820b2ad881ef44ba454a13278255d30d9866bfa",
+      "include/jetson_visdrone/buffer_pool.hpp": "19a0f0955a00f7f0614de670d56afd7b5d85d3218d162c8e36fdf80b7be4a013",
+      "include/jetson_visdrone/tensorrt_executor.hpp": "145da473aa89e100e313efa6fdf7c9087ea25535b1850ec3195d594f60a2af31",
+      "include/jetson_visdrone/tensorrt_executor_cuda.hpp": "a6894a6b52e11c35d1cf83523760bec3febf79caaa2cd66bc6f7d437832acdc4",
+      "tools/trt_quality.py": "2fe0c3a081de06c135dff08d1df3dd56110e3d5aa39becfa1d8bae10e5e83b58",
+      "tools/score_trt_quality.py": "0f5b6e488c550f935439248628177a97bfc8437534ec94800314a52a1031358b",
+      "tools/evaluate_visdrone.py": "974129374e7a87d999b67d729ae4c8492beb5a47bf7f758921d818d24e14af82",
+      "tools/visdrone_contract.py": "39eeb3eaf73facbdcc21b9d20cd48119e1131808d53528315f0be060bfd3fd7e",
+      "tools/visdrone_metrics.py": "5125f696e188778287ced8b76d62d6bee7cd6610f981b120e7b1549134daed34",
+      "tools/visdrone_official_metrics.py": "e168e545f13ed88c97b115b15a52b16838cc8153ee229ccb47f8c211cfbe8d21",
+      "tools/score_visdrone_official.py": "44b714901c7ceef6af1e549e22c33a28768c8be83ba1ea07eb170e03d1493aa2",
+      "tools/compare_visdrone_quality.py": "211892b9a1f63355c07e05dc508997fb554e3f719b170d199c5a324f60ae5803"
+    },
+    "selected_reference": {
+      "status": "selected_research_reference_C1_not_deployment",
+      "date": "2026-10-30",
+      "label": "s2d_l5",
+      "primary_contexts": 1,
+      "secondary_contexts": 2,
+      "engine": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/full_model/engines/s2d_l5/model.engine",
+        "sha256": "28c61090fec243982b9f056ad8b6ed00a5da473b9695d83d9472fd6fed5ec787",
+        "onnx_sha256": "c350331855cece986323f29a9f5e0edac851f9c88a04f5ba644d5fb157c5abd7",
+        "label": "s2d_l5",
+        "batch": 4,
+        "builder_level": 5,
+        "tiling_level": 0,
+        "workspace_mib": 2048,
+        "max_aux_streams": 0,
+        "tactic_shared_memory_limit_bytes": null,
+        "quality_accepted": true,
+        "performance_accepted": true,
+        "runtime_extension_assets": {
+          "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+          "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+          "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+          "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
+          "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so": "6c972ecf87936aa87161053fea3d44ba13995f0de1f4e547f40b2fec52e9dd81",
+          "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so": "95d38c22897767f0d52a6d018c38cbaf66af88085977a2cf82614402897200a8"
+        },
+        "accepted_contexts": [
+          1
+        ]
+      },
+      "graph_sha256": "c350331855cece986323f29a9f5e0edac851f9c88a04f5ba644d5fb157c5abd7",
+      "graph_path_on_host": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/full_quality_qualified/graph/model.onnx",
+      "libraries": {
+        "input_pack": {
+          "scope": "Original RAW Runtime plus native input-quantize/CHW32-pack version1 Plugin; same preload on both Engines, no Runtime recompile.",
+          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+          "sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+          "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
+          "plugin_name": "VisDroneInputQuantizePack",
+          "plugin_version": "1",
+          "plugin_namespace": "JetsonVisDrone",
+          "local_timing_review_sha256": "f5d07bd11f085ca41dea032cd7bced8044d977b1ac66649dda1854fe9e085fee",
+          "local_correctness_scope": "Generated/real quantization and full preparation+Conv neighborhood exact.",
+          "local_process_memory_available": true
+        },
+        "concat_pack": {
+          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+          "sha256": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+          "source_sha256": "adf3d316e7e4d734fe3a158fa6566691432139c6b5b8eaad6ec63d2195b66e4e",
+          "version": "1"
+        },
+        "concat_pack_m1": {
+          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+          "sha256": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+          "source_sha256": "70ad846a93d8107d10d0f7e83b4ce1c7748c2eec35646495ce2530c43f555fda",
+          "plugin_name": "VisDroneConcatQuantizePackM1",
+          "version": "1",
+          "scale": 0.085205078125
+        },
+        "p3_layout": {
+          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+          "sha256": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
+          "source_sha256": "6a8c072fae07e7732277925b07a9c16611f8a371a81db64a079c257fa3730501",
+          "plugin_name": "VisDroneP3Layout",
+          "version": "1",
+          "plugin_namespace": "JetsonVisDrone"
+        },
+        "fp16_layout": {
+          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+          "sha256": "6c972ecf87936aa87161053fea3d44ba13995f0de1f4e547f40b2fec52e9dd81",
+          "source_sha256": "8d95f916a1778c6f490b04fadfe47fb562cb428ed6d8455a64cb42004e9c3239",
+          "plugin_name": "VisDroneFP16LayoutCopy",
+          "version": "1"
+        },
+        "stem_s2d": {
+          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+          "sha256": "95d38c22897767f0d52a6d018c38cbaf66af88085977a2cf82614402897200a8"
+        }
+      },
+      "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+      "quality_gate_sha256": "d921b423830014ce9a3ed5e6f94f82025c179e894e1891352840e529d7c843b5",
+      "complete_formal_result": "docs/results/modelopt-conv0-s2d-performance-2026-10-30.json",
+      "C1_formal_criteria_pass": true,
+      "full_548_quality_pass": true,
+      "original_copy4_retained": true,
+      "video_accepted": false,
+      "deployment_replaced": false,
+      "engine_build_record": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/full_model/engines/s2d_l5/model.engine",
+        "sha256": "28c61090fec243982b9f056ad8b6ed00a5da473b9695d83d9472fd6fed5ec787",
+        "onnx_sha256": "c350331855cece986323f29a9f5e0edac851f9c88a04f5ba644d5fb157c5abd7",
+        "label": "s2d_l5",
+        "batch": 4,
+        "builder_level": 5,
+        "tiling_level": 0,
+        "workspace_mib": 2048,
+        "max_aux_streams": 0,
+        "tactic_shared_memory_limit_bytes": null,
+        "quality_accepted": false,
+        "performance_accepted": false,
+        "runtime_extension_assets": {
+          "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+          "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+          "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+          "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
+          "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so": "6c972ecf87936aa87161053fea3d44ba13995f0de1f4e547f40b2fec52e9dd81",
+          "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so": "95d38c22897767f0d52a6d018c38cbaf66af88085977a2cf82614402897200a8"
+        }
+      }
+    },
+    "no_SSH_or_sudo_or_GPU_used": true
+  },
+  "source_urls": {
+    "checked_date": "2026-10-30",
+    "sources": [
+      {
+        "url": "https://docs.nvidia.com/nsight-compute/ProfilingGuide/",
+        "supports": "sum/avg and active/elapsed metric denominators,scheduler/stall interpretation;local values come from retained raw reports"
+      },
+      {
+        "url": "https://docs.nvidia.com/cuda/archive/11.7.0/cuda-c-programming-guide/index.html#maximize-utilization",
+        "supports": "8.x warp scheduling instruction-issue model;Orin8.7 device capacities are taken from actual report,not inferred from8.0/8.6 tables"
+      },
+      {
+        "url": "https://docs.nvidia.com/cuda/archive/11.7.0/cuda-c-programming-guide/index.html#shared-memory-5-x",
+        "supports": "same-word shared broadcast principle used only in scalar address model"
+      }
+    ]
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "date": "2026-10-27",
+  "status": "completed_quality_pass_candidate_rejected_no_capacity_gain",
+  "scope": "User confirmed original48-channel residual/layout fusion; unchangedYOLO26x/640/ModelOpt weights/scales, no video/training.",
+  "experiment": {
+    "date": "2026-10-27",
+    "status": "native_fixture_exact_full_build_pending",
+    "user_authorized": true,
+    "scope": "One model.2.m.0.m.0 residual; unchanged48 channels, Conv weights/scales/MACs, no video/training/model replacement",
+    "baseline": "default_l5",
+    "candidate": "residual_fused_l5",
+    "parent_ONNX_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
+    "graph_derivation": {
+      "scope": "One original48-channel residual; same Conv weights, MACs, quantization scales and FP32 external contract. One Q is absorbed into the Plugin, downstreamDQ retained.",
+      "parent_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
+      "candidate_sha256": "bd715c4774abd0266eeb045e6662325711448af483bc94ee55c401de1521def0",
+      "removed_nodes": [
+        "/model.2/m.0/m/m.0/Add",
+        "/model.2/m.0/m/m.0/Add_output_0_QuantizeLinear",
+        "/model.2/m.0/m/m.0/cv2/act/Mul",
+        "/model.2/m.0/m/m.0/cv2/act/Sigmoid"
+      ],
+      "plugin_node": "/model.2/m.0/m/m.0/ResidualQuantizePlugin",
+      "plugin_inputs": [
+        "/model.2/m.0/m/m.0/cv2/conv/Conv_output_0",
+        "/model.2/m.0/cv1/act/Mul_output_0_QuantizeLinear_Output"
+      ],
+      "plugin_outputs": [
+        "/model.2/m.0/m/m.0/Add_output_0_QuantizeLinear_Output"
+      ],
+      "residual_scale": 0.0406494140625,
+      "output_scale": 0.04254150390625,
+      "all_initializers_unchanged": true,
+      "original_nodes": 1192,
+      "candidate_nodes": 1189,
+      "logical_compute_MACs_unchanged": true,
+      "added_zero_MACs": 0,
+      "numeric_policy": "Measured native Myelin: FP32 SiLU, FP16 residual DQ and FP16 Add output round. Actual native subgraph equality and fullval remain mandatory gates."
+    },
+    "hypothesis": "Fuse native CHW32 FP16 SiLU + INT8 skip dequantization + Add + quantize to CHW32; avoid the high-resolution conversion intermediates. Conv layout/tactic spillover is measured, never assumed absent.",
+    "parameters": {
+      "threads_per_block": 256,
+      "maximum_blocks": 4096,
+      "reason": "Coalesced CHW32 physical traversal; bounded grid-stride loop, one initial configuration with no blind tuning.",
+      "CUDA_architecture": "sm87_native_Orin",
+      "fmad": false,
+      "fast_math": false,
+      "reason_math": "Measured native TensorRT Myelin fusion uses FP32 SiLU, FP16 residual DQ and FP16 Add output. Fixed version2 matched4,915,200 logical values exactly; fullval still mandatory.",
+      "TensorRT_API": "IPluginV3",
+      "formats": "FP16 CHW32 + INT8 CHW32 -> INT8 CHW32",
+      "allocation": "no plugin workspace or mutable per-context state",
+      "builder_level": 5,
+      "tiling": 0,
+      "workspace_mib": 2048,
+      "avgTiming": 8,
+      "max_aux_streams": 0,
+      "tf32": false
+    },
+    "gate": "Original AP/AP50/per-class quality lines unchanged; all performance separate, require overall Engine improvement; old core/runtime/Engine retained.",
+    "plan": "Native tiny-subgraph equivalence -> full Builder5 -> original smoke C1/C2 +548 val -> existing same-round RAW capacity/Profile protocol, with plugin SHA and preload environment bound."
+  },
+  "runtime_extension": {
+    "scope": "Same original RAW Runtime binary plus independently hashed, required PluginV3 preload on both control/candidate runs.",
+    "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_fusion_20261027_v1/build/libvisdrone_residual.so",
+    "sha256": "fea833ae30f032a6b4b7ce86c3dd97a4c0527df24f5748754153dbf57de36946",
+    "plugin_name": "VisDroneResidualQuantize",
+    "plugin_version": "2",
+    "plugin_namespace": "JetsonVisDrone",
+    "source_sha256": "881c8e469a40d1a6d975859575622fc6d24c98b63692b744623df0efb6acc0db",
+    "native_correctness_scope": "4,915,200 logical finiteFP16/INT8 combinations exactly equal to native TensorRT reference; padding zero.",
+    "reference_engine_sha256": "43d6211a2571eeb3b54c44e15adebdb90f856e98d3aa74669df1dbd57cf2592e",
+    "fixture_engine_sha256": "005bc69f075579d132aaf81f25ffbb11c1999538ae4e2ef39fe3034b12e6f9b5"
+  },
+  "native_fixture": {
+    "scope": "native_subgraph_correctness_only_no_performance",
+    "examples": [],
+    "logical_elements": 4915200,
+    "mismatches": 0,
+    "maximum_quantized_difference": 0,
+    "plugin_nonzero_padding": 0
+  },
+  "first_rounding_failure": {
+    "scope": "native_subgraph_correctness_only_no_performance",
+    "examples": [
+      {
+        "x": -2.05859,
+        "r": -22,
+        "reference": -27,
+        "plugin": -26
+      },
+      {
+        "x": -0.970703,
+        "r": -84,
+        "reference": -87,
+        "plugin": -86
+      },
+      {
+        "x": 5.48828,
+        "r": -113,
+        "reference": 20,
+        "plugin": 21
+      },
+      {
+        "x": 5.77344,
+        "r": -94,
+        "reference": 45,
+        "plugin": 46
+      },
+      {
+        "x": 4.13281,
+        "r": -42,
+        "reference": 56,
+        "plugin": 55
+      },
+      {
+        "x": 0.884766,
+        "r": 28,
+        "reference": 41,
+        "plugin": 42
+      },
+      {
+        "x": 5.05859,
+        "r": -75,
+        "reference": 46,
+        "plugin": 47
+      },
+      {
+        "x": 0.380371,
+        "r": 18,
+        "reference": 23,
+        "plugin": 22
+      },
+      {
+        "x": -0.905762,
+        "r": -59,
+        "reference": -62,
+        "plugin": -63
+      },
+      {
+        "x": 4.97656,
+        "r": -98,
+        "reference": 23,
+        "plugin": 22
+      },
+      {
+        "x": 5.54688,
+        "r": -60,
+        "reference": 73,
+        "plugin": 72
+      },
+      {
+        "x": 3.95312,
+        "r": -8,
+        "reference": 84,
+        "plugin": 83
+      }
+    ],
+    "logical_elements": 4915200,
+    "mismatches": 3557,
+    "maximum_quantized_difference": 1,
+    "plugin_nonzero_padding": 0
+  },
+  "arithmetic_evidence": "CPU FP32 SiLU + FP16 residualDQ + FP16 Add output matches3,110,400 unsaturated-range native values; corrected native CUDA Plugin matched all4,915,200 finite logical test values. Not full-model quality acceptance.",
+  "tools": {
+    "graph_rewrite_guards": 5,
+    "plugin_identity_protocol_guards": 8,
+    "existing_tactic_tests": 18,
+    "existing_graph_tests": 8
+  },
+  "quality_pass": true,
+  "performance_measured": true,
+  "baseline_kept": true,
+  "precision_gates_changed": false,
+  "original_MACs_per_image": 96986419200,
+  "extra_zero_MACs": 0,
+  "notes": [
+    "First nvcc compile failed from anonymous namespace ambiguity, fixed by named namespace; no core SDK/Runtime changes.",
+    "Fixture-only no-QDQ stronglyTyped trtexec setup failed automatic dynamic range. Added identity Q(DQ(INT8)) context; full model retains explicit Q/DQ.",
+    "Version1 half-rounding mismatch kept; numerical correction is version2 with a distinct library SHA and actual exact native fixture.",
+    "Current full candidate can alter adjacent fusion/tactics; full548 native val and same-round global capacity still required."
+  ],
+  "native_quality": {
+    "status": "native_quality_reviewed",
+    "rows": [
+      {
+        "label": "default_l5",
+        "builder_level": 5,
+        "AP_percent": 28.07356201378716,
+        "AP50_percent": 48.07362001311507,
+        "quality_pass": true,
+        "raw548_exact": true,
+        "engine_sha256": "3554358b27cb1b7130d2a2d59cad639e17d5e5c5e77f71e611539620c20f3343"
+      },
+      {
+        "label": "residual_fused_l5",
+        "builder_level": 5,
+        "AP_percent": 28.12087854267035,
+        "AP50_percent": 48.08978127131221,
+        "quality_pass": true,
+        "raw548_exact": false,
+        "engine_sha256": "7104c20ffcdb24f926657cefd370b5a67942987e5ce3ca292f9028f96ec58a09"
+      }
+    ],
+    "budgets": {
+      "default_l5": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      },
+      "residual_fused_l5": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      }
+    },
+    "diagnostic_only_labels": []
+  },
+  "actual_entry_preflight": {
+    "status": "actual_collection_preflight_pass",
+    "asset_files_verified": 67,
+    "formal_rounds": 16,
+    "profiles": 2,
+    "counter_cases": 0,
+    "measurement_created": false,
+    "inference_started": false,
+    "sudo_requested": false
+  },
+  "dependency_closure": {
+    "required_inputs_verified": 42,
+    "manifest_files_verified": 42
+  },
+  "native_inspector_comparison": {
+    "scope": "Exact original Conv/MatMul metadata mapping and native signature comparison; not primitive/kernel time or a uniquely isolated graph-change causal effect.",
+    "control_inspector_sha256": "40d3bb271f6ae63f5700918fa585d109b3801662bfdcffd211d7b696b6c53a40",
+    "candidate_inspector_sha256": "9f02e7d0265b658853bbc44e5631593dd2ed08abe39b1e07768475b53ba39448",
+    "control_layer_types": {
+      "Reformat": 130,
+      "NoOp": 29,
+      "CaskConvolution": 159,
+      "kgen": 105,
+      "CaskPooling": 3,
+      "CaskJitConv": 7,
+      "Scale": 3,
+      "Shuffle": 8,
+      "gemm": 6,
+      "Resize": 2,
+      "Constant": 3
+    },
+    "candidate_layer_types": {
+      "Reformat": 126,
+      "NoOp": 25,
+      "CaskConvolution": 159,
+      "PluginV3": 1,
+      "kgen": 106,
+      "CaskPooling": 3,
+      "CaskJitConv": 7,
+      "Scale": 3,
+      "Shuffle": 7,
+      "gemm": 6,
+      "Resize": 2,
+      "Constant": 3
+    },
+    "original_compute_nodes": 172,
+    "selected_block_compute_nodes": 7,
+    "outside_selected_block_tactic_changes": 12,
+    "outside_selected_block_native_signature_changes": 20,
+    "unresolved_or_multi_layer_mappings": [
+      "/model.10/m/m.0/attn/MatMul",
+      "/model.10/m/m.1/attn/MatMul",
+      "/model.22/m.0/m.0.1/attn/MatMul"
+    ],
+    "attribution_limit": "One source-graph factor can alter compiler decisions beyond the selected block. Report all spillover; do not attribute all whole-Engine changes solely to eliminated local copies."
+  },
+  "user_started_formal_collection": true,
+  "performance_audited": true,
+  "candidate_adopted": false,
+  "deployment_replaced": false,
+  "final_result": "docs/results/modelopt-residual-fusion-performance-2026-10-27.json",
+  "remaining_measurement_processes": 0
+}

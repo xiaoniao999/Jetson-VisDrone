@@ -1,0 +1,271 @@
+{
+  "status": "one_fused_candidate_original10Conv_qualified_waiting_local_timing",
+  "date": "2026-10-30",
+  "engine_parent": {
+    "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/full_model/engines/s2d_l5/model.engine",
+    "sha256": "28c61090fec243982b9f056ad8b6ed00a5da473b9695d83d9472fd6fed5ec787",
+    "onnx_sha256": "c350331855cece986323f29a9f5e0edac851f9c88a04f5ba644d5fb157c5abd7",
+    "label": "s2d_l5",
+    "batch": 4,
+    "builder_level": 5,
+    "tiling_level": 0,
+    "workspace_mib": 2048,
+    "max_aux_streams": 0,
+    "tactic_shared_memory_limit_bytes": null,
+    "quality_accepted": true,
+    "performance_accepted": true,
+    "runtime_extension_assets": {
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so": "6c972ecf87936aa87161053fea3d44ba13995f0de1f4e547f40b2fec52e9dd81",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so": "95d38c22897767f0d52a6d018c38cbaf66af88085977a2cf82614402897200a8"
+    },
+    "accepted_contexts": [
+      1
+    ]
+  },
+  "graph_intervention": {
+    "status": "one_DW_plus_independent_SiLU_replacement",
+    "removed": [
+      "/model.23/cv3.0/cv3.0.0/cv3.0.0.0/conv/Conv",
+      "/model.23/cv3.0/cv3.0.0/cv3.0.0.0/act/Sigmoid",
+      "/model.23/cv3.0/cv3.0.0/cv3.0.0.0/act/Mul"
+    ],
+    "new_plugin": "P3DepthwiseSiLUFusionPlugin",
+    "all_original_initializers_byteexact": true,
+    "all_other_original_nodes_byteexact": true,
+    "semantic_original_Conv_count": 10,
+    "native_Conv_count_candidate": 9,
+    "original_INT8_9MAC_per_element_preserved": true,
+    "no_added_zero_MAC": true,
+    "weights_source_native_quant_output_sha256": "84cbd1ae976c4b177b608637efe5c749e88e17f0a4cdc6d60e81aa929ab9dce1",
+    "fused_device_source_sha256": "724ad3b897590aece2f1368fa825f717bd33b36ae5649bfd4adb80544d1284d0",
+    "production_raw_output_disabled": true,
+    "full_model_not_built": true
+  },
+  "numerical": {
+    "status": "generated_extrema_real_rawHalf_and_SiLU_bitwise_pass",
+    "results": {
+      "generated": {
+        "raw": {
+          "mismatches": 0,
+          "expected_sha256": "3519ed71d04f51a47c432e5114eff86b0714c555719198262922f808f5e3f20e",
+          "actual_sha256": "3519ed71d04f51a47c432e5114eff86b0714c555719198262922f808f5e3f20e",
+          "first_mismatches": []
+        },
+        "out": {
+          "mismatches": 0,
+          "expected_sha256": "15777b32e94874535e6229a51b9790072513e41f3d458d2563157887252143f5",
+          "actual_sha256": "15777b32e94874535e6229a51b9790072513e41f3d458d2563157887252143f5",
+          "first_mismatches": []
+        }
+      },
+      "extrema": {
+        "raw": {
+          "mismatches": 0,
+          "expected_sha256": "9ffccdbc8250cf54b6d009c6cc735fce9d6c4dc18bd2037169463adfa80ca749",
+          "actual_sha256": "9ffccdbc8250cf54b6d009c6cc735fce9d6c4dc18bd2037169463adfa80ca749",
+          "first_mismatches": []
+        },
+        "out": {
+          "mismatches": 0,
+          "expected_sha256": "62c253c93ae6d22d78f857e2f4f5d578d940486a4cd80fe9e5992c35c5f0b1bf",
+          "actual_sha256": "62c253c93ae6d22d78f857e2f4f5d578d940486a4cd80fe9e5992c35c5f0b1bf",
+          "first_mismatches": []
+        }
+      },
+      "real": {
+        "raw": {
+          "mismatches": 0,
+          "expected_sha256": "610e8893ead68ee53910375ec66a46418055ac2ebd72979426bc3f78ddb7bd8c",
+          "actual_sha256": "610e8893ead68ee53910375ec66a46418055ac2ebd72979426bc3f78ddb7bd8c",
+          "first_mismatches": []
+        },
+        "out": {
+          "mismatches": 0,
+          "expected_sha256": "6bcb44ee7b3e164dc7da055f804f439c087f88feafd757eecdd97004c2841033",
+          "actual_sha256": "6bcb44ee7b3e164dc7da055f804f439c087f88feafd757eecdd97004c2841033",
+          "first_mismatches": []
+        }
+      }
+    },
+    "silu_all_half_comparison": {
+      "scope": "All65536 binary16 patterns repeated150 times, native matching Myelin Tactic vs reconstructed arithmetic",
+      "elements": 9830400,
+      "all_bitwise_mismatches": 0,
+      "finite_input_bitwise_mismatches": 0,
+      "nonfinite_input_bitwise_mismatches": 0,
+      "first_mismatches": []
+    },
+    "standalone_native_tactics_match_current": true,
+    "source_sha256": "724ad3b897590aece2f1368fa825f717bd33b36ae5649bfd4adb80544d1284d0",
+    "original_full10Conv_still_pending": true,
+    "candidate_adopted": false,
+    "performance_measured": false
+  },
+  "production_code": {
+    "status": "production_and_numerical_probe_full128bit_SASS_equal",
+    "instructions": 656,
+    "canonical_sha256": "5b88d778532e84372d69d381197507841e9c036425c9120dd2148f5f42bc330b",
+    "source_sha256": "724ad3b897590aece2f1368fa825f717bd33b36ae5649bfd4adb80544d1284d0",
+    "device_object_sha256": "8ee2cccb71d9e4635b71184860fadc4d5688239e7617b8028234e7a0b4a6643a",
+    "library_sha256": "0540863167b7844129cf0ef2d292b6fdeef81ccfdeb014d985c9ad5763f84d10",
+    "production_debug_raw_pointer_null": true,
+    "extra_device_constants_bytes_per_context": 6528,
+    "static_shared_bytes": 3488,
+    "spills": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0"
+      ]
+    ]
+  },
+  "native_complete10Conv": {
+    "status": "production_Plugin_and_original_full10Conv_bitwise_qualified",
+    "library": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_dw_20261030_v1/fusion_candidate_v1/native_plugin/libp3_dw_fused.so",
+      "sha256": "0540863167b7844129cf0ef2d292b6fdeef81ccfdeb014d985c9ad5763f84d10"
+    },
+    "engines": {
+      "reference": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_dw_20261030_v1/fusion_candidate_v1/native_plugin/reference/model.engine",
+        "sha256": "f2951a2566e0a231eefc033746db571dbffae3bcea54cd10ab0b14c1b3402642"
+      },
+      "candidate": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_dw_20261030_v1/fusion_candidate_v1/native_plugin/candidate/model.engine",
+        "sha256": "c5eefe02ba2f5d13d1957b84e7dcd6af193ef50cdd0ecbfdd602d88bbde42bd8"
+      }
+    },
+    "results": {
+      "generated_reference": {
+        "cls": "f08d56bdb3d04f02ace0cbcc2c6b05d9355566e204182311118f971bcb27fdb2",
+        "reg": "af52ffbd8a99f5237f4672499bc5786d3e6726ecb55c0d4103c6c26d69f0b830",
+        "neck": "bbe8ecee91c8e1ad53e1de44248f42b88d79eab35b2681d245efa6160684decc"
+      },
+      "real_reference": {
+        "cls": "dae0fd2431176d7b5e12232e3bcbdc997f2ba722c0ecf86bd5e90d2ec4336229",
+        "reg": "dd08ebb70dbc5e578231bedff921bdf823e04d2bbac545ea2b40d0650f5e2de2",
+        "neck": "105ecd7a53ad99ed50292f4abcd89cbe732c2322b357056adc0ad38cda340817"
+      },
+      "generated_candidate": {
+        "cls": "f08d56bdb3d04f02ace0cbcc2c6b05d9355566e204182311118f971bcb27fdb2",
+        "reg": "af52ffbd8a99f5237f4672499bc5786d3e6726ecb55c0d4103c6c26d69f0b830",
+        "neck": "bbe8ecee91c8e1ad53e1de44248f42b88d79eab35b2681d245efa6160684decc"
+      },
+      "real_candidate": {
+        "cls": "dae0fd2431176d7b5e12232e3bcbdc997f2ba722c0ecf86bd5e90d2ec4336229",
+        "reg": "dd08ebb70dbc5e578231bedff921bdf823e04d2bbac545ea2b40d0650f5e2de2",
+        "neck": "105ecd7a53ad99ed50292f4abcd89cbe732c2322b357056adc0ad38cda340817"
+      }
+    },
+    "all10_reference_tactics_match_current_full": true,
+    "other9_Conv_tactics_and_formats_preserved": true,
+    "other_fused_arithmetic_preserved": true,
+    "neighbor_Conv_rows": [
+      {
+        "node": "/model.16/cv2/conv/Conv",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1_swish",
+        "TacticValue": "0x65a38dbc9e991257"
+      },
+      {
+        "node": "/model.17/conv/Conv",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_swish",
+        "TacticValue": "0x698ab7d6de17ffeb"
+      },
+      {
+        "node": "/model.23/cv2.0/cv2.0.0/conv/Conv",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32",
+        "TacticValue": "0x8d50646eff0cde6d"
+      },
+      {
+        "node": "/model.23/cv2.0/cv2.0.1/conv/Conv",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_linkable",
+        "TacticValue": "0xbbe09945d2c2c518"
+      },
+      {
+        "node": "/model.23/cv3.0/cv3.0.0/cv3.0.0.1/conv/Conv",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_simple_t1r1s1_linkable",
+        "TacticValue": "0xb9a9987efec1a89b"
+      },
+      {
+        "node": "/model.23/cv2.0/cv2.0.2/Conv",
+        "TacticName": "sm75_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8",
+        "TacticValue": "0xa13cdf70a9d99d45"
+      },
+      {
+        "node": "/model.23/cv3.0/cv3.0.1/cv3.0.1.0/conv/Conv",
+        "TacticName": "sm80_xmma_depthwise_convolution_fprop_tiling_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize1x10x10_1x3x3_1x1x1_1x1x1_stage2_warpsize4x1x1_g64_betaFalse",
+        "TacticValue": "0xefb360b3e07a9c62"
+      },
+      {
+        "node": "/model.23/cv3.0/cv3.0.1/cv3.0.1.1/conv/Conv",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_simple_t1r1s1_linkable",
+        "TacticValue": "0xb9a9987efec1a89b"
+      },
+      {
+        "node": "/model.23/cv3.0/cv3.0.2/Conv",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_t1r1s1",
+        "TacticValue": "0xb4ed47991b2d81ae"
+      }
+    ],
+    "existing_cache_entries_unchanged": 429,
+    "new_cache_entries": 6,
+    "original_semantic_Conv_count": 10,
+    "native_candidate_Conv_count": 9,
+    "production_raw_half_export_disabled": true,
+    "candidate_adopted": false,
+    "local_performance_measured": false,
+    "full_val_not_run": true
+  },
+  "reference_calibration": {
+    "status": "restore_current_reference_not_an_optimization",
+    "patches": [
+      {
+        "node": "/model.17/conv/Conv",
+        "key": "0x17c93ab9858326e1b0534bb0caea0495",
+        "old_tactic": "0x1cd56dfbdb5c0ee",
+        "new_tactic": "0x698ab7d6de17ffeb",
+        "actual_recorded_cost_ms": 0.611662
+      },
+      {
+        "node": "/model.23/cv2.0/cv2.0.2/Conv",
+        "key": "0xe666ae9819dcf76848a2e3fe9baada46",
+        "old_tactic": "0x129597ad9bbff14",
+        "new_tactic": "0xa13cdf70a9d99d45",
+        "actual_recorded_cost_ms": 0.0783543
+      }
+    ],
+    "source_cache_sha256": "b9d6b5adcd9b7f3ebc61c36bc709f137d189ef6edabc1dc660696418373b6e0a",
+    "exact_actual_inspector_required": true
+  },
+  "actual_entry": {
+    "status": "actual_fusion_local_entry_preflight_pass",
+    "entry": {
+      "status": "pass",
+      "assets_verified": 110,
+      "no_inference": true,
+      "no_sudo": true
+    },
+    "sudo_returncode": 1,
+    "no_measurement": true,
+    "log_directory_exists_and_writable": true
+  },
+  "tests": 16,
+  "callers": 16,
+  "formal_rounds": 8,
+  "separate_Profiles": 2,
+  "new_NCU": 0,
+  "new_full_Engine": 0,
+  "new_val": 0,
+  "candidate_adopted": false,
+  "original_gate_unchanged": true,
+  "C1_primary": true,
+  "C2_full_capacity_comparison_only": true,
+  "entry": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_p3_dw_20261030_v1/local_fusion_v1/run_local.sh"
+}

@@ -1,0 +1,278 @@
+{
+  "status": "phase2_candidate_native_qualified_pending_interactive_sudo",
+  "study": "outputs/modelopt_conv0_20261029_v1",
+  "C1_primary": true,
+  "reference_hardware_audit": {
+    "status": "three_way_target_evidence_audit_pass",
+    "raw_files": 83,
+    "totals": {
+      "reports": 1,
+      "target_actions": 1,
+      "replay_processes": 13,
+      "requested_metrics": 38,
+      "new_Profile": 0,
+      "new_mapping": 0,
+      "new_native_build": 0
+    },
+    "summary_sha256": "664c0802ee51785c0af4b93069d1000dcbae8855c724052cefb47912e435d260",
+    "actual_exit0": true,
+    "no_active_GPU": true
+  },
+  "candidate_native_qualification": {
+    "status": "independent_native_s2d_candidate_qualification_pass",
+    "local_correctness_pass": true,
+    "original_Conv_scope": 18,
+    "remaining17Conv_Tactic_formats_verified": true,
+    "results": {
+      "stem_candidate": {
+        "engine_sha256": "05a0285325c4ecf710a0dd481179cc5b2d9aa69fca2cc9a65b8717797b590117",
+        "outputs": {
+          "generated": {
+            "bytes": 39321600,
+            "sha256": "be194ac363d1e5bf92c2cb23e12781702a390ccc3ebc833d8d6504d2907d13d7",
+            "reference_sha256": "be194ac363d1e5bf92c2cb23e12781702a390ccc3ebc833d8d6504d2907d13d7",
+            "byteexact": true,
+            "original_Conv_verified": 0
+          },
+          "real": {
+            "bytes": 39321600,
+            "sha256": "e7886502b8eb37bcec6eb2ec1183cb940fb0ae35829b6e0f1094abdabcae0c14",
+            "reference_sha256": "e7886502b8eb37bcec6eb2ec1183cb940fb0ae35829b6e0f1094abdabcae0c14",
+            "byteexact": true,
+            "original_Conv_verified": 0
+          }
+        },
+        "cache_old_keys": 1782,
+        "cache_new_keys": 18
+      },
+      "neighborhood_candidate": {
+        "engine_sha256": "5a7af3d7aaf3cfaebabec3a2fef56357831065812a72df828f6e0773c094e5b1",
+        "outputs": {
+          "generated": {
+            "bytes": 39321600,
+            "sha256": "883a4c2b8c19c6dc82d3d6866f690780acc82898191be71b526c8384c1c996a3",
+            "reference_sha256": "883a4c2b8c19c6dc82d3d6866f690780acc82898191be71b526c8384c1c996a3",
+            "byteexact": true,
+            "original_Conv_verified": 17
+          },
+          "real": {
+            "bytes": 39321600,
+            "sha256": "a522bf1bb73a56f1803c0b039f4b2aa5344930140d263de731ed0af9b15ede7e",
+            "reference_sha256": "a522bf1bb73a56f1803c0b039f4b2aa5344930140d263de731ed0af9b15ede7e",
+            "byteexact": true,
+            "original_Conv_verified": 17
+          }
+        },
+        "cache_old_keys": 1800,
+        "cache_new_keys": 0
+      }
+    },
+    "quant_B1through4_complete": true,
+    "static_resource": {
+      "status": "independent_stem_s2d_compiled_static_resources_pass",
+      "library_sha256": "95d38c22897767f0d52a6d018c38cbaf66af88085977a2cf82614402897200a8",
+      "source_sha256": "d29ef2f8b13f02f909d15105ca44b3c0d79c14a8768cec37eda32b47ce3e1eb5",
+      "resource_rows": [
+        [
+          "27",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "no_local_stack_or_shared": true
+    },
+    "target_layer": {
+      "Name": "model.0.conv.weight + model.0.conv.weight_QuantizeLinear + /model.0/conv/Conv + PWN(/model.0/act/Sigmoid, /model.0/act/Mul)",
+      "LayerType": "CaskConvolution",
+      "Inputs": [
+        {
+          "Name": "images_QuantizeLinear_Output",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            12,
+            320,
+            320
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "/model.0/act/Mul_output_0_QuantizeLinear_Output",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            96,
+            320,
+            320
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+        }
+      ],
+      "ParameterType": "Convolution",
+      "Kernel": [
+        2,
+        2
+      ],
+      "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+      "PrePadding": [
+        1,
+        1
+      ],
+      "PostPadding": [
+        0,
+        0
+      ],
+      "Stride": [
+        1,
+        1
+      ],
+      "Dilation": [
+        1,
+        1
+      ],
+      "OutMaps": 96,
+      "Groups": 1,
+      "Weights": {
+        "Type": "Int8",
+        "Count": 4608
+      },
+      "Bias": {
+        "Type": "Float",
+        "Count": 96
+      },
+      "HasBias": 1,
+      "HasReLU": 0,
+      "HasSparseWeights": 0,
+      "HasDynamicFilter": 0,
+      "HasDynamicBias": 0,
+      "HasResidual": 0,
+      "ConvXAsActInputIdx": -1,
+      "BiasAsActInputIdx": -1,
+      "ResAsActInputIdx": -1,
+      "Activation": "SWISH",
+      "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_swish",
+      "TacticValue": "0x698ab7d6de17ffeb",
+      "StreamId": 0,
+      "Metadata": "[ONNX Layer: model.0.conv.weight_QuantizeLinear]\u001e[ONNX Layer: /model.0/conv/Conv]\u001e[ONNX Layer: /model.0/act/Sigmoid]\u001e[ONNX Layer: /model.0/act/Mul]\u001e[ONNX Layer: /model.0/act/Mul_output_0_QuantizeLinear]\u001e[ONNX Layer: images_DequantizeLinear]\u001e[ONNX Layer: model.0.conv.weight_DequantizeLinear]"
+    },
+    "library_sha256": "95d38c22897767f0d52a6d018c38cbaf66af88085977a2cf82614402897200a8",
+    "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+    "runtime_types": {
+      "reference": {
+        "PluginV3": 7,
+        "CaskConvolution": 18,
+        "Reformat": 6,
+        "NoOp": 8,
+        "kgen": 6
+      },
+      "candidate": {
+        "PluginV3": 7,
+        "CaskConvolution": 18,
+        "Reformat": 6,
+        "NoOp": 8,
+        "kgen": 6
+      }
+    },
+    "native_kgen_implementations_equal": true,
+    "extra_semantic_FP16_MACs": 0,
+    "new_full_AP": false,
+    "new_performance": false
+  },
+  "math_proof_sha256": "47586548da4c85eca6239275037f6d25c934ba301c6ce15938901c7e9b1f17a9",
+  "candidate_plan": {
+    "status": "one_evidence_supported_candidate_selected",
+    "mechanism": "Exact phase2 pixel-to-channel reindex with sparse2x2 stride1 weights;fuse reindex in unchanged input quantization formula",
+    "only_one_factor": "Equivalent spatial/channel graph representation;not a block/tile/grid/quantization formula sweep",
+    "fixed": [
+      "YOLO26x",
+      "external640",
+      "B4",
+      "ModelOpt scales/original learned values",
+      "Builder5/tiling0/workspace2048M/avgTiming8/aux0",
+      "block256/grid cap4096 rule",
+      "original precision/RAW/full-neighborhood gates"
+    ],
+    "actual_evidence": {
+      "IMMA": 4096000,
+      "IMMA_matrix_MACs": 16777216000,
+      "original_semantic_MACs_B4": 1061683200,
+      "ratio": 15.802469135802468,
+      "equivalent_rectangular_N128_K320": true,
+      "scope": "Measured IMMA matrix work is far above original useful MAC;count matches N128/K320,butnot a unique perPC padding attribution. Scalar IDP/FP32 and address/control work separate."
+    },
+    "unmeasured_prediction": {
+      "mechanism": "Exact phase2 pixel-to-channel reindex with sparse2x2 stride1 weights;fuse reindex in unchanged input quantization formula",
+      "external640_input_unchanged": true,
+      "original_weight_values_and_quant_scales_unchanged": true,
+      "new_dense_MACs_are_not_useful_MACs": true,
+      "predicted_if_new_N128_K128_IMMA": 1638400,
+      "predicted_IMMA_reduction_fraction": 0.6,
+      "physical_input_pack_bytes_before": 52428800,
+      "physical_input_pack_bytes_after": 13107200,
+      "competing_costs": [
+        "Twelve quantized channels per320pixel versus three per640pixel preserves total useful quantization,changes warp addresses and may increase L1read sector work.",
+        "New2x2 native tactic/epilogue andlayout may differ;actual Inspector/whole18Conv timing and candidate counters required.",
+        "No predicted matrix saving is a measured latency improvement."
+      ]
+    },
+    "original_semantic_MACs_B4": 1061683200,
+    "new_dense_ONNX_MACs_B4": 1887436800,
+    "inserted_zero_MACs_B4": 825753600,
+    "fullmodel_useful_INT8_FP16_share_must_not_count_inserted_zeros": true,
+    "correctness": "Graph shape/weights/scales;CPU exact integer algebra;Jetson native generated/real stem and full18Conv,remaining17Conv actual implementations;B1-4 packing/padding,staticSASS/resource guard before performance",
+    "screen": "Original full18Conv C1 mean>=5% and all4paired faster;then independent fullBuilder5/548val original perclass/fullC1 RAW/resources;C2 capacity separately."
+  },
+  "tool_tests": {
+    "status": "pass",
+    "tests": 33,
+    "graph_algebra": 9,
+    "command_replay_identity_protocol": 24,
+    "stderr_sha256": "9cc03d141e8283f527d541ae6cfc0c194e7c0becdcd59a6c9250d146503c3f89",
+    "sources_sha256": {
+      "tools/modelopt_conv0_s2d.py": "20176df88d55dfa7fb0dc03256bb18b534324efea59453452ceffda4a225c89f",
+      "tools/input_pack/input_quantize_s2d.cu": "d29ef2f8b13f02f909d15105ca44b3c0d79c14a8768cec37eda32b47ce3e1eb5",
+      "tests/modelopt_conv0_s2d_test.py": "d56a6af91b755d9e41b7c526c467144e243d269d15ab7783af0d02458836b885",
+      "tests/modelopt_conv0_s2d_protocol_test.py": "9a5a40bc215562268a0d0963af874ef9dc1e1fd04dc26742176aee440e1e6829",
+      "tools/modelopt_conv0_s2d_local.py": "a56bb23be4acf04b645ad33aaea10e59239aafa91a73c7a2de866d42f58944ec",
+      "tools/modelopt_conv0_s2d_counters.py": "201d0b3effcebfacfdaa1e2ce9dae580c313949bc8ff663aed9d333d5dfc9aa9"
+    }
+  },
+  "board_preflight": {
+    "local": {
+      "status": "pass",
+      "assets_verified": 130,
+      "no_inference": true,
+      "no_sudo": true
+    },
+    "counter": {
+      "status": "counter_preflight_pass",
+      "assets_verified": 130,
+      "reports": 2,
+      "no_inference": true,
+      "no_sudo": true
+    }
+  },
+  "formal_protocol": {
+    "original_Conv_scope": 18,
+    "C1_rounds": 8,
+    "separate_Profile": 2,
+    "new_candidate_hardware_reports": 2,
+    "new_reference_report": false,
+    "new_query": false,
+    "gate": "mean>=5% reduction and all4pairs faster,then fullBuilder5/548val original perclass/fullC1 RAW resources;C2 capacity separate"
+  },
+  "new_full_AP": false,
+  "new_formal_performance": false,
+  "adopted": false,
+  "terminal_entry": "bash /home/zls/workspace/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/run_local.sh",
+  "sudo_probe": "sudo: 需要密码",
+  "failed_attempts_retained": [
+    "reuse_alias_preflight_attempt1",
+    "s2d_candidate_v1/failures/missing_tools_metadata_attempt1",
+    "qualify_s2d_diagnostic.py file/stdout parser corrected in distinct resume;successful reference not rerun"
+  ],
+  "report": "outputs/modelopt_conv0_20261029_v1/s2d_preparation.md"
+}

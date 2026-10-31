@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "SVG_nodes": 170,
+  "syntax": true,
+  "zoom_and_buttons": true,
+  "phase_navigation": true,
+  "node_details": true,
+  "DOM_simulation": true,
+  "visual_review": "PIL raster crops reviewed; no clipping in tested regions",
+  "browser_test": "not_run_no_installed_headless_browser; no browser installed"
+}

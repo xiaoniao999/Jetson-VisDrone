@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-30",
+  "status": "C1_research_reference_selected_after_same_round_full_RAW_quality_resource_review",
+  "label": "m4_linear_l5",
+  "engine_sha256": "1deeb7387e836238bbcb4be3083ff77cf7801e76943f630f2d8ba3fb6a668110",
+  "control_label": "s2d_l5",
+  "control_engine_sha256": "28c61090fec243982b9f056ad8b6ed00a5da473b9695d83d9472fd6fed5ec787",
+  "candidate_engine": {
+    "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/full_model/engines/m4_linear_l5/model.engine",
+    "sha256": "1deeb7387e836238bbcb4be3083ff77cf7801e76943f630f2d8ba3fb6a668110",
+    "onnx_sha256": "412a534ac0a7a433b35cc72c57a4c86313e26874725f228e3d9fd1990bac2b9a",
+    "label": "m4_linear_l5",
+    "batch": 4,
+    "builder_level": 5,
+    "tiling_level": 0,
+    "workspace_mib": 2048,
+    "max_aux_streams": 0,
+    "tactic_shared_memory_limit_bytes": null,
+    "quality_accepted": true,
+    "performance_accepted": false,
+    "runtime_extension_assets": {
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so": "6c972ecf87936aa87161053fea3d44ba13995f0de1f4e547f40b2fec52e9dd81",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so": "95d38c22897767f0d52a6d018c38cbaf66af88085977a2cf82614402897200a8",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so": "8a6e905317a1769e1a533ebc70e7f736e9dc6c6037b004077e6f42dcd559861e"
+    }
+  },
+  "primary_contexts": 1,
+  "secondary_contexts": 2,
+  "deployment_replaced": false,
+  "full_performance_result_sha256": "3a594b2cdc47ee5078d98f6452fa023a3ad14481810f9958ea49fb9000643d5d",
+  "quality_summary_sha256": "60525636dab52d3714615cfef600d62ec1047f280763f094e6ec6124c91a8309",
+  "formal_summary_sha256": "e628b1f645edbae7b803deb4badfeab12aa457dbb1b29b2e8b19690724d76c89",
+  "hardware_summary_sha256": "e485fe6c0577507f21343929fd5862db59afedea0084b6e95a0e80ecadfd697b",
+  "candidates_and_failures_preserved": true,
+  "scope": "Research reference only. Resident input capacity below60/72 targets;no video or long-term acceptance.",
+  "original_precision_gates_unchanged": true
+}

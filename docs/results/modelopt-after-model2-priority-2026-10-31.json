@@ -1,0 +1,366 @@
+{
+  "status": "offline_priority_review_no_new_candidate_or_GPU",
+  "date": "2026-10-31",
+  "engine_sha256": "53022e908906a091a0c869ba78bedabfb2538402342f843cb6c971ec01ab49e7",
+  "baseline": {
+    "C1_FPS": 56.89176064336889,
+    "AP_percent": 28.07356201378716,
+    "raw_batch_capacity_ms": 70.3089508,
+    "target_batch_capacity_ms": 66.66666666666667,
+    "required_batch_saving_ms": 3.642284133333334,
+    "required_throughput_gain_percent": 5.463426199999999
+  },
+  "profile": {
+    "invocations": 128,
+    "sum_ms": 72.10483365625,
+    "resources": {
+      "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+      "telemetry": {
+        "timestamp_resolution_seconds": 1,
+        "interval_ms": 100,
+        "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+        "measured_loop_start_unix_ns": 1793418761964065400,
+        "measured_loop_end_unix_ns": 1793418781181824804,
+        "selected_samples": 171,
+        "all_samples": 171,
+        "first_selected_epoch_second": 1793418761,
+        "last_selected_epoch_second": 1793418781,
+        "metrics": {
+          "gpu_mhz_min": {
+            "count": 171,
+            "minimum": 1005.0,
+            "mean": 1010.6432748538011,
+            "maximum": 1018.0
+          },
+          "gpu_mhz_max": {
+            "count": 171,
+            "minimum": 1005.0,
+            "mean": 1010.6432748538011,
+            "maximum": 1018.0
+          },
+          "cpu_mhz_min": {
+            "count": 171,
+            "minimum": 364.0,
+            "mean": 653.8771929824561,
+            "maximum": 1728.0
+          },
+          "cpu_mhz_max": {
+            "count": 171,
+            "minimum": 729.0,
+            "mean": 1453.3976608187133,
+            "maximum": 1728.0
+          },
+          "emc_mhz": {
+            "count": 171,
+            "minimum": 2133.0,
+            "mean": 3142.8947368421054,
+            "maximum": 3199.0
+          },
+          "cpu_temperature_c": {
+            "count": 171,
+            "minimum": 70.656,
+            "mean": 71.99505847953216,
+            "maximum": 72.843
+          },
+          "gpu_temperature_c": {
+            "count": 171,
+            "minimum": 71.125,
+            "mean": 74.32751461988305,
+            "maximum": 75.062
+          },
+          "board_power_w": {
+            "count": 171,
+            "minimum": 8.041,
+            "mean": 20.825637426900585,
+            "maximum": 22.149
+          },
+          "ram_used_mb": {
+            "count": 171,
+            "minimum": 2260.0,
+            "mean": 2562.315789473684,
+            "maximum": 2642.0
+          },
+          "ram_total_mb": {
+            "count": 171,
+            "minimum": 7485.0,
+            "mean": 7485.0,
+            "maximum": 7485.0
+          },
+          "cpu_util_percent": {
+            "count": 171,
+            "minimum": 1.3333333333333333,
+            "mean": 14.226120857699804,
+            "maximum": 33.166666666666664
+          },
+          "gpu_util_percent": {
+            "count": 171,
+            "minimum": 0.0,
+            "mean": 92.80116959064327,
+            "maximum": 99.0
+          },
+          "emc_util_percent": {
+            "count": 171,
+            "minimum": 20.0,
+            "mean": 38.32163742690059,
+            "maximum": 41.0
+          },
+          "cpu_listed_cores": {
+            "count": 171,
+            "minimum": 6,
+            "mean": 6.0,
+            "maximum": 6
+          }
+        }
+      },
+      "rss_mib": {
+        "count": 190,
+        "minimum": 0.3828125,
+        "mean": 730.144962993421,
+        "maximum": 742.484375
+      },
+      "observed_lifetime_hwm_mib": {
+        "count": 190,
+        "minimum": 0.3828125,
+        "mean": 730.252775493421,
+        "maximum": 742.484375
+      }
+    },
+    "power_mode": {
+      "name": "25W",
+      "id": 1
+    },
+    "scope": "same independent instrumented C1 profile;not additive to formal RAW"
+  },
+  "priority_1": {
+    "scope": "model19 outer three activation Q/DQ boundaries and all six downstream Conv consumers including model20 and P4 head entry",
+    "boundaries": [
+      {
+        "q": "/model.19/Split_output_1_QuantizeLinear",
+        "dq": "/model.19/Split_output_1_DequantizeLinear",
+        "source": "/model.19/Split_output_1",
+        "output": "/model.19/Split_output_1_DequantizeLinear_Output",
+        "quantized": "/model.19/Split_output_1_QuantizeLinear_Output",
+        "group": "neck",
+        "weight": false,
+        "consumers": [
+          "/model.19/m.0/cv1/conv/Conv",
+          "/model.19/m.0/cv2/conv/Conv",
+          "/model.19/Concat"
+        ],
+        "consumer_groups": [
+          "neck"
+        ],
+        "parameters": [
+          "/model.19/Split_output_1_scale_1",
+          "/model.19/Split_output_1_zero_point_1",
+          "/model.19/Split_output_1_scale_2",
+          "/model.19/Split_output_1_zero_point_2"
+        ]
+      },
+      {
+        "q": "/model.19/Concat_output_0_QuantizeLinear",
+        "dq": "/model.19/Concat_output_0_DequantizeLinear",
+        "source": "/model.19/Concat_output_0",
+        "output": "/model.19/Concat_output_0_DequantizeLinear_Output",
+        "quantized": "/model.19/Concat_output_0_QuantizeLinear_Output",
+        "group": "neck",
+        "weight": false,
+        "consumers": [
+          "/model.19/cv2/conv/Conv"
+        ],
+        "consumer_groups": [
+          "neck"
+        ],
+        "parameters": [
+          "/model.19/Concat_output_0_scale_1",
+          "/model.19/Concat_output_0_zero_point_1",
+          "/model.19/Concat_output_0_scale_2",
+          "/model.19/Concat_output_0_zero_point_2"
+        ]
+      },
+      {
+        "q": "/model.19/cv2/act/Mul_output_0_QuantizeLinear",
+        "dq": "/model.19/cv2/act/Mul_output_0_DequantizeLinear",
+        "source": "/model.19/cv2/act/Mul_output_0",
+        "output": "/model.19/cv2/act/Mul_output_0_DequantizeLinear_Output",
+        "quantized": "/model.19/cv2/act/Mul_output_0_QuantizeLinear_Output",
+        "group": "neck",
+        "weight": false,
+        "consumers": [
+          "/model.20/conv/Conv",
+          "/model.23/cv2.1/cv2.1.0/conv/Conv",
+          "/model.23/cv3.1/cv3.1.0/cv3.1.0.0/conv/Conv"
+        ],
+        "consumer_groups": [
+          "classification",
+          "neck",
+          "regression"
+        ],
+        "parameters": [
+          "/model.19/cv2/act/Mul_output_0_scale_1",
+          "/model.19/cv2/act/Mul_output_0_zero_point_1",
+          "/model.19/cv2/act/Mul_output_0_scale_2",
+          "/model.19/cv2/act/Mul_output_0_zero_point_2"
+        ]
+      }
+    ],
+    "affected_original_compute": [
+      {
+        "name": "/model.19/m.0/cv1/conv/Conv",
+        "operator": "Conv",
+        "macs": 117964800,
+        "native_status": "fp16_input_weight_formats",
+        "layers": [
+          "/model.19/m.0/cv1/conv/Conv + PWN(/model.19/m.0/cv1/act/Sigmoid, /model.19/m.0/cv1/act/Mul)"
+        ],
+        "profile_ms": 0.14462265625
+      },
+      {
+        "name": "/model.19/m.0/cv2/conv/Conv",
+        "operator": "Conv",
+        "macs": 117964800,
+        "native_status": "fp16_input_weight_formats",
+        "layers": [
+          "/model.19/m.0/cv2/conv/Conv + PWN(/model.19/m.0/cv2/act/Sigmoid, /model.19/m.0/cv2/act/Mul)"
+        ],
+        "profile_ms": 0.14385546875
+      },
+      {
+        "name": "/model.19/cv2/conv/Conv",
+        "operator": "Conv",
+        "macs": 1887436800,
+        "native_status": "fp16_input_weight_formats",
+        "layers": [
+          "/model.19/cv2/conv/Conv + PWN(/model.19/cv2/act/Sigmoid, /model.19/cv2/act/Mul)"
+        ],
+        "profile_ms": 1.279328125
+      },
+      {
+        "name": "/model.20/conv/Conv",
+        "operator": "Conv",
+        "macs": 2123366400,
+        "native_status": "fp16_input_weight_formats",
+        "layers": [
+          "/model.20/conv/Conv + PWN(/model.20/act/Sigmoid, /model.20/act/Mul)"
+        ],
+        "profile_ms": 1.8193984375
+      },
+      {
+        "name": "/model.23/cv2.1/cv2.1.0/conv/Conv",
+        "operator": "Conv",
+        "macs": 1061683200,
+        "native_status": "fp16_input_weight_formats",
+        "layers": [
+          "/model.23/cv2.1/cv2.1.0/conv/Conv + PWN(/model.23/cv2.1/cv2.1.0/act/Sigmoid, /model.23/cv2.1/cv2.1.0/act/Mul)"
+        ],
+        "profile_ms": 0.87140625
+      },
+      {
+        "name": "/model.23/cv3.1/cv3.1.0/cv3.1.0.0/conv/Conv",
+        "operator": "Conv",
+        "macs": 11059200,
+        "native_status": "fp16_input_weight_formats",
+        "layers": [
+          "/model.23/cv3.1/cv3.1.0/cv3.1.0.0/conv/Conv"
+        ],
+        "profile_ms": 0.34382578125
+      }
+    ],
+    "six_FP16_fused_layer_ms": 4.60243671875,
+    "six_useful_macs": 5319475200,
+    "model19_reformat_ms": 1.564244765625,
+    "model19_kgen_ms": 0.5400796875,
+    "mechanism": "Restore original frozen INT8 Q/DQ only for three outer activations and affected six weight inputs;retain other accepted FP16 weight recovery and all current model2/model4/model16/stem/layout optimizations.",
+    "historical_host_only": {
+      "control_AP_percent": 28.030312274411486,
+      "alternative_AP_percent": 27.722165853308073,
+      "AP_delta_pp": -0.3081464211034113,
+      "AP50_delta_pp": -0.535615771579917,
+      "per_class": {
+        "1": {
+          "name": "pedestrian",
+          "AP_delta_pp": -0.4430348417138352
+        },
+        "2": {
+          "name": "people",
+          "AP_delta_pp": -0.4966453068946275
+        },
+        "3": {
+          "name": "bicycle",
+          "AP_delta_pp": 0.01197843263510967
+        },
+        "4": {
+          "name": "car",
+          "AP_delta_pp": -0.33612719437150496
+        },
+        "5": {
+          "name": "van",
+          "AP_delta_pp": -0.032420309805553105
+        },
+        "6": {
+          "name": "truck",
+          "AP_delta_pp": -0.9394447177652421
+        },
+        "7": {
+          "name": "tricycle",
+          "AP_delta_pp": -0.2056547869226516
+        },
+        "8": {
+          "name": "awning-tricycle",
+          "AP_delta_pp": 0.0494359966853819
+        },
+        "9": {
+          "name": "bus",
+          "AP_delta_pp": -0.386050237356117
+        },
+        "10": {
+          "name": "motor",
+          "AP_delta_pp": -0.29294288543703084
+        }
+      },
+      "caveat": "Historical B1 host recipe pair also differs in weight recovery;this is not isolated causal sensitivity,not current B4/native AP,and not a measured speedup."
+    },
+    "full_target_not_guaranteed": true,
+    "not_all_layer_or_reformat_time_removable": true
+  },
+  "priority_2": {
+    "scope": "model6 and model13 complete C192 residual postops;maintain current precision",
+    "current_nonconv_ms": {
+      "model.6": 1.23929515625,
+      "model.13": 1.23489140625
+    },
+    "caveat": "Budget for dataflow review only;new scale/math/layout and complete-neighborhood qualification required,not a direct reuse claim."
+  },
+  "lower_priorities": [
+    "P3 Detect sensitive regression/classification precision:high accuracy risk;do not blanket quantize.",
+    "model3/model5 already INT8 with multiple negative tactic/address/reuse experiments;require a new mechanism.",
+    "model20 alone only1.8194ms,insufficient to close the3.6423ms formal gap even under impossible zero-cost assumption;evaluate complete affected chain.",
+    "No input-resolution/model change/training requested;retain640 and original learned weights."
+  ],
+  "proposed_new_quality_policy": {
+    "status": "proposal_pending_user_preference_not_applied",
+    "reference": "current53022 native548val",
+    "maximum_additional_AP_loss_pp": 0.5,
+    "AP_floor_percent": 27.57356201378716,
+    "maximum_additional_AP50_loss_pp": 1.0,
+    "maximum_per_class_AP_loss_pp": 2.0,
+    "small_target_check": "Existing official metrics lack AP_small;add explicitly defined fixed small-object subset/recall diagnostic before claiming small-object nonregression."
+  },
+  "next_validation": [
+    "First inspect exact current graph and all consumers;retain source scales/weights and existing plugins.",
+    "Use single guarded candidate;evaluate native548val/current reference and per-class differences before adoption.",
+    "Inspect actual INT8 implementation/layout and full same-round C1 performance/tails/resources;do not infer speed from MAC share.",
+    "If precision tradeoff insufficient for60,consider measured precision-preserving model6/13 dataflow as a separate step."
+  ],
+  "sources": {
+    "outputs/modelopt_m2_20261031_v1/FULL_RESULT.json": "663bbd83bd8954b9de0ea131bf02efb950223aecd7379fa2f68a556b6f4d4756",
+    "outputs/modelopt_m2_20261031_v1/full_analysis_review/runtime_accounts.json": "13b575aa80bb28604f22e56f72140585095aacd3cc4683ddcc178d761aa80f00",
+    "outputs/modelopt_m2_20261031_v1/full_model/candidate_original_MAC_budget.json": "5abbc7ce90e1e66c2c2101ea131a7f1e25d277e0c77a42f10f9e48fb9341a08c",
+    "outputs/modelopt_conditional_20261023_v1/host_summary.json": "3f83198687a4ad009ee52c3e0d099ba07af1e32f1a872a2f8adb360babbbc38f",
+    "outputs/modelopt_conditional_20261023_v1/variants/noncompute_neck_19_outer_weight_closure/intervention.json": "38038b56d86882f9fe8ffe88de93597bc7b346a6d542090050db220758acd14f",
+    "outputs/modelopt_conditional_20261023_v1/variants/head_internal_all_noncompute/intervention.json": "0993e5e129acf8aab38445d7f6db2458b8207ed33b75ca687c9c8a16b5613ca0"
+  },
+  "external_method_reference": "https://docs.nvidia.com/deeplearning/tensorrt/10.x.x/inference-library/work-quantized-types.html",
+  "selected_reference_unchanged": true,
+  "no_new_measured_AP_or_FPS": true
+}

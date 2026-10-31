@@ -1,0 +1,68 @@
+{
+  "status": "model16_original25Conv_native_qualified_waiting_interactive_sudo",
+  "reference_full_engine": "1deeb7387e836238bbcb4be3083ff77cf7801e76943f630f2d8ba3fb6a668110",
+  "local_engines": {
+    "reference": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m16_20261030_v1/aligned_neighborhood_v1/reference/model.engine",
+      "sha256": "234f1cb9653ed4bab489aabcbf966ef59c1231f0f2a28023fee913357c26d8e3"
+    },
+    "packed": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m16_20261030_v1/aligned_neighborhood_v1/candidate/model.engine",
+      "sha256": "2cb4cfd7b03efdc0563d1206b245702c97ad3a4e20523b9dab546b24968a9157"
+    }
+  },
+  "original_scope_Conv": 25,
+  "original_model16_Conv": 16,
+  "actual_reference_matches_current_full": 25,
+  "actual_candidate_Conv_preserved": 25,
+  "both_generated_and_real_3_outputs_byteexact": true,
+  "all_four_scales_native_finite_pairs": 65011712,
+  "finite_blocks": 28,
+  "comparisons": 32,
+  "numerical_raw_files": 835,
+  "reference_entry_counts": {
+    "kgen": 10,
+    "Reformat": 19,
+    "Resize": 1,
+    "CaskConvolution": 24,
+    "NoOp": 6,
+    "PluginV3": 1,
+    "CaskJitConv": 1
+  },
+  "candidate_entry_counts": {
+    "kgen": 8,
+    "Reformat": 7,
+    "Resize": 1,
+    "CaskConvolution": 24,
+    "PluginV3": 5,
+    "NoOp": 3,
+    "CaskJitConv": 1
+  },
+  "additional_internal_C96_gathers": 2,
+  "no_new_CUDA_code": true,
+  "actual_reference_cache_keys": 1506,
+  "reference_cache_Tactic_patches": 3,
+  "before_after_build_cache_byte_identical": true,
+  "preserved_load_stage_timing_metadata_changes": 7,
+  "tools": 31,
+  "callers": 16,
+  "actual_board_preflight_assets": 85,
+  "sudo_requires_password": true,
+  "local_performance_not_started": true,
+  "new_full_Engine_not_built": true,
+  "new_full_val_not_run": true,
+  "candidate_adopted": false,
+  "primary_contexts": 1,
+  "secondary_contexts": 2,
+  "local_gate": {
+    "mean_reduction_percent": 5,
+    "all4_pairs_faster": true
+  },
+  "source_sha256": {
+    "outputs/modelopt_m16_20261030_v1/NATIVE_REVIEW.json": "c5e933bc4e4f7a15497e601b116b52018c475a80a425667f5118b1a6c09d9481",
+    "outputs/modelopt_m16_20261030_v1/NUMERIC_REVIEW.json": "4aafbeb7b84894e50afd4c19718119e5733d6b3d13e4d073837837766a7c2542",
+    "outputs/modelopt_m16_20261030_v1/REFERENCE_CACHE_REVIEW.json": "76cd4b169c05a3e37e7419abafbc3ec317bfcbacdac5ae812aed25511433d5c6",
+    "outputs/modelopt_m16_20261030_v1/local_v1/LOCAL_READY.json": "1f96e44893865e9442be11eed76ceffdd5bc6dff0051f33b12432f0713ada981",
+    "outputs/modelopt_m16_20261030_v1/logs/actual_board_preflight.json": "0be78f191a5e96bf5cab8f9029db79ea122976b082de7df74a0859f383b51dc0"
+  }
+}

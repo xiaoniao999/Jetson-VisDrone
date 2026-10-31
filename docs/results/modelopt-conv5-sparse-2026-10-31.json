@@ -1,0 +1,17 @@
+{
+  "status": "no_sparse_tactic_selected_no_speedup_training_not_started",
+  "mean_ms": {
+    "original": 2.986426985586481,
+    "dense": 2.9848994585196227,
+    "sparse": 3.012096861368764
+  },
+  "training_started": false,
+  "adopted": false,
+  "report": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_conv5_sparse_20261031_v1/result.md",
+  "scope": "Orin SM87 TRT10.16.2.10 model5 B4 INT8",
+  "tested_forms": [
+    "fused3x3",
+    "conv_only",
+    "packed1x1"
+  ]
+}

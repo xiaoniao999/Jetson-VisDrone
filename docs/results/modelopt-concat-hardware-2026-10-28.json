@@ -1,0 +1,1010 @@
+{
+  "status": "dynamic_hardware_analysis_supported_local_benefit_full_engine_pending",
+  "date": "2026-10-28",
+  "study": "modelopt_concat_20261027_v1",
+  "host_audit": {
+    "status": "all_five_cases_host_raw_replay_resource_audit_pass",
+    "raw_files_verified": 201,
+    "totals": {
+      "actions": 35,
+      "replay_processes": 23,
+      "requested_target_metrics": 40
+    },
+    "source_summary_sha256": "20598d2d2472f19e368499606d56a2f8abd064ee9163fb4505a2519b16790b17",
+    "original_raw_manifest_sha256": "d1b262c01702a584a5f2f1fa8ee9252fd78036fc33cf56b563615da4a7783dec",
+    "binary_report_API_extracted_on_board": true,
+    "host_binary_API_reexport": false,
+    "reason": "Host has no matching Nsight Compute report API module; canonical report hashes/records and all replay/resource/raw digests independently checked without GPU.",
+    "direct_DRAM_counters": false,
+    "full_model_performance_qualified": false,
+    "high_hardware_efficiency_proven": false
+  },
+  "targets": {
+    "input_pack": {
+      "kernel_name": "visdrone_input_pack::inputQuantizePack(const float *, uint4 *, int, float)",
+      "record_id": "0",
+      "source_mapping_action_id": "0",
+      "observed": {
+        "load_requests": 153600.0,
+        "store_requests": 102400.0,
+        "L1_load_sectors": 614400.0,
+        "L1_store_sectors": 3276800.0,
+        "L1_load_sectors_per_request": 4.0,
+        "L1_store_sectors_per_request": 32.0
+      },
+      "predicted": {
+        "load_requests": 153600,
+        "store_requests": 102400,
+        "L1_load_sectors": 614400,
+        "L1_store_sectors": 3276800
+      },
+      "prediction_matches": true,
+      "logical_work": {
+        "required_input_bytes": 19660800,
+        "logical_quantized_output_bytes": 4915200,
+        "physical_CHW32_output_bytes": 52428800
+      },
+      "derived": {
+        "L1_load_sector_bytes": 19660800.0,
+        "L1_store_sector_bytes": 104857600.0,
+        "L2_read_sector_bytes": 19666944.0,
+        "L2_write_sector_bytes": 53176608.0,
+        "L1_load_sector_bytes_over_required_input_bytes": 1.0,
+        "L1_store_sector_bytes_over_physical_output": 2.0,
+        "L2_write_sector_bytes_over_physical_output": 1.0142633056640624
+      },
+      "requested_hardware_metrics": {
+        "gpu__time_duration.sum": {
+          "value": 1171488.0,
+          "unit": "ns",
+          "raw_value": "1171488.0"
+        },
+        "l1tex__t_requests_pipe_lsu_mem_global_op_ld.sum": {
+          "value": 153600.0,
+          "unit": "",
+          "raw_value": "153600.0"
+        },
+        "l1tex__t_requests_pipe_lsu_mem_global_op_st.sum": {
+          "value": 102400.0,
+          "unit": "",
+          "raw_value": "102400.0"
+        },
+        "l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum": {
+          "value": 614400.0,
+          "unit": "sector",
+          "raw_value": "614400.0"
+        },
+        "l1tex__t_sectors_pipe_lsu_mem_global_op_st.sum": {
+          "value": 3276800.0,
+          "unit": "sector",
+          "raw_value": "3276800.0"
+        },
+        "l1tex__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 18.988723864016798,
+          "unit": "%",
+          "raw_value": "18.988723864016798"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 72.98162141458138,
+          "unit": "%",
+          "raw_value": "72.98162141458138"
+        },
+        "lts__t_sectors_op_read.sum": {
+          "value": 614592.0,
+          "unit": "sector",
+          "raw_value": "614592.0"
+        },
+        "lts__t_sectors_op_write.sum": {
+          "value": 1661769.0,
+          "unit": "sector",
+          "raw_value": "1661769.0"
+        },
+        "lts__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 25.60564002604585,
+          "unit": "%",
+          "raw_value": "25.60564002604585"
+        },
+        "sm__cycles_elapsed.avg.per_second": {
+          "value": 1009700483.4876671,
+          "unit": "hz",
+          "raw_value": "1009700483.4876671"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 93.26845577401396,
+          "unit": "%",
+          "raw_value": "93.26845577401396"
+        },
+        "smsp__warps_eligible.avg.per_cycle_active": {
+          "value": 0.132496643712665,
+          "unit": "warp",
+          "raw_value": "0.132496643712665"
+        },
+        "smsp__inst_issued.avg.per_cycle_active": {
+          "value": 0.11201650871006964,
+          "unit": "inst/cycle",
+          "raw_value": "0.11201650871006964"
+        },
+        "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+          "value": 90.29282836816907,
+          "unit": "%",
+          "raw_value": "90.29282836816907"
+        },
+        "smsp__warp_issue_stalled_lg_throttle_per_warp_active.pct": {
+          "value": 1.2504396689180997,
+          "unit": "%",
+          "raw_value": "1.2504396689180997"
+        },
+        "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": {
+          "value": 0.04549507626121993,
+          "unit": "%",
+          "raw_value": "0.04549507626121993"
+        },
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": {
+          "value": 0.0,
+          "unit": "sector",
+          "raw_value": "0.0"
+        },
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": {
+          "value": 0.0,
+          "unit": "sector",
+          "raw_value": "0.0"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 11.126727498452892,
+          "unit": "%",
+          "raw_value": "11.126727498452892"
+        }
+      },
+      "launch": {
+        "launch__barrier_count": {
+          "value": 0,
+          "unit": "",
+          "raw_value": "0"
+        },
+        "launch__block_dim_x": {
+          "value": 256,
+          "unit": "block",
+          "raw_value": "256"
+        },
+        "launch__block_dim_y": {
+          "value": 1,
+          "unit": "block",
+          "raw_value": "1"
+        },
+        "launch__block_dim_z": {
+          "value": 1,
+          "unit": "block",
+          "raw_value": "1"
+        },
+        "launch__block_size": {
+          "value": 256,
+          "unit": "",
+          "raw_value": "256"
+        },
+        "launch__context_id": {
+          "value": 1,
+          "unit": "",
+          "raw_value": "1"
+        },
+        "launch__device_id": {
+          "value": 0,
+          "unit": "",
+          "raw_value": "0"
+        },
+        "launch__function_pcs": {
+          "value": 1,
+          "unit": "",
+          "raw_value": "1"
+        },
+        "launch__grid_dim_x": {
+          "value": 4096,
+          "unit": "",
+          "raw_value": "4096"
+        },
+        "launch__grid_dim_y": {
+          "value": 1,
+          "unit": "",
+          "raw_value": "1"
+        },
+        "launch__grid_dim_z": {
+          "value": 1,
+          "unit": "",
+          "raw_value": "1"
+        },
+        "launch__grid_size": {
+          "value": 4096,
+          "unit": "",
+          "raw_value": "4096"
+        },
+        "launch__occupancy_limit_blocks": {
+          "value": 16.0,
+          "unit": "block",
+          "raw_value": "16.0"
+        },
+        "launch__occupancy_limit_registers": {
+          "value": 10.0,
+          "unit": "block",
+          "raw_value": "10.0"
+        },
+        "launch__occupancy_limit_shared_mem": {
+          "value": 8.0,
+          "unit": "block",
+          "raw_value": "8.0"
+        },
+        "launch__occupancy_limit_warps": {
+          "value": 6.0,
+          "unit": "block",
+          "raw_value": "6.0"
+        },
+        "launch__occupancy_per_block_size": {
+          "value": 2338.0,
+          "unit": "",
+          "raw_value": "2338.0"
+        },
+        "launch__occupancy_per_register_count": {
+          "value": 4976.0,
+          "unit": "",
+          "raw_value": "4976.0"
+        },
+        "launch__occupancy_per_shared_mem_size": {
+          "value": 992.0,
+          "unit": "",
+          "raw_value": "992.0"
+        },
+        "launch__persisting_l2_cache_size": {
+          "value": 786432,
+          "unit": "byte",
+          "raw_value": "786432"
+        },
+        "launch__registers_per_thread": {
+          "value": 18,
+          "unit": "register/thread",
+          "raw_value": "18"
+        },
+        "launch__registers_per_thread_allocated": {
+          "value": 24.0,
+          "unit": "register/thread",
+          "raw_value": "24.0"
+        },
+        "launch__shared_mem_config_size": {
+          "value": 8192,
+          "unit": "byte",
+          "raw_value": "8192"
+        },
+        "launch__shared_mem_per_block": {
+          "value": 1024,
+          "unit": "byte/block",
+          "raw_value": "1024"
+        },
+        "launch__shared_mem_per_block_allocated": {
+          "value": 1024.0,
+          "unit": "byte/block",
+          "raw_value": "1024.0"
+        },
+        "launch__shared_mem_per_block_driver": {
+          "value": 1024,
+          "unit": "byte/block",
+          "raw_value": "1024"
+        },
+        "launch__shared_mem_per_block_dynamic": {
+          "value": 0,
+          "unit": "byte/block",
+          "raw_value": "0"
+        },
+        "launch__shared_mem_per_block_static": {
+          "value": 0,
+          "unit": "byte/block",
+          "raw_value": "0"
+        },
+        "launch__sm_count": {
+          "value": 8,
+          "unit": "SM",
+          "raw_value": "8"
+        },
+        "launch__stack_size": {
+          "value": 1024.0,
+          "unit": "",
+          "raw_value": "1024.0"
+        },
+        "launch__stream_id": {
+          "value": 16,
+          "unit": "",
+          "raw_value": "16"
+        },
+        "launch__thread_count": {
+          "value": 1048576,
+          "unit": "thread",
+          "raw_value": "1048576"
+        },
+        "launch__tpc_count": {
+          "value": 4,
+          "unit": "",
+          "raw_value": "4"
+        },
+        "launch__user_grid_dim_x": {
+          "value": 4096,
+          "unit": "",
+          "raw_value": "4096"
+        },
+        "launch__user_grid_dim_y": {
+          "value": 1,
+          "unit": "",
+          "raw_value": "1"
+        },
+        "launch__user_grid_dim_z": {
+          "value": 1,
+          "unit": "",
+          "raw_value": "1"
+        },
+        "launch__user_grid_size": {
+          "value": 4096,
+          "unit": "",
+          "raw_value": "4096"
+        },
+        "launch__uses_blocks_as_clusters": {
+          "value": 0,
+          "unit": "",
+          "raw_value": "0"
+        },
+        "launch__uses_cdp": {
+          "value": 0.0,
+          "unit": "",
+          "raw_value": "0.0"
+        },
+        "launch__uses_green_context": {
+          "value": 0.0,
+          "unit": "",
+          "raw_value": "0.0"
+        },
+        "launch__uses_mps": {
+          "value": 0,
+          "unit": "",
+          "raw_value": "0"
+        },
+        "launch__uses_nvlink_centric_scheduling": {
+          "value": 0,
+          "unit": "",
+          "raw_value": "0"
+        },
+        "launch__uses_vgpu": {
+          "value": 0,
+          "unit": "",
+          "raw_value": "0"
+        },
+        "launch__waves_per_multiprocessor": {
+          "value": 85.33333333333333,
+          "unit": "",
+          "raw_value": "85.33333333333333"
+        }
+      },
+      "telemetry": {
+        "timestamp_resolution_seconds": 1,
+        "interval_ms": 100,
+        "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+        "measured_loop_start_unix_ns": 1793152032193121468,
+        "measured_loop_end_unix_ns": 1793152097164291253,
+        "selected_samples": 557,
+        "all_samples": 558,
+        "first_selected_epoch_second": 1793152032,
+        "last_selected_epoch_second": 1793152097,
+        "metrics": {
+          "gpu_mhz_min": {
+            "count": 557,
+            "minimum": 1002.0,
+            "mean": 1012.0610412926392,
+            "maximum": 1018.0
+          },
+          "gpu_mhz_max": {
+            "count": 557,
+            "minimum": 1002.0,
+            "mean": 1012.0610412926392,
+            "maximum": 1018.0
+          },
+          "cpu_mhz_min": {
+            "count": 557,
+            "minimum": 729.0,
+            "mean": 759.0771992818671,
+            "maximum": 1728.0
+          },
+          "cpu_mhz_max": {
+            "count": 557,
+            "minimum": 729.0,
+            "mean": 1614.2262118491922,
+            "maximum": 1728.0
+          },
+          "emc_mhz": {
+            "count": 557,
+            "minimum": 2133.0,
+            "mean": 2517.6786355475765,
+            "maximum": 3199.0
+          },
+          "cpu_temperature_c": {
+            "count": 557,
+            "minimum": 46.562,
+            "mean": 48.54490843806104,
+            "maximum": 50.312
+          },
+          "gpu_temperature_c": {
+            "count": 557,
+            "minimum": 46.312,
+            "mean": 48.72388509874327,
+            "maximum": 51.187
+          },
+          "board_power_w": {
+            "count": 557,
+            "minimum": 6.179,
+            "mean": 9.64737881508079,
+            "maximum": 16.334
+          },
+          "ram_used_mb": {
+            "count": 557,
+            "minimum": 1639.0,
+            "mean": 2145.8438061041293,
+            "maximum": 2370.0
+          },
+          "ram_total_mb": {
+            "count": 557,
+            "minimum": 7485.0,
+            "mean": 7485.0,
+            "maximum": 7485.0
+          },
+          "cpu_util_percent": {
+            "count": 557,
+            "minimum": 0.0,
+            "mean": 20.173847995212448,
+            "maximum": 41.166666666666664
+          },
+          "gpu_util_percent": {
+            "count": 557,
+            "minimum": 0.0,
+            "mean": 22.6983842010772,
+            "maximum": 83.0
+          },
+          "emc_util_percent": {
+            "count": 557,
+            "minimum": 0.0,
+            "mean": 20.622980251346497,
+            "maximum": 53.0
+          },
+          "cpu_listed_cores": {
+            "count": 557,
+            "minimum": 6,
+            "mean": 6.0,
+            "maximum": 6
+          }
+        }
+      },
+      "wrapper_process": {
+        "rss_mib": {
+          "count": 646,
+          "minimum": 0.265625,
+          "mean": 5.9170254450464395,
+          "maximum": 5.9296875
+        },
+        "observed_lifetime_hwm_mib": {
+          "count": 646,
+          "minimum": 0.265625,
+          "mean": 5.966071255804954,
+          "maximum": 5.98828125
+        },
+        "scope": "Independent diagnostic wrapper process; not target Runtime RSS."
+      },
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      },
+      "replays": 10,
+      "resource_scope": "Independent C1 application-replay diagnostics. Whole-process resources include loading/warmup/replay; wrapper RSS is not target Runtime RSS. Not formal FPS, DRAM bandwidth or C2 contention."
+    },
+    "concat_pack": {
+      "kernel_name": "visdrone_concat_pack::concatQuantizePack(const __half *, const unsigned int *, unsigned int *, __half)",
+      "record_id": "0",
+      "source_mapping_action_id": "13",
+      "observed": {
+        "load_requests": 102400.0,
+        "store_requests": 76800.0,
+        "L1_load_sectors": 614400.0,
+        "L1_store_sectors": 307200.0,
+        "L1_load_sectors_per_request": 6.0,
+        "L1_store_sectors_per_request": 4.0
+      },
+      "predicted": {
+        "load_requests": 102400,
+        "store_requests": 76800,
+        "L1_load_sectors": 614400,
+        "L1_store_sectors": 307200
+      },
+      "prediction_matches": true,
+      "logical_work": {
+        "required_FP16_residual_read_bytes": 9830400,
+        "required_INT8_branch_read_bytes": 4915200,
+        "physical_output_bytes": 9830400
+      },
+      "derived": {
+        "L1_load_sector_bytes": 19660800.0,
+        "L1_store_sector_bytes": 9830400.0,
+        "L2_read_sector_bytes": 19665152.0,
+        "L2_write_sector_bytes": 9830816.0,
+        "L1_load_sector_bytes_over_required_input_bytes": 1.3333333333333333,
+        "L1_store_sector_bytes_over_physical_output": 1.0,
+        "L2_write_sector_bytes_over_physical_output": 1.0000423177083333
+      },
+      "requested_hardware_metrics": {
+        "gpu__time_duration.sum": {
+          "value": 505504.0,
+          "unit": "ns",
+          "raw_value": "505504.0"
+        },
+        "l1tex__t_requests_pipe_lsu_mem_global_op_ld.sum": {
+          "value": 102400.0,
+          "unit": "",
+          "raw_value": "102400.0"
+        },
+        "l1tex__t_requests_pipe_lsu_mem_global_op_st.sum": {
+          "value": 76800.0,
+          "unit": "",
+          "raw_value": "76800.0"
+        },
+        "l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum": {
+          "value": 614400.0,
+          "unit": "sector",
+          "raw_value": "614400.0"
+        },
+        "l1tex__t_sectors_pipe_lsu_mem_global_op_st.sum": {
+          "value": 307200.0,
+          "unit": "sector",
+          "raw_value": "307200.0"
+        },
+        "l1tex__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 11.50461630061381,
+          "unit": "%",
+          "raw_value": "11.50461630061381"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 33.349059929176086,
+          "unit": "%",
+          "raw_value": "33.349059929176086"
+        },
+        "lts__t_sectors_op_read.sum": {
+          "value": 614536.0,
+          "unit": "sector",
+          "raw_value": "614536.0"
+        },
+        "lts__t_sectors_op_write.sum": {
+          "value": 307213.0,
+          "unit": "sector",
+          "raw_value": "307213.0"
+        },
+        "lts__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 27.27657848703691,
+          "unit": "%",
+          "raw_value": "27.27657848703691"
+        },
+        "sm__cycles_elapsed.avg.per_second": {
+          "value": 1010045420.0164587,
+          "unit": "hz",
+          "raw_value": "1010045420.0164587"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 90.4682173030439,
+          "unit": "%",
+          "raw_value": "90.4682173030439"
+        },
+        "smsp__warps_eligible.avg.per_cycle_active": {
+          "value": 0.36361653013916645,
+          "unit": "warp",
+          "raw_value": "0.36361653013916645"
+        },
+        "smsp__inst_issued.avg.per_cycle_active": {
+          "value": 0.25106618408323844,
+          "unit": "inst/cycle",
+          "raw_value": "0.25106618408323844"
+        },
+        "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+          "value": 85.90524404752256,
+          "unit": "%",
+          "raw_value": "85.90524404752256"
+        },
+        "smsp__warp_issue_stalled_lg_throttle_per_warp_active.pct": {
+          "value": 0.010871734175311709,
+          "unit": "%",
+          "raw_value": "0.010871734175311709"
+        },
+        "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": {
+          "value": 0.8746295381917497,
+          "unit": "%",
+          "raw_value": "0.8746295381917497"
+        },
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": {
+          "value": 0.0,
+          "unit": "sector",
+          "raw_value": "0.0"
+        },
+        "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": {
+          "value": 0.0,
+          "unit": "sector",
+          "raw_value": "0.0"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 25.87735662440117,
+          "unit": "%",
+          "raw_value": "25.87735662440117"
+        }
+      },
+      "launch": {
+        "launch__barrier_count": {
+          "value": 0,
+          "unit": "",
+          "raw_value": "0"
+        },
+        "launch__block_dim_x": {
+          "value": 256,
+          "unit": "block",
+          "raw_value": "256"
+        },
+        "launch__block_dim_y": {
+          "value": 1,
+          "unit": "block",
+          "raw_value": "1"
+        },
+        "launch__block_dim_z": {
+          "value": 1,
+          "unit": "block",
+          "raw_value": "1"
+        },
+        "launch__block_size": {
+          "value": 256,
+          "unit": "",
+          "raw_value": "256"
+        },
+        "launch__context_id": {
+          "value": 1,
+          "unit": "",
+          "raw_value": "1"
+        },
+        "launch__device_id": {
+          "value": 0,
+          "unit": "",
+          "raw_value": "0"
+        },
+        "launch__function_pcs": {
+          "value": 1,
+          "unit": "",
+          "raw_value": "1"
+        },
+        "launch__grid_dim_x": {
+          "value": 4096,
+          "unit": "",
+          "raw_value": "4096"
+        },
+        "launch__grid_dim_y": {
+          "value": 1,
+          "unit": "",
+          "raw_value": "1"
+        },
+        "launch__grid_dim_z": {
+          "value": 1,
+          "unit": "",
+          "raw_value": "1"
+        },
+        "launch__grid_size": {
+          "value": 4096,
+          "unit": "",
+          "raw_value": "4096"
+        },
+        "launch__occupancy_limit_blocks": {
+          "value": 16.0,
+          "unit": "block",
+          "raw_value": "16.0"
+        },
+        "launch__occupancy_limit_registers": {
+          "value": 16.0,
+          "unit": "block",
+          "raw_value": "16.0"
+        },
+        "launch__occupancy_limit_shared_mem": {
+          "value": 8.0,
+          "unit": "block",
+          "raw_value": "8.0"
+        },
+        "launch__occupancy_limit_warps": {
+          "value": 6.0,
+          "unit": "block",
+          "raw_value": "6.0"
+        },
+        "launch__occupancy_per_block_size": {
+          "value": 2338.0,
+          "unit": "",
+          "raw_value": "2338.0"
+        },
+        "launch__occupancy_per_register_count": {
+          "value": 4976.0,
+          "unit": "",
+          "raw_value": "4976.0"
+        },
+        "launch__occupancy_per_shared_mem_size": {
+          "value": 992.0,
+          "unit": "",
+          "raw_value": "992.0"
+        },
+        "launch__persisting_l2_cache_size": {
+          "value": 786432,
+          "unit": "byte",
+          "raw_value": "786432"
+        },
+        "launch__registers_per_thread": {
+          "value": 16,
+          "unit": "register/thread",
+          "raw_value": "16"
+        },
+        "launch__registers_per_thread_allocated": {
+          "value": 16.0,
+          "unit": "register/thread",
+          "raw_value": "16.0"
+        },
+        "launch__shared_mem_config_size": {
+          "value": 8192,
+          "unit": "byte",
+          "raw_value": "8192"
+        },
+        "launch__shared_mem_per_block": {
+          "value": 1024,
+          "unit": "byte/block",
+          "raw_value": "1024"
+        },
+        "launch__shared_mem_per_block_allocated": {
+          "value": 1024.0,
+          "unit": "byte/block",
+          "raw_value": "1024.0"
+        },
+        "launch__shared_mem_per_block_driver": {
+          "value": 1024,
+          "unit": "byte/block",
+          "raw_value": "1024"
+        },
+        "launch__shared_mem_per_block_dynamic": {
+          "value": 0,
+          "unit": "byte/block",
+          "raw_value": "0"
+        },
+        "launch__shared_mem_per_block_static": {
+          "value": 0,
+          "unit": "byte/block",
+          "raw_value": "0"
+        },
+        "launch__sm_count": {
+          "value": 8,
+          "unit": "SM",
+          "raw_value": "8"
+        },
+        "launch__stack_size": {
+          "value": 1024.0,
+          "unit": "",
+          "raw_value": "1024.0"
+        },
+        "launch__stream_id": {
+          "value": 18,
+          "unit": "",
+          "raw_value": "18"
+        },
+        "launch__thread_count": {
+          "value": 1048576,
+          "unit": "thread",
+          "raw_value": "1048576"
+        },
+        "launch__tpc_count": {
+          "value": 4,
+          "unit": "",
+          "raw_value": "4"
+        },
+        "launch__user_grid_dim_x": {
+          "value": 4096,
+          "unit": "",
+          "raw_value": "4096"
+        },
+        "launch__user_grid_dim_y": {
+          "value": 1,
+          "unit": "",
+          "raw_value": "1"
+        },
+        "launch__user_grid_dim_z": {
+          "value": 1,
+          "unit": "",
+          "raw_value": "1"
+        },
+        "launch__user_grid_size": {
+          "value": 4096,
+          "unit": "",
+          "raw_value": "4096"
+        },
+        "launch__uses_blocks_as_clusters": {
+          "value": 0,
+          "unit": "",
+          "raw_value": "0"
+        },
+        "launch__uses_cdp": {
+          "value": 0.0,
+          "unit": "",
+          "raw_value": "0.0"
+        },
+        "launch__uses_green_context": {
+          "value": 0.0,
+          "unit": "",
+          "raw_value": "0.0"
+        },
+        "launch__uses_mps": {
+          "value": 0,
+          "unit": "",
+          "raw_value": "0"
+        },
+        "launch__uses_nvlink_centric_scheduling": {
+          "value": 0,
+          "unit": "",
+          "raw_value": "0"
+        },
+        "launch__uses_vgpu": {
+          "value": 0,
+          "unit": "",
+          "raw_value": "0"
+        },
+        "launch__waves_per_multiprocessor": {
+          "value": 85.33333333333333,
+          "unit": "",
+          "raw_value": "85.33333333333333"
+        }
+      },
+      "telemetry": {
+        "timestamp_resolution_seconds": 1,
+        "interval_ms": 100,
+        "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+        "measured_loop_start_unix_ns": 1793152119427240358,
+        "measured_loop_end_unix_ns": 1793152184093261179,
+        "selected_samples": 554,
+        "all_samples": 554,
+        "first_selected_epoch_second": 1793152119,
+        "last_selected_epoch_second": 1793152184,
+        "metrics": {
+          "gpu_mhz_min": {
+            "count": 554,
+            "minimum": 1003.0,
+            "mean": 1012.7581227436823,
+            "maximum": 1019.0
+          },
+          "gpu_mhz_max": {
+            "count": 554,
+            "minimum": 1003.0,
+            "mean": 1012.7581227436823,
+            "maximum": 1019.0
+          },
+          "cpu_mhz_min": {
+            "count": 554,
+            "minimum": 671.0,
+            "mean": 939.8068592057762,
+            "maximum": 1728.0
+          },
+          "cpu_mhz_max": {
+            "count": 554,
+            "minimum": 729.0,
+            "mean": 1600.4548736462093,
+            "maximum": 1728.0
+          },
+          "emc_mhz": {
+            "count": 554,
+            "minimum": 2133.0,
+            "mean": 2440.870036101083,
+            "maximum": 3199.0
+          },
+          "cpu_temperature_c": {
+            "count": 554,
+            "minimum": 48.968,
+            "mean": 50.86743321299639,
+            "maximum": 52.75
+          },
+          "gpu_temperature_c": {
+            "count": 554,
+            "minimum": 49.125,
+            "mean": 51.88618953068592,
+            "maximum": 55.406
+          },
+          "board_power_w": {
+            "count": 554,
+            "minimum": 6.219,
+            "mean": 11.002146209386282,
+            "maximum": 20.428
+          },
+          "ram_used_mb": {
+            "count": 554,
+            "minimum": 1615.0,
+            "mean": 2027.7779783393503,
+            "maximum": 2197.0
+          },
+          "ram_total_mb": {
+            "count": 554,
+            "minimum": 7485.0,
+            "mean": 7485.0,
+            "maximum": 7485.0
+          },
+          "cpu_util_percent": {
+            "count": 554,
+            "minimum": 0.0,
+            "mean": 24.323706377858002,
+            "maximum": 56.0
+          },
+          "gpu_util_percent": {
+            "count": 554,
+            "minimum": 0.0,
+            "mean": 26.96389891696751,
+            "maximum": 95.0
+          },
+          "emc_util_percent": {
+            "count": 554,
+            "minimum": 0.0,
+            "mean": 17.25812274368231,
+            "maximum": 39.0
+          },
+          "cpu_listed_cores": {
+            "count": 554,
+            "minimum": 6,
+            "mean": 6.0,
+            "maximum": 6
+          }
+        }
+      },
+      "wrapper_process": {
+        "rss_mib": {
+          "count": 643,
+          "minimum": 0.265625,
+          "mean": 5.9169785186625194,
+          "maximum": 5.92578125
+        },
+        "observed_lifetime_hwm_mib": {
+          "count": 643,
+          "minimum": 0.265625,
+          "mean": 5.967814444012442,
+          "maximum": 5.98828125
+        },
+        "scope": "Independent diagnostic wrapper process; not target Runtime RSS."
+      },
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      },
+      "replays": 10,
+      "resource_scope": "Independent C1 application-replay diagnostics. Whole-process resources include loading/warmup/replay; wrapper RSS is not target Runtime RSS. Not formal FPS, DRAM bandwidth or C2 contention."
+    }
+  },
+  "mapping_action_counts": {
+    "map_input_pack": 1,
+    "map_reference": 17,
+    "map_packed": 15
+  },
+  "source_summary_sha256": "20598d2d2472f19e368499606d56a2f8abd064ee9163fb4505a2519b16790b17",
+  "bound_input_pack_source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
+  "bound_concat_source_sha256": "adf3d316e7e4d734fe3a158fa6566691432139c6b5b8eaad6ec63d2195b66e4e",
+  "direct_DRAM_counter_available": false,
+  "new_TensorCore_instruction_metrics_collected": false,
+  "high_hardware_efficiency_proven": false,
+  "full_model_performance_qualified": false,
+  "conclusions": [
+    "Exact dynamic request/sector totals match per-instruction addresses and active-lane predictions for both selected kernels.",
+    "Input-pack stores touch twice physical-output bytes at L1 sector level, while L2 write-sector bytes are about1.0143 times physical output. Do not infer doubled DRAM traffic.",
+    "Concat stores cover sectors fully; its C48/C32 INT8 branch boundary gives partial-sector reads, and aggregate L1 read-sector bytes are4/3 of necessary input bytes.",
+    "High active warps plus low eligible/issued instructions and high long-scoreboard stalls support memory-dependency latency as a candidate bottleneck, without proving DRAM bandwidth saturation or a unique cause.",
+    "Registers/shared-memory occupancy limits exceed the six blocks allowed by the chosen block-size/warp limit; no local LD/ST sectors were observed. Further register caps lack a demonstrated occupancy benefit.",
+    "These two non-matrix kernels have no TensorCore workload in bound source/SASS; old Conv counters remain separately scoped.",
+    "Block/grid4096x256,8SM and85.33 nominal waves do not indicate an undersized grid. No per-SM imbalance, dynamic branch efficiency or excessive-wavefront counters collected.",
+    "Static concatREG10 and reported/allocated launch16 are separated; warp-granular register rounding explains a compatible allocation, without treating staticREG as actual launch residency.",
+    "No high-efficiency or performance-limit claim: no matched DRAM roofline, current whole-engine C2 contention evidence, or controlled alternate thread-mapping intervention yet."
+  ],
+  "references": [
+    {
+      "title": "NVIDIA Profiling Guide",
+      "url": "https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html"
+    },
+    {
+      "title": "NVIDIA explanation of compile/runtime register allocation granularity",
+      "url": "https://forums.developer.nvidia.com/t/why-register-per-thread-in-nsight-compute-different-from-nvcc-ptxas-options-v/237752"
+    }
+  ],
+  "resource_notes": "25W/id1,100ms nominal whole separate profiler processes including startup,warmup and replay gaps; <=1s timestamp-boundary uncertainty. These values are not per-kernel energy or uninstrumented timing. NCU durations retained only as instrumented provenance."
+}

@@ -1,0 +1,20 @@
+{
+  "status": "no_global_window_achieved_but_no_usable_speedup",
+  "adopted": false,
+  "selected_reference": "m2_fused_l5",
+  "selected_engine_sha256": "53022e908906a091a0c869ba78bedabfb2538402342f843cb6c971ec01ab49e7",
+  "current_formal_c1_fps": 56.8917606434,
+  "current_AP_percent": 28.0735620138,
+  "global_window_bytes_removed_vs_previous_failed_pack": 44236800,
+  "global_window_bytes_new": 0,
+  "prior_265_artifacts_verified": true,
+  "all_jobs_finished": true,
+  "pending_authentication": false,
+  "full_model_built_or_validated": false,
+  "final_same_round_mean_ms": {
+    "reference": 2.987490362913249,
+    "base": 4.104833383356071,
+    "candidate": 4.032106502347418
+  },
+  "report": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_conv5_direct_20261031_v1/result.md"
+}

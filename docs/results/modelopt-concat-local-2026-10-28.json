@@ -1,0 +1,1084 @@
+{
+  "status": "local_screen_pass_counter_and_full_engine_pending",
+  "date": "2026-10-28",
+  "study": "modelopt_concat_20261027_v1",
+  "scope": "native_complete_concat_two_branches_and_cv3_not_full_model_or_video",
+  "raw_artifacts_verified": 121,
+  "identity": {
+    "scope": "Local complete two-branch Concat plus original consuming cv3 Conv, not full model",
+    "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+    "libraries": {
+      "input_pack": {
+        "scope": "Original RAW Runtime plus native input-quantize/CHW32-pack version1 Plugin; same preload on both Engines, no Runtime recompile.",
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+        "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
+        "plugin_name": "VisDroneInputQuantizePack",
+        "plugin_version": "1",
+        "plugin_namespace": "JetsonVisDrone",
+        "local_timing_review_sha256": "f5d07bd11f085ca41dea032cd7bced8044d977b1ac66649dda1854fe9e085fee",
+        "local_correctness_scope": "Generated/real quantization and full preparation+Conv neighborhood exact.",
+        "local_process_memory_available": true
+      },
+      "concat_pack": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "sha256": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+        "source_sha256": "adf3d316e7e4d734fe3a158fa6566691432139c6b5b8eaad6ec63d2195b66e4e",
+        "version": "1"
+      }
+    },
+    "engines": {
+      "reference": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_probe/neighborhood_reference.engine",
+        "sha256": "8555363d636ad258b0dc29e197aa914acd59070ca937ed731ac3d1712a1e73e0"
+      },
+      "packed": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/neighborhood_packed.engine",
+        "sha256": "3eff5c0b2c13347cefbe93e1a5dc33d082662a83859c06209670ce412780fc30"
+      }
+    },
+    "properties": {
+      "name": "Orin",
+      "runtime": 13020,
+      "driver": 13020,
+      "trt_header": "10.16.2.10",
+      "major": 8,
+      "minor": 7,
+      "multiProcessorCount": 8,
+      "totalGlobalMem": 7849050112,
+      "memoryBusWidth": 128,
+      "l2CacheSize": 4194304,
+      "sharedMemPerBlock": 49152,
+      "sharedMemPerBlockOptin": 166912,
+      "sharedMemPerMultiprocessor": 167936,
+      "reservedSharedMemPerBlock": 1024,
+      "textureAlignment": 512,
+      "integrated": 1,
+      "warpSize": 32,
+      "regsPerBlock": 65536,
+      "maxThreadsPerBlock": 1024
+    },
+    "checker_sha256": "859eee052aaefd642767d41fb719b1bae1b029813d0949b76a3883652da84ffb",
+    "trtexec_sha256": "94a5b196c4706ad2277841573c66381431115a11bb7dbaae3242ef523ec1ecf5"
+  },
+  "groups": {
+    "reference": {
+      "compute": {
+        "count": 6852,
+        "mean_ms": 5.8422036164623465,
+        "p50_ms": 5.8418,
+        "p95_ms": 5.84937,
+        "p99_ms": 5.85327
+      },
+      "round_ids": [
+        "01_reference",
+        "04_reference",
+        "05_reference",
+        "08_reference"
+      ],
+      "resource_metrics": {
+        "gpu_mhz_min": {
+          "count": 279,
+          "minimum": 1002.0,
+          "mean": 1008.9928315412186,
+          "maximum": 1015.0
+        },
+        "gpu_mhz_max": {
+          "count": 279,
+          "minimum": 1002.0,
+          "mean": 1008.9928315412186,
+          "maximum": 1015.0
+        },
+        "cpu_mhz_min": {
+          "count": 279,
+          "minimum": 729.0,
+          "mean": 729.0,
+          "maximum": 729.0
+        },
+        "cpu_mhz_max": {
+          "count": 279,
+          "minimum": 729.0,
+          "mean": 729.5519713261649,
+          "maximum": 883.0
+        },
+        "emc_mhz": {
+          "count": 279,
+          "minimum": 3199.0,
+          "mean": 3199.0,
+          "maximum": 3199.0
+        },
+        "cpu_temperature_c": {
+          "count": 279,
+          "minimum": 48.093,
+          "mean": 54.342132616487454,
+          "maximum": 58.0
+        },
+        "gpu_temperature_c": {
+          "count": 279,
+          "minimum": 50.468,
+          "mean": 58.10950179211469,
+          "maximum": 62.218
+        },
+        "board_power_w": {
+          "count": 279,
+          "minimum": 20.261,
+          "mean": 20.397394265232972,
+          "maximum": 20.506
+        },
+        "ram_used_mb": {
+          "count": 279,
+          "minimum": 2017.0,
+          "mean": 2021.9068100358422,
+          "maximum": 2029.0
+        },
+        "ram_total_mb": {
+          "count": 279,
+          "minimum": 7485.0,
+          "mean": 7485.0,
+          "maximum": 7485.0
+        },
+        "cpu_util_percent": {
+          "count": 279,
+          "minimum": 0.0,
+          "mean": 3.024492234169654,
+          "maximum": 6.666666666666667
+        },
+        "gpu_util_percent": {
+          "count": 279,
+          "minimum": 99.0,
+          "mean": 99.0,
+          "maximum": 99.0
+        },
+        "emc_util_percent": {
+          "count": 279,
+          "minimum": 45.0,
+          "mean": 52.30107526881721,
+          "maximum": 53.0
+        },
+        "cpu_listed_cores": {
+          "count": 279,
+          "minimum": 6,
+          "mean": 6.0,
+          "maximum": 6
+        }
+      },
+      "rss_mib": {
+        "count": 317,
+        "minimum": 459.87109375,
+        "mean": 460.7428405954259,
+        "maximum": 461.13671875
+      },
+      "observed_lifetime_hwm_mib": {
+        "count": 484,
+        "minimum": 197.55078125,
+        "mean": 458.4306156379132,
+        "maximum": 461.32421875
+      },
+      "resource_samples": 279
+    },
+    "packed": {
+      "compute": {
+        "count": 7939,
+        "mean_ms": 5.042069522609901,
+        "p50_ms": 5.04199,
+        "p95_ms": 5.04639,
+        "p99_ms": 5.04932
+      },
+      "round_ids": [
+        "02_packed",
+        "03_packed",
+        "06_packed",
+        "07_packed"
+      ],
+      "resource_metrics": {
+        "gpu_mhz_min": {
+          "count": 279,
+          "minimum": 1006.0,
+          "mean": 1008.9283154121864,
+          "maximum": 1012.0
+        },
+        "gpu_mhz_max": {
+          "count": 279,
+          "minimum": 1006.0,
+          "mean": 1008.9283154121864,
+          "maximum": 1012.0
+        },
+        "cpu_mhz_min": {
+          "count": 279,
+          "minimum": 729.0,
+          "mean": 729.0,
+          "maximum": 729.0
+        },
+        "cpu_mhz_max": {
+          "count": 279,
+          "minimum": 729.0,
+          "mean": 730.652329749104,
+          "maximum": 1190.0
+        },
+        "emc_mhz": {
+          "count": 279,
+          "minimum": 3199.0,
+          "mean": 3199.0,
+          "maximum": 3199.0
+        },
+        "cpu_temperature_c": {
+          "count": 279,
+          "minimum": 50.937,
+          "mean": 54.80011111111111,
+          "maximum": 57.75
+        },
+        "gpu_temperature_c": {
+          "count": 279,
+          "minimum": 54.312,
+          "mean": 58.69037275985663,
+          "maximum": 61.843
+        },
+        "board_power_w": {
+          "count": 279,
+          "minimum": 20.895,
+          "mean": 21.034465949820788,
+          "maximum": 21.133
+        },
+        "ram_used_mb": {
+          "count": 279,
+          "minimum": 2014.0,
+          "mean": 2023.225806451613,
+          "maximum": 2034.0
+        },
+        "ram_total_mb": {
+          "count": 279,
+          "minimum": 7485.0,
+          "mean": 7485.0,
+          "maximum": 7485.0
+        },
+        "cpu_util_percent": {
+          "count": 279,
+          "minimum": 0.0,
+          "mean": 2.886499402628435,
+          "maximum": 9.5
+        },
+        "gpu_util_percent": {
+          "count": 279,
+          "minimum": 99.0,
+          "mean": 99.0,
+          "maximum": 99.0
+        },
+        "emc_util_percent": {
+          "count": 279,
+          "minimum": 55.0,
+          "mean": 58.376344086021504,
+          "maximum": 59.0
+        },
+        "cpu_listed_cores": {
+          "count": 279,
+          "minimum": 6,
+          "mean": 6.0,
+          "maximum": 6
+        }
+      },
+      "rss_mib": {
+        "count": 318,
+        "minimum": 445.171875,
+        "mean": 447.7637824292453,
+        "maximum": 449.3828125
+      },
+      "observed_lifetime_hwm_mib": {
+        "count": 484,
+        "minimum": 209.74609375,
+        "mean": 445.7167242381198,
+        "maximum": 449.390625
+      },
+      "resource_samples": 279
+    }
+  },
+  "comparison": {
+    "packed_mean_reduction_percent": 13.695758422349446,
+    "paired_packed_over_reference": [
+      0.8625739111020143,
+      0.8630029088103498,
+      0.8636221493931401,
+      0.8629708099677222
+    ],
+    "passes_screen": true
+  },
+  "power_mode": {
+    "name": "25W",
+    "id": 1
+  },
+  "profiles": {
+    "reference": {
+      "invocations": 429,
+      "sum_layer_average_ms": 5.921069463869464,
+      "by_type": [
+        {
+          "group": "Reformat",
+          "layers": 7,
+          "average_ms": 2.656788344988345,
+          "percentage": 44.870075603742606
+        },
+        {
+          "group": "CaskConvolution",
+          "layers": 7,
+          "average_ms": 2.4330848484848486,
+          "percentage": 41.091982847551485
+        },
+        {
+          "group": "kgen",
+          "layers": 3,
+          "average_ms": 0.8311962703962704,
+          "percentage": 14.03794154870592
+        },
+        {
+          "group": "NoOp",
+          "layers": 3,
+          "average_ms": 0.0,
+          "percentage": 0.0
+        }
+      ],
+      "resources": {
+        "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+        "telemetry": {
+          "timestamp_resolution_seconds": 1,
+          "interval_ms": 100,
+          "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+          "measured_loop_start_unix_ns": 1793150815319841412,
+          "measured_loop_end_unix_ns": 1793150820906122943,
+          "selected_samples": 52,
+          "all_samples": 53,
+          "first_selected_epoch_second": 1793150815,
+          "last_selected_epoch_second": 1793150820,
+          "metrics": {
+            "gpu_mhz_min": {
+              "count": 52,
+              "minimum": 1000.0,
+              "mean": 1011.6923076923077,
+              "maximum": 1019.0
+            },
+            "gpu_mhz_max": {
+              "count": 52,
+              "minimum": 1000.0,
+              "mean": 1011.6923076923077,
+              "maximum": 1019.0
+            },
+            "cpu_mhz_min": {
+              "count": 52,
+              "minimum": 729.0,
+              "mean": 729.0,
+              "maximum": 729.0
+            },
+            "cpu_mhz_max": {
+              "count": 52,
+              "minimum": 729.0,
+              "mean": 1228.5,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 52,
+              "minimum": 3199.0,
+              "mean": 3199.0,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 52,
+              "minimum": 56.875,
+              "mean": 57.87640384615384,
+              "maximum": 58.718
+            },
+            "gpu_temperature_c": {
+              "count": 52,
+              "minimum": 58.531,
+              "mean": 61.32896153846154,
+              "maximum": 62.25
+            },
+            "board_power_w": {
+              "count": 52,
+              "minimum": 8.731,
+              "mean": 18.649673076923076,
+              "maximum": 20.623
+            },
+            "ram_used_mb": {
+              "count": 52,
+              "minimum": 1911.0,
+              "mean": 2017.4615384615386,
+              "maximum": 2038.0
+            },
+            "ram_total_mb": {
+              "count": 52,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 52,
+              "minimum": 0.0,
+              "mean": 10.301282051282051,
+              "maximum": 20.0
+            },
+            "gpu_util_percent": {
+              "count": 52,
+              "minimum": 0.0,
+              "mean": 84.32692307692308,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 52,
+              "minimum": 23.0,
+              "mean": 43.30769230769231,
+              "maximum": 51.0
+            },
+            "cpu_listed_cores": {
+              "count": 52,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          }
+        },
+        "rss_mib": {
+          "count": 53,
+          "minimum": 212.51953125,
+          "mean": 453.60959610849056,
+          "maximum": 458.66796875
+        },
+        "observed_lifetime_hwm_mib": {
+          "count": 53,
+          "minimum": 212.51953125,
+          "mean": 453.60959610849056,
+          "maximum": 458.66796875
+        }
+      },
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      },
+      "boundary_layers": [
+        {
+          "name": "Reformatting CopyNode for Output Tensor 0 to model.2.m.0.cv2.conv.weight + model.2.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.0/cv2/conv/Conv + PWN(/model.2/m.0/cv2/act/Sigmoid, /model.2/m.0/cv2/act/Mul)",
+          "layer_type": "Reformat",
+          "module_group": "model.2",
+          "average_ms": 0.5004941724941725,
+          "reported_average_ms": 0.500495,
+          "median_ms": 0.50048,
+          "total_ms": 214.712,
+          "percentage": 8.45278,
+          "tactic": "",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/model.2/m.0/m/m.0/cv2/act/Sigmoid, /model.2/m.0/m/m.0/cv2/act/Mul), /model.2/m.0/m/m.0/Add)",
+          "layer_type": "Reformat",
+          "module_group": "model.2",
+          "average_ms": 0.4710979020979021,
+          "reported_average_ms": 0.471098,
+          "median_ms": 0.471104,
+          "total_ms": 202.101,
+          "percentage": 7.9563,
+          "tactic": "",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major FP16 format"
+          ],
+          "output_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ]
+        },
+        {
+          "name": "Reformatting CopyNode for Output Tensor 0 to model.2.m.0.m.1.cv2.conv.weight + model.2.m.0.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.0/m/m.1/cv2/conv/Conv",
+          "layer_type": "Reformat",
+          "module_group": "model.2",
+          "average_ms": 0.4709044289044289,
+          "reported_average_ms": 0.470905,
+          "median_ms": 0.470944,
+          "total_ms": 202.018,
+          "percentage": 7.95304,
+          "tactic": "",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major FP16 format"
+          ],
+          "output_formats": [
+            "Channel major FP16 format where channel % 16 == 0"
+          ]
+        },
+        {
+          "name": "/model.2/m.0/Concat_/model.2/m.0/m/m.1/Add_output_0_clone_0 copy",
+          "layer_type": "Reformat",
+          "module_group": "model.2",
+          "average_ms": 0.42438927738927734,
+          "reported_average_ms": 0.42439,
+          "median_ms": 0.424384,
+          "total_ms": 182.063,
+          "percentage": 7.16746,
+          "tactic": "",
+          "input_formats": [
+            "Row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "/model.2/m.0/m/m.0/Add_output_0_QuantizeLinear",
+          "layer_type": "Reformat",
+          "module_group": "model.2",
+          "average_ms": 0.3773916083916084,
+          "reported_average_ms": 0.377392,
+          "median_ms": 0.377344,
+          "total_ms": 161.901,
+          "percentage": 6.37372,
+          "tactic": "",
+          "input_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "__myl_CastCastMulTanhMulAddMulAddCast_myl8_0",
+          "layer_type": "kgen",
+          "module_group": "unattributed",
+          "average_ms": 0.3073146853146853,
+          "reported_average_ms": 0.307314,
+          "median_ms": 0.307264,
+          "total_ms": 131.838,
+          "percentage": 5.19018,
+          "tactic": "__myl_CastCastMulTanhMulAddMulAddCast_0xd4874cf64288954dc1750a46b8a66b8f",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ]
+        },
+        {
+          "name": "__myl_CastCastMulTanhMulAddMulAddCast_myl16_0",
+          "layer_type": "kgen",
+          "module_group": "unattributed",
+          "average_ms": 0.305962703962704,
+          "reported_average_ms": 0.305962,
+          "median_ms": 0.305856,
+          "total_ms": 131.258,
+          "percentage": 5.16734,
+          "tactic": "__myl_CastCastMulTanhMulAddMulAddCast_0xd4874cf64288954dc1750a46b8a66b8f",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ]
+        },
+        {
+          "name": "__myl_MulMinMaxRounCast_myl17_0",
+          "layer_type": "kgen",
+          "module_group": "unattributed",
+          "average_ms": 0.21791888111888114,
+          "reported_average_ms": 0.217919,
+          "median_ms": 0.217952,
+          "total_ms": 93.4872,
+          "percentage": 3.6804,
+          "tactic": "__myl_MulMinMaxRounCast_0x0139eae68d7d310b55275ff1d9174697",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Int8"
+          ]
+        },
+        {
+          "name": "/model.2/m.0/cv1/act/Mul_output_0_DequantizeLinear_clone_1",
+          "layer_type": "Reformat",
+          "module_group": "model.2",
+          "average_ms": 0.21166200466200466,
+          "reported_average_ms": 0.211662,
+          "median_ms": 0.211648,
+          "total_ms": 90.803,
+          "percentage": 3.57472,
+          "tactic": "",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ]
+        },
+        {
+          "name": "/model.2/m.0/m/m.0/Add_output_0_DequantizeLinear_clone_1",
+          "layer_type": "Reformat",
+          "module_group": "model.2",
+          "average_ms": 0.20084895104895104,
+          "reported_average_ms": 0.200849,
+          "median_ms": 0.2008,
+          "total_ms": 86.1642,
+          "percentage": 3.39211,
+          "tactic": "",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ]
+        }
+      ],
+      "scope": "Separate instrumented run; average_ms=timeMs/global invocation count for additive attribution; reported_average_ms retains NVIDIA mean over that layer's own callbacks. Fused engine layer attribution, not primitive-op isolation. Cross-module fusions remain joint groups. Summed layer time may differ from unprofiled inference, especially with auxiliary streams."
+    },
+    "packed": {
+      "invocations": 479,
+      "sum_layer_average_ms": 5.121521503131524,
+      "by_type": [
+        {
+          "group": "CaskConvolution",
+          "layers": 7,
+          "average_ms": 2.429155949895616,
+          "percentage": 47.43035733444296
+        },
+        {
+          "group": "Reformat",
+          "layers": 5,
+          "average_ms": 1.7232883089770354,
+          "percentage": 33.647975663547264
+        },
+        {
+          "group": "kgen",
+          "layers": 2,
+          "average_ms": 0.6154446764091859,
+          "percentage": 12.016832810969861
+        },
+        {
+          "group": "PluginV3",
+          "layers": 1,
+          "average_ms": 0.35363256784968683,
+          "percentage": 6.904834191039915
+        },
+        {
+          "group": "NoOp",
+          "layers": 1,
+          "average_ms": 0.0,
+          "percentage": 0.0
+        }
+      ],
+      "resources": {
+        "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+        "telemetry": {
+          "timestamp_resolution_seconds": 1,
+          "interval_ms": 100,
+          "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+          "measured_loop_start_unix_ns": 1793150821576069923,
+          "measured_loop_end_unix_ns": 1793150826993709250,
+          "selected_samples": 50,
+          "all_samples": 51,
+          "first_selected_epoch_second": 1793150821,
+          "last_selected_epoch_second": 1793150826,
+          "metrics": {
+            "gpu_mhz_min": {
+              "count": 50,
+              "minimum": 1005.0,
+              "mean": 1009.9,
+              "maximum": 1019.0
+            },
+            "gpu_mhz_max": {
+              "count": 50,
+              "minimum": 1005.0,
+              "mean": 1009.9,
+              "maximum": 1019.0
+            },
+            "cpu_mhz_min": {
+              "count": 50,
+              "minimum": 729.0,
+              "mean": 729.0,
+              "maximum": 729.0
+            },
+            "cpu_mhz_max": {
+              "count": 50,
+              "minimum": 729.0,
+              "mean": 1251.56,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 50,
+              "minimum": 3199.0,
+              "mean": 3199.0,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 50,
+              "minimum": 56.906,
+              "mean": 57.79272,
+              "maximum": 58.312
+            },
+            "gpu_temperature_c": {
+              "count": 50,
+              "minimum": 58.718,
+              "mean": 61.43464,
+              "maximum": 62.281
+            },
+            "board_power_w": {
+              "count": 50,
+              "minimum": 8.971,
+              "mean": 19.15978,
+              "maximum": 21.172
+            },
+            "ram_used_mb": {
+              "count": 50,
+              "minimum": 1926.0,
+              "mean": 2023.38,
+              "maximum": 2036.0
+            },
+            "ram_total_mb": {
+              "count": 50,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 50,
+              "minimum": 0.0,
+              "mean": 10.213333333333333,
+              "maximum": 23.333333333333332
+            },
+            "gpu_util_percent": {
+              "count": 50,
+              "minimum": 0.0,
+              "mean": 85.4,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 50,
+              "minimum": 23.0,
+              "mean": 47.08,
+              "maximum": 56.0
+            },
+            "cpu_listed_cores": {
+              "count": 50,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          }
+        },
+        "rss_mib": {
+          "count": 51,
+          "minimum": 244.1171875,
+          "mean": 444.8034620098039,
+          "maximum": 448.90625
+        },
+        "observed_lifetime_hwm_mib": {
+          "count": 51,
+          "minimum": 244.1171875,
+          "mean": 444.8034620098039,
+          "maximum": 448.90625
+        }
+      },
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      },
+      "boundary_layers": [
+        {
+          "name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/model.2/m.0/m/m.1/cv2/act/Sigmoid, /model.2/m.0/m/m.1/cv2/act/Mul), /model.2/m.0/m/m.1/Add)",
+          "layer_type": "Reformat",
+          "module_group": "model.2",
+          "average_ms": 0.47152818371607513,
+          "reported_average_ms": 0.471528,
+          "median_ms": 0.470688,
+          "total_ms": 225.862,
+          "percentage": 9.20679,
+          "tactic": "",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major FP16 format"
+          ],
+          "output_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ]
+        },
+        {
+          "name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/model.2/m.0/m/m.0/cv2/act/Sigmoid, /model.2/m.0/m/m.0/cv2/act/Mul), /model.2/m.0/m/m.0/Add)",
+          "layer_type": "Reformat",
+          "module_group": "model.2",
+          "average_ms": 0.4712713987473904,
+          "reported_average_ms": 0.471272,
+          "median_ms": 0.471264,
+          "total_ms": 225.739,
+          "percentage": 9.20178,
+          "tactic": "",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major FP16 format"
+          ],
+          "output_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ]
+        },
+        {
+          "name": "/model.2/m.0/m/m.0/Add_output_0_QuantizeLinear",
+          "layer_type": "Reformat",
+          "module_group": "model.2",
+          "average_ms": 0.37741753653444676,
+          "reported_average_ms": 0.377417,
+          "median_ms": 0.377376,
+          "total_ms": 180.783,
+          "percentage": 7.36924,
+          "tactic": "",
+          "input_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "/model.2/m.0/ConcatQuantizePackPlugin",
+          "layer_type": "PluginV3",
+          "module_group": "model.2",
+          "average_ms": 0.35363256784968683,
+          "reported_average_ms": 0.353633,
+          "median_ms": 0.353568,
+          "total_ms": 169.39,
+          "percentage": 6.90484,
+          "tactic": "",
+          "input_formats": [
+            "Channel major FP16 format where channel % 8 == 0",
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "__myl_CastCastMulTanhMulAddMulAddCast_myl13_0",
+          "layer_type": "kgen",
+          "module_group": "unattributed",
+          "average_ms": 0.3078246346555324,
+          "reported_average_ms": 0.307825,
+          "median_ms": 0.307808,
+          "total_ms": 147.448,
+          "percentage": 6.01042,
+          "tactic": "__myl_CastCastMulTanhMulAddMulAddCast_0xd4874cf64288954dc1750a46b8a66b8f",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ]
+        },
+        {
+          "name": "__myl_CastCastMulTanhMulAddMulAddCast_myl7_0",
+          "layer_type": "kgen",
+          "module_group": "unattributed",
+          "average_ms": 0.30762004175365343,
+          "reported_average_ms": 0.307621,
+          "median_ms": 0.307552,
+          "total_ms": 147.35,
+          "percentage": 6.00643,
+          "tactic": "__myl_CastCastMulTanhMulAddMulAddCast_0xd4874cf64288954dc1750a46b8a66b8f",
+          "input_formats": [
+            "Half"
+          ],
+          "output_formats": [
+            "Half"
+          ]
+        },
+        {
+          "name": "/model.2/m.0/cv1/act/Mul_output_0_DequantizeLinear_clone_1",
+          "layer_type": "Reformat",
+          "module_group": "model.2",
+          "average_ms": 0.2024757828810021,
+          "reported_average_ms": 0.202476,
+          "median_ms": 0.202464,
+          "total_ms": 96.9859,
+          "percentage": 3.95343,
+          "tactic": "",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ]
+        },
+        {
+          "name": "/model.2/m.0/m/m.0/Add_output_0_DequantizeLinear_clone_1",
+          "layer_type": "Reformat",
+          "module_group": "model.2",
+          "average_ms": 0.2005954070981211,
+          "reported_average_ms": 0.200595,
+          "median_ms": 0.200576,
+          "total_ms": 96.0852,
+          "percentage": 3.91671,
+          "tactic": "",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ]
+        }
+      ],
+      "scope": "Separate instrumented run; average_ms=timeMs/global invocation count for additive attribution; reported_average_ms retains NVIDIA mean over that layer's own callbacks. Fused engine layer attribution, not primitive-op isolation. Cross-module fusions remain joint groups. Summed layer time may differ from unprofiled inference, especially with auxiliary streams."
+    }
+  },
+  "resource_windows": [
+    {
+      "id": "01_reference",
+      "window": {
+        "start_unix_ns": 1793150713000000000,
+        "end_unix_ns": 1793150721000000000,
+        "method": "Conservative inner subset of formal GPU interval using process launch/exit bounds and GPU elapsed timestamps; rounded inward to full seconds plus 250ms guard",
+        "assumptions": "CUDA event milliseconds represent elapsed wall duration; no wall-clock step; not an exact absolute GPU timeline mapping",
+        "scope": "Formal interior subset only; not all formal iterations and not startup/warmup"
+      },
+      "telemetry_selected_samples": 69
+    },
+    {
+      "id": "02_packed",
+      "window": {
+        "start_unix_ns": 1793150727000000000,
+        "end_unix_ns": 1793150735000000000,
+        "method": "Conservative inner subset of formal GPU interval using process launch/exit bounds and GPU elapsed timestamps; rounded inward to full seconds plus 250ms guard",
+        "assumptions": "CUDA event milliseconds represent elapsed wall duration; no wall-clock step; not an exact absolute GPU timeline mapping",
+        "scope": "Formal interior subset only; not all formal iterations and not startup/warmup"
+      },
+      "telemetry_selected_samples": 70
+    },
+    {
+      "id": "03_packed",
+      "window": {
+        "start_unix_ns": 1793150740000000000,
+        "end_unix_ns": 1793150748000000000,
+        "method": "Conservative inner subset of formal GPU interval using process launch/exit bounds and GPU elapsed timestamps; rounded inward to full seconds plus 250ms guard",
+        "assumptions": "CUDA event milliseconds represent elapsed wall duration; no wall-clock step; not an exact absolute GPU timeline mapping",
+        "scope": "Formal interior subset only; not all formal iterations and not startup/warmup"
+      },
+      "telemetry_selected_samples": 70
+    },
+    {
+      "id": "04_reference",
+      "window": {
+        "start_unix_ns": 1793150753000000000,
+        "end_unix_ns": 1793150761000000000,
+        "method": "Conservative inner subset of formal GPU interval using process launch/exit bounds and GPU elapsed timestamps; rounded inward to full seconds plus 250ms guard",
+        "assumptions": "CUDA event milliseconds represent elapsed wall duration; no wall-clock step; not an exact absolute GPU timeline mapping",
+        "scope": "Formal interior subset only; not all formal iterations and not startup/warmup"
+      },
+      "telemetry_selected_samples": 70
+    },
+    {
+      "id": "05_reference",
+      "window": {
+        "start_unix_ns": 1793150766000000000,
+        "end_unix_ns": 1793150774000000000,
+        "method": "Conservative inner subset of formal GPU interval using process launch/exit bounds and GPU elapsed timestamps; rounded inward to full seconds plus 250ms guard",
+        "assumptions": "CUDA event milliseconds represent elapsed wall duration; no wall-clock step; not an exact absolute GPU timeline mapping",
+        "scope": "Formal interior subset only; not all formal iterations and not startup/warmup"
+      },
+      "telemetry_selected_samples": 70
+    },
+    {
+      "id": "06_packed",
+      "window": {
+        "start_unix_ns": 1793150779000000000,
+        "end_unix_ns": 1793150787000000000,
+        "method": "Conservative inner subset of formal GPU interval using process launch/exit bounds and GPU elapsed timestamps; rounded inward to full seconds plus 250ms guard",
+        "assumptions": "CUDA event milliseconds represent elapsed wall duration; no wall-clock step; not an exact absolute GPU timeline mapping",
+        "scope": "Formal interior subset only; not all formal iterations and not startup/warmup"
+      },
+      "telemetry_selected_samples": 69
+    },
+    {
+      "id": "07_packed",
+      "window": {
+        "start_unix_ns": 1793150792000000000,
+        "end_unix_ns": 1793150800000000000,
+        "method": "Conservative inner subset of formal GPU interval using process launch/exit bounds and GPU elapsed timestamps; rounded inward to full seconds plus 250ms guard",
+        "assumptions": "CUDA event milliseconds represent elapsed wall duration; no wall-clock step; not an exact absolute GPU timeline mapping",
+        "scope": "Formal interior subset only; not all formal iterations and not startup/warmup"
+      },
+      "telemetry_selected_samples": 70
+    },
+    {
+      "id": "08_reference",
+      "window": {
+        "start_unix_ns": 1793150805000000000,
+        "end_unix_ns": 1793150813000000000,
+        "method": "Conservative inner subset of formal GPU interval using process launch/exit bounds and GPU elapsed timestamps; rounded inward to full seconds plus 250ms guard",
+        "assumptions": "CUDA event milliseconds represent elapsed wall duration; no wall-clock step; not an exact absolute GPU timeline mapping",
+        "scope": "Formal interior subset only; not all formal iterations and not startup/warmup"
+      },
+      "telemetry_selected_samples": 70
+    }
+  ],
+  "telemetry_interval_ms": 100,
+  "local_batch": 4,
+  "local_contexts": 1,
+  "repaired_review_sha256": "a3708d3ace18a5282e09c908da532df010aa5d92c519ea1e1e44d68797591e98",
+  "original_raw_manifest_sha256": "35bd803cbb7b14db2590b477f79d6cb28b3c1c6e85add521637412caa391ec1f",
+  "original_failure_retained": true,
+  "repair": {
+    "original_local_sha256": "e6f7a41baef6d411f7f584131ab895e4d81b46deb7e427c6b5c46c9ceb5a67ba",
+    "original_counter_sha256": "23cddc11e91b4ffa21b24e9873758689fce33f99a0e12fa650e5f2880102da43",
+    "repaired_local_sha256": "9cac168272c0d085c2720b7c9a37b7f458f5de60d791813148190e41f2663948",
+    "repaired_counter_sha256": "2ad0f51642a8c7de781c5d31040ee204f5c3c61ca2550f08145f034583effb5a",
+    "independent_diagnostic_helper_sha256": "afde8b137b07292f654ffa5453dfd5363d547cca7519d6d9811ec4314fcfac57",
+    "original_raw_manifest_sha256": "35bd803cbb7b14db2590b477f79d6cb28b3c1c6e85add521637412caa391ec1f",
+    "changes": [
+      "Independent Profile resources use existing diagnostic_resources.",
+      "Independent NCU wrapper resources use same diagnostic_resources.",
+      "Counter requires repaired offline audit and explicitly bound repair assets."
+    ],
+    "formal_round_timing_and_resource_logic_changed": false,
+    "quality_or_screen_changed": false,
+    "gpu_repeated": false,
+    "original_callers_ready_sources_unchanged": true
+  },
+  "repair_regression_tests": 3,
+  "repair_actual_board_preflight": {
+    "status": "pass",
+    "assets_verified": 110,
+    "raw_files_verified": 121,
+    "no_inference": true,
+    "no_sudo": true,
+    "only_remaining_counters": true
+  },
+  "eligible_for_full_engine_build": true,
+  "full_engine_built": false,
+  "full_model_quality_pass": false,
+  "hardware_dynamic_metrics_collected": false,
+  "high_hardware_efficiency_proven": false,
+  "adopted_as_full_engine": false,
+  "limitations": [
+    "Complete original both-branch computation/preparation and consuming cv3 Conv included; source QINT8 is common to both paths.",
+    "trtexec managed I/O, noDataTransfers and enqueue-ahead; not application/video FPS.",
+    "Formal resources cover conservative interior subsets; independent Profile resources include whole instrumented process.",
+    "System power/RAM/load and actual process RSS separate; HWM includes startup/warmup. No isolated GPU allocation peak.",
+    "Four short pairs do not prove significance, long stability or no throttling. Hardware metrics do not substitute this local screen or fullval/whole Engine."
+  ],
+  "next": "Counter-only continuation, then independent full Builder5/548val/paired B4C1C2 if qualified. No video acceptance.",
+  "counter_followup": {
+    "status": "counter_launch_permission_repaired_awaiting_sudo",
+    "cause": "Host staging used shutil.copyfile and lost executable mode; preflight checked content only.",
+    "original_failed_process_returncode": 126,
+    "original_failed_raw_files": 23,
+    "original_failure": "failures/counter_executable_mode_attempt1/FROZEN.json",
+    "old_counter_root_preserved": true,
+    "new_counter_root": "counter_measurement_execfix_v1",
+    "checker_mode_changed": "0664 to0755",
+    "checker_bytes_changed": false,
+    "native_no_argument_startup_pass": true,
+    "no_engine_load_or_inference_in_startup_probe": true,
+    "repair_regressions": 7,
+    "board_preflight": {
+      "status": "pass",
+      "mode": "0755",
+      "checker_sha256": "859eee052aaefd642767d41fb719b1bae1b029813d0949b76a3883652da84ffb",
+      "startup_returncode": 1,
+      "startup_scope": "argc guard before model open/Runtime creation/CUDA calls; no inference",
+      "assets_verified": 115
+    },
+    "actual_privileged_metric_inventory_pass": true,
+    "actual_metric_inventory_reused": true,
+    "actual_kernel_reports_collected": false,
+    "hardware_efficiency_proven": false,
+    "interactive_entry": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/run_counter_execfix.sh"
+  }
+}

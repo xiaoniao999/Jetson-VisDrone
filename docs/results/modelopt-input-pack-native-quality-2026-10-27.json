@@ -1,0 +1,505 @@
+{
+  "date": "2026-10-27",
+  "status": "full_native_quality_pass_formal_ready",
+  "source_graph_factor": "Original B input Cast+Q -> one FP32-to-INT8 CHW32 packing Plugin. All learned values/scales and other nodes unchanged.",
+  "quality": {
+    "status": "native_quality_reviewed",
+    "rows": [
+      {
+        "label": "default_l5",
+        "builder_level": 5,
+        "AP_percent": 28.07356201378716,
+        "AP50_percent": 48.07362001311507,
+        "quality_pass": true,
+        "raw548_exact": true,
+        "engine_sha256": "3554358b27cb1b7130d2a2d59cad639e17d5e5c5e77f71e611539620c20f3343"
+      },
+      {
+        "label": "packed_l5",
+        "builder_level": 5,
+        "AP_percent": 28.12177962219799,
+        "AP50_percent": 48.088976702710085,
+        "quality_pass": true,
+        "raw548_exact": false,
+        "engine_sha256": "ca0d49b40c3331342fbcd06b7ba31f95d13f446be9a0d92d28c1339f26d75b9c"
+      }
+    ],
+    "budgets": {
+      "default_l5": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      },
+      "packed_l5": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      }
+    },
+    "diagnostic_only_labels": []
+  },
+  "per_class": [
+    {
+      "name": "pedestrian",
+      "AP_percent": 26.99238732927014,
+      "versus_default_l5_pp": -0.08341621558925483,
+      "versus_FP16_batch1_pp": -0.6823992378293287,
+      "versus_FP16_batch4_pp": -0.6639991554718505
+    },
+    {
+      "name": "people",
+      "AP_percent": 17.61760346546134,
+      "versus_default_l5_pp": 0.15176735963536025,
+      "versus_FP16_batch1_pp": -0.28637426253763365,
+      "versus_FP16_batch4_pp": -0.28639095002900294
+    },
+    {
+      "name": "bicycle",
+      "AP_percent": 10.174464042785148,
+      "versus_default_l5_pp": -0.044159767540910555,
+      "versus_FP16_batch1_pp": -0.350426859212008,
+      "versus_FP16_batch4_pp": -0.3214411343877899
+    },
+    {
+      "name": "car",
+      "AP_percent": 59.094522314608824,
+      "versus_default_l5_pp": -0.08729397259048532,
+      "versus_FP16_batch1_pp": -0.6313109514908044,
+      "versus_FP16_batch4_pp": -0.6416059653592043
+    },
+    {
+      "name": "van",
+      "AP_percent": 31.05561441139172,
+      "versus_default_l5_pp": 0.1487397890818143,
+      "versus_FP16_batch1_pp": -0.10980857707291736,
+      "versus_FP16_batch4_pp": -0.15612814112674345
+    },
+    {
+      "name": "truck",
+      "AP_percent": 29.282275766792466,
+      "versus_default_l5_pp": 0.08224388350962508,
+      "versus_FP16_batch1_pp": -0.3667770469293785,
+      "versus_FP16_batch4_pp": -0.4379546998572237
+    },
+    {
+      "name": "tricycle",
+      "AP_percent": 19.53579828543219,
+      "versus_default_l5_pp": 0.09281877584263742,
+      "versus_FP16_batch1_pp": 0.16818199885137441,
+      "versus_FP16_batch4_pp": 0.14494620209768994
+    },
+    {
+      "name": "awning-tricycle",
+      "AP_percent": 10.490305559491363,
+      "versus_default_l5_pp": 0.3245413714018444,
+      "versus_FP16_batch1_pp": 0.004971765642550197,
+      "versus_FP16_batch4_pp": -0.05514823179955802
+    },
+    {
+      "name": "bus",
+      "AP_percent": 47.80249133651602,
+      "versus_default_l5_pp": 0.8890394824523029,
+      "versus_FP16_batch1_pp": -0.3132900585518017,
+      "versus_FP16_batch4_pp": -0.32069557108653224
+    },
+    {
+      "name": "motor",
+      "AP_percent": 25.82437213143019,
+      "versus_default_l5_pp": -0.18732198881946105,
+      "versus_FP16_batch1_pp": -0.8524459274389051,
+      "versus_FP16_batch4_pp": -0.8784480478390921
+    }
+  ],
+  "comparison_FP16_batch1": {
+    "all_quality_targets_pass": true,
+    "candidate_minus_reference_pp": {
+      "AP": -0.39737390997867106,
+      "AP50": -0.33039095912965055
+    },
+    "per_class": {
+      "1": {
+        "name": "pedestrian",
+        "AP_delta_pp": -0.6823992378293287
+      },
+      "2": {
+        "name": "people",
+        "AP_delta_pp": -0.28637426253763365
+      },
+      "3": {
+        "name": "bicycle",
+        "AP_delta_pp": -0.350426859212008
+      },
+      "4": {
+        "name": "car",
+        "AP_delta_pp": -0.6313109514908044
+      },
+      "5": {
+        "name": "van",
+        "AP_delta_pp": -0.10980857707291736
+      },
+      "6": {
+        "name": "truck",
+        "AP_delta_pp": -0.3667770469293785
+      },
+      "7": {
+        "name": "tricycle",
+        "AP_delta_pp": 0.16818199885137441
+      },
+      "8": {
+        "name": "awning-tricycle",
+        "AP_delta_pp": 0.004971765642550197
+      },
+      "9": {
+        "name": "bus",
+        "AP_delta_pp": -0.3132900585518017
+      },
+      "10": {
+        "name": "motor",
+        "AP_delta_pp": -0.8524459274389051
+      }
+    },
+    "thresholds_pp": {
+      "AP": 0.5,
+      "AP50": 1.0,
+      "per_class_AP": 2.0
+    }
+  },
+  "comparison_FP16_batch4": {
+    "all_quality_targets_pass": true,
+    "candidate_minus_reference_pp": {
+      "AP": -0.4129234635669832,
+      "AP50": -0.3439031262134906
+    },
+    "per_class": {
+      "1": {
+        "name": "pedestrian",
+        "AP_delta_pp": -0.6639991554718505
+      },
+      "2": {
+        "name": "people",
+        "AP_delta_pp": -0.28639095002900294
+      },
+      "3": {
+        "name": "bicycle",
+        "AP_delta_pp": -0.3214411343877899
+      },
+      "4": {
+        "name": "car",
+        "AP_delta_pp": -0.6416059653592043
+      },
+      "5": {
+        "name": "van",
+        "AP_delta_pp": -0.15612814112674345
+      },
+      "6": {
+        "name": "truck",
+        "AP_delta_pp": -0.4379546998572237
+      },
+      "7": {
+        "name": "tricycle",
+        "AP_delta_pp": 0.14494620209768994
+      },
+      "8": {
+        "name": "awning-tricycle",
+        "AP_delta_pp": -0.05514823179955802
+      },
+      "9": {
+        "name": "bus",
+        "AP_delta_pp": -0.32069557108653224
+      },
+      "10": {
+        "name": "motor",
+        "AP_delta_pp": -0.8784480478390921
+      }
+    },
+    "thresholds_pp": {
+      "AP": 0.5,
+      "AP50": 1.0,
+      "per_class_AP": 2.0
+    }
+  },
+  "input_checks": [
+    {
+      "image": "0000001_02999_d_0000005.jpg",
+      "contexts": 1,
+      "max_abs": 0.0
+    },
+    {
+      "image": "0000021_00000_d_0000001.jpg",
+      "contexts": 1,
+      "max_abs": 0.0
+    },
+    {
+      "image": "0000026_00000_d_0000024.jpg",
+      "contexts": 1,
+      "max_abs": 0.0
+    },
+    {
+      "image": "0000153_01201_d_0000001.jpg",
+      "contexts": 1,
+      "max_abs": 0.0
+    },
+    {
+      "image": "0000242_06010_d_0000017.jpg",
+      "contexts": 1,
+      "max_abs": 0.0
+    },
+    {
+      "image": "0000276_03801_d_0000526.jpg",
+      "contexts": 1,
+      "max_abs": 0.0
+    },
+    {
+      "image": "0000289_01601_d_0000819.jpg",
+      "contexts": 1,
+      "max_abs": 0.0
+    },
+    {
+      "image": "0000312_02401_d_0000426.jpg",
+      "contexts": 1,
+      "max_abs": 0.0
+    },
+    {
+      "image": "0000001_02999_d_0000005.jpg",
+      "contexts": 2,
+      "max_abs": 0.0
+    },
+    {
+      "image": "0000021_00000_d_0000001.jpg",
+      "contexts": 2,
+      "max_abs": 0.0
+    },
+    {
+      "image": "0000026_00000_d_0000024.jpg",
+      "contexts": 2,
+      "max_abs": 0.0
+    },
+    {
+      "image": "0000153_01201_d_0000001.jpg",
+      "contexts": 2,
+      "max_abs": 0.0
+    },
+    {
+      "image": "0000242_06010_d_0000017.jpg",
+      "contexts": 2,
+      "max_abs": 0.0
+    },
+    {
+      "image": "0000276_03801_d_0000526.jpg",
+      "contexts": 2,
+      "max_abs": 0.0
+    },
+    {
+      "image": "0000289_01601_d_0000819.jpg",
+      "contexts": 2,
+      "max_abs": 0.0
+    },
+    {
+      "image": "0000312_02401_d_0000426.jpg",
+      "contexts": 2,
+      "max_abs": 0.0
+    }
+  ],
+  "context_checks": {
+    "1": {
+      "pass_check": true,
+      "raw_bitexact_context1_and_2": true,
+      "images": 8
+    },
+    "2": {
+      "pass_check": true,
+      "raw_bitexact_context1_and_2": true,
+      "images": 8
+    }
+  },
+  "engine_manifest": {
+    "default_l5": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_tactics_20261025_v1/engines/builder_l5/model.engine",
+      "sha256": "3554358b27cb1b7130d2a2d59cad639e17d5e5c5e77f71e611539620c20f3343",
+      "onnx_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
+      "label": "default_l5",
+      "batch": 4,
+      "builder_level": 5,
+      "tiling_level": 0,
+      "max_aux_streams": 0,
+      "workspace_mib": 2048,
+      "quality_accepted": false,
+      "performance_accepted": false,
+      "tactic_shared_memory_limit_bytes": null
+    },
+    "packed_l5": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/engines/packed_l5/model.engine",
+      "sha256": "ca0d49b40c3331342fbcd06b7ba31f95d13f446be9a0d92d28c1339f26d75b9c",
+      "onnx_sha256": "c1ae43da6939c9911c7b65ba3ac97bea7a53e99e32fff53f5363aa7cda26c204",
+      "label": "packed_l5",
+      "batch": 4,
+      "builder_level": 5,
+      "tiling_level": 0,
+      "workspace_mib": 2048,
+      "max_aux_streams": 0,
+      "tactic_shared_memory_limit_bytes": null,
+      "quality_accepted": false,
+      "performance_accepted": false,
+      "runtime_extension_sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00"
+    }
+  },
+  "engine_qualification_note": "Manifest was staged before scoring; final fullval qualification in quality.rows/quality_gate.",
+  "runtime_extension": {
+    "scope": "Original RAW Runtime plus native input-quantize/CHW32-pack version1 Plugin; same preload on both Engines, no Runtime recompile.",
+    "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+    "sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+    "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
+    "plugin_name": "VisDroneInputQuantizePack",
+    "plugin_version": "1",
+    "plugin_namespace": "JetsonVisDrone",
+    "local_timing_review_sha256": "f5d07bd11f085ca41dea032cd7bced8044d977b1ac66649dda1854fe9e085fee",
+    "local_correctness_scope": "Generated/real quantization and full preparation+Conv neighborhood exact.",
+    "local_process_memory_available": true
+  },
+  "runner_binary_sha256": "7bf4bc8e2450ffa932b8830d659c005f147ab6cd9f833efaec53f61c04e56f9f",
+  "full_inspector_comparison": {
+    "scope": "Exact original Conv/MatMul metadata mapping and native signature comparison; not primitive/kernel time or a uniquely isolated graph-change causal effect.",
+    "control_inspector_sha256": "40d3bb271f6ae63f5700918fa585d109b3801662bfdcffd211d7b696b6c53a40",
+    "candidate_inspector_sha256": "1f03c1e1fa945bff60683333f9bb92641fdad15e7c7dc9189598ab1cbb304352",
+    "control_layer_types": {
+      "Reformat": 130,
+      "NoOp": 29,
+      "CaskConvolution": 159,
+      "kgen": 105,
+      "CaskPooling": 3,
+      "CaskJitConv": 7,
+      "Scale": 3,
+      "Shuffle": 8,
+      "gemm": 6,
+      "Resize": 2,
+      "Constant": 3
+    },
+    "candidate_layer_types": {
+      "PluginV3": 1,
+      "CaskConvolution": 159,
+      "Reformat": 129,
+      "NoOp": 35,
+      "kgen": 105,
+      "CaskPooling": 3,
+      "CaskJitConv": 7,
+      "Scale": 3,
+      "Shuffle": 7,
+      "gemm": 6,
+      "Resize": 2,
+      "Constant": 3
+    },
+    "original_compute_nodes": 172,
+    "selected_block_compute_nodes": 1,
+    "outside_selected_block_tactic_changes": 13,
+    "outside_selected_block_native_signature_changes": 24,
+    "unresolved_or_multi_layer_mappings": [
+      "/model.10/m/m.0/attn/MatMul",
+      "/model.10/m/m.1/attn/MatMul",
+      "/model.22/m.0/m.0.1/attn/MatMul"
+    ],
+    "attribution_limit": "One source-graph factor can alter compiler decisions beyond the selected block. Report all spillover; do not attribute all whole-Engine changes solely to eliminated local copies.",
+    "selected_block_definition": "Exact original /model.0/ Conv metadata; input Cast/Q/Plugin and Reformat are separately inspected non-MAC boundary operations."
+  },
+  "local_phase_evidence": "docs/results/modelopt-input-pack-local-performance-2026-10-27.json",
+  "direct_sampler_probe": {
+    "status": "pass",
+    "scope": "CPU-only owned sleep process; exact unchanged direct-process sampler used by formal Runtime monitoring. No GPU/inference.",
+    "process_rss_positive": true,
+    "lifetime_hwm_positive": true,
+    "requires_children_interface": false,
+    "sampler_module_sha256": "afde8b137b07292f654ffa5453dfd5363d547cca7519d6d9811ec4314fcfac57"
+  },
+  "dependency_closure": {
+    "required_inputs_verified": 43,
+    "manifest_files_verified": 43
+  },
+  "actual_board_preflight": {
+    "status": "actual_collection_preflight_pass",
+    "asset_files_verified": 67,
+    "formal_rounds": 16,
+    "profiles": 2,
+    "counter_cases": 0,
+    "measurement_created": false,
+    "inference_started": false,
+    "sudo_requested": false
+  },
+  "tool_checks": {
+    "graph_local_protocol_guards": 12,
+    "full_protocol_guards": 10
+  },
+  "full_engine_performance_measured": false,
+  "candidate_adopted": false,
+  "deployment_replaced": false,
+  "historical_85_921_root_cause_resolved": false,
+  "old_compatibility_warning_root_cause_resolved": false,
+  "next_step": "Existing16round paired RAW batch4/context1,2 and2 separate Profiles; full-model adoption pending.",
+  "input_value_domain": {
+    "scope": "Static inspection of frozen real input values; no new inference.",
+    "unique_FP32_values": 256,
+    "minimum": 0.0,
+    "maximum": 1.0,
+    "all_finite": true,
+    "unique_float_bits_sha256": "010413efe9fc4438fee48de66c4d09f377b28af6a9fe2522201e8c1dbb831fc8",
+    "native_real_quantization_already_verified_elements": 4915200,
+    "claim": "The existing native real-input quantizer comparison covers these exact float bit patterns; not all possible finite FP32 values."
+  },
+  "offline_kernel_review": {
+    "scope": "Offline cuobjdump only, no new GPU/kernel/NCU execution.",
+    "library_sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+    "architecture": "sm87",
+    "registers_per_thread": 18,
+    "stack_bytes": 0,
+    "shared_bytes": 0,
+    "local_bytes": 0,
+    "static_vector_store_records": 2,
+    "raw_sha256": {
+      "offline_cuda/sass_command.json": "2ec24be485a2d8e0c81e0158c844573eb2826ff02c688af190f8b03105aa3ada",
+      "offline_cuda/sass_execution.json": "972ff950f868d5de8047e8d6dbdc89fe43ec29ecb07a427780baad4cacc7c4d7",
+      "offline_cuda/resources.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "offline_cuda/sass.log": "4263c3657fa4603f84341b8b1f473a0323629cd5aa9c788aaf1b791df0f68165",
+      "offline_cuda/resources.log": "ba0067a273e73608d23861f45774030b75e04e268a1bfb2109d9f49f89ff3f41",
+      "offline_cuda/resources_command.json": "6c5e2ccc34fe2e14d93fc240e1657be4505d1fa365a5c8fae68fa8d7bcab4174",
+      "offline_cuda/resources_execution.json": "2774340be8ad5323bc375bc72e741f354c834216faa84324a6a9c6b3f98a6a7b",
+      "offline_cuda/sass.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "interpretation": "Compiled kernel contains two128-bit global store instructions, consistent with complete physicalC32 output. Static resources/opcode records are not runtime traffic, bandwidth, occupancy or speedup evidence."
+  },
+  "host_preparation_repair": {
+    "cause": "Adapted formal preparation assumed no existing input4.bin; this study already qualifies that input locally. It failed before READY/stage creation.",
+    "repair": "Verify existing input/manifest SHA equals native final-pull counterpart; reuse only exact match.",
+    "scope": "Host preparation only; native build/local timings/fullval remain valid and were not rerun.",
+    "repaired_preparation_source_sha256": "3bd7dea75dc655ab0c077fb3552d64b241230f7ebd6edf4725530c6e0b49e096"
+  }
+}

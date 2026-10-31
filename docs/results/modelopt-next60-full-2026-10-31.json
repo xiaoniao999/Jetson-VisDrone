@@ -1,0 +1,1291 @@
+{
+  "status": "formal_next60_study_complete",
+  "selected_label": "m19_fused_l5",
+  "selected_launch": "graph",
+  "batch": 4,
+  "contexts": 1,
+  "FPS": 59.71698843625187,
+  "reference_same_round_FPS": 59.71698843625187,
+  "comparison": {
+    "name": "combined_lossless_mechanisms",
+    "control": "m19_fused_l5_graph_c1",
+    "candidate": "m8_m2unary_l5_graph_c1",
+    "capacity_ratio": 1.0041182616455835,
+    "capacity_change_percent": 0.41182616455834875,
+    "paired_ratios": [
+      1.0007544773645645,
+      1.0068311184098744,
+      1.004868550440436,
+      1.0040231650055562
+    ],
+    "all_four_pairs_faster": true,
+    "tail_nonregression": false,
+    "latency_delta_ms": {
+      "gpu_batch_span_ms_mean": -0.2767470645904666,
+      "gpu_batch_span_ms_p95": -0.0924835205078125,
+      "gpu_batch_span_ms_p99": 0.301025390625,
+      "host_submit_to_completion_ms_mean": -0.2750953399999929,
+      "host_submit_to_completion_ms_p95": -0.11241599999999607,
+      "host_submit_to_completion_ms_p99": 0.2893439999999998
+    },
+    "adoption_criteria_pass": false
+  },
+  "quality_rows": [
+    {
+      "label": "m19_fused_l5",
+      "AP_percent": 28.07356201378716,
+      "AP50_percent": 48.07362001311507,
+      "quality_pass": true,
+      "engine_sha256": "6b4a342266d7c2b794640cdf6cf26f9908c94113d60bc05821aa6adca452954d"
+    },
+    {
+      "label": "m8_m2unary_l5",
+      "AP_percent": 28.12087854267035,
+      "AP50_percent": 48.08978127131221,
+      "quality_pass": true,
+      "engine_sha256": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3"
+    }
+  ],
+  "candidate_adopted": false,
+  "formal_60FPS_reached": false,
+  "remaining_ms_B4": 0.31594757333333234,
+  "measured_images": 12800,
+  "measured_batches": 3200,
+  "original_precision_gates_pass": true,
+  "RAW_errors": 0,
+  "event_errors": 0,
+  "deployment_replaced": false,
+  "video_accepted": false,
+  "actual_full_implementation_changes": [
+    {
+      "name": "/model.2/m.0/cv1/conv/Conv",
+      "in_local35Conv": true,
+      "tactic_changed": true,
+      "before": {
+        "LayerType": "CaskConvolution",
+        "ParameterType": "Convolution",
+        "Kernel": [
+          1,
+          1
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          0,
+          0
+        ],
+        "PostPadding": [
+          0,
+          0
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 48,
+        "Groups": 1,
+        "Weights": {
+          "Type": "Int8",
+          "Count": 4608
+        },
+        "Bias": {
+          "Type": "Float",
+          "Count": 48
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "SWISH",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x64x64_stage6_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1_swish",
+        "TacticValue": "0x458f02d2b10db57c",
+        "Inputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ]
+      },
+      "after": {
+        "LayerType": "CaskConvolution",
+        "ParameterType": "Convolution",
+        "Kernel": [
+          1,
+          1
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          0,
+          0
+        ],
+        "PostPadding": [
+          0,
+          0
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 48,
+        "Groups": 1,
+        "Weights": {
+          "Type": "Int8",
+          "Count": 4608
+        },
+        "Bias": {
+          "Type": "Float",
+          "Count": 48
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "SWISH",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_simple_t1r1s1_swish",
+        "TacticValue": "0xc1a4243b1f1cfe6d",
+        "Inputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/model.2/m.0/cv2/conv/Conv",
+      "in_local35Conv": true,
+      "tactic_changed": true,
+      "before": {
+        "LayerType": "CaskConvolution",
+        "ParameterType": "Convolution",
+        "Kernel": [
+          1,
+          1
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          0,
+          0
+        ],
+        "PostPadding": [
+          0,
+          0
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 48,
+        "Groups": 1,
+        "Weights": {
+          "Type": "Int8",
+          "Count": 4608
+        },
+        "Bias": {
+          "Type": "Float",
+          "Count": 48
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "SWISH",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x64x64_stage6_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1_swish",
+        "TacticValue": "0x458f02d2b10db57c",
+        "Inputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ]
+      },
+      "after": {
+        "LayerType": "CaskConvolution",
+        "ParameterType": "Convolution",
+        "Kernel": [
+          1,
+          1
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          0,
+          0
+        ],
+        "PostPadding": [
+          0,
+          0
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 48,
+        "Groups": 1,
+        "Weights": {
+          "Type": "Int8",
+          "Count": 4608
+        },
+        "Bias": {
+          "Type": "Float",
+          "Count": 48
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "SWISH",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_simple_t1r1s1_swish",
+        "TacticValue": "0xc1a4243b1f1cfe6d",
+        "Inputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/model.23/cv2.0/cv2.0.0/conv/Conv",
+      "in_local35Conv": false,
+      "tactic_changed": true,
+      "before": {
+        "LayerType": "CaskJitConv",
+        "ParameterType": "Convolution",
+        "Kernel": [
+          3,
+          3
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          1,
+          1
+        ],
+        "PostPadding": [
+          1,
+          1
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 96,
+        "Groups": 1,
+        "Weights": {
+          "Type": "Int8",
+          "Count": 331776
+        },
+        "Bias": {
+          "Type": "Float",
+          "Count": 96
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "GENERIC",
+        "ParameterSubType": "PointWiseExpression",
+        "NbPointWiseExpressionInputArgs": 1,
+        "PointWiseExpressionInputArgs": [
+          "arg0"
+        ],
+        "NbPointWiseExpressionOutputVars": 1,
+        "PointWiseExpressionOutputVars": [
+          "var4"
+        ],
+        "NbPointWiseExpressionParams": 0,
+        "PointWiseExpressionParams": [],
+        "NbPointWiseExpressionLiterals": 5,
+        "PointWiseExpressionLiterals": [
+          "0.000000e+00f",
+          "1.000000e+00f",
+          "0.000000e+00f",
+          "0.000000e+00f",
+          "5.000000e-01f"
+        ],
+        "NbPointWiseExpressionOperations": 5,
+        "PointWiseExpressionOperations": [
+          "auto const var0 = pwgen::iMul(literal4, arg0);",
+          "auto const var1 = pwgen::iTanh(var0);",
+          "auto const var2 = pwgen::iMul(var1, literal4);",
+          "auto const var3 = pwgen::iPlus(var2, literal4);",
+          "auto const var4 = pwgen::iMul(arg0, var3);"
+        ],
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32",
+        "TacticValue": "0x8d50646eff0cde6d",
+        "Inputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              384,
+              80,
+              80
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+          }
+        ]
+      },
+      "after": {
+        "LayerType": "CaskJitConv",
+        "ParameterType": "Convolution",
+        "Kernel": [
+          3,
+          3
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          1,
+          1
+        ],
+        "PostPadding": [
+          1,
+          1
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 96,
+        "Groups": 1,
+        "Weights": {
+          "Type": "Int8",
+          "Count": 331776
+        },
+        "Bias": {
+          "Type": "Float",
+          "Count": 96
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "GENERIC",
+        "ParameterSubType": "PointWiseExpression",
+        "NbPointWiseExpressionInputArgs": 1,
+        "PointWiseExpressionInputArgs": [
+          "arg0"
+        ],
+        "NbPointWiseExpressionOutputVars": 1,
+        "PointWiseExpressionOutputVars": [
+          "var4"
+        ],
+        "NbPointWiseExpressionParams": 0,
+        "PointWiseExpressionParams": [],
+        "NbPointWiseExpressionLiterals": 5,
+        "PointWiseExpressionLiterals": [
+          "0.000000e+00f",
+          "1.000000e+00f",
+          "0.000000e+00f",
+          "0.000000e+00f",
+          "5.000000e-01f"
+        ],
+        "NbPointWiseExpressionOperations": 5,
+        "PointWiseExpressionOperations": [
+          "auto const var0 = pwgen::iMul(literal4, arg0);",
+          "auto const var1 = pwgen::iTanh(var0);",
+          "auto const var2 = pwgen::iMul(var1, literal4);",
+          "auto const var3 = pwgen::iPlus(var2, literal4);",
+          "auto const var4 = pwgen::iMul(arg0, var3);"
+        ],
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3",
+        "TacticValue": "0xea88b51105501f96",
+        "Inputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              384,
+              80,
+              80
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/model.23/cv2.0/cv2.0.2/Conv",
+      "in_local35Conv": false,
+      "tactic_changed": true,
+      "before": {
+        "LayerType": "CaskConvolution",
+        "ParameterType": "Convolution",
+        "Kernel": [
+          1,
+          1
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          0,
+          0
+        ],
+        "PostPadding": [
+          0,
+          0
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 4,
+        "Groups": 1,
+        "Weights": {
+          "Type": "Half",
+          "Count": 384
+        },
+        "Bias": {
+          "Type": "Half",
+          "Count": 4
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "NONE",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_t1r1s1",
+        "TacticValue": "0xb4ed47991b2d81ae",
+        "Inputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "Outputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              4,
+              80,
+              80
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ]
+      },
+      "after": {
+        "LayerType": "CaskConvolution",
+        "ParameterType": "Convolution",
+        "Kernel": [
+          1,
+          1
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          0,
+          0
+        ],
+        "PostPadding": [
+          0,
+          0
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 4,
+        "Groups": 1,
+        "Weights": {
+          "Type": "Half",
+          "Count": 384
+        },
+        "Bias": {
+          "Type": "Half",
+          "Count": 4
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "NONE",
+        "TacticName": "sm75_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage1_warpsize4x1x1_g1_tensor16x8x8_simple_t1r1s1",
+        "TacticValue": "0x0129597ad9bbff14",
+        "Inputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              80,
+              80
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "Outputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              4,
+              80,
+              80
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/model.23/cv3.0/cv3.0.2/Conv",
+      "in_local35Conv": false,
+      "tactic_changed": true,
+      "before": {
+        "LayerType": "CaskConvolution",
+        "ParameterType": "Convolution",
+        "Kernel": [
+          1,
+          1
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          0,
+          0
+        ],
+        "PostPadding": [
+          0,
+          0
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 11,
+        "Groups": 1,
+        "Weights": {
+          "Type": "Half",
+          "Count": 4224
+        },
+        "Bias": {
+          "Type": "Half",
+          "Count": 11
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "NONE",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_t1r1s1",
+        "TacticValue": "0xb4ed47991b2d81ae",
+        "Inputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              384,
+              80,
+              80
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "Outputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              11,
+              80,
+              80
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ]
+      },
+      "after": {
+        "LayerType": "CaskConvolution",
+        "ParameterType": "Convolution",
+        "Kernel": [
+          1,
+          1
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          0,
+          0
+        ],
+        "PostPadding": [
+          0,
+          0
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 11,
+        "Groups": 1,
+        "Weights": {
+          "Type": "Half",
+          "Count": 4224
+        },
+        "Bias": {
+          "Type": "Half",
+          "Count": 11
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "NONE",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_simple_t1r1s1",
+        "TacticValue": "0x8047bcfcebface4a",
+        "Inputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              384,
+              80,
+              80
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "Outputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              11,
+              80,
+              80
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/model.23/cv3.1/cv3.1.0/cv3.1.0.0/conv/Conv",
+      "in_local35Conv": false,
+      "tactic_changed": true,
+      "before": {
+        "LayerType": "CaskConvolution",
+        "ParameterType": "Convolution",
+        "Kernel": [
+          3,
+          3
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          1,
+          1
+        ],
+        "PostPadding": [
+          1,
+          1
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 768,
+        "Groups": 768,
+        "Weights": {
+          "Type": "Half",
+          "Count": 6912
+        },
+        "Bias": {
+          "Type": "Half",
+          "Count": 768
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "NONE",
+        "TacticName": "sm80_xmma_depthwise_convolution_fprop_tiling_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize1x8x8_1x3x3_1x1x1_1x1x1_stage4_warpsize4x1x1_g32_betaFalse_relu",
+        "TacticValue": "0x62b77cfa5b3ea96b",
+        "Inputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              768,
+              40,
+              40
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "Outputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              768,
+              40,
+              40
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ]
+      },
+      "after": {
+        "LayerType": "CaskConvolution",
+        "ParameterType": "Convolution",
+        "Kernel": [
+          3,
+          3
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          1,
+          1
+        ],
+        "PostPadding": [
+          1,
+          1
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 768,
+        "Groups": 768,
+        "Weights": {
+          "Type": "Half",
+          "Count": 6912
+        },
+        "Bias": {
+          "Type": "Half",
+          "Count": 768
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "NONE",
+        "TacticName": "sm80_xmma_depthwise_convolution_fprop_tiling_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize1x8x8_1x3x3_1x1x1_1x1x1_stage4_warpsize4x1x1_g32_betaFalse",
+        "TacticValue": "0x3b01e63820e64265",
+        "Inputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              768,
+              40,
+              40
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "Outputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              768,
+              40,
+              40
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/model.23/cv3.1/cv3.1.1/cv3.1.1.0/conv/Conv",
+      "in_local35Conv": false,
+      "tactic_changed": true,
+      "before": {
+        "LayerType": "CaskConvolution",
+        "ParameterType": "Convolution",
+        "Kernel": [
+          3,
+          3
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          1,
+          1
+        ],
+        "PostPadding": [
+          1,
+          1
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 384,
+        "Groups": 384,
+        "Weights": {
+          "Type": "Half",
+          "Count": 3456
+        },
+        "Bias": {
+          "Type": "Half",
+          "Count": 384
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "NONE",
+        "TacticName": "sm80_xmma_depthwise_convolution_fprop_tiling_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize1x10x10_1x3x3_1x1x1_1x1x1_stage2_warpsize4x1x1_g64_betaFalse",
+        "TacticValue": "0xefb360b3e07a9c62",
+        "Inputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              384,
+              40,
+              40
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "Outputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              384,
+              40,
+              40
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ]
+      },
+      "after": {
+        "LayerType": "CaskConvolution",
+        "ParameterType": "Convolution",
+        "Kernel": [
+          3,
+          3
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          1,
+          1
+        ],
+        "PostPadding": [
+          1,
+          1
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 384,
+        "Groups": 384,
+        "Weights": {
+          "Type": "Half",
+          "Count": 3456
+        },
+        "Bias": {
+          "Type": "Half",
+          "Count": 384
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "NONE",
+        "TacticName": "sm80_xmma_depthwise_convolution_fprop_tiling_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize1x8x8_1x3x3_1x1x1_1x1x1_stage4_warpsize4x1x1_g64_betaFalse",
+        "TacticValue": "0x77b16e26d958c514",
+        "Inputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              384,
+              40,
+              40
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "Outputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              384,
+              40,
+              40
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/model.23/cv3.2/cv3.2.1/cv3.2.1.0/conv/Conv",
+      "in_local35Conv": false,
+      "tactic_changed": true,
+      "before": {
+        "LayerType": "CaskConvolution",
+        "ParameterType": "Convolution",
+        "Kernel": [
+          3,
+          3
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          1,
+          1
+        ],
+        "PostPadding": [
+          1,
+          1
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 384,
+        "Groups": 384,
+        "Weights": {
+          "Type": "Half",
+          "Count": 3456
+        },
+        "Bias": {
+          "Type": "Half",
+          "Count": 384
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "NONE",
+        "TacticName": "sm80_xmma_depthwise_convolution_fprop_tiling_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize1x10x10_1x3x3_1x1x1_1x1x1_stage2_warpsize4x1x1_g64_betaFalse",
+        "TacticValue": "0xefb360b3e07a9c62",
+        "Inputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              384,
+              20,
+              20
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "Outputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              384,
+              20,
+              20
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ]
+      },
+      "after": {
+        "LayerType": "CaskConvolution",
+        "ParameterType": "Convolution",
+        "Kernel": [
+          3,
+          3
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          1,
+          1
+        ],
+        "PostPadding": [
+          1,
+          1
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 384,
+        "Groups": 384,
+        "Weights": {
+          "Type": "Half",
+          "Count": 3456
+        },
+        "Bias": {
+          "Type": "Half",
+          "Count": 384
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "NONE",
+        "TacticName": "sm80_xmma_depthwise_convolution_fprop_tiling_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize1x10x10_1x3x3_1x1x1_1x1x1_stage2_warpsize4x1x1_g64_betaFalse_relu",
+        "TacticValue": "0x374d640801f8e5fb",
+        "Inputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              384,
+              20,
+              20
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "Outputs": [
+          {
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              384,
+              20,
+              20
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ]
+      }
+    }
+  ]
+}

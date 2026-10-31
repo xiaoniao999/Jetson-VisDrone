@@ -1,0 +1,428 @@
+{
+  "status": "P3_native_evidence_preparation_qualified_waiting_interactive_sudo",
+  "date": "2026-10-30",
+  "study": "modelopt_p3_dw_20261030_v1",
+  "engine": {
+    "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/full_model/engines/s2d_l5/model.engine",
+    "sha256": "28c61090fec243982b9f056ad8b6ed00a5da473b9695d83d9472fd6fed5ec787",
+    "onnx_sha256": "c350331855cece986323f29a9f5e0edac851f9c88a04f5ba644d5fb157c5abd7",
+    "label": "s2d_l5",
+    "batch": 4,
+    "builder_level": 5,
+    "tiling_level": 0,
+    "workspace_mib": 2048,
+    "max_aux_streams": 0,
+    "tactic_shared_memory_limit_bytes": null,
+    "quality_accepted": true,
+    "performance_accepted": true,
+    "runtime_extension_assets": {
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so": "6c972ecf87936aa87161053fea3d44ba13995f0de1f4e547f40b2fec52e9dd81",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so": "95d38c22897767f0d52a6d018c38cbaf66af88085977a2cf82614402897200a8"
+    },
+    "accepted_contexts": [
+      1
+    ]
+  },
+  "original_ten_Conv_scope": {
+    "status": "pass",
+    "original_Conv_count": 10,
+    "graph_byteexact_prior_P3_layout_candidate": true,
+    "graph_sha256": "cd55336f88de3c9c169cccee9600df0687cfd8856e8b06f4c2162fcaa8884c7a",
+    "no_new_candidate": true,
+    "full_profile_layer_set_budget": {
+      "entries": 13,
+      "average_ms": 7.407842063492064,
+      "shared_metadata": [],
+      "scope": "Full-engine instrumented layer-set budget only. Cross-boundary metadata retained;not standalone10Conv timing or unique primitive sum."
+    },
+    "ledger": {
+      "elements_per_B4": 9830400,
+      "semantic_DW_MACs_B4": 88473600,
+      "input_INT8_bytes": 9830400,
+      "weight_INT8_slots": 3456,
+      "source_weight_bytes": 6912,
+      "bias_source_bytes": 768,
+      "DW_half_output_bytes": 19660800,
+      "SiLU_half_output_bytes": 19660800,
+      "ideal_separate_payload_bytes": 68816256,
+      "ideal_fused_payload_bytes": 29494656,
+      "potential_intermediate_write_plus_read_bytes": 39321600,
+      "zero_copy_NoOp_savings_claim_allowed": false,
+      "theoretical_integer_accumulator_abs_bound": 147456,
+      "actual_DRAM_or_memory_bound_claim_allowed": false,
+      "native_DW_activation_fused": false,
+      "recovered_time_not_inferred_from_payload": true,
+      "source_weight_scale_dtype": "float16",
+      "input_scale_dtype": "float16",
+      "input_scale": 0.0732421875,
+      "weight_scale_min": 0.0014638900756835938,
+      "weight_scale_max": 0.08697509765625,
+      "native_integer_accumulation_proven": false
+    }
+  },
+  "work_budget": {
+    "status": "budget_hypotheses_not_measured_candidate",
+    "original_Conv_count": 10,
+    "source_scope": {
+      "entries": 13,
+      "average_ms": 7.407842063492064,
+      "shared_metadata": [],
+      "scope": "Full-engine instrumented layer-set budget only. Cross-boundary metadata retained;not standalone10Conv timing or unique primitive sum."
+    },
+    "native_DW_ms": 0.8772063492063492,
+    "native_SiLU_ms": 0.4118626984126984,
+    "required_5percent_scope_reduction_ms": 0.3703921031746032,
+    "ideal_SiLU_elimination_fraction": 0.05559820186265498,
+    "ideal_DW_plus_SiLU_elimination_fraction": 0.17401411052915716,
+    "note": "Layer-set arithmetic from one independent full Profile, not a standalone local baseline or attainable speedup. Removing all SiLU time is an unrealizable ideal unless its math is free. New DW must retain original FP16 output rounding before SiLU; its cost can exceed saved traffic.",
+    "ledger": {
+      "elements_per_B4": 9830400,
+      "semantic_DW_MACs_B4": 88473600,
+      "input_INT8_bytes": 9830400,
+      "weight_INT8_slots": 3456,
+      "source_weight_bytes": 6912,
+      "bias_source_bytes": 768,
+      "DW_half_output_bytes": 19660800,
+      "SiLU_half_output_bytes": 19660800,
+      "ideal_separate_payload_bytes": 68816256,
+      "ideal_fused_payload_bytes": 29494656,
+      "potential_intermediate_write_plus_read_bytes": 39321600,
+      "zero_copy_NoOp_savings_claim_allowed": false,
+      "theoretical_integer_accumulator_abs_bound": 147456,
+      "actual_DRAM_or_memory_bound_claim_allowed": false,
+      "native_DW_activation_fused": false,
+      "recovered_time_not_inferred_from_payload": true,
+      "source_weight_scale_dtype": "float16",
+      "input_scale_dtype": "float16",
+      "input_scale": 0.0732421875,
+      "weight_scale_min": 0.0014638900756835938,
+      "weight_scale_max": 0.08697509765625,
+      "native_integer_accumulation_proven": false
+    },
+    "profile_resources": {
+      "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+      "telemetry": {
+        "timestamp_resolution_seconds": 1,
+        "interval_ms": 100,
+        "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+        "measured_loop_start_unix_ns": 1793323668942591976,
+        "measured_loop_end_unix_ns": 1793323689360916560,
+        "selected_samples": 181,
+        "all_samples": 181,
+        "first_selected_epoch_second": 1793323668,
+        "last_selected_epoch_second": 1793323689,
+        "metrics": {
+          "gpu_mhz_min": {
+            "count": 181,
+            "minimum": 995.0,
+            "mean": 1011.2872928176796,
+            "maximum": 1019.0
+          },
+          "gpu_mhz_max": {
+            "count": 181,
+            "minimum": 995.0,
+            "mean": 1011.2872928176796,
+            "maximum": 1019.0
+          },
+          "cpu_mhz_min": {
+            "count": 181,
+            "minimum": 364.0,
+            "mean": 676.9226519337017,
+            "maximum": 1497.0
+          },
+          "cpu_mhz_max": {
+            "count": 181,
+            "minimum": 729.0,
+            "mean": 1589.9668508287293,
+            "maximum": 1728.0
+          },
+          "emc_mhz": {
+            "count": 181,
+            "minimum": 2133.0,
+            "mean": 3145.9944751381217,
+            "maximum": 3199.0
+          },
+          "cpu_temperature_c": {
+            "count": 181,
+            "minimum": 67.375,
+            "mean": 68.95112154696133,
+            "maximum": 69.812
+          },
+          "gpu_temperature_c": {
+            "count": 181,
+            "minimum": 68.218,
+            "mean": 71.53155248618785,
+            "maximum": 72.312
+          },
+          "board_power_w": {
+            "count": 181,
+            "minimum": 7.934,
+            "mean": 20.89353591160221,
+            "maximum": 22.149
+          },
+          "ram_used_mb": {
+            "count": 181,
+            "minimum": 2023.0,
+            "mean": 2286.8839779005525,
+            "maximum": 2323.0
+          },
+          "ram_total_mb": {
+            "count": 181,
+            "minimum": 7485.0,
+            "mean": 7485.0,
+            "maximum": 7485.0
+          },
+          "cpu_util_percent": {
+            "count": 181,
+            "minimum": 0.0,
+            "mean": 14.665745856353592,
+            "maximum": 33.333333333333336
+          },
+          "gpu_util_percent": {
+            "count": 181,
+            "minimum": 0.0,
+            "mean": 92.39226519337016,
+            "maximum": 99.0
+          },
+          "emc_util_percent": {
+            "count": 181,
+            "minimum": 22.0,
+            "mean": 41.41988950276243,
+            "maximum": 44.0
+          },
+          "cpu_listed_cores": {
+            "count": 181,
+            "minimum": 6,
+            "mean": 6.0,
+            "maximum": 6
+          }
+        }
+      },
+      "rss_mib": {
+        "count": 202,
+        "minimum": 0.26953125,
+        "mean": 736.6444345606436,
+        "maximum": 748.375
+      },
+      "observed_lifetime_hwm_mib": {
+        "count": 202,
+        "minimum": 0.26953125,
+        "mean": 736.744817450495,
+        "maximum": 748.375
+      }
+    },
+    "power_mode": {
+      "id": 1,
+      "name": "25W"
+    },
+    "candidate_selected": false,
+    "hardware_proven": false,
+    "evidence_required": [
+      "Actual DW ISA: integer/Tensor/scalar path, dequant+bias and half store rounding",
+      "Actual SiLU Cast/Mul/Tanh/Add DAG, vector widths and half conversion",
+      "Actual byte sectors/requests, L2 and shared traffic, local accesses and register limits",
+      "Warp issue/stalls must be interpreted with instruction dependencies and useful work",
+      "FP16 reference outputs/consumer unchanged; no float formula substitution based only on ONNX names"
+    ]
+  },
+  "native_caller": {
+    "status": "new_bounded_full_caller_matches_existing_RAW_outputs",
+    "checker": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_dw_20261030_v1/native_reference/check_p3_dw",
+      "sha256": "2d6c10772786ceaa9ad207bbbdaa501779be254945df1f0ff274ae0db938f3ef"
+    },
+    "engine_sha256": "28c61090fec243982b9f056ad8b6ed00a5da473b9695d83d9472fd6fed5ec787",
+    "results": {
+      "real0": {
+        "meta": {
+          "scope": "native_fixture_execution_no_performance",
+          "io": [
+            {
+              "name": "images",
+              "input": true,
+              "dtype": 0,
+              "format": 0,
+              "physical_bytes": 19660800,
+              "logical_shape": [
+                4,
+                3,
+                640,
+                640
+              ],
+              "strides": [
+                1228800,
+                409600,
+                640,
+                1
+              ]
+            },
+            {
+              "name": "output0",
+              "input": false,
+              "dtype": 0,
+              "format": 0,
+              "physical_bytes": 2016000,
+              "logical_shape": [
+                4,
+                15,
+                8400
+              ],
+              "strides": [
+                126000,
+                8400,
+                1
+              ]
+            }
+          ],
+          "diagnostic": false,
+          "warm_batches": 0,
+          "warm_RAW_seconds": 0,
+          "formal_batches": 1,
+          "output_bytes": 2016000
+        },
+        "output_sha256": "a906e13b6c6e7252ab17f497d72df8b8e5f5c641f5790dce9a28ae908d04f3df",
+        "layers_sha256": "56701ce6d036be766f64f7b7101ceeb90b90f948ffcada310d22930fbaea2523",
+        "input": "real0"
+      },
+      "real1": {
+        "meta": {
+          "scope": "native_fixture_execution_no_performance",
+          "io": [
+            {
+              "name": "images",
+              "input": true,
+              "dtype": 0,
+              "format": 0,
+              "physical_bytes": 19660800,
+              "logical_shape": [
+                4,
+                3,
+                640,
+                640
+              ],
+              "strides": [
+                1228800,
+                409600,
+                640,
+                1
+              ]
+            },
+            {
+              "name": "output0",
+              "input": false,
+              "dtype": 0,
+              "format": 0,
+              "physical_bytes": 2016000,
+              "logical_shape": [
+                4,
+                15,
+                8400
+              ],
+              "strides": [
+                126000,
+                8400,
+                1
+              ]
+            }
+          ],
+          "diagnostic": false,
+          "warm_batches": 0,
+          "warm_RAW_seconds": 0,
+          "formal_batches": 1,
+          "output_bytes": 2016000
+        },
+        "output_sha256": "721771d8e2cd4eb7dceaaf92d35dfc0695ed84050555bf315d4c9255e3e90160",
+        "layers_sha256": "56701ce6d036be766f64f7b7101ceeb90b90f948ffcada310d22930fbaea2523",
+        "input": "real1"
+      },
+      "diagnostic": {
+        "meta": {
+          "scope": "native_fixture_execution_no_performance",
+          "io": [
+            {
+              "name": "images",
+              "input": true,
+              "dtype": 0,
+              "format": 0,
+              "physical_bytes": 19660800,
+              "logical_shape": [
+                4,
+                3,
+                640,
+                640
+              ],
+              "strides": [
+                1228800,
+                409600,
+                640,
+                1
+              ]
+            },
+            {
+              "name": "output0",
+              "input": false,
+              "dtype": 0,
+              "format": 0,
+              "physical_bytes": 2016000,
+              "logical_shape": [
+                4,
+                15,
+                8400
+              ],
+              "strides": [
+                126000,
+                8400,
+                1
+              ]
+            }
+          ],
+          "diagnostic": true,
+          "warm_batches": 50,
+          "warm_RAW_seconds": 3.91489,
+          "formal_batches": 1,
+          "output_bytes": 2016000
+        },
+        "output_sha256": "a906e13b6c6e7252ab17f497d72df8b8e5f5c641f5790dce9a28ae908d04f3df",
+        "layers_sha256": "56701ce6d036be766f64f7b7101ceeb90b90f948ffcada310d22930fbaea2523",
+        "input": "real0"
+      }
+    },
+    "no_new_Engine_or_val_or_capacity": true
+  },
+  "actual_entry": {
+    "status": "actual_no_inference_entry_pass",
+    "entry": {
+      "status": "pass",
+      "assets_verified": 119,
+      "no_inference": true,
+      "no_sudo": true,
+      "reports": 3
+    },
+    "sudo_returncode": 1,
+    "no_measurement": true,
+    "current_properties_checked": true,
+    "actual_usage_checked": true
+  },
+  "tool_tests": 15,
+  "caller_modules": 19,
+  "candidate_selected": false,
+  "pending_reports": [
+    "accepted_full_single_batch_map",
+    "native_P3_depthwise_38metrics_SASS",
+    "native_P3_SiLU_38metrics_SASS"
+  ],
+  "new_Profile": 0,
+  "new_Engine": 0,
+  "new_val": 0,
+  "new_capacity": 0,
+  "precision_gate_changed": false,
+  "primary_contexts": 1,
+  "secondary_contexts": 2,
+  "final_video_target_accepted": false,
+  "execution_entry": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_p3_dw_20261030_v1/run_evidence.sh",
+  "original27core_unchanged": true
+}

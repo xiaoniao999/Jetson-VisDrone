@@ -1,0 +1,4209 @@
+{
+  "date": "2026-10-26",
+  "status": "native_builder_depth_formal_RAW_and_six_counter_payloads_audited",
+  "scope": "Native level3/5 one-factor device-resident comparison. Counter capture is separate and optional; missing/invalid counters remain explicit. Failed-quality candidate timings are diagnostic only.",
+  "configurations": [
+    {
+      "id": "control_l3_c1",
+      "label": "control_l3",
+      "contexts": 1,
+      "batch": 4,
+      "launch": "enqueue",
+      "images": 3200,
+      "batches": 800,
+      "formal_RAW_duration_ms": 66815.186464,
+      "completed_images_per_second": 47.89330344418269,
+      "individual_round_fps": [
+        48.000662485943366,
+        47.78642357256794
+      ],
+      "round_ids": [
+        "01_control_l3_c1",
+        "08_control_l3_c1"
+      ],
+      "quality_pass": true,
+      "AP_percent": 28.116036242793886,
+      "AP50_percent": 48.1161840574059,
+      "gpu_batch_span_ms": {
+        "count": 800,
+        "minimum_ms": 82.27257537841797,
+        "mean_ms": 83.42885354042053,
+        "p50_ms": 83.49244689941406,
+        "p95_ms": 84.40611267089844,
+        "p99_ms": 84.77638244628906,
+        "maximum_ms": 84.9902114868164
+      },
+      "host_RAW_batch_submit_to_completion_ms": {
+        "count": 800,
+        "minimum_ms": 82.303328,
+        "mean_ms": 83.50231932,
+        "p50_ms": 83.558048,
+        "p95_ms": 84.459456,
+        "p99_ms": 84.876,
+        "maximum_ms": 85.101376
+      },
+      "launch_api_ms": {
+        "count": 800,
+        "minimum_ms": 8.399104,
+        "mean_ms": 12.52616124,
+        "p50_ms": 12.518528,
+        "p95_ms": 12.987584,
+        "p99_ms": 13.460512,
+        "maximum_ms": 19.670848
+      },
+      "rss_mib": {
+        "count": 625,
+        "minimum": 892.08203125,
+        "mean": 894.459625,
+        "maximum": 900.3359375
+      },
+      "observed_process_lifetime_hwm_max_mib": 911.2890625,
+      "context_device_memory_requirement_bytes": 144179200,
+      "system_cpu_temperature_c": {
+        "count": 546,
+        "minimum": 49.281,
+        "mean": 56.34557326007326,
+        "maximum": 60.562
+      },
+      "system_gpu_temperature_c": {
+        "count": 546,
+        "minimum": 52.375,
+        "mean": 60.30635347985348,
+        "maximum": 64.687
+      },
+      "board_input_power_w": {
+        "count": 546,
+        "minimum": 20.579,
+        "mean": 20.817119047619048,
+        "maximum": 21.055
+      },
+      "active_cpu_mhz_range": [
+        363.0,
+        1267.0
+      ],
+      "gpu_mhz_range": [
+        1002.0,
+        1016.0
+      ],
+      "emc_mhz_range": [
+        3199.0,
+        3199.0
+      ],
+      "system_cpu_util_percent": {
+        "count": 546,
+        "minimum": 1.5,
+        "mean": 4.77014652014652,
+        "maximum": 17.666666666666668
+      },
+      "system_gpu_util_percent": {
+        "count": 546,
+        "minimum": 98.0,
+        "mean": 98.82967032967034,
+        "maximum": 99.0
+      },
+      "system_emc_util_percent": {
+        "count": 546,
+        "minimum": 42.0,
+        "mean": 42.0,
+        "maximum": 42.0
+      },
+      "system_ram_used_mb": {
+        "count": 546,
+        "minimum": 1689.0,
+        "mean": 1725.6062271062272,
+        "maximum": 1771.0
+      },
+      "system_ram_total_mb": {
+        "count": 546,
+        "minimum": 7485.0,
+        "mean": 7485.0,
+        "maximum": 7485.0
+      },
+      "telemetry_samples": 546,
+      "formal_resource_windows_unix_ns": [
+        [
+          1792980295000000000,
+          1792980326000000000
+        ],
+        [
+          1792980562000000000,
+          1792980594000000000
+        ]
+      ],
+      "strict_RAW_physical_failures": 0,
+      "secondary_MONOTONIC_observations": 0
+    },
+    {
+      "id": "builder_l5_c1",
+      "label": "builder_l5",
+      "contexts": 1,
+      "batch": 4,
+      "launch": "enqueue",
+      "images": 3200,
+      "batches": 800,
+      "formal_RAW_duration_ms": 64850.660608,
+      "completed_images_per_second": 49.344138826016014,
+      "individual_round_fps": [
+        49.410965652672814,
+        49.27749251771046
+      ],
+      "round_ids": [
+        "02_builder_l5_c1",
+        "07_builder_l5_c1"
+      ],
+      "quality_pass": true,
+      "AP_percent": 28.07356201378716,
+      "AP50_percent": 48.07362001311507,
+      "gpu_batch_span_ms": {
+        "count": 800,
+        "minimum_ms": 79.94947052001953,
+        "mean_ms": 80.97454244613647,
+        "p50_ms": 80.8819808959961,
+        "p95_ms": 82.1025619506836,
+        "p99_ms": 82.4384994506836,
+        "maximum_ms": 82.4741439819336
+      },
+      "host_RAW_batch_submit_to_completion_ms": {
+        "count": 800,
+        "minimum_ms": 80.00272,
+        "mean_ms": 81.04659884,
+        "p50_ms": 80.942848,
+        "p95_ms": 82.194656,
+        "p99_ms": 82.533728,
+        "maximum_ms": 82.593216
+      },
+      "launch_api_ms": {
+        "count": 800,
+        "minimum_ms": 8.469696,
+        "mean_ms": 12.92120316,
+        "p50_ms": 12.920928,
+        "p95_ms": 13.456704,
+        "p99_ms": 14.347296,
+        "maximum_ms": 15.974336
+      },
+      "rss_mib": {
+        "count": 605,
+        "minimum": 948.40625,
+        "mean": 950.7221913739669,
+        "maximum": 956.16796875
+      },
+      "observed_process_lifetime_hwm_max_mib": 967.1328125,
+      "context_device_memory_requirement_bytes": 143974400,
+      "system_cpu_temperature_c": {
+        "count": 529,
+        "minimum": 55.281,
+        "mean": 58.542453686200375,
+        "maximum": 60.625
+      },
+      "system_gpu_temperature_c": {
+        "count": 529,
+        "minimum": 59.468,
+        "mean": 62.71589035916824,
+        "maximum": 64.718
+      },
+      "board_input_power_w": {
+        "count": 529,
+        "minimum": 20.817,
+        "mean": 20.968982986767486,
+        "maximum": 21.133
+      },
+      "active_cpu_mhz_range": [
+        363.0,
+        1344.0
+      ],
+      "gpu_mhz_range": [
+        1006.0,
+        1016.0
+      ],
+      "emc_mhz_range": [
+        3199.0,
+        3199.0
+      ],
+      "system_cpu_util_percent": {
+        "count": 529,
+        "minimum": 1.5,
+        "mean": 4.833648393194707,
+        "maximum": 13.333333333333334
+      },
+      "system_gpu_util_percent": {
+        "count": 529,
+        "minimum": 98.0,
+        "mean": 98.80529300567107,
+        "maximum": 99.0
+      },
+      "system_emc_util_percent": {
+        "count": 529,
+        "minimum": 43.0,
+        "mean": 43.14933837429111,
+        "maximum": 44.0
+      },
+      "system_ram_used_mb": {
+        "count": 529,
+        "minimum": 1742.0,
+        "mean": 1780.748582230624,
+        "maximum": 1823.0
+      },
+      "system_ram_total_mb": {
+        "count": 529,
+        "minimum": 7485.0,
+        "mean": 7485.0,
+        "maximum": 7485.0
+      },
+      "telemetry_samples": 529,
+      "formal_resource_windows_unix_ns": [
+        [
+          1792980334000000000,
+          1792980364000000000
+        ],
+        [
+          1792980524000000000,
+          1792980555000000000
+        ]
+      ],
+      "strict_RAW_physical_failures": 0,
+      "secondary_MONOTONIC_observations": 0
+    },
+    {
+      "id": "control_l3_c2",
+      "label": "control_l3",
+      "contexts": 2,
+      "batch": 4,
+      "launch": "enqueue",
+      "images": 3200,
+      "batches": 800,
+      "formal_RAW_duration_ms": 65591.76217599999,
+      "completed_images_per_second": 48.78661426130855,
+      "individual_round_fps": [
+        48.82058160035021,
+        48.7526941555398
+      ],
+      "round_ids": [
+        "03_control_l3_c2",
+        "06_control_l3_c2"
+      ],
+      "quality_pass": true,
+      "AP_percent": 28.116036242793886,
+      "AP50_percent": 48.1161840574059,
+      "gpu_batch_span_ms": {
+        "count": 800,
+        "minimum_ms": 128.66383361816406,
+        "mean_ms": 163.81200647354126,
+        "p50_ms": 163.89683532714844,
+        "p95_ms": 165.387451171875,
+        "p99_ms": 166.5801239013672,
+        "maximum_ms": 171.63717651367188
+      },
+      "host_RAW_batch_submit_to_completion_ms": {
+        "count": 800,
+        "minimum_ms": 128.765536,
+        "mean_ms": 163.89426164,
+        "p50_ms": 163.977472,
+        "p95_ms": 165.46272,
+        "p99_ms": 166.711808,
+        "maximum_ms": 171.711168
+      },
+      "launch_api_ms": {
+        "count": 800,
+        "minimum_ms": 8.293632,
+        "mean_ms": 12.74130968,
+        "p50_ms": 12.671328,
+        "p95_ms": 13.825056,
+        "p99_ms": 14.496832,
+        "maximum_ms": 16.859936
+      },
+      "rss_mib": {
+        "count": 615,
+        "minimum": 1074.6953125,
+        "mean": 1079.7013973577236,
+        "maximum": 1087.15625
+      },
+      "observed_process_lifetime_hwm_max_mib": 1095.15625,
+      "context_device_memory_requirement_bytes": 144179200,
+      "system_cpu_temperature_c": {
+        "count": 537,
+        "minimum": 57.968,
+        "mean": 59.73163873370577,
+        "maximum": 61.031
+      },
+      "system_gpu_temperature_c": {
+        "count": 537,
+        "minimum": 62.312,
+        "mean": 63.97309124767226,
+        "maximum": 65.156
+      },
+      "board_input_power_w": {
+        "count": 537,
+        "minimum": 21.599,
+        "mean": 21.690491620111732,
+        "maximum": 21.796
+      },
+      "active_cpu_mhz_range": [
+        363.0,
+        1113.0
+      ],
+      "gpu_mhz_range": [
+        1006.0,
+        1016.0
+      ],
+      "emc_mhz_range": [
+        3199.0,
+        3199.0
+      ],
+      "system_cpu_util_percent": {
+        "count": 537,
+        "minimum": 0.0,
+        "mean": 4.8975791433891995,
+        "maximum": 13.333333333333334
+      },
+      "system_gpu_util_percent": {
+        "count": 537,
+        "minimum": 99.0,
+        "mean": 99.0,
+        "maximum": 99.0
+      },
+      "system_emc_util_percent": {
+        "count": 537,
+        "minimum": 47.0,
+        "mean": 47.0,
+        "maximum": 47.0
+      },
+      "system_ram_used_mb": {
+        "count": 537,
+        "minimum": 1759.0,
+        "mean": 1777.1880819366852,
+        "maximum": 1832.0
+      },
+      "system_ram_total_mb": {
+        "count": 537,
+        "minimum": 7485.0,
+        "mean": 7485.0,
+        "maximum": 7485.0
+      },
+      "telemetry_samples": 537,
+      "formal_resource_windows_unix_ns": [
+        [
+          1792980372000000000,
+          1792980403000000000
+        ],
+        [
+          1792980486000000000,
+          1792980517000000000
+        ]
+      ],
+      "strict_RAW_physical_failures": 0,
+      "secondary_MONOTONIC_observations": 0
+    },
+    {
+      "id": "builder_l5_c2",
+      "label": "builder_l5",
+      "contexts": 2,
+      "batch": 4,
+      "launch": "enqueue",
+      "images": 3200,
+      "batches": 800,
+      "formal_RAW_duration_ms": 63462.242463999995,
+      "completed_images_per_second": 50.42368305556257,
+      "individual_round_fps": [
+        50.49140120026503,
+        50.35614631224452
+      ],
+      "round_ids": [
+        "04_builder_l5_c2",
+        "05_builder_l5_c2"
+      ],
+      "quality_pass": true,
+      "AP_percent": 28.07356201378716,
+      "AP50_percent": 48.07362001311507,
+      "gpu_batch_span_ms": {
+        "count": 800,
+        "minimum_ms": 123.23388671875,
+        "mean_ms": 158.4910419845581,
+        "p50_ms": 158.57711791992188,
+        "p95_ms": 160.3487091064453,
+        "p99_ms": 161.03955078125,
+        "maximum_ms": 165.6075897216797
+      },
+      "host_RAW_batch_submit_to_completion_ms": {
+        "count": 800,
+        "minimum_ms": 123.283424,
+        "mean_ms": 158.57336476,
+        "p50_ms": 158.651456,
+        "p95_ms": 160.440896,
+        "p99_ms": 161.129952,
+        "maximum_ms": 165.715616
+      },
+      "launch_api_ms": {
+        "count": 800,
+        "minimum_ms": 10.512704,
+        "mean_ms": 14.48581304,
+        "p50_ms": 14.472352,
+        "p95_ms": 16.300992,
+        "p99_ms": 16.886368,
+        "maximum_ms": 22.692192
+      },
+      "rss_mib": {
+        "count": 594,
+        "minimum": 1155.38671875,
+        "mean": 1161.8954453388046,
+        "maximum": 1166.42578125
+      },
+      "observed_process_lifetime_hwm_max_mib": 1176.73828125,
+      "context_device_memory_requirement_bytes": 143974400,
+      "system_cpu_temperature_c": {
+        "count": 520,
+        "minimum": 59.156,
+        "mean": 60.114248076923076,
+        "maximum": 60.843
+      },
+      "system_gpu_temperature_c": {
+        "count": 520,
+        "minimum": 63.406,
+        "mean": 64.27743846153847,
+        "maximum": 65.062
+      },
+      "board_input_power_w": {
+        "count": 520,
+        "minimum": 21.638,
+        "mean": 21.765319230769233,
+        "maximum": 21.912
+      },
+      "active_cpu_mhz_range": [
+        363.0,
+        1190.0
+      ],
+      "gpu_mhz_range": [
+        1006.0,
+        1016.0
+      ],
+      "emc_mhz_range": [
+        3199.0,
+        3199.0
+      ],
+      "system_cpu_util_percent": {
+        "count": 520,
+        "minimum": 0.0,
+        "mean": 5.278525641025642,
+        "maximum": 11.833333333333334
+      },
+      "system_gpu_util_percent": {
+        "count": 520,
+        "minimum": 99.0,
+        "mean": 99.0,
+        "maximum": 99.0
+      },
+      "system_emc_util_percent": {
+        "count": 520,
+        "minimum": 48.0,
+        "mean": 48.628846153846155,
+        "maximum": 49.0
+      },
+      "system_ram_used_mb": {
+        "count": 520,
+        "minimum": 1839.0,
+        "mean": 1851.5442307692308,
+        "maximum": 1881.0
+      },
+      "system_ram_total_mb": {
+        "count": 520,
+        "minimum": 7485.0,
+        "mean": 7485.0,
+        "maximum": 7485.0
+      },
+      "telemetry_samples": 520,
+      "formal_resource_windows_unix_ns": [
+        [
+          1792980410000000000,
+          1792980440000000000
+        ],
+        [
+          1792980448000000000,
+          1792980478000000000
+        ]
+      ],
+      "strict_RAW_physical_failures": 0,
+      "secondary_MONOTONIC_observations": 0
+    }
+  ],
+  "single_factor_comparisons": [
+    {
+      "factor": "builder level3 to5",
+      "contexts": 1,
+      "baseline": "control_l3_c1",
+      "candidate": "builder_l5_c1",
+      "capacity_ratio": 1.0302930739268006,
+      "capacity_change_percent": 3.0293073926800584,
+      "first_pass_ratio": 1.0293809104643596,
+      "reverse_pass_ratio": 1.0312027733751241,
+      "host_batch_p95_change_ms": -2.264800000000008,
+      "launch_api_mean_change_ms": 0.3950419199999988,
+      "AP_change_pp": -0.04247422900672504,
+      "mean_RSS_change_mib": 56.26256637396693
+    },
+    {
+      "factor": "builder level3 to5",
+      "contexts": 2,
+      "baseline": "control_l3_c2",
+      "candidate": "builder_l5_c2",
+      "capacity_ratio": 1.033555695943269,
+      "capacity_change_percent": 3.3555695943269015,
+      "first_pass_ratio": 1.034223672581214,
+      "reverse_pass_ratio": 1.032889508661595,
+      "host_batch_p95_change_ms": -5.021823999999981,
+      "launch_api_mean_change_ms": 1.7445033599999995,
+      "AP_change_pp": -0.04247422900672504,
+      "mean_RSS_change_mib": 82.19404798108098
+    }
+  ],
+  "quality": {
+    "status": "native_quality_reviewed",
+    "rows": [
+      {
+        "label": "control_l3",
+        "builder_level": 3,
+        "AP_percent": 28.116036242793886,
+        "AP50_percent": 48.1161840574059,
+        "quality_pass": true,
+        "raw548_exact": true,
+        "engine_sha256": "4d85658facbae57d7d7576daa177b67ccef99a35eb7305e0e43a7226d674d506"
+      },
+      {
+        "label": "builder_l5",
+        "builder_level": 5,
+        "AP_percent": 28.07356201378716,
+        "AP50_percent": 48.07362001311507,
+        "quality_pass": true,
+        "raw548_exact": false,
+        "engine_sha256": "3554358b27cb1b7130d2a2d59cad639e17d5e5c5e77f71e611539620c20f3343"
+      }
+    ],
+    "budgets": {
+      "control_l3": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      },
+      "builder_l5": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      }
+    },
+    "diagnostic_only_labels": []
+  },
+  "profiles": {
+    "profile_control_l3": {
+      "label": "control_l3",
+      "invocations": 124,
+      "profile_sum_ms": 84.95172965322581,
+      "reformat": {
+        "group": "Reformat",
+        "layers": 173,
+        "average_ms": 22.10341779032258,
+        "percentage": 26.018796651403157
+      },
+      "by_type": [
+        {
+          "group": "CaskConvolution",
+          "layers": 159,
+          "average_ms": 50.087755161290325,
+          "percentage": 58.960253506019555
+        },
+        {
+          "group": "Reformat",
+          "layers": 173,
+          "average_ms": 22.10341779032258,
+          "percentage": 26.018796651403157
+        },
+        {
+          "group": "kgen",
+          "layers": 60,
+          "average_ms": 8.096324620967742,
+          "percentage": 9.530500031037691
+        },
+        {
+          "group": "CaskJitConv",
+          "layers": 7,
+          "average_ms": 2.5034556451612904,
+          "percentage": 2.946915448785366
+        },
+        {
+          "group": "gemm",
+          "layers": 6,
+          "average_ms": 1.238609677419355,
+          "percentage": 1.458015843203402
+        },
+        {
+          "group": "Resize",
+          "layers": 2,
+          "average_ms": 0.4973451612903226,
+          "percentage": 0.585444420402613
+        },
+        {
+          "group": "CaskPooling",
+          "layers": 3,
+          "average_ms": 0.39857096774193546,
+          "percentage": 0.469173458114282
+        },
+        {
+          "group": "Shuffle",
+          "layers": 3,
+          "average_ms": 0.026250629032258062,
+          "percentage": 0.0309006410339301
+        },
+        {
+          "group": "NoOp",
+          "layers": 34,
+          "average_ms": 0.0,
+          "percentage": 0.0
+        },
+        {
+          "group": "Constant",
+          "layers": 3,
+          "average_ms": 0.0,
+          "percentage": 0.0
+        }
+      ],
+      "by_module": [
+        {
+          "group": "model.2",
+          "layers": 38,
+          "average_ms": 14.820530645161291,
+          "percentage": 17.44582565376704
+        },
+        {
+          "group": "model.23",
+          "layers": 55,
+          "average_ms": 8.626164064516129,
+          "percentage": 10.154194740623005
+        },
+        {
+          "group": "unattributed",
+          "layers": 63,
+          "average_ms": 8.543826717741934,
+          "percentage": 10.057272232852654
+        },
+        {
+          "group": "model.4",
+          "layers": 34,
+          "average_ms": 7.083123387096774,
+          "percentage": 8.337821273339795
+        },
+        {
+          "group": "model.16",
+          "layers": 34,
+          "average_ms": 6.822921774193548,
+          "percentage": 8.031527788833511
+        },
+        {
+          "group": "model.19",
+          "layers": 37,
+          "average_ms": 5.833215564516129,
+          "percentage": 6.86650594205368
+        }
+      ],
+      "inspector_entry_counts": {
+        "Reformat": 173,
+        "NoOp": 34,
+        "CaskConvolution": 159,
+        "kgen": 60,
+        "CaskPooling": 3,
+        "CaskJitConv": 7,
+        "gemm": 6,
+        "Resize": 2,
+        "Shuffle": 3,
+        "Constant": 3
+      },
+      "reformat_by_input_output_type": {
+        "same_INT8_layout_or_copy": {
+          "layers": 40,
+          "average_ms": 8.28593741935484
+        },
+        "same_FP16_layout_or_copy": {
+          "layers": 52,
+          "average_ms": 5.618481903225807
+        },
+        "FP32_to_INT8": {
+          "layers": 1,
+          "average_ms": 0.41387580645161287
+        },
+        "FP16_to_INT8": {
+          "layers": 45,
+          "average_ms": 5.22149556451613
+        },
+        "INT8_to_FP16": {
+          "layers": 34,
+          "average_ms": 2.5300008064516137
+        },
+        "FP16_to_FP32": {
+          "layers": 1,
+          "average_ms": 0.033626290322580646
+        }
+      },
+      "native_mac_budget": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      },
+      "fused_layer_precision_time": {
+        "INT8_input_weight_fused": {
+          "layers": 142,
+          "average_ms": 43.17258629032259,
+          "percentage": 50.82013805552131
+        },
+        "FP16_input_weight_fused": {
+          "layers": 24,
+          "average_ms": 9.418624516129032,
+          "percentage": 11.087030899283622
+        },
+        "other_or_unattributed_fused": {
+          "layers": 275,
+          "average_ms": 30.236268846774195,
+          "percentage": 35.59229337672003
+        },
+        "mixed_or_opaque_fused": {
+          "layers": 9,
+          "average_ms": 2.12425,
+          "percentage": 2.5005376684750495
+        }
+      },
+      "top_layers": [
+        {
+          "name": "model.3.conv.weight + model.3.conv.weight_QuantizeLinear + /model.3/conv/Conv + PWN(/model.3/act/Sigmoid, /model.3/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.3",
+          "average_ms": 3.1889354838709676,
+          "reported_average_ms": 3.18894,
+          "median_ms": 3.18877,
+          "total_ms": 395.428,
+          "percentage": 3.75382,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "model.5.conv.weight + model.5.conv.weight_QuantizeLinear + /model.5/conv/Conv + PWN(/model.5/act/Sigmoid, /model.5/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.5",
+          "average_ms": 2.9882822580645163,
+          "reported_average_ms": 2.98829,
+          "median_ms": 3.0323,
+          "total_ms": 370.547,
+          "percentage": 3.51763,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x256x64_stage4_warpsize2x4x1_g1_tensor16x8x32_t1r3s3_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "model.0.conv.weight + model.0.conv.weight_QuantizeLinear + /model.0/conv/Conv + PWN(/model.0/act/Sigmoid, /model.0/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.0",
+          "average_ms": 2.140677419354839,
+          "reported_average_ms": 2.14068,
+          "median_ms": 2.14075,
+          "total_ms": 265.444,
+          "percentage": 2.51988,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "model.2.cv2.conv.weight + model.2.cv2.conv.weight_QuantizeLinear + /model.2/cv2/conv/Conv + PWN(/model.2/cv2/act/Sigmoid, /model.2/cv2/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.2",
+          "average_ms": 1.9145564516129032,
+          "reported_average_ms": 1.91455,
+          "median_ms": 1.91437,
+          "total_ms": 237.405,
+          "percentage": 2.25369,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "model.1.conv.weight + model.1.conv.weight_QuantizeLinear + /model.1/conv/Conv + PWN(/model.1/act/Sigmoid, /model.1/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.1",
+          "average_ms": 1.824532258064516,
+          "reported_average_ms": 1.82453,
+          "median_ms": 1.81045,
+          "total_ms": 226.242,
+          "percentage": 2.14773,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_t1r3s3_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        }
+      ],
+      "unmapped_layers": 0,
+      "unmapped_time_percentage": 0.0,
+      "resources": {
+        "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+        "telemetry": {
+          "timestamp_resolution_seconds": 1,
+          "interval_ms": 100,
+          "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+          "measured_loop_start_unix_ns": 1792980595560787966,
+          "measured_loop_end_unix_ns": 1792980617167036975,
+          "selected_samples": 192,
+          "all_samples": 192,
+          "first_selected_epoch_second": 1792980595,
+          "last_selected_epoch_second": 1792980617,
+          "metrics": {
+            "gpu_mhz_min": {
+              "count": 192,
+              "minimum": 1006.0,
+              "mean": 1011.5989583333334,
+              "maximum": 1018.0
+            },
+            "gpu_mhz_max": {
+              "count": 192,
+              "minimum": 1006.0,
+              "mean": 1011.5989583333334,
+              "maximum": 1018.0
+            },
+            "cpu_mhz_min": {
+              "count": 192,
+              "minimum": 363.0,
+              "mean": 695.0104166666666,
+              "maximum": 860.0
+            },
+            "cpu_mhz_max": {
+              "count": 192,
+              "minimum": 729.0,
+              "mean": 1663.5364583333333,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 192,
+              "minimum": 2133.0,
+              "mean": 3171.2395833333335,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 192,
+              "minimum": 59.187,
+              "mean": 60.295515625,
+              "maximum": 60.843
+            },
+            "gpu_temperature_c": {
+              "count": 192,
+              "minimum": 60.781,
+              "mean": 64.04909895833333,
+              "maximum": 64.687
+            },
+            "board_power_w": {
+              "count": 192,
+              "minimum": 8.333,
+              "mean": 20.578828124999998,
+              "maximum": 21.331
+            },
+            "ram_used_mb": {
+              "count": 192,
+              "minimum": 1493.0,
+              "mean": 1761.625,
+              "maximum": 1806.0
+            },
+            "ram_total_mb": {
+              "count": 192,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 192,
+              "minimum": 0.0,
+              "mean": 14.261284722222221,
+              "maximum": 22.166666666666668
+            },
+            "gpu_util_percent": {
+              "count": 192,
+              "minimum": 0.0,
+              "mean": 94.20833333333333,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 192,
+              "minimum": 21.0,
+              "mean": 39.765625,
+              "maximum": 42.0
+            },
+            "cpu_listed_cores": {
+              "count": 192,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          }
+        },
+        "rss_mib": {
+          "count": 215,
+          "minimum": 0.00390625,
+          "mean": 841.6679324127907,
+          "maximum": 853.1953125
+        },
+        "observed_lifetime_hwm_mib": {
+          "count": 215,
+          "minimum": 0.00390625,
+          "mean": 843.3287427325581,
+          "maximum": 853.1953125
+        }
+      },
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      },
+      "inspector_sha256": "fa52a1f8dd9e91910b0bfda66709b88e72a00587e9fa437a5b095bfeaa08a561",
+      "scope": "Separate instrumented trtexec C1; managed I/O and enqueue-ahead. Fused layer time is not primitive isolation or application service."
+    },
+    "profile_builder_l5": {
+      "label": "builder_l5",
+      "invocations": 125,
+      "profile_sum_ms": 81.960248512,
+      "reformat": {
+        "group": "Reformat",
+        "layers": 130,
+        "average_ms": 16.612860528,
+        "percentage": 20.26941209868058
+      },
+      "by_type": [
+        {
+          "group": "CaskConvolution",
+          "layers": 159,
+          "average_ms": 49.86848936,
+          "percentage": 60.84472688329956
+        },
+        {
+          "group": "Reformat",
+          "layers": 130,
+          "average_ms": 16.612860528,
+          "percentage": 20.26941209868058
+        },
+        {
+          "group": "kgen",
+          "layers": 105,
+          "average_ms": 9.812705104,
+          "percentage": 11.972517509586734
+        },
+        {
+          "group": "CaskJitConv",
+          "layers": 7,
+          "average_ms": 2.4450448,
+          "percentage": 2.983208133686923
+        },
+        {
+          "group": "gemm",
+          "layers": 6,
+          "average_ms": 1.2417832,
+          "percentage": 1.5151042396097512
+        },
+        {
+          "group": "Shuffle",
+          "layers": 8,
+          "average_ms": 0.8517076800000001,
+          "percentage": 1.0391716660977417
+        },
+        {
+          "group": "Resize",
+          "layers": 2,
+          "average_ms": 0.6648111999999999,
+          "percentage": 0.8111385849478766
+        },
+        {
+          "group": "CaskPooling",
+          "layers": 3,
+          "average_ms": 0.39874960000000004,
+          "percentage": 0.4865158503535017
+        },
+        {
+          "group": "Scale",
+          "layers": 3,
+          "average_ms": 0.06409704,
+          "percentage": 0.07820503373731887
+        },
+        {
+          "group": "NoOp",
+          "layers": 29,
+          "average_ms": 0.0,
+          "percentage": 0.0
+        },
+        {
+          "group": "Constant",
+          "layers": 3,
+          "average_ms": 0.0,
+          "percentage": 0.0
+        }
+      ],
+      "by_module": [
+        {
+          "group": "model.2",
+          "layers": 36,
+          "average_ms": 13.4603808,
+          "percentage": 16.42306001308577
+        },
+        {
+          "group": "unattributed",
+          "layers": 108,
+          "average_ms": 10.260782064,
+          "percentage": 12.519217852905479
+        },
+        {
+          "group": "model.23",
+          "layers": 49,
+          "average_ms": 8.526246528,
+          "percentage": 10.402904679762715
+        },
+        {
+          "group": "model.4",
+          "layers": 30,
+          "average_ms": 6.7100144,
+          "percentage": 8.186913194897853
+        },
+        {
+          "group": "model.16",
+          "layers": 30,
+          "average_ms": 6.4766192,
+          "percentage": 7.90214685482773
+        },
+        {
+          "group": "model.19",
+          "layers": 33,
+          "average_ms": 5.54609384,
+          "percentage": 6.766809448104569
+        }
+      ],
+      "inspector_entry_counts": {
+        "Reformat": 130,
+        "NoOp": 29,
+        "CaskConvolution": 159,
+        "kgen": 105,
+        "CaskPooling": 3,
+        "CaskJitConv": 7,
+        "Scale": 3,
+        "Shuffle": 8,
+        "gemm": 6,
+        "Resize": 2,
+        "Constant": 3
+      },
+      "reformat_by_input_output_type": {
+        "same_INT8_layout_or_copy": {
+          "layers": 12,
+          "average_ms": 5.173281759999999
+        },
+        "same_FP16_layout_or_copy": {
+          "layers": 51,
+          "average_ms": 5.328275407999999
+        },
+        "FP32_to_INT8": {
+          "layers": 1,
+          "average_ms": 0.4153576
+        },
+        "FP16_to_INT8": {
+          "layers": 34,
+          "average_ms": 3.2211839199999996
+        },
+        "INT8_to_FP16": {
+          "layers": 31,
+          "average_ms": 2.442042479999999
+        },
+        "FP16_to_FP32": {
+          "layers": 1,
+          "average_ms": 0.03271936
+        }
+      },
+      "native_mac_budget": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      },
+      "fused_layer_precision_time": {
+        "INT8_input_weight_fused": {
+          "layers": 142,
+          "average_ms": 42.93857992000001,
+          "percentage": 52.3895189430926
+        },
+        "FP16_input_weight_fused": {
+          "layers": 24,
+          "average_ms": 9.37495424,
+          "percentage": 11.438416073893904
+        },
+        "other_or_unattributed_fused": {
+          "layers": 280,
+          "average_ms": 27.426298352000003,
+          "percentage": 33.4629272725844
+        },
+        "mixed_or_opaque_fused": {
+          "layers": 9,
+          "average_ms": 2.2204159999999997,
+          "percentage": 2.709137710429103
+        }
+      },
+      "top_layers": [
+        {
+          "name": "model.3.conv.weight + model.3.conv.weight_QuantizeLinear + /model.3/conv/Conv + PWN(/model.3/act/Sigmoid, /model.3/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.3",
+          "average_ms": 3.186104,
+          "reported_average_ms": 3.1861,
+          "median_ms": 3.18829,
+          "total_ms": 398.263,
+          "percentage": 3.88737,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "model.5.conv.weight + model.5.conv.weight_QuantizeLinear + /model.5/conv/Conv + PWN(/model.5/act/Sigmoid, /model.5/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.5",
+          "average_ms": 3.007752,
+          "reported_average_ms": 3.00775,
+          "median_ms": 3.01498,
+          "total_ms": 375.969,
+          "percentage": 3.66977,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x256x64_stage4_warpsize2x4x1_g1_tensor16x8x32_t1r3s3_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "model.0.conv.weight + model.0.conv.weight_QuantizeLinear + /model.0/conv/Conv + PWN(/model.0/act/Sigmoid, /model.0/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.0",
+          "average_ms": 2.1412080000000002,
+          "reported_average_ms": 2.1412,
+          "median_ms": 2.14122,
+          "total_ms": 267.651,
+          "percentage": 2.61249,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "model.2.cv2.conv.weight + model.2.cv2.conv.weight_QuantizeLinear + /model.2/cv2/conv/Conv + PWN(/model.2/cv2/act/Sigmoid, /model.2/cv2/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.2",
+          "average_ms": 1.914728,
+          "reported_average_ms": 1.91473,
+          "median_ms": 1.91562,
+          "total_ms": 239.341,
+          "percentage": 2.33617,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "/model.20/conv/Conv + PWN(/model.20/act/Sigmoid, /model.20/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.20",
+          "average_ms": 1.834288,
+          "reported_average_ms": 1.83429,
+          "median_ms": 1.85405,
+          "total_ms": 229.286,
+          "percentage": 2.23802,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_linkable",
+          "input_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ],
+          "output_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ]
+        }
+      ],
+      "unmapped_layers": 0,
+      "unmapped_time_percentage": 0.0,
+      "resources": {
+        "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+        "telemetry": {
+          "timestamp_resolution_seconds": 1,
+          "interval_ms": 100,
+          "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+          "measured_loop_start_unix_ns": 1792980617664304131,
+          "measured_loop_end_unix_ns": 1792980638866635995,
+          "selected_samples": 188,
+          "all_samples": 188,
+          "first_selected_epoch_second": 1792980617,
+          "last_selected_epoch_second": 1792980638,
+          "metrics": {
+            "gpu_mhz_min": {
+              "count": 188,
+              "minimum": 993.0,
+              "mean": 1010.0957446808511,
+              "maximum": 1018.0
+            },
+            "gpu_mhz_max": {
+              "count": 188,
+              "minimum": 993.0,
+              "mean": 1010.0957446808511,
+              "maximum": 1018.0
+            },
+            "cpu_mhz_min": {
+              "count": 188,
+              "minimum": 363.0,
+              "mean": 686.7765957446809,
+              "maximum": 729.0
+            },
+            "cpu_mhz_max": {
+              "count": 188,
+              "minimum": 729.0,
+              "mean": 1671.9840425531916,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 188,
+              "minimum": 2133.0,
+              "mean": 3176.31914893617,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 188,
+              "minimum": 59.187,
+              "mean": 60.286558510638294,
+              "maximum": 61.0
+            },
+            "gpu_temperature_c": {
+              "count": 188,
+              "minimum": 60.843,
+              "mean": 63.954925531914895,
+              "maximum": 64.625
+            },
+            "board_power_w": {
+              "count": 188,
+              "minimum": 8.373,
+              "mean": 20.586755319148935,
+              "maximum": 21.602
+            },
+            "ram_used_mb": {
+              "count": 188,
+              "minimum": 1493.0,
+              "mean": 1820.5585106382978,
+              "maximum": 1871.0
+            },
+            "ram_total_mb": {
+              "count": 188,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 188,
+              "minimum": 1.3333333333333333,
+              "mean": 14.531028368794328,
+              "maximum": 26.0
+            },
+            "gpu_util_percent": {
+              "count": 188,
+              "minimum": 0.0,
+              "mean": 93.60106382978724,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 188,
+              "minimum": 18.0,
+              "mean": 40.83510638297872,
+              "maximum": 43.0
+            },
+            "cpu_listed_cores": {
+              "count": 188,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          }
+        },
+        "rss_mib": {
+          "count": 211,
+          "minimum": 0.26171875,
+          "mean": 893.3891069312796,
+          "maximum": 908.03125
+        },
+        "observed_lifetime_hwm_mib": {
+          "count": 211,
+          "minimum": 0.26171875,
+          "mean": 895.2466491409953,
+          "maximum": 908.03125
+        }
+      },
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      },
+      "inspector_sha256": "05c18fb18b8f1f9c88a67c3cd5491b354242f06139afd747c2efb725a9e34ea5",
+      "scope": "Separate instrumented trtexec C1; managed I/O and enqueue-ahead. Fused layer time is not primitive isolation or application service."
+    }
+  },
+  "ncu": {
+    "control_l3_module2_cv2_conv": {
+      "status": "target_mapping_or_capture_unavailable",
+      "error": "No valid mapping capture for Engine",
+      "label": "control_l3",
+      "target": "module2_cv2_conv"
+    },
+    "builder_l5_module2_cv2_conv": {
+      "status": "target_mapping_or_capture_unavailable",
+      "error": "No valid mapping capture for Engine",
+      "label": "builder_l5",
+      "target": "module2_cv2_conv"
+    },
+    "control_l3_module5_conv": {
+      "status": "target_mapping_or_capture_unavailable",
+      "error": "No valid mapping capture for Engine",
+      "label": "control_l3",
+      "target": "module5_conv"
+    },
+    "builder_l5_module5_conv": {
+      "status": "target_mapping_or_capture_unavailable",
+      "error": "No valid mapping capture for Engine",
+      "label": "builder_l5",
+      "target": "module5_conv"
+    },
+    "control_l3_input_CHW4_to_CHW32": {
+      "status": "target_mapping_or_capture_unavailable",
+      "error": "No valid mapping capture for Engine",
+      "label": "control_l3",
+      "target": "input_CHW4_to_CHW32"
+    },
+    "builder_l5_input_CHW4_to_CHW32": {
+      "status": "target_mapping_or_capture_unavailable",
+      "error": "No valid mapping capture for Engine",
+      "label": "builder_l5",
+      "target": "input_CHW4_to_CHW32"
+    }
+  },
+  "ncu_mapping": {
+    "control_l3": {
+      "status": "export_failed",
+      "error": "Missing actual NCU report",
+      "label": "control_l3",
+      "target": "mapping",
+      "scope": "Separate C1/application-replay kernel diagnostic. No direct DRAM counter; no formal capacity from this process. Process RSS belongs to sudo/timeout/profiler wrapper."
+    },
+    "builder_l5": {
+      "status": "export_failed",
+      "error": "Missing actual NCU report",
+      "label": "builder_l5",
+      "target": "mapping",
+      "scope": "Separate C1/application-replay kernel diagnostic. No direct DRAM counter; no formal capacity from this process. Process RSS belongs to sudo/timeout/profiler wrapper."
+    }
+  },
+  "compatibility_log_review": {
+    "01_control_l3_c1": {
+      "compatibility_warning": true,
+      "error_lines": []
+    },
+    "02_builder_l5_c1": {
+      "compatibility_warning": true,
+      "error_lines": []
+    },
+    "03_control_l3_c2": {
+      "compatibility_warning": true,
+      "error_lines": []
+    },
+    "04_builder_l5_c2": {
+      "compatibility_warning": true,
+      "error_lines": []
+    },
+    "05_builder_l5_c2": {
+      "compatibility_warning": true,
+      "error_lines": []
+    },
+    "06_control_l3_c2": {
+      "compatibility_warning": true,
+      "error_lines": []
+    },
+    "07_builder_l5_c1": {
+      "compatibility_warning": true,
+      "error_lines": []
+    },
+    "08_control_l3_c1": {
+      "compatibility_warning": true,
+      "error_lines": []
+    },
+    "profile_control_l3": {
+      "compatibility_warning": true,
+      "error_lines": []
+    },
+    "profile_builder_l5": {
+      "compatibility_warning": true,
+      "error_lines": []
+    }
+  },
+  "best_quality_qualified": {
+    "id": "builder_l5_c2",
+    "label": "builder_l5",
+    "contexts": 2,
+    "batch": 4,
+    "launch": "enqueue",
+    "images": 3200,
+    "batches": 800,
+    "formal_RAW_duration_ms": 63462.242463999995,
+    "completed_images_per_second": 50.42368305556257,
+    "individual_round_fps": [
+      50.49140120026503,
+      50.35614631224452
+    ],
+    "round_ids": [
+      "04_builder_l5_c2",
+      "05_builder_l5_c2"
+    ],
+    "quality_pass": true,
+    "AP_percent": 28.07356201378716,
+    "AP50_percent": 48.07362001311507,
+    "gpu_batch_span_ms": {
+      "count": 800,
+      "minimum_ms": 123.23388671875,
+      "mean_ms": 158.4910419845581,
+      "p50_ms": 158.57711791992188,
+      "p95_ms": 160.3487091064453,
+      "p99_ms": 161.03955078125,
+      "maximum_ms": 165.6075897216797
+    },
+    "host_RAW_batch_submit_to_completion_ms": {
+      "count": 800,
+      "minimum_ms": 123.283424,
+      "mean_ms": 158.57336476,
+      "p50_ms": 158.651456,
+      "p95_ms": 160.440896,
+      "p99_ms": 161.129952,
+      "maximum_ms": 165.715616
+    },
+    "launch_api_ms": {
+      "count": 800,
+      "minimum_ms": 10.512704,
+      "mean_ms": 14.48581304,
+      "p50_ms": 14.472352,
+      "p95_ms": 16.300992,
+      "p99_ms": 16.886368,
+      "maximum_ms": 22.692192
+    },
+    "rss_mib": {
+      "count": 594,
+      "minimum": 1155.38671875,
+      "mean": 1161.8954453388046,
+      "maximum": 1166.42578125
+    },
+    "observed_process_lifetime_hwm_max_mib": 1176.73828125,
+    "context_device_memory_requirement_bytes": 143974400,
+    "system_cpu_temperature_c": {
+      "count": 520,
+      "minimum": 59.156,
+      "mean": 60.114248076923076,
+      "maximum": 60.843
+    },
+    "system_gpu_temperature_c": {
+      "count": 520,
+      "minimum": 63.406,
+      "mean": 64.27743846153847,
+      "maximum": 65.062
+    },
+    "board_input_power_w": {
+      "count": 520,
+      "minimum": 21.638,
+      "mean": 21.765319230769233,
+      "maximum": 21.912
+    },
+    "active_cpu_mhz_range": [
+      363.0,
+      1190.0
+    ],
+    "gpu_mhz_range": [
+      1006.0,
+      1016.0
+    ],
+    "emc_mhz_range": [
+      3199.0,
+      3199.0
+    ],
+    "system_cpu_util_percent": {
+      "count": 520,
+      "minimum": 0.0,
+      "mean": 5.278525641025642,
+      "maximum": 11.833333333333334
+    },
+    "system_gpu_util_percent": {
+      "count": 520,
+      "minimum": 99.0,
+      "mean": 99.0,
+      "maximum": 99.0
+    },
+    "system_emc_util_percent": {
+      "count": 520,
+      "minimum": 48.0,
+      "mean": 48.628846153846155,
+      "maximum": 49.0
+    },
+    "system_ram_used_mb": {
+      "count": 520,
+      "minimum": 1839.0,
+      "mean": 1851.5442307692308,
+      "maximum": 1881.0
+    },
+    "system_ram_total_mb": {
+      "count": 520,
+      "minimum": 7485.0,
+      "mean": 7485.0,
+      "maximum": 7485.0
+    },
+    "telemetry_samples": 520,
+    "formal_resource_windows_unix_ns": [
+      [
+        1792980410000000000,
+        1792980440000000000
+      ],
+      [
+        1792980448000000000,
+        1792980478000000000
+      ]
+    ],
+    "strict_RAW_physical_failures": 0,
+    "secondary_MONOTONIC_observations": 0
+  },
+  "engine_identity": {
+    "control_l3": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_layout_20261025_v1/engines/control_t0/model.engine",
+      "sha256": "4d85658facbae57d7d7576daa177b67ccef99a35eb7305e0e43a7226d674d506",
+      "onnx_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
+      "label": "control_l3",
+      "batch": 4,
+      "tiling_level": 0,
+      "builder_level": 3,
+      "max_aux_streams": 0,
+      "workspace_mib": 2048,
+      "quality_accepted": false,
+      "performance_accepted": false
+    },
+    "builder_l5": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_tactics_20261025_v1/engines/builder_l5/model.engine",
+      "sha256": "3554358b27cb1b7130d2a2d59cad639e17d5e5c5e77f71e611539620c20f3343",
+      "onnx_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
+      "label": "builder_l5",
+      "batch": 4,
+      "builder_level": 5,
+      "tiling_level": 0,
+      "max_aux_streams": 0,
+      "workspace_mib": 2048,
+      "quality_accepted": false,
+      "performance_accepted": false
+    }
+  },
+  "runner_sha256": "7bf4bc8e2450ffa932b8830d659c005f147ab6cd9f833efaec53f61c04e56f9f",
+  "device_properties": {
+    "name": "Orin",
+    "runtime": 13020,
+    "driver": 13020,
+    "trt_header": "10.16.2.10",
+    "major": 8,
+    "minor": 7,
+    "multiProcessorCount": 8,
+    "totalGlobalMem": 7849050112,
+    "memoryBusWidth": 128,
+    "l2CacheSize": 4194304,
+    "sharedMemPerBlock": 49152,
+    "sharedMemPerBlockOptin": 166912,
+    "sharedMemPerMultiprocessor": 167936,
+    "reservedSharedMemPerBlock": 1024,
+    "textureAlignment": 512,
+    "integrated": 1,
+    "warpSize": 32,
+    "regsPerBlock": 65536,
+    "maxThreadsPerBlock": 1024
+  },
+  "resume_validation": {
+    "status": "complete_val_and_input_identity_reverified_warning_retained",
+    "utc": "2026-10-26T02:00:00.758157+00:00",
+    "purpose": "Continue already-approved paired comparison on the current boot; not final compatibility or video acceptance",
+    "previous_properties": {
+      "name": "Orin",
+      "runtime": 13020,
+      "driver": 13020,
+      "trt_header": "10.16.2.10",
+      "major": 8,
+      "minor": 7,
+      "multiProcessorCount": 8,
+      "totalGlobalMem": 7849046016,
+      "memoryBusWidth": 128,
+      "l2CacheSize": 4194304,
+      "sharedMemPerBlock": 49152,
+      "sharedMemPerBlockOptin": 166912,
+      "sharedMemPerMultiprocessor": 167936,
+      "reservedSharedMemPerBlock": 1024,
+      "textureAlignment": 512,
+      "integrated": 1,
+      "warpSize": 32,
+      "regsPerBlock": 65536,
+      "maxThreadsPerBlock": 1024
+    },
+    "current_properties": {
+      "name": "Orin",
+      "runtime": 13020,
+      "driver": 13020,
+      "trt_header": "10.16.2.10",
+      "major": 8,
+      "minor": 7,
+      "multiProcessorCount": 8,
+      "totalGlobalMem": 7849050112,
+      "memoryBusWidth": 128,
+      "l2CacheSize": 4194304,
+      "sharedMemPerBlock": 49152,
+      "sharedMemPerBlockOptin": 166912,
+      "sharedMemPerMultiprocessor": 167936,
+      "reservedSharedMemPerBlock": 1024,
+      "textureAlignment": 512,
+      "integrated": 1,
+      "warpSize": 32,
+      "regsPerBlock": 65536,
+      "maxThreadsPerBlock": 1024
+    },
+    "property_differences": {
+      "totalGlobalMem": {
+        "previous": 7849046016,
+        "current": 7849050112
+      }
+    },
+    "properties_stable_across_five_calls": true,
+    "current_boot_id": "f506ecb7-e916-4895-ba75-0b7c6a171bb3",
+    "initial_uptime": "237.90 1362.86",
+    "power_mode": {
+      "id": 1,
+      "name": "25W"
+    },
+    "original_core_files_verified": 27,
+    "original_quality_gate_sha256": "44e2c91f5b92ab87f4a7e9004d948dbe79f262c29e23d120d4cda5147c34158c",
+    "previous_ready_sha256": "4df821dcc42b13b12f0b885f3ec0b697b62e03ae1c8a638857a82f1f11cc706f",
+    "previous_probe_record_sha256": "3a3134922ecc63d428207d0174b6896d14d0ede13be9fa7ada2b8290470f3906",
+    "verified_artifacts": {
+      "resume_20261026": 113,
+      "resume_20261026_full_val": 2201
+    },
+    "evidence": {
+      "resume_20261026": {
+        "summary_sha256": "a3080b4bd09acdb575b2b79b88800e2fb9ba5d4e987e70f6d08855e22a5cee47",
+        "artifact_manifest_sha256": "0a914479cd7b1dd799df99edb23ce68cbcf9e58bca95bffd9d39d3688284c7cd"
+      },
+      "resume_20261026_full_val": {
+        "summary_sha256": "d9b6822c625703182cc0cc02081b54e6503135d6013ff05e641f770f5ca39045",
+        "artifact_manifest_sha256": "49da7c64165a73bdb2fd6ea802db699e2293ed5e24fec6983a3945d2f767e32f"
+      }
+    },
+    "smoke_images_per_configuration": 8,
+    "smoke_configurations": 4,
+    "complete_val_images_per_Engine": 548,
+    "complete_val_Engines": 2,
+    "complete_val_raw_metadata_bitexact_previous_each_Engine": true,
+    "prior_scores_applicable_to_identical_outputs": true,
+    "compatibility_warning_present": true,
+    "compatibility_warning_resolved": false,
+    "memory_change_cause_uniquely_established": false,
+    "warning_cause_uniquely_established": false,
+    "strict_all_property_checks_retained": true,
+    "native_build_repeated": false,
+    "quantization_repeated": false,
+    "formal_measurement_started": false,
+    "performance_evidence": false
+  },
+  "actual_measured_batches": 3200,
+  "actual_measured_images": 12800,
+  "raw_artifacts_verified": 195,
+  "formal_RAW_physical_interval_failures": 0,
+  "event_state_errors": 0,
+  "secondary_MONOTONIC_observations": 0,
+  "secondary_observation_classification": {},
+  "required_throughput_multiplier_to_96": 1.9038672739199998,
+  "required_throughput_multiplier_to_115": 2.28067433855,
+  "power_mode": {
+    "name": "25W",
+    "id": 1
+  },
+  "telemetry_interval_ms": 100,
+  "telemetry_window": "Conservative formal interiors: ceil(start+0.35s) to floor(end-0.35s), whole-second containment; not every formal iteration.",
+  "timing_primary": "CLOCK_MONOTONIC_RAW",
+  "physical_tolerance_ms": 0.01,
+  "compatibility_warning_resolved": false,
+  "historical_85_cause_resolved": false,
+  "prior_921_cause_resolved": false,
+  "video_accepted": false,
+  "long_term_accepted": false,
+  "sources": {
+    "host_summary_sha256": "edbdf90f1d1fe17677983e807d50556eab4f02cec8470545b764dc807e85310a",
+    "raw_manifest_sha256": "17dc92a8ea50f61af9eafd61bb82cce916d989c71a1fd67b24086cb5722a2343",
+    "quality_gate_sha256": "44e2c91f5b92ab87f4a7e9004d948dbe79f262c29e23d120d4cda5147c34158c",
+    "analysis_caller_sha256": "b9351bd9ffbb4e97d449b7e072503660630760e6d93a656cfef2d56bd1cfc1d6"
+  },
+  "limitations": [
+    "Fixed real device-resident batch4 excludes decode/preprocessing/transfers/NMS/batch wait; service is not video E2E.",
+    "Two balanced short rounds per configuration are descriptive, not significance, long stability or no-throttling evidence.",
+    "Use same-round ratios only; overnight device snapshot changed and compatibility warnings persist.",
+    "INT8 MAC formats, fused layer times and IMMA/HMMA instruction-family counters are separate accounts.",
+    "NCU one selected kernel/C1/application replay is separate instrumented work, not whole-module or C2 contention evidence.",
+    "No direct DRAM counters; L2 traffic and utilization cannot be reported as DRAM bandwidth.",
+    "Counter whole-process telemetry includes startup/warmup/replay; wrapper RSS is not target Runtime memory.",
+    "RAW and ARM share the architectural counter. Historical85/921 failures retain their original states.",
+    "New batch4 engines have complete val and overnight output identity; PT/MATLAB/test-dev/video scope is not expanded."
+  ],
+  "counter_retry": {
+    "status": "completed_reports_acquired_CSV_parser_failed_no_hotspots",
+    "directory": "outputs/modelopt_tactics_20261025_v1/counter_retry_20261026_v1",
+    "target_processes": "all",
+    "target_processes_filter": "optimization_runner",
+    "parameter_reason": "Track the actual executable under the shell launcher while excluding mkdir/mktemp and other utilities.",
+    "original_formal_rerun": false,
+    "full_val_rerun": false,
+    "ordinary_probe_exit_code": 9,
+    "ordinary_probe_initialization_error": false,
+    "ordinary_probe_permission_error": true,
+    "hardware_collection_accepted": false,
+    "host_files": 37,
+    "board_files": 28,
+    "offline_tracking_tests_passed": 13,
+    "raw_artifacts_verified": 84,
+    "frozen_files_verified": 89
+  },
+  "ncu_initial_failure": {
+    "mapping_process_returncodes": [
+      0,
+      0
+    ],
+    "actual_kernel_reports": 0,
+    "driver_interception_error": 800,
+    "initialization_order_error": true,
+    "six_hotspot_captures_skipped_for_missing_actual_mapping": true,
+    "diagnosis": "Target tracking repair removes the initialization error in an ordinary-user probe; actual privileged payloads still unverified.",
+    "definitive_driver_or_static_initializer_root_cause": false
+  },
+  "offline_mapping_recovery": {
+    "method": "NVIDIA binary report Python API; original CLI CSV retained",
+    "reports": 2,
+    "actions_each": 512,
+    "GPU_recollected": false,
+    "target_bindings_verified": 6,
+    "NVTX_filters_verified_by_official_API": true,
+    "all_targets_are_first_NVTX_match": true,
+    "malformed_CLI_CSV_not_used_for_values": true,
+    "actual_hotspot_14_metrics_still_pending": false
+  },
+  "hotspots_v2": {
+    "status": "completed_all6_timeout124_zero_valid_metrics",
+    "directory": "outputs/modelopt_tactics_20261025_v1/counter_hotspots_20261026_v2",
+    "host_files": 41,
+    "board_files": 28,
+    "mapping_GPU_runs": 0,
+    "hotspot_cases": 6,
+    "offline_tests_passed": 15,
+    "existing_mapping_reused": true,
+    "report_extractor": "tools/export_ncu_report.py",
+    "hardware_counter_payloads_accepted": false,
+    "raw_artifacts_verified": 216,
+    "frozen_files_verified": 246,
+    "host_board_summary_bitexact": true,
+    "captures": [
+      {
+        "id": "control_l3_module2_cv2_conv",
+        "label": "control_l3",
+        "target": "module2_cv2_conv",
+        "returncode": 124,
+        "elapsed_seconds": 240.1466506,
+        "completed_application_replays": [
+          {
+            "measured_batches": 100,
+            "warmup_batches": 50,
+            "warmup_ms": 4540.676096,
+            "raw_duration_ms": 58278.555744
+          },
+          {
+            "measured_batches": 100,
+            "warmup_batches": 50,
+            "warmup_ms": 4581.326848,
+            "raw_duration_ms": 59120.708256
+          },
+          {
+            "measured_batches": 100,
+            "warmup_batches": 50,
+            "warmup_ms": 4723.338368,
+            "raw_duration_ms": 59727.67504
+          }
+        ],
+        "offline_report_action_count": 1,
+        "offline_missing_requested_metrics": {
+          "0": [
+            "gpu__time_duration.sum",
+            "l1tex__throughput.avg.pct_of_peak_sustained_elapsed",
+            "lts__t_sector_hit_rate.pct",
+            "lts__t_sectors_op_read.sum",
+            "lts__t_sectors_op_write.sum",
+            "lts__throughput.avg.pct_of_peak_sustained_elapsed",
+            "sm__cycles_elapsed.avg.per_second",
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed",
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed",
+            "sm__warps_active.avg.pct_of_peak_sustained_active",
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct",
+            "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct",
+            "sm__inst_executed_pipe_tensor_op_imma.sum",
+            "sm__inst_executed_pipe_tensor_op_hmma.sum"
+          ]
+        },
+        "report_sha256": "75307a00ce667f1ccfbc9a09440b4518d6b6f4122bdbf7f66dd53dd0446f5f00",
+        "resources": {
+          "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+          "telemetry": {
+            "timestamp_resolution_seconds": 1,
+            "interval_ms": 100,
+            "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+            "measured_loop_start_unix_ns": 1792990818589441801,
+            "measured_loop_end_unix_ns": 1792991058736098994,
+            "selected_samples": 2107,
+            "all_samples": 2107,
+            "first_selected_epoch_second": 1792990818,
+            "last_selected_epoch_second": 1792991058,
+            "metrics": {
+              "gpu_mhz_min": {
+                "count": 2107,
+                "minimum": 1000.0,
+                "mean": 1012.0583768391077,
+                "maximum": 1019.0
+              },
+              "gpu_mhz_max": {
+                "count": 2107,
+                "minimum": 1000.0,
+                "mean": 1012.0583768391077,
+                "maximum": 1019.0
+              },
+              "cpu_mhz_min": {
+                "count": 2107,
+                "minimum": 729.0,
+                "mean": 1607.8614143331752,
+                "maximum": 1728.0
+              },
+              "cpu_mhz_max": {
+                "count": 2107,
+                "minimum": 729.0,
+                "mean": 1704.218794494542,
+                "maximum": 1728.0
+              },
+              "emc_mhz": {
+                "count": 2107,
+                "minimum": 2133.0,
+                "mean": 2215.972947318462,
+                "maximum": 3199.0
+              },
+              "cpu_temperature_c": {
+                "count": 2107,
+                "minimum": 46.593,
+                "mean": 52.27988324632179,
+                "maximum": 55.062
+              },
+              "gpu_temperature_c": {
+                "count": 2107,
+                "minimum": 46.5,
+                "mean": 53.31448599905078,
+                "maximum": 58.093
+              },
+              "board_power_w": {
+                "count": 2107,
+                "minimum": 5.858,
+                "mean": 11.683324157570004,
+                "maximum": 21.793
+              },
+              "ram_used_mb": {
+                "count": 2107,
+                "minimum": 1562.0,
+                "mean": 2164.4921689606076,
+                "maximum": 2218.0
+              },
+              "ram_total_mb": {
+                "count": 2107,
+                "minimum": 7485.0,
+                "mean": 7485.0,
+                "maximum": 7485.0
+              },
+              "cpu_util_percent": {
+                "count": 2107,
+                "minimum": 0.0,
+                "mean": 37.27195064072141,
+                "maximum": 76.16666666666667
+              },
+              "gpu_util_percent": {
+                "count": 2107,
+                "minimum": 0.0,
+                "mean": 19.830090175605125,
+                "maximum": 99.0
+              },
+              "emc_util_percent": {
+                "count": 2107,
+                "minimum": 0.0,
+                "mean": 12.10014238253441,
+                "maximum": 38.0
+              },
+              "cpu_listed_cores": {
+                "count": 2107,
+                "minimum": 6,
+                "mean": 6.0,
+                "maximum": 6
+              }
+            }
+          },
+          "rss_mib": {
+            "count": 2390,
+            "minimum": 0.390625,
+            "mean": 6.2659763990585775,
+            "maximum": 6.5390625
+          },
+          "observed_lifetime_hwm_mib": {
+            "count": 2390,
+            "minimum": 0.390625,
+            "mean": 6.62149254707113,
+            "maximum": 6.625
+          }
+        }
+      },
+      {
+        "id": "builder_l5_module2_cv2_conv",
+        "label": "builder_l5",
+        "target": "module2_cv2_conv",
+        "returncode": 124,
+        "elapsed_seconds": 240.124072982,
+        "completed_application_replays": [
+          {
+            "measured_batches": 100,
+            "warmup_batches": 50,
+            "warmup_ms": 4842.870208,
+            "raw_duration_ms": 71623.084928
+          },
+          {
+            "measured_batches": 100,
+            "warmup_batches": 50,
+            "warmup_ms": 5157.735424,
+            "raw_duration_ms": 72926.966144
+          }
+        ],
+        "offline_report_action_count": 1,
+        "offline_missing_requested_metrics": {
+          "0": [
+            "gpu__time_duration.sum",
+            "l1tex__throughput.avg.pct_of_peak_sustained_elapsed",
+            "lts__t_sector_hit_rate.pct",
+            "lts__t_sectors_op_read.sum",
+            "lts__t_sectors_op_write.sum",
+            "lts__throughput.avg.pct_of_peak_sustained_elapsed",
+            "sm__cycles_elapsed.avg.per_second",
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed",
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed",
+            "sm__warps_active.avg.pct_of_peak_sustained_active",
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct",
+            "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct",
+            "sm__inst_executed_pipe_tensor_op_imma.sum",
+            "sm__inst_executed_pipe_tensor_op_hmma.sum"
+          ]
+        },
+        "report_sha256": "a845f53a864a1c979ea440ea33bd92ea4391c447ee7d74fc7dfe3537b35502e4",
+        "resources": {
+          "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+          "telemetry": {
+            "timestamp_resolution_seconds": 1,
+            "interval_ms": 100,
+            "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+            "measured_loop_start_unix_ns": 1792991059409771891,
+            "measured_loop_end_unix_ns": 1792991299533852457,
+            "selected_samples": 2099,
+            "all_samples": 2099,
+            "first_selected_epoch_second": 1792991059,
+            "last_selected_epoch_second": 1792991299,
+            "metrics": {
+              "gpu_mhz_min": {
+                "count": 2099,
+                "minimum": 1002.0,
+                "mean": 1012.8227727489281,
+                "maximum": 1019.0
+              },
+              "gpu_mhz_max": {
+                "count": 2099,
+                "minimum": 1002.0,
+                "mean": 1012.8227727489281,
+                "maximum": 1019.0
+              },
+              "cpu_mhz_min": {
+                "count": 2099,
+                "minimum": 729.0,
+                "mean": 1639.435921867556,
+                "maximum": 1728.0
+              },
+              "cpu_mhz_max": {
+                "count": 2099,
+                "minimum": 729.0,
+                "mean": 1709.088613625536,
+                "maximum": 1728.0
+              },
+              "emc_mhz": {
+                "count": 2099,
+                "minimum": 2133.0,
+                "mean": 2195.9747498808956,
+                "maximum": 3199.0
+              },
+              "cpu_temperature_c": {
+                "count": 2099,
+                "minimum": 50.156,
+                "mean": 52.46994664125774,
+                "maximum": 55.062
+              },
+              "gpu_temperature_c": {
+                "count": 2099,
+                "minimum": 50.718,
+                "mean": 53.443352072415436,
+                "maximum": 57.375
+              },
+              "board_power_w": {
+                "count": 2099,
+                "minimum": 5.979,
+                "mean": 11.105144354454502,
+                "maximum": 20.891
+              },
+              "ram_used_mb": {
+                "count": 2099,
+                "minimum": 1457.0,
+                "mean": 2255.4011434016197,
+                "maximum": 2325.0
+              },
+              "ram_total_mb": {
+                "count": 2099,
+                "minimum": 7485.0,
+                "mean": 7485.0,
+                "maximum": 7485.0
+              },
+              "cpu_util_percent": {
+                "count": 2099,
+                "minimum": 0.0,
+                "mean": 37.101794505319994,
+                "maximum": 62.833333333333336
+              },
+              "gpu_util_percent": {
+                "count": 2099,
+                "minimum": 0.0,
+                "mean": 15.538351595998094,
+                "maximum": 99.0
+              },
+              "emc_util_percent": {
+                "count": 2099,
+                "minimum": 1.0,
+                "mean": 10.197713196760363,
+                "maximum": 36.0
+              },
+              "cpu_listed_cores": {
+                "count": 2099,
+                "minimum": 6,
+                "mean": 6.0,
+                "maximum": 6
+              }
+            }
+          },
+          "rss_mib": {
+            "count": 2389,
+            "minimum": 0.2578125,
+            "mean": 6.279327124319799,
+            "maximum": 6.29296875
+          },
+          "observed_lifetime_hwm_mib": {
+            "count": 2389,
+            "minimum": 0.2578125,
+            "mean": 6.368937055253244,
+            "maximum": 6.375
+          }
+        }
+      },
+      {
+        "id": "control_l3_module5_conv",
+        "label": "control_l3",
+        "target": "module5_conv",
+        "returncode": 124,
+        "elapsed_seconds": 240.123246948,
+        "completed_application_replays": [
+          {
+            "measured_batches": 100,
+            "warmup_batches": 50,
+            "warmup_ms": 4889.832832,
+            "raw_duration_ms": 60366.931936
+          },
+          {
+            "measured_batches": 100,
+            "warmup_batches": 50,
+            "warmup_ms": 4919.574336,
+            "raw_duration_ms": 58959.9168
+          },
+          {
+            "measured_batches": 100,
+            "warmup_batches": 50,
+            "warmup_ms": 4643.116512,
+            "raw_duration_ms": 58773.77776
+          }
+        ],
+        "offline_report_action_count": 1,
+        "offline_missing_requested_metrics": {
+          "0": [
+            "gpu__time_duration.sum",
+            "l1tex__throughput.avg.pct_of_peak_sustained_elapsed",
+            "lts__t_sector_hit_rate.pct",
+            "lts__t_sectors_op_read.sum",
+            "lts__t_sectors_op_write.sum",
+            "lts__throughput.avg.pct_of_peak_sustained_elapsed",
+            "sm__cycles_elapsed.avg.per_second",
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed",
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed",
+            "sm__warps_active.avg.pct_of_peak_sustained_active",
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct",
+            "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct",
+            "sm__inst_executed_pipe_tensor_op_imma.sum",
+            "sm__inst_executed_pipe_tensor_op_hmma.sum"
+          ]
+        },
+        "report_sha256": "9d23a5423c17dc10a5b1d711da2a2b6af94ac205b12a93a9ae0b8cd819153ef7",
+        "resources": {
+          "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+          "telemetry": {
+            "timestamp_resolution_seconds": 1,
+            "interval_ms": 100,
+            "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+            "measured_loop_start_unix_ns": 1792991300192060685,
+            "measured_loop_end_unix_ns": 1792991540315314097,
+            "selected_samples": 2100,
+            "all_samples": 2101,
+            "first_selected_epoch_second": 1792991300,
+            "last_selected_epoch_second": 1792991540,
+            "metrics": {
+              "gpu_mhz_min": {
+                "count": 2100,
+                "minimum": 1002.0,
+                "mean": 1012.312380952381,
+                "maximum": 1019.0
+              },
+              "gpu_mhz_max": {
+                "count": 2100,
+                "minimum": 1002.0,
+                "mean": 1012.312380952381,
+                "maximum": 1019.0
+              },
+              "cpu_mhz_min": {
+                "count": 2100,
+                "minimum": 729.0,
+                "mean": 1615.6004761904762,
+                "maximum": 1728.0
+              },
+              "cpu_mhz_max": {
+                "count": 2100,
+                "minimum": 729.0,
+                "mean": 1704.5419047619048,
+                "maximum": 1728.0
+              },
+              "emc_mhz": {
+                "count": 2100,
+                "minimum": 2133.0,
+                "mean": 2217.264761904762,
+                "maximum": 3199.0
+              },
+              "cpu_temperature_c": {
+                "count": 2100,
+                "minimum": 50.781,
+                "mean": 53.303580476190476,
+                "maximum": 55.812
+              },
+              "gpu_temperature_c": {
+                "count": 2100,
+                "minimum": 51.375,
+                "mean": 54.71722047619048,
+                "maximum": 58.906
+              },
+              "board_power_w": {
+                "count": 2100,
+                "minimum": 6.019,
+                "mean": 11.666398095238096,
+                "maximum": 21.716
+              },
+              "ram_used_mb": {
+                "count": 2100,
+                "minimum": 1473.0,
+                "mean": 2220.647142857143,
+                "maximum": 2302.0
+              },
+              "ram_total_mb": {
+                "count": 2100,
+                "minimum": 7485.0,
+                "mean": 7485.0,
+                "maximum": 7485.0
+              },
+              "cpu_util_percent": {
+                "count": 2100,
+                "minimum": 0.0,
+                "mean": 36.64103174603175,
+                "maximum": 58.166666666666664
+              },
+              "gpu_util_percent": {
+                "count": 2100,
+                "minimum": 0.0,
+                "mean": 20.597142857142856,
+                "maximum": 99.0
+              },
+              "emc_util_percent": {
+                "count": 2100,
+                "minimum": 1.0,
+                "mean": 11.957142857142857,
+                "maximum": 38.0
+              },
+              "cpu_listed_cores": {
+                "count": 2100,
+                "minimum": 6,
+                "mean": 6.0,
+                "maximum": 6
+              }
+            }
+          },
+          "rss_mib": {
+            "count": 2391,
+            "minimum": 0.25390625,
+            "mean": 6.278729153596822,
+            "maximum": 6.28125
+          },
+          "observed_lifetime_hwm_mib": {
+            "count": 2391,
+            "minimum": 0.25390625,
+            "mean": 6.367891637913007,
+            "maximum": 6.375
+          }
+        }
+      },
+      {
+        "id": "builder_l5_module5_conv",
+        "label": "builder_l5",
+        "target": "module5_conv",
+        "returncode": 124,
+        "elapsed_seconds": 240.161116288,
+        "completed_application_replays": [
+          {
+            "measured_batches": 100,
+            "warmup_batches": 50,
+            "warmup_ms": 5132.760192,
+            "raw_duration_ms": 71194.593504
+          },
+          {
+            "measured_batches": 100,
+            "warmup_batches": 50,
+            "warmup_ms": 4773.505536,
+            "raw_duration_ms": 72159.464416
+          }
+        ],
+        "offline_report_action_count": 1,
+        "offline_missing_requested_metrics": {
+          "0": [
+            "gpu__time_duration.sum",
+            "l1tex__throughput.avg.pct_of_peak_sustained_elapsed",
+            "lts__t_sector_hit_rate.pct",
+            "lts__t_sectors_op_read.sum",
+            "lts__t_sectors_op_write.sum",
+            "lts__throughput.avg.pct_of_peak_sustained_elapsed",
+            "sm__cycles_elapsed.avg.per_second",
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed",
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed",
+            "sm__warps_active.avg.pct_of_peak_sustained_active",
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct",
+            "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct",
+            "sm__inst_executed_pipe_tensor_op_imma.sum",
+            "sm__inst_executed_pipe_tensor_op_hmma.sum"
+          ]
+        },
+        "report_sha256": "0f83305497d0b85995e18189c0f31c3d50b3d30862c85aa37acfc4a7dde12867",
+        "resources": {
+          "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+          "telemetry": {
+            "timestamp_resolution_seconds": 1,
+            "interval_ms": 100,
+            "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+            "measured_loop_start_unix_ns": 1792991540996429339,
+            "measured_loop_end_unix_ns": 1792991781157551068,
+            "selected_samples": 2108,
+            "all_samples": 2108,
+            "first_selected_epoch_second": 1792991540,
+            "last_selected_epoch_second": 1792991781,
+            "metrics": {
+              "gpu_mhz_min": {
+                "count": 2108,
+                "minimum": 1003.0,
+                "mean": 1012.0635673624289,
+                "maximum": 1019.0
+              },
+              "gpu_mhz_max": {
+                "count": 2108,
+                "minimum": 1003.0,
+                "mean": 1012.0635673624289,
+                "maximum": 1019.0
+              },
+              "cpu_mhz_min": {
+                "count": 2108,
+                "minimum": 729.0,
+                "mean": 1645.111954459203,
+                "maximum": 1728.0
+              },
+              "cpu_mhz_max": {
+                "count": 2108,
+                "minimum": 729.0,
+                "mean": 1709.2087286527515,
+                "maximum": 1728.0
+              },
+              "emc_mhz": {
+                "count": 2108,
+                "minimum": 2133.0,
+                "mean": 2196.717267552182,
+                "maximum": 3199.0
+              },
+              "cpu_temperature_c": {
+                "count": 2108,
+                "minimum": 51.281,
+                "mean": 53.27133965844402,
+                "maximum": 55.968
+              },
+              "gpu_temperature_c": {
+                "count": 2108,
+                "minimum": 51.937,
+                "mean": 54.34446062618596,
+                "maximum": 58.937
+              },
+              "board_power_w": {
+                "count": 2108,
+                "minimum": 5.938,
+                "mean": 11.070656546489563,
+                "maximum": 20.934
+              },
+              "ram_used_mb": {
+                "count": 2108,
+                "minimum": 1501.0,
+                "mean": 2320.959203036053,
+                "maximum": 2375.0
+              },
+              "ram_total_mb": {
+                "count": 2108,
+                "minimum": 7485.0,
+                "mean": 7485.0,
+                "maximum": 7485.0
+              },
+              "cpu_util_percent": {
+                "count": 2108,
+                "minimum": 0.0,
+                "mean": 36.35539215686275,
+                "maximum": 71.0
+              },
+              "gpu_util_percent": {
+                "count": 2108,
+                "minimum": 0.0,
+                "mean": 16.992884250474383,
+                "maximum": 99.0
+              },
+              "emc_util_percent": {
+                "count": 2108,
+                "minimum": 1.0,
+                "mean": 10.298861480075901,
+                "maximum": 37.0
+              },
+              "cpu_listed_cores": {
+                "count": 2108,
+                "minimum": 6,
+                "mean": 6.0,
+                "maximum": 6
+              }
+            }
+          },
+          "rss_mib": {
+            "count": 2391,
+            "minimum": 0.38671875,
+            "mean": 6.278786334169803,
+            "maximum": 6.28515625
+          },
+          "observed_lifetime_hwm_mib": {
+            "count": 2391,
+            "minimum": 0.38671875,
+            "mean": 6.278786334169803,
+            "maximum": 6.28515625
+          }
+        }
+      },
+      {
+        "id": "control_l3_input_CHW4_to_CHW32",
+        "label": "control_l3",
+        "target": "input_CHW4_to_CHW32",
+        "returncode": 124,
+        "elapsed_seconds": 240.123702721,
+        "completed_application_replays": [
+          {
+            "measured_batches": 100,
+            "warmup_batches": 50,
+            "warmup_ms": 4895.603488,
+            "raw_duration_ms": 59163.700608
+          },
+          {
+            "measured_batches": 100,
+            "warmup_batches": 50,
+            "warmup_ms": 4899.828192,
+            "raw_duration_ms": 59105.640576
+          },
+          {
+            "measured_batches": 100,
+            "warmup_batches": 50,
+            "warmup_ms": 4888.720192,
+            "raw_duration_ms": 57960.156288
+          }
+        ],
+        "offline_report_action_count": 1,
+        "offline_missing_requested_metrics": {
+          "0": [
+            "gpu__time_duration.sum",
+            "l1tex__throughput.avg.pct_of_peak_sustained_elapsed",
+            "lts__t_sector_hit_rate.pct",
+            "lts__t_sectors_op_read.sum",
+            "lts__t_sectors_op_write.sum",
+            "lts__throughput.avg.pct_of_peak_sustained_elapsed",
+            "sm__cycles_elapsed.avg.per_second",
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed",
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed",
+            "sm__warps_active.avg.pct_of_peak_sustained_active",
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct",
+            "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct",
+            "sm__inst_executed_pipe_tensor_op_imma.sum",
+            "sm__inst_executed_pipe_tensor_op_hmma.sum"
+          ]
+        },
+        "report_sha256": "ce63f52cf5fab3640b375a945d67d24f86d3650e1fd08e1442105e899e47b3bb",
+        "resources": {
+          "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+          "telemetry": {
+            "timestamp_resolution_seconds": 1,
+            "interval_ms": 100,
+            "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+            "measured_loop_start_unix_ns": 1792991781825859480,
+            "measured_loop_end_unix_ns": 1792992021949567898,
+            "selected_samples": 2106,
+            "all_samples": 2106,
+            "first_selected_epoch_second": 1792991781,
+            "last_selected_epoch_second": 1792992021,
+            "metrics": {
+              "gpu_mhz_min": {
+                "count": 2106,
+                "minimum": 1002.0,
+                "mean": 1012.534188034188,
+                "maximum": 1019.0
+              },
+              "gpu_mhz_max": {
+                "count": 2106,
+                "minimum": 1002.0,
+                "mean": 1012.534188034188,
+                "maximum": 1019.0
+              },
+              "cpu_mhz_min": {
+                "count": 2106,
+                "minimum": 672.0,
+                "mean": 1603.4468186134852,
+                "maximum": 1728.0
+              },
+              "cpu_mhz_max": {
+                "count": 2106,
+                "minimum": 729.0,
+                "mean": 1704.3171889838557,
+                "maximum": 1728.0
+              },
+              "emc_mhz": {
+                "count": 2106,
+                "minimum": 2133.0,
+                "mean": 2219.0493827160494,
+                "maximum": 3199.0
+              },
+              "cpu_temperature_c": {
+                "count": 2106,
+                "minimum": 50.468,
+                "mean": 52.757304843304844,
+                "maximum": 54.562
+              },
+              "gpu_temperature_c": {
+                "count": 2106,
+                "minimum": 50.968,
+                "mean": 54.004366571699904,
+                "maximum": 57.937
+              },
+              "board_power_w": {
+                "count": 2106,
+                "minimum": 6.019,
+                "mean": 11.686539886039885,
+                "maximum": 21.245
+              },
+              "ram_used_mb": {
+                "count": 2106,
+                "minimum": 1550.0,
+                "mean": 2276.646723646724,
+                "maximum": 2390.0
+              },
+              "ram_total_mb": {
+                "count": 2106,
+                "minimum": 7485.0,
+                "mean": 7485.0,
+                "maximum": 7485.0
+              },
+              "cpu_util_percent": {
+                "count": 2106,
+                "minimum": 0.0,
+                "mean": 36.68803418803419,
+                "maximum": 53.5
+              },
+              "gpu_util_percent": {
+                "count": 2106,
+                "minimum": 0.0,
+                "mean": 20.39221272554606,
+                "maximum": 99.0
+              },
+              "emc_util_percent": {
+                "count": 2106,
+                "minimum": 1.0,
+                "mean": 12.096866096866098,
+                "maximum": 36.0
+              },
+              "cpu_listed_cores": {
+                "count": 2106,
+                "minimum": 6,
+                "mean": 6.0,
+                "maximum": 6
+              }
+            }
+          },
+          "rss_mib": {
+            "count": 2391,
+            "minimum": 0.25,
+            "mean": 6.278727519866165,
+            "maximum": 6.28125
+          },
+          "observed_lifetime_hwm_mib": {
+            "count": 2391,
+            "minimum": 0.25,
+            "mean": 6.278727519866165,
+            "maximum": 6.28125
+          }
+        }
+      },
+      {
+        "id": "builder_l5_input_CHW4_to_CHW32",
+        "label": "builder_l5",
+        "target": "input_CHW4_to_CHW32",
+        "returncode": 124,
+        "elapsed_seconds": 240.086312638,
+        "completed_application_replays": [
+          {
+            "measured_batches": 100,
+            "warmup_batches": 50,
+            "warmup_ms": 4758.204064,
+            "raw_duration_ms": 70728.014944
+          },
+          {
+            "measured_batches": 100,
+            "warmup_batches": 50,
+            "warmup_ms": 4810.37552,
+            "raw_duration_ms": 72032.349952
+          }
+        ],
+        "offline_report_action_count": 1,
+        "offline_missing_requested_metrics": {
+          "0": [
+            "gpu__time_duration.sum",
+            "l1tex__throughput.avg.pct_of_peak_sustained_elapsed",
+            "lts__t_sector_hit_rate.pct",
+            "lts__t_sectors_op_read.sum",
+            "lts__t_sectors_op_write.sum",
+            "lts__throughput.avg.pct_of_peak_sustained_elapsed",
+            "sm__cycles_elapsed.avg.per_second",
+            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed",
+            "sm__throughput.avg.pct_of_peak_sustained_elapsed",
+            "sm__warps_active.avg.pct_of_peak_sustained_active",
+            "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct",
+            "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct",
+            "sm__inst_executed_pipe_tensor_op_imma.sum",
+            "sm__inst_executed_pipe_tensor_op_hmma.sum"
+          ]
+        },
+        "report_sha256": "07c6b78e58d7351d14b305b387ba52734367448229a9773f32c3817fdbcdfbb1",
+        "resources": {
+          "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+          "telemetry": {
+            "timestamp_resolution_seconds": 1,
+            "interval_ms": 100,
+            "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+            "measured_loop_start_unix_ns": 1792992022617297103,
+            "measured_loop_end_unix_ns": 1792992262703615469,
+            "selected_samples": 2102,
+            "all_samples": 2102,
+            "first_selected_epoch_second": 1792992022,
+            "last_selected_epoch_second": 1792992262,
+            "metrics": {
+              "gpu_mhz_min": {
+                "count": 2102,
+                "minimum": 1002.0,
+                "mean": 1012.6308277830638,
+                "maximum": 1019.0
+              },
+              "gpu_mhz_max": {
+                "count": 2102,
+                "minimum": 1002.0,
+                "mean": 1012.6308277830638,
+                "maximum": 1019.0
+              },
+              "cpu_mhz_min": {
+                "count": 2102,
+                "minimum": 729.0,
+                "mean": 1639.5903901046622,
+                "maximum": 1728.0
+              },
+              "cpu_mhz_max": {
+                "count": 2102,
+                "minimum": 729.0,
+                "mean": 1708.1113225499523,
+                "maximum": 1728.0
+              },
+              "emc_mhz": {
+                "count": 2102,
+                "minimum": 2133.0,
+                "mean": 2194.363463368221,
+                "maximum": 3199.0
+              },
+              "cpu_temperature_c": {
+                "count": 2102,
+                "minimum": 50.875,
+                "mean": 53.32680827783064,
+                "maximum": 55.718
+              },
+              "gpu_temperature_c": {
+                "count": 2102,
+                "minimum": 51.5,
+                "mean": 54.469879638439586,
+                "maximum": 58.218
+              },
+              "board_power_w": {
+                "count": 2102,
+                "minimum": 5.979,
+                "mean": 11.082698858230255,
+                "maximum": 20.891
+              },
+              "ram_used_mb": {
+                "count": 2102,
+                "minimum": 1568.0,
+                "mean": 2361.6807802093244,
+                "maximum": 2446.0
+              },
+              "ram_total_mb": {
+                "count": 2102,
+                "minimum": 7485.0,
+                "mean": 7485.0,
+                "maximum": 7485.0
+              },
+              "cpu_util_percent": {
+                "count": 2102,
+                "minimum": 0.0,
+                "mean": 36.28916904535363,
+                "maximum": 53.666666666666664
+              },
+              "gpu_util_percent": {
+                "count": 2102,
+                "minimum": 0.0,
+                "mean": 15.71836346336822,
+                "maximum": 99.0
+              },
+              "emc_util_percent": {
+                "count": 2102,
+                "minimum": 1.0,
+                "mean": 10.388201712654615,
+                "maximum": 37.0
+              },
+              "cpu_listed_cores": {
+                "count": 2102,
+                "minimum": 6,
+                "mean": 6.0,
+                "maximum": 6
+              }
+            }
+          },
+          "rss_mib": {
+            "count": 2388,
+            "minimum": 0.26171875,
+            "mean": 6.270509448283082,
+            "maximum": 6.28125
+          },
+          "observed_lifetime_hwm_mib": {
+            "count": 2388,
+            "minimum": 0.26171875,
+            "mean": 6.367807461788107,
+            "maximum": 6.375
+          }
+        }
+      }
+    ],
+    "diagnosis": "Each application replay retained100 instrumented batches; completed loop spans58-73s accumulated beyond240s. Partial reports identify the intended kernel but contain none of the14 requested metric values. This is not CSV parser failure, proof of unsupported counters, or a model accuracy failure.",
+    "original_frozen_files_unchanged": {
+      "FORMAL_RAW_FROZEN.json": 200,
+      "COUNTER_RETRY1_FROZEN.json": 89
+    }
+  },
+  "hotspot_selection_note": "model.5 is a preselected representative high-cost Conv; current largest single fused Conv is model.3. Original frozen plans retained.",
+  "single_batch_counter_repair": {
+    "status": "completed_all6_actual_counter_payloads_audited",
+    "directory": "outputs/modelopt_tactics_20261025_v1/counter_hotspots_single_20261026_v1",
+    "runner_sha256": "92526377e4e5970b2feb537f49ca4377bd7fd54937194466e360074b6c317f1d",
+    "parent_runner_sha256": "7bf4bc8e2450ffa932b8830d659c005f147ab6cd9f833efaec53f61c04e56f9f",
+    "four_raw_outputs_bitexact_each_engine": true,
+    "full_val_repeated": false,
+    "formal_runtime_replaced": false,
+    "diagnostic_only": true,
+    "capacity_claim_allowed": false,
+    "measured_batches_per_application": 1,
+    "minimum_warmup_batches": 50,
+    "warmup_ms": 2000,
+    "application_replay": "strict/grid",
+    "clock_control": "none",
+    "cache_control": "none",
+    "first_case_full_payload_gate": true,
+    "offline_tests_passed": 18,
+    "host_files": 46,
+    "board_files": 29,
+    "mapping_GPU_runs": 0,
+    "hardware_counter_payloads_accepted": true,
+    "rejected_kill_candidate": {
+      "reason": "NVIDIA documents --kill unsupported with application replay on mobile platforms",
+      "staged": false,
+      "GPU_executed": false
+    },
+    "raw_artifacts_verified": 546,
+    "frozen_files_verified": 562,
+    "actual_counter_payloads": 6,
+    "valid_requested_metrics": 84,
+    "application_replays": 54,
+    "all_replay_raw_outputs_bitexact": true,
+    "host_board_summary_bitexact": true,
+    "frozen_record": "COUNTER_SINGLE_FROZEN.json"
+  },
+  "selected_counter_results": [
+    {
+      "id": "control_l3_module2_cv2_conv",
+      "label": "control_l3",
+      "target": "module2_cv2_conv",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1_swish_execute_kernel_trt",
+      "nvtx_layer": "model.2.cv2.conv.weight + model.2.cv2.conv.weight_QuantizeLinear + /model.2/cv2/conv/Conv + PWN(/model.2/cv2/act/Sigmoid, /model.2/cv2/act/Mul)",
+      "report_sha256": "1dea74cfbebc5bfdefa6231410cb49d84349ff140d360ffb0f1a43cf32aa72cb",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 1737024.0,
+          "unit": "ns",
+          "raw_value": "1737024.0"
+        },
+        "l1tex__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 48.41109526108382,
+          "unit": "%",
+          "raw_value": "48.41109526108382"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 85.69159676608379,
+          "unit": "%",
+          "raw_value": "85.69159676608379"
+        },
+        "lts__t_sectors_op_read.sum": {
+          "value": 7416424.0,
+          "unit": "sector",
+          "raw_value": "7416424.0"
+        },
+        "lts__t_sectors_op_write.sum": {
+          "value": 1228813.0,
+          "unit": "sector",
+          "raw_value": "1228813.0"
+        },
+        "lts__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 32.84025307664718,
+          "unit": "%",
+          "raw_value": "32.84025307664718"
+        },
+        "sm__cycles_elapsed.avg.per_second": {
+          "value": 951624157.1791754,
+          "unit": "hz",
+          "raw_value": "951624157.1791754"
+        },
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+          "value": 55.753378415166665,
+          "unit": "%",
+          "raw_value": "55.753378415166665"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 55.753378415166665,
+          "unit": "%",
+          "raw_value": "55.753378415166665"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 16.340414848132244,
+          "unit": "%",
+          "raw_value": "16.340414848132244"
+        },
+        "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+          "value": 10.98792704723601,
+          "unit": "%",
+          "raw_value": "10.98792704723601"
+        },
+        "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": {
+          "value": 4.510056122513766,
+          "unit": "%",
+          "raw_value": "4.510056122513766"
+        },
+        "sm__inst_executed_pipe_tensor_op_imma.sum": {
+          "value": 3686400.0,
+          "unit": "inst",
+          "raw_value": "3686400.0"
+        },
+        "sm__inst_executed_pipe_tensor_op_hmma.sum": {
+          "value": 0.0,
+          "unit": "inst",
+          "raw_value": "0.0"
+        }
+      },
+      "launch": {
+        "launch__block_size": 128,
+        "launch__registers_per_thread": 244,
+        "launch__registers_per_thread_allocated": 248.0,
+        "launch__shared_mem_per_block": 66560,
+        "launch__shared_mem_per_block_driver": 1024,
+        "launch__shared_mem_per_block_dynamic": 65536,
+        "launch__occupancy_limit_blocks": 16.0,
+        "launch__occupancy_limit_registers": 2.0,
+        "launch__occupancy_limit_shared_mem": 2.0,
+        "launch__occupancy_limit_warps": 12.0,
+        "launch__waves_per_multiprocessor": 150.0
+      },
+      "resource_limited_resident_blocks_per_SM": 2.0,
+      "theoretical_warp_occupancy_percent": 16.666666666666668,
+      "replay_count": 9,
+      "all_replay_raw_outputs_bitexact": true,
+      "kernel_duration_ms": 1.737024,
+      "effective_SM_cycle_frequency_mhz": 951.6241571791754,
+      "resources": {
+        "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+        "telemetry": {
+          "timestamp_resolution_seconds": 1,
+          "interval_ms": 100,
+          "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+          "measured_loop_start_unix_ns": 1792994801839570485,
+          "measured_loop_end_unix_ns": 1792994902620462466,
+          "selected_samples": 872,
+          "all_samples": 872,
+          "first_selected_epoch_second": 1792994801,
+          "last_selected_epoch_second": 1792994902,
+          "metrics": {
+            "gpu_mhz_min": {
+              "count": 872,
+              "minimum": 1000.0,
+              "mean": 1011.7282110091743,
+              "maximum": 1019.0
+            },
+            "gpu_mhz_max": {
+              "count": 872,
+              "minimum": 1000.0,
+              "mean": 1011.7282110091743,
+              "maximum": 1019.0
+            },
+            "cpu_mhz_min": {
+              "count": 872,
+              "minimum": 633.0,
+              "mean": 1176.9965596330276,
+              "maximum": 1728.0
+            },
+            "cpu_mhz_max": {
+              "count": 872,
+              "minimum": 729.0,
+              "mean": 1619.4162844036698,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 872,
+              "minimum": 2133.0,
+              "mean": 2582.8715596330276,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 872,
+              "minimum": 46.0,
+              "mean": 51.62831880733945,
+              "maximum": 55.406
+            },
+            "gpu_temperature_c": {
+              "count": 872,
+              "minimum": 45.937,
+              "mean": 53.01097821100917,
+              "maximum": 58.312
+            },
+            "board_power_w": {
+              "count": 872,
+              "minimum": 5.898,
+              "mean": 13.472980504587156,
+              "maximum": 21.829
+            },
+            "ram_used_mb": {
+              "count": 872,
+              "minimum": 1300.0,
+              "mean": 1955.5538990825687,
+              "maximum": 2177.0
+            },
+            "ram_total_mb": {
+              "count": 872,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 872,
+              "minimum": 0.0,
+              "mean": 33.28096330275229,
+              "maximum": 70.33333333333333
+            },
+            "gpu_util_percent": {
+              "count": 872,
+              "minimum": 0.0,
+              "mean": 41.34288990825688,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 872,
+              "minimum": 0.0,
+              "mean": 18.60665137614679,
+              "maximum": 39.0
+            },
+            "cpu_listed_cores": {
+              "count": 872,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          }
+        },
+        "rss_mib": {
+          "count": 1002,
+          "minimum": 0.38671875,
+          "mean": 6.172518244760479,
+          "maximum": 6.24609375
+        },
+        "observed_lifetime_hwm_mib": {
+          "count": 1002,
+          "minimum": 0.38671875,
+          "mean": 6.244148421906187,
+          "maximum": 6.25
+        }
+      },
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      }
+    },
+    {
+      "id": "builder_l5_module2_cv2_conv",
+      "label": "builder_l5",
+      "target": "module2_cv2_conv",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1_swish_execute_kernel_trt",
+      "nvtx_layer": "model.2.cv2.conv.weight + model.2.cv2.conv.weight_QuantizeLinear + /model.2/cv2/conv/Conv + PWN(/model.2/cv2/act/Sigmoid, /model.2/cv2/act/Mul)",
+      "report_sha256": "6205b70c0eb29b255bc528e6aea4faf0d2628dfd319387e02f4e3b56ba52dc7a",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 1634688.0,
+          "unit": "ns",
+          "raw_value": "1634688.0"
+        },
+        "l1tex__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 48.379299705992665,
+          "unit": "%",
+          "raw_value": "48.379299705992665"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 85.697564706409,
+          "unit": "%",
+          "raw_value": "85.697564706409"
+        },
+        "lts__t_sectors_op_read.sum": {
+          "value": 7416172.0,
+          "unit": "sector",
+          "raw_value": "7416172.0"
+        },
+        "lts__t_sectors_op_write.sum": {
+          "value": 1228813.0,
+          "unit": "sector",
+          "raw_value": "1228813.0"
+        },
+        "lts__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 34.9551927947443,
+          "unit": "%",
+          "raw_value": "34.9551927947443"
+        },
+        "sm__cycles_elapsed.avg.per_second": {
+          "value": 1011214372.4062328,
+          "unit": "hz",
+          "raw_value": "1011214372.4062328"
+        },
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+          "value": 55.75250148213573,
+          "unit": "%",
+          "raw_value": "55.75250148213573"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 55.75250148213573,
+          "unit": "%",
+          "raw_value": "55.75250148213573"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 16.335361135848846,
+          "unit": "%",
+          "raw_value": "16.335361135848846"
+        },
+        "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+          "value": 11.006391928366284,
+          "unit": "%",
+          "raw_value": "11.006391928366284"
+        },
+        "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": {
+          "value": 4.444625934845958,
+          "unit": "%",
+          "raw_value": "4.444625934845958"
+        },
+        "sm__inst_executed_pipe_tensor_op_imma.sum": {
+          "value": 3686400.0,
+          "unit": "inst",
+          "raw_value": "3686400.0"
+        },
+        "sm__inst_executed_pipe_tensor_op_hmma.sum": {
+          "value": 0.0,
+          "unit": "inst",
+          "raw_value": "0.0"
+        }
+      },
+      "launch": {
+        "launch__block_size": 128,
+        "launch__registers_per_thread": 244,
+        "launch__registers_per_thread_allocated": 248.0,
+        "launch__shared_mem_per_block": 66560,
+        "launch__shared_mem_per_block_driver": 1024,
+        "launch__shared_mem_per_block_dynamic": 65536,
+        "launch__occupancy_limit_blocks": 16.0,
+        "launch__occupancy_limit_registers": 2.0,
+        "launch__occupancy_limit_shared_mem": 2.0,
+        "launch__occupancy_limit_warps": 12.0,
+        "launch__waves_per_multiprocessor": 150.0
+      },
+      "resource_limited_resident_blocks_per_SM": 2.0,
+      "theoretical_warp_occupancy_percent": 16.666666666666668,
+      "replay_count": 9,
+      "all_replay_raw_outputs_bitexact": true,
+      "kernel_duration_ms": 1.634688,
+      "effective_SM_cycle_frequency_mhz": 1011.2143724062329,
+      "resources": {
+        "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+        "telemetry": {
+          "timestamp_resolution_seconds": 1,
+          "interval_ms": 100,
+          "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+          "measured_loop_start_unix_ns": 1792994905798197350,
+          "measured_loop_end_unix_ns": 1792995012702112066,
+          "selected_samples": 932,
+          "all_samples": 932,
+          "first_selected_epoch_second": 1792994905,
+          "last_selected_epoch_second": 1792995012,
+          "metrics": {
+            "gpu_mhz_min": {
+              "count": 932,
+              "minimum": 1001.0,
+              "mean": 1012.3540772532189,
+              "maximum": 1019.0
+            },
+            "gpu_mhz_max": {
+              "count": 932,
+              "minimum": 1001.0,
+              "mean": 1012.3540772532189,
+              "maximum": 1019.0
+            },
+            "cpu_mhz_min": {
+              "count": 932,
+              "minimum": 729.0,
+              "mean": 1208.9871244635194,
+              "maximum": 1728.0
+            },
+            "cpu_mhz_max": {
+              "count": 932,
+              "minimum": 729.0,
+              "mean": 1622.5396995708154,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 932,
+              "minimum": 2133.0,
+              "mean": 2558.4849785407723,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 932,
+              "minimum": 51.906,
+              "mean": 54.351253218884125,
+              "maximum": 56.562
+            },
+            "gpu_temperature_c": {
+              "count": 932,
+              "minimum": 52.843,
+              "mean": 56.1713025751073,
+              "maximum": 59.437
+            },
+            "board_power_w": {
+              "count": 932,
+              "minimum": 5.938,
+              "mean": 13.03179077253219,
+              "maximum": 20.973
+            },
+            "ram_used_mb": {
+              "count": 932,
+              "minimum": 1484.0,
+              "mean": 2078.6351931330473,
+              "maximum": 2310.0
+            },
+            "ram_total_mb": {
+              "count": 932,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 932,
+              "minimum": 0.0,
+              "mean": 33.32278254649499,
+              "maximum": 63.5
+            },
+            "gpu_util_percent": {
+              "count": 932,
+              "minimum": 0.0,
+              "mean": 37.662017167381975,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 932,
+              "minimum": 0.0,
+              "mean": 17.685622317596568,
+              "maximum": 37.0
+            },
+            "cpu_listed_cores": {
+              "count": 932,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          }
+        },
+        "rss_mib": {
+          "count": 1063,
+          "minimum": 0.25390625,
+          "mean": 6.092904809501411,
+          "maximum": 6.1640625
+        },
+        "observed_lifetime_hwm_mib": {
+          "count": 1063,
+          "minimum": 0.25390625,
+          "mean": 6.2368407514111,
+          "maximum": 6.25
+        }
+      },
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      }
+    },
+    {
+      "id": "control_l3_module5_conv",
+      "label": "control_l3",
+      "target": "module5_conv",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x256x64_stage4_warpsize2x4x1_g1_tensor16x8x32_t1r3s3_swish_execute_kernel_trt",
+      "nvtx_layer": "model.5.conv.weight + model.5.conv.weight_QuantizeLinear + /model.5/conv/Conv + PWN(/model.5/act/Sigmoid, /model.5/act/Mul)",
+      "report_sha256": "fd62cc9061bb64115aba620361f44d9f01b3250d6a4855b6c88c0828339da083",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 3040160.0,
+          "unit": "ns",
+          "raw_value": "3040160.0"
+        },
+        "l1tex__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 61.00981770210133,
+          "unit": "%",
+          "raw_value": "61.00981770210133"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 67.24055521778092,
+          "unit": "%",
+          "raw_value": "67.24055521778092"
+        },
+        "lts__t_sectors_op_read.sum": {
+          "value": 10675179.0,
+          "unit": "sector",
+          "raw_value": "10675179.0"
+        },
+        "lts__t_sectors_op_write.sum": {
+          "value": 153613.0,
+          "unit": "sector",
+          "raw_value": "153613.0"
+        },
+        "lts__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 24.188760893349173,
+          "unit": "%",
+          "raw_value": "24.188760893349173"
+        },
+        "sm__cycles_elapsed.avg.per_second": {
+          "value": 761473738.224304,
+          "unit": "hz",
+          "raw_value": "761473738.224304"
+        },
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+          "value": 89.57227682740663,
+          "unit": "%",
+          "raw_value": "89.57227682740663"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 89.57227682740663,
+          "unit": "%",
+          "raw_value": "89.57227682740663"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 16.69907798352967,
+          "unit": "%",
+          "raw_value": "16.69907798352967"
+        },
+        "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+          "value": 1.8671638956101078,
+          "unit": "%",
+          "raw_value": "1.8671638956101078"
+        },
+        "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": {
+          "value": 36.415689186230864,
+          "unit": "%",
+          "raw_value": "36.415689186230864"
+        },
+        "sm__inst_executed_pipe_tensor_op_imma.sum": {
+          "value": 8294400.0,
+          "unit": "inst",
+          "raw_value": "8294400.0"
+        },
+        "sm__inst_executed_pipe_tensor_op_hmma.sum": {
+          "value": 0.0,
+          "unit": "inst",
+          "raw_value": "0.0"
+        }
+      },
+      "launch": {
+        "launch__block_size": 256,
+        "launch__registers_per_thread": 244,
+        "launch__registers_per_thread_allocated": 248.0,
+        "launch__shared_mem_per_block": 99328,
+        "launch__shared_mem_per_block_driver": 1024,
+        "launch__shared_mem_per_block_dynamic": 98304,
+        "launch__occupancy_limit_blocks": 16.0,
+        "launch__occupancy_limit_registers": 1.0,
+        "launch__occupancy_limit_shared_mem": 1.0,
+        "launch__occupancy_limit_warps": 6.0,
+        "launch__waves_per_multiprocessor": 18.75
+      },
+      "resource_limited_resident_blocks_per_SM": 1.0,
+      "theoretical_warp_occupancy_percent": 16.666666666666668,
+      "replay_count": 9,
+      "all_replay_raw_outputs_bitexact": true,
+      "kernel_duration_ms": 3.04016,
+      "effective_SM_cycle_frequency_mhz": 761.4737382243039,
+      "resources": {
+        "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+        "telemetry": {
+          "timestamp_resolution_seconds": 1,
+          "interval_ms": 100,
+          "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+          "measured_loop_start_unix_ns": 1792995015768873133,
+          "measured_loop_end_unix_ns": 1792995116620363967,
+          "selected_samples": 862,
+          "all_samples": 862,
+          "first_selected_epoch_second": 1792995015,
+          "last_selected_epoch_second": 1792995116,
+          "metrics": {
+            "gpu_mhz_min": {
+              "count": 862,
+              "minimum": 1003.0,
+              "mean": 1012.2563805104409,
+              "maximum": 1019.0
+            },
+            "gpu_mhz_max": {
+              "count": 862,
+              "minimum": 1003.0,
+              "mean": 1012.2563805104409,
+              "maximum": 1019.0
+            },
+            "cpu_mhz_min": {
+              "count": 862,
+              "minimum": 729.0,
+              "mean": 1223.8329466357309,
+              "maximum": 1728.0
+            },
+            "cpu_mhz_max": {
+              "count": 862,
+              "minimum": 729.0,
+              "mean": 1619.9489559164733,
+              "maximum": 1729.0
+            },
+            "emc_mhz": {
+              "count": 862,
+              "minimum": 2133.0,
+              "mean": 2590.5638051044084,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 862,
+              "minimum": 52.812,
+              "mean": 54.97279350348028,
+              "maximum": 56.937
+            },
+            "gpu_temperature_c": {
+              "count": 862,
+              "minimum": 54.062,
+              "mean": 57.07782714617169,
+              "maximum": 60.0
+            },
+            "board_power_w": {
+              "count": 862,
+              "minimum": 5.898,
+              "mean": 13.530582366589327,
+              "maximum": 21.832
+            },
+            "ram_used_mb": {
+              "count": 862,
+              "minimum": 1551.0,
+              "mean": 2089.4060324825987,
+              "maximum": 2299.0
+            },
+            "ram_total_mb": {
+              "count": 862,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 862,
+              "minimum": 0.0,
+              "mean": 33.54737045630317,
+              "maximum": 68.33333333333333
+            },
+            "gpu_util_percent": {
+              "count": 862,
+              "minimum": 0.0,
+              "mean": 41.870069605568446,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 862,
+              "minimum": 0.0,
+              "mean": 18.47795823665893,
+              "maximum": 38.0
+            },
+            "cpu_listed_cores": {
+              "count": 862,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          }
+        },
+        "rss_mib": {
+          "count": 1003,
+          "minimum": 0.453125,
+          "mean": 6.092028601694915,
+          "maximum": 6.09765625
+        },
+        "observed_lifetime_hwm_mib": {
+          "count": 1003,
+          "minimum": 0.453125,
+          "mean": 6.110699152542373,
+          "maximum": 6.12109375
+        }
+      },
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      }
+    },
+    {
+      "id": "builder_l5_module5_conv",
+      "label": "builder_l5",
+      "target": "module5_conv",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x256x64_stage4_warpsize2x4x1_g1_tensor16x8x32_t1r3s3_swish_execute_kernel_trt",
+      "nvtx_layer": "model.5.conv.weight + model.5.conv.weight_QuantizeLinear + /model.5/conv/Conv + PWN(/model.5/act/Sigmoid, /model.5/act/Mul)",
+      "report_sha256": "3980e42969da2ee269a02e595e924460970398b2ee25e3c21a470dfc4906371c",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 3105760.0,
+          "unit": "ns",
+          "raw_value": "3105760.0"
+        },
+        "l1tex__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 60.90256837635949,
+          "unit": "%",
+          "raw_value": "60.90256837635949"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 67.4604513372608,
+          "unit": "%",
+          "raw_value": "67.4604513372608"
+        },
+        "lts__t_sectors_op_read.sum": {
+          "value": 10653260.0,
+          "unit": "sector",
+          "raw_value": "10653260.0"
+        },
+        "lts__t_sectors_op_write.sum": {
+          "value": 153613.0,
+          "unit": "sector",
+          "raw_value": "153613.0"
+        },
+        "lts__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 23.682070274488893,
+          "unit": "%",
+          "raw_value": "23.682070274488893"
+        },
+        "sm__cycles_elapsed.avg.per_second": {
+          "value": 746819458.0392561,
+          "unit": "hz",
+          "raw_value": "746819458.0392561"
+        },
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+          "value": 89.40081278169491,
+          "unit": "%",
+          "raw_value": "89.40081278169491"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 89.40081278169491,
+          "unit": "%",
+          "raw_value": "89.40081278169491"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 16.613524537244597,
+          "unit": "%",
+          "raw_value": "16.613524537244597"
+        },
+        "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+          "value": 2.1647596683175294,
+          "unit": "%",
+          "raw_value": "2.1647596683175294"
+        },
+        "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": {
+          "value": 36.898488152218725,
+          "unit": "%",
+          "raw_value": "36.898488152218725"
+        },
+        "sm__inst_executed_pipe_tensor_op_imma.sum": {
+          "value": 8294400.0,
+          "unit": "inst",
+          "raw_value": "8294400.0"
+        },
+        "sm__inst_executed_pipe_tensor_op_hmma.sum": {
+          "value": 0.0,
+          "unit": "inst",
+          "raw_value": "0.0"
+        }
+      },
+      "launch": {
+        "launch__block_size": 256,
+        "launch__registers_per_thread": 244,
+        "launch__registers_per_thread_allocated": 248.0,
+        "launch__shared_mem_per_block": 99328,
+        "launch__shared_mem_per_block_driver": 1024,
+        "launch__shared_mem_per_block_dynamic": 98304,
+        "launch__occupancy_limit_blocks": 16.0,
+        "launch__occupancy_limit_registers": 1.0,
+        "launch__occupancy_limit_shared_mem": 1.0,
+        "launch__occupancy_limit_warps": 6.0,
+        "launch__waves_per_multiprocessor": 18.75
+      },
+      "resource_limited_resident_blocks_per_SM": 1.0,
+      "theoretical_warp_occupancy_percent": 16.666666666666668,
+      "replay_count": 9,
+      "all_replay_raw_outputs_bitexact": true,
+      "kernel_duration_ms": 3.10576,
+      "effective_SM_cycle_frequency_mhz": 746.8194580392561,
+      "resources": {
+        "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+        "telemetry": {
+          "timestamp_resolution_seconds": 1,
+          "interval_ms": 100,
+          "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+          "measured_loop_start_unix_ns": 1792995119587980123,
+          "measured_loop_end_unix_ns": 1792995227003886876,
+          "selected_samples": 926,
+          "all_samples": 926,
+          "first_selected_epoch_second": 1792995119,
+          "last_selected_epoch_second": 1792995227,
+          "metrics": {
+            "gpu_mhz_min": {
+              "count": 926,
+              "minimum": 1002.0,
+              "mean": 1012.3023758099353,
+              "maximum": 1019.0
+            },
+            "gpu_mhz_max": {
+              "count": 926,
+              "minimum": 1002.0,
+              "mean": 1012.3023758099353,
+              "maximum": 1019.0
+            },
+            "cpu_mhz_min": {
+              "count": 926,
+              "minimum": 729.0,
+              "mean": 1227.9935205183585,
+              "maximum": 1728.0
+            },
+            "cpu_mhz_max": {
+              "count": 926,
+              "minimum": 729.0,
+              "mean": 1627.4956803455723,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 926,
+              "minimum": 2133.0,
+              "mean": 2565.8466522678186,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 926,
+              "minimum": 52.875,
+              "mean": 54.451369330453566,
+              "maximum": 56.343
+            },
+            "gpu_temperature_c": {
+              "count": 926,
+              "minimum": 53.875,
+              "mean": 56.31926781857452,
+              "maximum": 58.968
+            },
+            "board_power_w": {
+              "count": 926,
+              "minimum": 5.938,
+              "mean": 13.040299136069114,
+              "maximum": 20.934
+            },
+            "ram_used_mb": {
+              "count": 926,
+              "minimum": 1579.0,
+              "mean": 2162.085313174946,
+              "maximum": 2395.0
+            },
+            "ram_total_mb": {
+              "count": 926,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 926,
+              "minimum": 0.0,
+              "mean": 33.53689704823614,
+              "maximum": 60.5
+            },
+            "gpu_util_percent": {
+              "count": 926,
+              "minimum": 0.0,
+              "mean": 38.08099352051836,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 926,
+              "minimum": 0.0,
+              "mean": 17.454643628509718,
+              "maximum": 36.0
+            },
+            "cpu_listed_cores": {
+              "count": 926,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          }
+        },
+        "rss_mib": {
+          "count": 1068,
+          "minimum": 0.390625,
+          "mean": 6.08822346090824,
+          "maximum": 6.09375
+        },
+        "observed_lifetime_hwm_mib": {
+          "count": 1068,
+          "minimum": 0.390625,
+          "mean": 6.088845242275281,
+          "maximum": 6.12109375
+        }
+      },
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      }
+    },
+    {
+      "id": "control_l3_input_CHW4_to_CHW32",
+      "label": "control_l3",
+      "target": "input_CHW4_to_CHW32",
+      "kernel_name": "cuInt8::ncqhw4ToNc32hw32(const char4 *, char4 *, nvinfer1::rt::ReducedDivisorBase<int>, int, int, nvinfer1::rt::ReducedDivisorBase<int>, nvinfer1::rt::ReducedDivisorBase<int>, int, int, const float *, const float *)",
+      "nvtx_layer": "Reformatting CopyNode for Input Tensor 0 to model.0.conv.weight + model.0.conv.weight_QuantizeLinear + /model.0/conv/Conv + PWN(/model.0/act/Sigmoid, /model.0/act/Mul)",
+      "report_sha256": "6891596b1272d3b80fdc9d220da446566dbfb9a9688984c08b79db1db5ceabb5",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 2125056.0,
+          "unit": "ns",
+          "raw_value": "2125056.0"
+        },
+        "l1tex__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 30.03035919499958,
+          "unit": "%",
+          "raw_value": "30.03035919499958"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 94.11433594760767,
+          "unit": "%",
+          "raw_value": "94.11433594760767"
+        },
+        "lts__t_sectors_op_read.sum": {
+          "value": 204968.0,
+          "unit": "sector",
+          "raw_value": "204968.0"
+        },
+        "lts__t_sectors_op_write.sum": {
+          "value": 3276813.0,
+          "unit": "sector",
+          "raw_value": "3276813.0"
+        },
+        "lts__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 25.928860888044508,
+          "unit": "%",
+          "raw_value": "25.928860888044508"
+        },
+        "sm__cycles_elapsed.avg.per_second": {
+          "value": 1007324042.2840621,
+          "unit": "hz",
+          "raw_value": "1007324042.2840621"
+        },
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+          "value": 1.1959152021376984,
+          "unit": "%",
+          "raw_value": "1.1959152021376984"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 61.60251031243285,
+          "unit": "%",
+          "raw_value": "61.60251031243285"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 91.76347449554619,
+          "unit": "%",
+          "raw_value": "91.76347449554619"
+        },
+        "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+          "value": 58.140603827408185,
+          "unit": "%",
+          "raw_value": "58.140603827408185"
+        },
+        "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": {
+          "value": 3.161720735123632,
+          "unit": "%",
+          "raw_value": "3.161720735123632"
+        },
+        "sm__inst_executed_pipe_tensor_op_imma.sum": {
+          "value": 0.0,
+          "unit": "inst",
+          "raw_value": "0.0"
+        },
+        "sm__inst_executed_pipe_tensor_op_hmma.sum": {
+          "value": 409600.0,
+          "unit": "inst",
+          "raw_value": "409600.0"
+        }
+      },
+      "launch": {
+        "launch__block_size": 128,
+        "launch__registers_per_thread": 23,
+        "launch__registers_per_thread_allocated": 24.0,
+        "launch__shared_mem_per_block": 1024,
+        "launch__shared_mem_per_block_driver": 1024,
+        "launch__shared_mem_per_block_dynamic": 0,
+        "launch__occupancy_limit_blocks": 16.0,
+        "launch__occupancy_limit_registers": 21.0,
+        "launch__occupancy_limit_shared_mem": 16.0,
+        "launch__occupancy_limit_warps": 12.0,
+        "launch__waves_per_multiprocessor": 1066.6666666666667
+      },
+      "resource_limited_resident_blocks_per_SM": 12.0,
+      "theoretical_warp_occupancy_percent": 100.0,
+      "replay_count": 9,
+      "all_replay_raw_outputs_bitexact": true,
+      "kernel_duration_ms": 2.125056,
+      "effective_SM_cycle_frequency_mhz": 1007.3240422840621,
+      "resources": {
+        "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+        "telemetry": {
+          "timestamp_resolution_seconds": 1,
+          "interval_ms": 100,
+          "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+          "measured_loop_start_unix_ns": 1792995229969992544,
+          "measured_loop_end_unix_ns": 1792995330007040899,
+          "selected_samples": 871,
+          "all_samples": 871,
+          "first_selected_epoch_second": 1792995229,
+          "last_selected_epoch_second": 1792995330,
+          "metrics": {
+            "gpu_mhz_min": {
+              "count": 871,
+              "minimum": 1000.0,
+              "mean": 1012.2020665901263,
+              "maximum": 1019.0
+            },
+            "gpu_mhz_max": {
+              "count": 871,
+              "minimum": 1000.0,
+              "mean": 1012.2020665901263,
+              "maximum": 1019.0
+            },
+            "cpu_mhz_min": {
+              "count": 871,
+              "minimum": 729.0,
+              "mean": 1198.427095292767,
+              "maximum": 1728.0
+            },
+            "cpu_mhz_max": {
+              "count": 871,
+              "minimum": 729.0,
+              "mean": 1621.2732491389208,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 871,
+              "minimum": 2133.0,
+              "mean": 2577.268656716418,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 871,
+              "minimum": 52.406,
+              "mean": 54.268032146957516,
+              "maximum": 56.218
+            },
+            "gpu_temperature_c": {
+              "count": 871,
+              "minimum": 53.343,
+              "mean": 56.229987370838124,
+              "maximum": 59.468
+            },
+            "board_power_w": {
+              "count": 871,
+              "minimum": 6.009,
+              "mean": 13.48138346727899,
+              "maximum": 21.949
+            },
+            "ram_used_mb": {
+              "count": 871,
+              "minimum": 1615.0,
+              "mean": 2175.1469575200917,
+              "maximum": 2384.0
+            },
+            "ram_total_mb": {
+              "count": 871,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 871,
+              "minimum": 0.0,
+              "mean": 32.9521622655951,
+              "maximum": 63.0
+            },
+            "gpu_util_percent": {
+              "count": 871,
+              "minimum": 0.0,
+              "mean": 41.49138920780712,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 871,
+              "minimum": 0.0,
+              "mean": 18.793340987370836,
+              "maximum": 39.0
+            },
+            "cpu_listed_cores": {
+              "count": 871,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          }
+        },
+        "rss_mib": {
+          "count": 995,
+          "minimum": 0.24609375,
+          "mean": 6.06056061557789,
+          "maximum": 6.0703125
+        },
+        "observed_lifetime_hwm_mib": {
+          "count": 995,
+          "minimum": 0.24609375,
+          "mean": 6.107255025125628,
+          "maximum": 6.125
+        }
+      },
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      }
+    },
+    {
+      "id": "builder_l5_input_CHW4_to_CHW32",
+      "label": "builder_l5",
+      "target": "input_CHW4_to_CHW32",
+      "kernel_name": "cuInt8::ncqhw4ToNc32hw32(const char4 *, char4 *, nvinfer1::rt::ReducedDivisorBase<int>, int, int, nvinfer1::rt::ReducedDivisorBase<int>, nvinfer1::rt::ReducedDivisorBase<int>, int, int, const float *, const float *)",
+      "nvtx_layer": "Reformatting CopyNode for Input Tensor 0 to model.0.conv.weight + model.0.conv.weight_QuantizeLinear + /model.0/conv/Conv + PWN(/model.0/act/Sigmoid, /model.0/act/Mul)",
+      "report_sha256": "ba261537ab513de32ecb9faa263f9f2d05f82b347559a9cea88002a26e4d7d7e",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 2125440.0,
+          "unit": "ns",
+          "raw_value": "2125440.0"
+        },
+        "l1tex__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 29.98199825649651,
+          "unit": "%",
+          "raw_value": "29.98199825649651"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 94.11430891908704,
+          "unit": "%",
+          "raw_value": "94.11430891908704"
+        },
+        "lts__t_sectors_op_read.sum": {
+          "value": 204969.0,
+          "unit": "sector",
+          "raw_value": "204969.0"
+        },
+        "lts__t_sectors_op_write.sum": {
+          "value": 3276813.0,
+          "unit": "sector",
+          "raw_value": "3276813.0"
+        },
+        "lts__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 25.9371294119619,
+          "unit": "%",
+          "raw_value": "25.9371294119619"
+        },
+        "sm__cycles_elapsed.avg.per_second": {
+          "value": 1008713019.4218609,
+          "unit": "hz",
+          "raw_value": "1008713019.4218609"
+        },
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+          "value": 1.1940526847761548,
+          "unit": "%",
+          "raw_value": "1.1940526847761548"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 61.50656915547359,
+          "unit": "%",
+          "raw_value": "61.50656915547359"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 91.56816354939895,
+          "unit": "%",
+          "raw_value": "91.56816354939895"
+        },
+        "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+          "value": 58.636980817315056,
+          "unit": "%",
+          "raw_value": "58.636980817315056"
+        },
+        "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": {
+          "value": 3.1553159369627903,
+          "unit": "%",
+          "raw_value": "3.1553159369627903"
+        },
+        "sm__inst_executed_pipe_tensor_op_imma.sum": {
+          "value": 0.0,
+          "unit": "inst",
+          "raw_value": "0.0"
+        },
+        "sm__inst_executed_pipe_tensor_op_hmma.sum": {
+          "value": 409600.0,
+          "unit": "inst",
+          "raw_value": "409600.0"
+        }
+      },
+      "launch": {
+        "launch__block_size": 128,
+        "launch__registers_per_thread": 23,
+        "launch__registers_per_thread_allocated": 24.0,
+        "launch__shared_mem_per_block": 1024,
+        "launch__shared_mem_per_block_driver": 1024,
+        "launch__shared_mem_per_block_dynamic": 0,
+        "launch__occupancy_limit_blocks": 16.0,
+        "launch__occupancy_limit_registers": 21.0,
+        "launch__occupancy_limit_shared_mem": 16.0,
+        "launch__occupancy_limit_warps": 12.0,
+        "launch__waves_per_multiprocessor": 1066.6666666666667
+      },
+      "resource_limited_resident_blocks_per_SM": 12.0,
+      "theoretical_warp_occupancy_percent": 100.0,
+      "replay_count": 9,
+      "all_replay_raw_outputs_bitexact": true,
+      "kernel_duration_ms": 2.12544,
+      "effective_SM_cycle_frequency_mhz": 1008.713019421861,
+      "resources": {
+        "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+        "telemetry": {
+          "timestamp_resolution_seconds": 1,
+          "interval_ms": 100,
+          "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+          "measured_loop_start_unix_ns": 1792995332975039574,
+          "measured_loop_end_unix_ns": 1792995441790049325,
+          "selected_samples": 947,
+          "all_samples": 947,
+          "first_selected_epoch_second": 1792995332,
+          "last_selected_epoch_second": 1792995441,
+          "metrics": {
+            "gpu_mhz_min": {
+              "count": 947,
+              "minimum": 1003.0,
+              "mean": 1012.3717001055966,
+              "maximum": 1019.0
+            },
+            "gpu_mhz_max": {
+              "count": 947,
+              "minimum": 1003.0,
+              "mean": 1012.3717001055966,
+              "maximum": 1019.0
+            },
+            "cpu_mhz_min": {
+              "count": 947,
+              "minimum": 729.0,
+              "mean": 1233.828933474129,
+              "maximum": 1728.0
+            },
+            "cpu_mhz_max": {
+              "count": 947,
+              "minimum": 729.0,
+              "mean": 1627.4508975712777,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 947,
+              "minimum": 2133.0,
+              "mean": 2572.0073917634636,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 947,
+              "minimum": 52.375,
+              "mean": 53.8595227032735,
+              "maximum": 55.656
+            },
+            "gpu_temperature_c": {
+              "count": 947,
+              "minimum": 53.343,
+              "mean": 55.65578247096093,
+              "maximum": 58.656
+            },
+            "board_power_w": {
+              "count": 947,
+              "minimum": 5.898,
+              "mean": 12.966222808870118,
+              "maximum": 20.895
+            },
+            "ram_used_mb": {
+              "count": 947,
+              "minimum": 1635.0,
+              "mean": 2240.401267159451,
+              "maximum": 2454.0
+            },
+            "ram_total_mb": {
+              "count": 947,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 947,
+              "minimum": 0.0,
+              "mean": 33.528335093277015,
+              "maximum": 58.833333333333336
+            },
+            "gpu_util_percent": {
+              "count": 947,
+              "minimum": 0.0,
+              "mean": 37.14783526927138,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 947,
+              "minimum": 0.0,
+              "mean": 17.2259767687434,
+              "maximum": 36.0
+            },
+            "cpu_listed_cores": {
+              "count": 947,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          }
+        },
+        "rss_mib": {
+          "count": 1082,
+          "minimum": 0.24609375,
+          "mean": 6.061027033271719,
+          "maximum": 6.06640625
+        },
+        "observed_lifetime_hwm_mib": {
+          "count": 1082,
+          "minimum": 0.24609375,
+          "mean": 6.112959941081331,
+          "maximum": 6.125
+        }
+      },
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      }
+    }
+  ],
+  "counter_conclusions": [
+    "Both selected Conv kernels execute IMMA/BMMA-family instructions with zero HMMA/HFMA2.MMA-family count. Do not infer full-model instruction or accumulator precision.",
+    "model.2 cv2 has two resident blocks perSM limited by both registers and shared memory; Tensor pipe activity is about56%. This is a targeted tuning hypothesis, not proof that higher occupancy is faster.",
+    "model.5 has one resident block perSM and about89% Tensor pipe activity with about36-37% math-pipe-throttle. Low occupancy alone does not establish an efficiency problem.",
+    "The selected layout copy has high warp occupancy and about58% long-scoreboard stall. Its L2 statistics do not establish DRAM bandwidth saturation.",
+    "The copy kernel has HMMA/HFMA2.MMA-family counts; the metric aggregates instruction families. Do not classify the INT8 layout conversion as FP16 Conv/MAC fallback without opcode-level evidence.",
+    "Level3 and5 have the same selected kernel names and launch resources. Different isolated durations or effective cycle frequencies do not establish formal tactic speedups.",
+    "Selected C1/application replay diagnostics are not complete-module, C2 contention, application throughput or video latency evidence."
+  ],
+  "copy_opcode_review": {
+    "source_available": false,
+    "offline_export_returncode": 0,
+    "GPU_recollected": false,
+    "reason": "Existing report was captured with import-sass off; CPU export confirms SASS unavailable. HMMA-family includesHFMA2.MMA; do not assign this layout-conversion count to FP16 Conv MAC."
+  },
+  "counter_public_source": {
+    "patch": "tools/optimization_runtime/single_batch_counter.patch",
+    "reproduces_actual_compiled_source_bitexact": true,
+    "original_parent_source_unchanged": true
+  },
+  "next_step_proposal": {
+    "status": "proposed_waiting_for_user_confirmation",
+    "scope": "one_native_tactic_shared_memory_cap_candidate_not_model_replacement",
+    "baseline": "builder_l5/default device capability",
+    "candidate_tactic_shared_memory_KiB": 64,
+    "parameter_includes_driver_reserved_shared_memory": true,
+    "why": "The observed Conv kernels use65/97KiB total shared memory per block.64KiB excludes those implementations and tests alternatives without editing the quantized graph. This is a hypothesis, not a proven optimum.",
+    "risk": "The cap is global and can degrade the already busy model.5 Tensor pipeline; occupancy improvement alone is not acceptance.",
+    "unchanged": [
+      "ModelOpt B batch4 ONNX/weights/scales/QDQ mask",
+      "640 input",
+      "builder level5",
+      "tiling0",
+      "workspace2048MiB",
+      "avgTiming8",
+      "aux streams0",
+      "stronglyTyped/noTF32"
+    ],
+    "acceptance": "Complete548-image val and per-class gates; inspect actual INT8/FP16 MAC; same-round C1/C2 capacity/tail latency/resources, independent Profile and bounded candidate counters. Select only on measured overall benefit; retain regressions as negative results.",
+    "started": false
+  }
+}

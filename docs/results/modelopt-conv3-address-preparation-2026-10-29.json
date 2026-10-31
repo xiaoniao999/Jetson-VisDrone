@@ -1,0 +1,2695 @@
+{
+  "status": "single_precompute_candidate_native_qualified_formal_pending_interactive_sudo",
+  "study": "modelopt_conv3_address_20261029_v1",
+  "C1_primary": true,
+  "C2_secondary": true,
+  "parent": {
+    "scope": "Subsequent model optimization only; no deployment/video acceptance.",
+    "engine_label": "copy4_l5",
+    "engine_sha256": "50a03cfb3cdc1645e518dbdf2317524b8d8e42c1a513f8e649f1b332bd54d986",
+    "graph_sha256": "f3b57fda20cbd3df35eff5da8ace1f66281f5f5db911d819f56a7bbc02efc8cd",
+    "engine_path_on_board": "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_family_20261029_v1/full_model/engines/copy4_l5/model.engine",
+    "graph_host_path": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_fp16_family_20261029_v1/full_quality_qualified/graph/model.onnx",
+    "adopted_contexts": [
+      1
+    ],
+    "primary_contexts": 1,
+    "secondary_capacity_contexts": [
+      2
+    ],
+    "quality_and_timing_qualified_contexts": [
+      1,
+      2
+    ],
+    "batch": 4,
+    "input_resolution": [
+      640,
+      640
+    ],
+    "runtime_sha256": "7bf4bc8e2450ffa932b8830d659c005f147ab6cd9f833efaec53f61c04e56f9f",
+    "runtime_extensions": {
+      "extensions": {
+        "input_pack": {
+          "scope": "Original RAW Runtime plus native input-quantize/CHW32-pack version1 Plugin; same preload on both Engines, no Runtime recompile.",
+          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+          "sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+          "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
+          "plugin_name": "VisDroneInputQuantizePack",
+          "plugin_version": "1",
+          "plugin_namespace": "JetsonVisDrone",
+          "local_timing_review_sha256": "f5d07bd11f085ca41dea032cd7bced8044d977b1ac66649dda1854fe9e085fee",
+          "local_correctness_scope": "Generated/real quantization and full preparation+Conv neighborhood exact.",
+          "local_process_memory_available": true
+        },
+        "concat_pack": {
+          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+          "sha256": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+          "source_sha256": "adf3d316e7e4d734fe3a158fa6566691432139c6b5b8eaad6ec63d2195b66e4e",
+          "version": "1"
+        },
+        "concat_pack_m1": {
+          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+          "sha256": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+          "source_sha256": "70ad846a93d8107d10d0f7e83b4ce1c7748c2eec35646495ce2530c43f555fda",
+          "plugin_name": "VisDroneConcatQuantizePackM1",
+          "version": "1",
+          "scale": 0.085205078125
+        },
+        "p3_layout": {
+          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+          "sha256": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
+          "source_sha256": "6a8c072fae07e7732277925b07a9c16611f8a371a81db64a079c257fa3730501",
+          "plugin_name": "VisDroneP3Layout",
+          "version": "1",
+          "plugin_namespace": "JetsonVisDrone"
+        },
+        "fp16_layout": {
+          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+          "sha256": "6c972ecf87936aa87161053fea3d44ba13995f0de1f4e547f40b2fec52e9dd81",
+          "source_sha256": "8d95f916a1778c6f490b04fadfe47fb562cb428ed6d8455a64cb42004e9c3239",
+          "plugin_name": "VisDroneFP16LayoutCopy",
+          "version": "1"
+        }
+      },
+      "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so"
+    },
+    "original_P3_engine_retained": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/full_model/engines/p3_l5/model.engine",
+      "sha256": "30b8339b6c938743ef0484b2a94a96089e47327daf3d1a1c9d6f64784d8dda3f",
+      "onnx_sha256": "a96f7f400dbb68beab0a3079116d0333c53da03251c7650b01e757e238a12ba3",
+      "label": "p3_l5",
+      "batch": 4,
+      "builder_level": 5,
+      "tiling_level": 0,
+      "workspace_mib": 2048,
+      "max_aux_streams": 0,
+      "tactic_shared_memory_limit_bytes": null,
+      "quality_accepted": false,
+      "performance_accepted": false,
+      "runtime_extension_assets": {
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375"
+      }
+    },
+    "quality_metrics": {
+      "AP": 0.2812087854267035,
+      "AP50": 0.4808978127131221,
+      "AP75": 0.27838309473594003,
+      "per_class": {
+        "1": {
+          "name": "pedestrian",
+          "gt_count": 8803,
+          "ordinary_gt_count": 8803,
+          "ignored_gt_count": 0,
+          "recall_denominator": 8803,
+          "image_occurrence_count": 520,
+          "AP": 0.269915416265007,
+          "AP50": 0.5624894125679869,
+          "AP75": 0.2178709507537253,
+          "AR1": 0.0021469953424968764,
+          "AR10": 0.027263432920595253,
+          "AR100": 0.3049642167442917,
+          "AR500": 0.3619334317846189,
+          "aggregation_weight": 0.13911182450508294
+        },
+        "2": {
+          "name": "people",
+          "gt_count": 5118,
+          "ordinary_gt_count": 5118,
+          "ignored_gt_count": 0,
+          "recall_denominator": 5118,
+          "image_occurrence_count": 482,
+          "AP": 0.1761631840581635,
+          "AP50": 0.42181761477059593,
+          "AP75": 0.11200909238904273,
+          "AR1": 0.00021492770613520905,
+          "AR10": 0.011430246189917937,
+          "AR100": 0.24300508010941768,
+          "AR500": 0.2868698710433763,
+          "aggregation_weight": 0.12894596040663456
+        },
+        "3": {
+          "name": "bicycle",
+          "gt_count": 1278,
+          "ordinary_gt_count": 1278,
+          "ignored_gt_count": 0,
+          "recall_denominator": 1278,
+          "image_occurrence_count": 364,
+          "AP": 0.10172242879819379,
+          "AP50": 0.21446238045003213,
+          "AP75": 0.08053392898869402,
+          "AR1": 0.0007042253521126761,
+          "AR10": 0.008059467918622849,
+          "AR100": 0.15923317683881064,
+          "AR500": 0.2217527386541471,
+          "aggregation_weight": 0.09737827715355805
+        },
+        "4": {
+          "name": "car",
+          "gt_count": 13978,
+          "ordinary_gt_count": 13978,
+          "ignored_gt_count": 0,
+          "recall_denominator": 13978,
+          "image_occurrence_count": 515,
+          "AP": 0.5909490757400395,
+          "AP50": 0.8374547944025232,
+          "AP75": 0.6620328378563252,
+          "AR1": 0.026312777221347835,
+          "AR10": 0.23246530261840032,
+          "AR100": 0.6306195449992846,
+          "AR500": 0.653805980827014,
+          "aggregation_weight": 0.13777421080791868
+        },
+        "5": {
+          "name": "van",
+          "gt_count": 1973,
+          "ordinary_gt_count": 1973,
+          "ignored_gt_count": 0,
+          "recall_denominator": 1973,
+          "image_occurrence_count": 421,
+          "AP": 0.3105486738478316,
+          "AP50": 0.4168833658002946,
+          "AP75": 0.36293981541455045,
+          "AR1": 0.017790167257982766,
+          "AR10": 0.14247339077546883,
+          "AR100": 0.3834262544348708,
+          "AR500": 0.40329447541814495,
+          "aggregation_weight": 0.1126270733012306
+        },
+        "6": {
+          "name": "truck",
+          "gt_count": 748,
+          "ordinary_gt_count": 748,
+          "ignored_gt_count": 0,
+          "recall_denominator": 748,
+          "image_occurrence_count": 265,
+          "AP": 0.29282275766792465,
+          "AP50": 0.43314101189357584,
+          "AP75": 0.31975841612831757,
+          "AR1": 0.023395721925133686,
+          "AR10": 0.14946524064171124,
+          "AR100": 0.3530748663101604,
+          "AR500": 0.38288770053475946,
+          "aggregation_weight": 0.07089352594970573
+        },
+        "7": {
+          "name": "tricycle",
+          "gt_count": 1044,
+          "ordinary_gt_count": 1044,
+          "ignored_gt_count": 0,
+          "recall_denominator": 1044,
+          "image_occurrence_count": 337,
+          "AP": 0.19536974530855578,
+          "AP50": 0.3453148941860373,
+          "AP75": 0.20545086600579585,
+          "AR1": 0.003544061302681992,
+          "AR10": 0.051628352490421456,
+          "AR100": 0.2901340996168582,
+          "AR500": 0.33735632183908043,
+          "aggregation_weight": 0.09015516318887105
+        },
+        "8": {
+          "name": "awning-tricycle",
+          "gt_count": 528,
+          "ordinary_gt_count": 528,
+          "ignored_gt_count": 0,
+          "recall_denominator": 528,
+          "image_occurrence_count": 219,
+          "AP": 0.10490305559491363,
+          "AP50": 0.16124481793304596,
+          "AP75": 0.11273900950067968,
+          "AR1": 0.010227272727272729,
+          "AR10": 0.049810606060606055,
+          "AR100": 0.18522727272727274,
+          "AR500": 0.21666666666666665,
+          "aggregation_weight": 0.058587479935794544
+        },
+        "9": {
+          "name": "bus",
+          "gt_count": 247,
+          "ordinary_gt_count": 247,
+          "ignored_gt_count": 0,
+          "recall_denominator": 247,
+          "image_occurrence_count": 130,
+          "AP": 0.4778693574733982,
+          "AP50": 0.6418407282228645,
+          "AP75": 0.5665454787290418,
+          "AR1": 0.04939271255060729,
+          "AR10": 0.18421052631578946,
+          "AR100": 0.5036437246963563,
+          "AR500": 0.5230769230769231,
+          "aggregation_weight": 0.034777956126270736
+        },
+        "10": {
+          "name": "motor",
+          "gt_count": 4882,
+          "ordinary_gt_count": 4882,
+          "ignored_gt_count": 0,
+          "recall_denominator": 4882,
+          "image_occurrence_count": 485,
+          "AP": 0.2582486976799347,
+          "AP50": 0.5505538539691401,
+          "AP75": 0.20194253572925544,
+          "AR1": 0.0010036870135190497,
+          "AR10": 0.017820565342072922,
+          "AR100": 0.3446947972142565,
+          "AR500": 0.3898811962310528,
+          "aggregation_weight": 0.1297485286249331
+        }
+      }
+    },
+    "precision_gates_unchanged": true,
+    "RAW_tolerance_ms": 0.01,
+    "source_performance_result": "docs/results/modelopt-fp16-family-performance-2026-10-29.json",
+    "source_performance_result_sha256": "c46a8e8351d3e853ca801f44b5d0ae9f56f8bd4a945553b886b9ddb3c2b1425f",
+    "decision_sha256": "32824c52c5aee6d4b846e112016f66ea7e2f10182177c79f310d8a39a24aeaee",
+    "deployment_replaced": false
+  },
+  "address_budget": {
+    "status": "offline_exact_address_and_source_SASS_work_budget_complete",
+    "scope": "Qualified B4 current negative Plugin. CPU source-loop and fixed SASS interval estimates; not measured perPC execution, cycle savings or forecast performance.",
+    "address_checks": {
+      "tiles": 200,
+      "copy_vectors_checked": 268160,
+      "fragment_lane_tap_checks": 921600,
+      "all_physical_src_dst_and_padding_identical": true,
+      "max_src_byte_offset": 30310384,
+      "max_encoded_base_plus1": 672,
+      "encoding_low_bits": 10
+    },
+    "source_work": {
+      "thread_vector_copies_per_source_channel_pass": 804480,
+      "thread_vector_copies_per_full_kernel": 9653760,
+      "warp_copy_loop_iterations": 306720,
+      "warp_geometry_setup_iterations": 25560,
+      "fragment_warp_metadata_visits": 1032480,
+      "fragment_warp_setup_visits_upper": 28800,
+      "metadata_LDS_PC_visits_old_upper": 6164640,
+      "metadata_LDS_PC_visits_precompute_upper": 342000,
+      "PC_visit_work_estimate": {
+        "copy_row_loop_old_PC_visits": 15029280,
+        "copy_precompute_setup_PC_visits": 1252440,
+        "copy_runtime_extra_PC_visits_range": [
+          2147040,
+          4294080
+        ],
+        "fragment_metadata_old_PC_visits": 19617120,
+        "fragment_setup_PC_visits_upper": 547200,
+        "fragment_runtime_selection_extra_PC_visits_range": [
+          3097440,
+          8259840
+        ]
+      },
+      "estimated_removed_PC_visit_range": [
+        20292840,
+        27602280
+      ]
+    },
+    "shared_ledger": {
+      "ideal_LDSM128B_wavefronts_same_MMA": 8294400,
+      "actual_reference_read_wavefronts": 8399351.0,
+      "actual_negative_read_wavefronts": 14763054.0,
+      "negative_extra_above_ideal": 6468654.0,
+      "not_all_difference_attributed_to_metadata": true
+    },
+    "register_budget": {
+      "negative_actual_regs": 186,
+      "negative_allocated_regs": 192,
+      "proposed_persistent_source_offsets": 11,
+      "proposed_encoded_fragment_bases": 12,
+      "proposed_mask_and_destination_base": 3,
+      "naive_extra_register_upper": 26,
+      "naive_total_without_removed_temporaries": 212,
+      "user_shared_bytes_unchanged": 81280,
+      "expected_CTA_limit_unchanged": 2,
+      "required_actual_no_spill": true,
+      "dynamic_array_indexing_forbidden": "Unroll11 copy-plan references and use scalar constant3-way selects for each fragment; never index thread-local arrays by runtime tap/rr."
+    },
+    "sass_intervals": {
+      "initial_unique_input_row_lookup": {
+        "begin_PC": "0x101b88af0",
+        "end_PC_exclusive": "0x101b88df0",
+        "module_relative_begin_PC": "0xcf0",
+        "static_instruction_rows": 48,
+        "opcodes": {
+          "LDS.64": 1,
+          "SHF.R.S32.HI": 1,
+          "ISETP.GE.AND": 13,
+          "LDS": 12,
+          "SEL": 6,
+          "IMAD": 3,
+          "IMAD.IADD": 1,
+          "IADD3": 3,
+          "IMAD.SHL.U32": 2,
+          "LOP3.LUT": 2,
+          "LEA": 1,
+          "LEA.HI.X.SX32": 1,
+          "LDGSTS.E.BYPASS.128": 1,
+          "BRA": 1
+        },
+        "instructions": [
+          {
+            "pc": 4323838704,
+            "source": "LDS.64 R20, [0x13d00]"
+          },
+          {
+            "pc": 4323838720,
+            "source": "SHF.R.S32.HI R18, RZ, 0x1, R10"
+          },
+          {
+            "pc": 4323838736,
+            "source": "ISETP.GE.AND P4, PT, R21, 0x2, PT"
+          },
+          {
+            "pc": 4323838752,
+            "source": "ISETP.GE.AND P5, PT, R21, 0x3, PT"
+          },
+          {
+            "pc": 4323838768,
+            "source": "ISETP.GE.AND P0, PT, R21, 0x4, PT"
+          },
+          {
+            "pc": 4323838784,
+            "source": "ISETP.GE.AND P1, PT, R21, 0x5, PT"
+          },
+          {
+            "pc": 4323838800,
+            "source": "ISETP.GE.AND P2, PT, R21, 0x6, PT"
+          },
+          {
+            "pc": 4323838816,
+            "source": "ISETP.GE.AND P3, PT, R21, 0x7, PT"
+          },
+          {
+            "pc": 4323838832,
+            "source": "@P4   LDS R4, [0x13d50]"
+          },
+          {
+            "pc": 4323838848,
+            "source": "@P5   LDS R11, [0x13d54]"
+          },
+          {
+            "pc": 4323838864,
+            "source": "@P0   LDS R13, [0x13d58]"
+          },
+          {
+            "pc": 4323838880,
+            "source": "@P1   LDS R19, [0x13d5c]"
+          },
+          {
+            "pc": 4323838896,
+            "source": "@P2   LDS R5, [0x13d60]"
+          },
+          {
+            "pc": 4323838912,
+            "source": "@P3   LDS R21, [0x13d64]"
+          },
+          {
+            "pc": 4323838928,
+            "source": "ISETP.GE.AND P4, PT, R18, R4, P4"
+          },
+          {
+            "pc": 4323838944,
+            "source": "ISETP.GE.AND P5, PT, R18, R11, P5"
+          },
+          {
+            "pc": 4323838960,
+            "source": "SEL R4, RZ, 0x1, !P4"
+          },
+          {
+            "pc": 4323838976,
+            "source": "ISETP.GE.AND P0, PT, R18, R13, P0"
+          },
+          {
+            "pc": 4323838992,
+            "source": "SEL R4, R4, 0x2, !P5"
+          },
+          {
+            "pc": 4323839008,
+            "source": "ISETP.GE.AND P1, PT, R18, R19, P1"
+          },
+          {
+            "pc": 4323839024,
+            "source": "SEL R4, R4, 0x3, !P0"
+          },
+          {
+            "pc": 4323839040,
+            "source": "ISETP.GE.AND P2, PT, R18, R5, P2"
+          },
+          {
+            "pc": 4323839056,
+            "source": "IMAD R5, R133, 0x4b000, R18"
+          },
+          {
+            "pc": 4323839072,
+            "source": "SEL R4, R4, 0x4, !P1"
+          },
+          {
+            "pc": 4323839088,
+            "source": "ISETP.GE.AND P3, PT, R18, R21, P3"
+          },
+          {
+            "pc": 4323839104,
+            "source": "SEL R4, R4, 0x5, !P2"
+          },
+          {
+            "pc": 4323839120,
+            "source": "SEL R11, R4, 0x6, !P3"
+          },
+          {
+            "pc": 4323839136,
+            "source": "LDS R12, [R11.X4+0x13d0c]"
+          },
+          {
+            "pc": 4323839152,
+            "source": "IMAD.IADD R4, R11, 0x1, R20"
+          },
+          {
+            "pc": 4323839168,
+            "source": "LDS R13, [R11.X4+0x13d4c]"
+          },
+          {
+            "pc": 4323839184,
+            "source": "IADD3 R5, -R13, R5, R12"
+          },
+          {
+            "pc": 4323839200,
+            "source": "IMAD.SHL.U32 R13, R10, 0x10, RZ"
+          },
+          {
+            "pc": 4323839216,
+            "source": "IMAD R4, R4, 0xa0, R5"
+          },
+          {
+            "pc": 4323839232,
+            "source": "LOP3.LUT R5, R13, 0x10, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323839248,
+            "source": "LOP3.LUT R13, R13, 0x10, R10, 0x48, !PT"
+          },
+          {
+            "pc": 4323839264,
+            "source": "LEA R5, R4, R5, 0x5"
+          },
+          {
+            "pc": 4323839280,
+            "source": "IADD3 R10, R10, 0x80, RZ"
+          },
+          {
+            "pc": 4323839296,
+            "source": "IMAD R13, R18, 0x30, R13"
+          },
+          {
+            "pc": 4323839312,
+            "source": "IADD3 R4, P0, R5, c[0x0][0x160], RZ"
+          },
+          {
+            "pc": 4323839328,
+            "source": "LEA.HI.X.SX32 R5, R5, c[0x0][0x164], 0x1, P0"
+          },
+          {
+            "pc": 4323839344,
+            "source": "@!PT  LDS RZ, [RZ]"
+          },
+          {
+            "pc": 4323839360,
+            "source": "@!PT  LDS RZ, [RZ]"
+          },
+          {
+            "pc": 4323839376,
+            "source": "@!PT  LDS RZ, [RZ]"
+          },
+          {
+            "pc": 4323839392,
+            "source": "LDGSTS.E.BYPASS.128 [R13][R4.64]"
+          },
+          {
+            "pc": 4323839408,
+            "source": "LDS R11, [0x13d08]"
+          },
+          {
+            "pc": 4323839424,
+            "source": "IMAD.SHL.U32 R11, R11, 0x2, RZ"
+          },
+          {
+            "pc": 4323839440,
+            "source": "ISETP.GE.AND P0, PT, R10, R11, PT"
+          },
+          {
+            "pc": 4323839456,
+            "source": "@!P0  BRA 0x101b88af0"
+          }
+        ]
+      },
+      "repeated_unique_input_row_lookup": {
+        "begin_PC": "0x101b89b20",
+        "end_PC_exclusive": "0x101b89e30",
+        "module_relative_begin_PC": "0x1d20",
+        "static_instruction_rows": 49,
+        "opcodes": {
+          "LDS.64": 1,
+          "SHF.R.S32.HI": 1,
+          "IMAD.SHL.U32": 2,
+          "ISETP.GE.AND": 13,
+          "LDS": 12,
+          "SEL": 6,
+          "IADD3": 4,
+          "IMAD.IADD": 1,
+          "IMAD": 3,
+          "LOP3.LUT": 2,
+          "LEA": 1,
+          "LEA.HI.X.SX32": 1,
+          "LDGSTS.E.BYPASS.128": 1,
+          "BRA": 1
+        },
+        "instructions": [
+          {
+            "pc": 4323842848,
+            "source": "LDS.64 R178, [0x13d00]"
+          },
+          {
+            "pc": 4323842864,
+            "source": "SHF.R.S32.HI R161, RZ, 0x1, R162"
+          },
+          {
+            "pc": 4323842880,
+            "source": "IMAD.SHL.U32 R167, R162, 0x10, RZ"
+          },
+          {
+            "pc": 4323842896,
+            "source": "ISETP.GE.AND P5, PT, R179, 0x2, PT"
+          },
+          {
+            "pc": 4323842912,
+            "source": "ISETP.GE.AND P4, PT, R179, 0x3, PT"
+          },
+          {
+            "pc": 4323842928,
+            "source": "ISETP.GE.AND P3, PT, R179, 0x4, PT"
+          },
+          {
+            "pc": 4323842944,
+            "source": "ISETP.GE.AND P2, PT, R179, 0x5, PT"
+          },
+          {
+            "pc": 4323842960,
+            "source": "ISETP.GE.AND P1, PT, R179, 0x6, PT"
+          },
+          {
+            "pc": 4323842976,
+            "source": "ISETP.GE.AND P0, PT, R179, 0x7, PT"
+          },
+          {
+            "pc": 4323842992,
+            "source": "@P5   LDS R160, [0x13d50]"
+          },
+          {
+            "pc": 4323843008,
+            "source": "@P4   LDS R170, [0x13d54]"
+          },
+          {
+            "pc": 4323843024,
+            "source": "@P3   LDS R172, [0x13d58]"
+          },
+          {
+            "pc": 4323843040,
+            "source": "@P2   LDS R174, [0x13d5c]"
+          },
+          {
+            "pc": 4323843056,
+            "source": "@P1   LDS R164, [0x13d60]"
+          },
+          {
+            "pc": 4323843072,
+            "source": "@P0   LDS R176, [0x13d64]"
+          },
+          {
+            "pc": 4323843088,
+            "source": "ISETP.GE.AND P5, PT, R161, R160, P5"
+          },
+          {
+            "pc": 4323843104,
+            "source": "ISETP.GE.AND P4, PT, R161, R170, P4"
+          },
+          {
+            "pc": 4323843120,
+            "source": "SEL R160, RZ, 0x1, !P5"
+          },
+          {
+            "pc": 4323843136,
+            "source": "ISETP.GE.AND P3, PT, R161, R172, P3"
+          },
+          {
+            "pc": 4323843152,
+            "source": "SEL R160, R160, 0x2, !P4"
+          },
+          {
+            "pc": 4323843168,
+            "source": "ISETP.GE.AND P2, PT, R161, R174, P2"
+          },
+          {
+            "pc": 4323843184,
+            "source": "SEL R160, R160, 0x3, !P3"
+          },
+          {
+            "pc": 4323843200,
+            "source": "ISETP.GE.AND P1, PT, R161, R164, P1"
+          },
+          {
+            "pc": 4323843216,
+            "source": "SEL R160, R160, 0x4, !P2"
+          },
+          {
+            "pc": 4323843232,
+            "source": "ISETP.GE.AND P0, PT, R161, R176, P0"
+          },
+          {
+            "pc": 4323843248,
+            "source": "SEL R160, R160, 0x5, !P1"
+          },
+          {
+            "pc": 4323843264,
+            "source": "SEL R163, R160, 0x6, !P0"
+          },
+          {
+            "pc": 4323843280,
+            "source": "LDS R160, [R163.X4+0x13d0c]"
+          },
+          {
+            "pc": 4323843296,
+            "source": "LDS R165, [R163.X4+0x13d4c]"
+          },
+          {
+            "pc": 4323843312,
+            "source": "IADD3 R164, R160, R161, R168"
+          },
+          {
+            "pc": 4323843328,
+            "source": "IADD3 R160, R163, R178, RZ"
+          },
+          {
+            "pc": 4323843344,
+            "source": "IMAD.IADD R165, R164, 0x1, -R165"
+          },
+          {
+            "pc": 4323843360,
+            "source": "IMAD R164, R166, 0x2a2, R161"
+          },
+          {
+            "pc": 4323843376,
+            "source": "IMAD R160, R160, 0xa0, R165"
+          },
+          {
+            "pc": 4323843392,
+            "source": "LOP3.LUT R165, R167, 0x10, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323843408,
+            "source": "LOP3.LUT R167, R167, 0x10, R162, 0x48, !PT"
+          },
+          {
+            "pc": 4323843424,
+            "source": "LEA R165, R160, R165, 0x5"
+          },
+          {
+            "pc": 4323843440,
+            "source": "IADD3 R162, R162, 0x80, RZ"
+          },
+          {
+            "pc": 4323843456,
+            "source": "IMAD R167, R164, 0x30, R167"
+          },
+          {
+            "pc": 4323843472,
+            "source": "IADD3 R160, P0, R165, c[0x0][0x160], RZ"
+          },
+          {
+            "pc": 4323843488,
+            "source": "LEA.HI.X.SX32 R161, R165, c[0x0][0x164], 0x1, P0"
+          },
+          {
+            "pc": 4323843504,
+            "source": "@!PT  LDS RZ, [RZ]"
+          },
+          {
+            "pc": 4323843520,
+            "source": "@!PT  LDS RZ, [RZ]"
+          },
+          {
+            "pc": 4323843536,
+            "source": "@!PT  LDS RZ, [RZ]"
+          },
+          {
+            "pc": 4323843552,
+            "source": "LDGSTS.E.BYPASS.128 [R167][R160.64]"
+          },
+          {
+            "pc": 4323843568,
+            "source": "LDS R163, [0x13d08]"
+          },
+          {
+            "pc": 4323843584,
+            "source": "IMAD.SHL.U32 R163, R163, 0x2, RZ"
+          },
+          {
+            "pc": 4323843600,
+            "source": "ISETP.GE.AND P0, PT, R162, R163, PT"
+          },
+          {
+            "pc": 4323843616,
+            "source": "@!P0  BRA 0x101b89b20"
+          }
+        ]
+      },
+      "first_fragment_metadata_chain": {
+        "begin_PC": "0x101b89eb0",
+        "end_PC_exclusive": "0x101b89fe0",
+        "module_relative_begin_PC": "0x20b0",
+        "static_instruction_rows": 19,
+        "opcodes": {
+          "LDS": 3,
+          "IMAD": 3,
+          "S2R": 1,
+          "LOP3.LUT": 5,
+          "IMAD.IADD": 1,
+          "IMNMX": 1,
+          "IADD3": 1,
+          "SHF.R.U32.HI": 2,
+          "SHF.L.U32": 1,
+          "BSYNC": 1
+        },
+        "instructions": [
+          {
+            "pc": 4323843760,
+            "source": "LDS R160, [0x13d00]"
+          },
+          {
+            "pc": 4323843776,
+            "source": "IMAD R163, R153, 0x2, R159"
+          },
+          {
+            "pc": 4323843792,
+            "source": "S2R R164, SR_TID.X"
+          },
+          {
+            "pc": 4323843808,
+            "source": "LOP3.LUT R160, RZ, R160, RZ, 0x33, !PT"
+          },
+          {
+            "pc": 4323843824,
+            "source": "IMAD.IADD R160, R161, 0x1, R160"
+          },
+          {
+            "pc": 4323843840,
+            "source": "IMNMX R160, RZ, R160, !PT"
+          },
+          {
+            "pc": 4323843856,
+            "source": "LDS R161, [R160.X4+0x13d0c]"
+          },
+          {
+            "pc": 4323843872,
+            "source": "LDS R162, [R160.X4+0x13d4c]"
+          },
+          {
+            "pc": 4323843888,
+            "source": "LOP3.LUT R161, RZ, R161, RZ, 0x33, !PT"
+          },
+          {
+            "pc": 4323843904,
+            "source": "IADD3 R161, R161, R163, R162"
+          },
+          {
+            "pc": 4323843920,
+            "source": "SHF.R.U32.HI R162, RZ, 0x4, R164"
+          },
+          {
+            "pc": 4323843936,
+            "source": "SHF.R.U32.HI R163, RZ, 0x3, R161"
+          },
+          {
+            "pc": 4323843952,
+            "source": "LOP3.LUT R163, R163, R162, RZ, 0x3c, !PT"
+          },
+          {
+            "pc": 4323843968,
+            "source": "LOP3.LUT R162, R152, 0x1, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323843984,
+            "source": "SHF.L.U32 R163, R163, 0x4, RZ"
+          },
+          {
+            "pc": 4323844000,
+            "source": "IMAD R162, R162, 0x2a2, R161"
+          },
+          {
+            "pc": 4323844016,
+            "source": "LOP3.LUT R163, R163, 0x10, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323844032,
+            "source": "IMAD R160, R162, 0x30, R163"
+          },
+          {
+            "pc": 4323844048,
+            "source": "BSYNC B0"
+          }
+        ]
+      },
+      "main_tap_body_including_conditional_prefetch": {
+        "begin_PC": "0x101b89490",
+        "end_PC_exclusive": "0x101b8a720",
+        "module_relative_begin_PC": "0x1690",
+        "static_instruction_rows": 297,
+        "opcodes": {
+          "S2R": 5,
+          "ISETP.NE.AND": 1,
+          "DEPBAR.LE": 1,
+          "IMAD": 26,
+          "IADD3": 28,
+          "BAR.SYNC.DEFER_BLOCKING": 3,
+          "ISETP.GT.U32.AND": 1,
+          "ISETP.GT.U32.OR": 1,
+          "SHF.R.U32.HI": 14,
+          "LOP3.LUT": 49,
+          "IMAD.SHL.U32": 11,
+          "SHF.L.U32": 5,
+          "PRMT": 2,
+          "IMAD.MOV": 1,
+          "LDSM.16.M88.2": 8,
+          "BRA": 9,
+          "SHF.R.S32.HI": 2,
+          "LEA.HI.SX32": 2,
+          "IMAD.IADD": 6,
+          "LEA.HI.X.SX32": 3,
+          "LDS": 28,
+          "LDGSTS.E.BYPASS.128": 3,
+          "BSSY": 5,
+          "ISETP.GE.AND": 14,
+          "IMAD.MOV.U32": 4,
+          "LDS.64": 1,
+          "SEL": 6,
+          "LEA": 3,
+          "BSYNC": 5,
+          "LDGDEPBAR": 1,
+          "MOV": 2,
+          "ISETP.LT.OR": 4,
+          "IMNMX": 4,
+          "LDSM.16.M88.4": 4,
+          "IMMA.16832.S8.S8": 32,
+          "UIADD3": 1,
+          "ISETP.GE.U32.AND": 1,
+          "CALL.REL.NOINC": 1
+        },
+        "instructions": [
+          {
+            "pc": 4323841168,
+            "source": "S2R R169, SR_TID.X"
+          },
+          {
+            "pc": 4323841184,
+            "source": "ISETP.NE.AND P0, PT, R157, RZ, PT"
+          },
+          {
+            "pc": 4323841200,
+            "source": "DEPBAR.LE SB0, 0x3"
+          },
+          {
+            "pc": 4323841216,
+            "source": "IMAD R160, R152, 0x9, R157"
+          },
+          {
+            "pc": 4323841232,
+            "source": "IADD3 R163, R160, 0x4, RZ"
+          },
+          {
+            "pc": 4323841248,
+            "source": "@!P0  BAR.SYNC.DEFER_BLOCKING 0x0"
+          },
+          {
+            "pc": 4323841264,
+            "source": "ISETP.GT.U32.AND P1, PT, R163, 0x6b, PT"
+          },
+          {
+            "pc": 4323841280,
+            "source": "ISETP.GT.U32.OR P0, PT, R152, 0xa, P0"
+          },
+          {
+            "pc": 4323841296,
+            "source": "SHF.R.U32.HI R136, RZ, 0x5, R169"
+          },
+          {
+            "pc": 4323841312,
+            "source": "SHF.R.U32.HI R140, RZ, 0x3, R169"
+          },
+          {
+            "pc": 4323841328,
+            "source": "LOP3.LUT R137, R136, 0x1, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323841344,
+            "source": "LOP3.LUT R136, R169, 0x7, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323841360,
+            "source": "IADD3 R161, R137, 0x1, RZ"
+          },
+          {
+            "pc": 4323841376,
+            "source": "IMAD.SHL.U32 R139, R137, 0x40, RZ"
+          },
+          {
+            "pc": 4323841392,
+            "source": "LOP3.LUT R139, R139, 0x40, R136, 0xe2, !PT"
+          },
+          {
+            "pc": 4323841408,
+            "source": "IMAD.SHL.U32 R136, R160, 0x1000, RZ"
+          },
+          {
+            "pc": 4323841424,
+            "source": "BAR.SYNC.DEFER_BLOCKING R161, 0x40"
+          },
+          {
+            "pc": 4323841440,
+            "source": "SHF.R.U32.HI R141, RZ, 0x2, R139"
+          },
+          {
+            "pc": 4323841456,
+            "source": "LOP3.LUT R138, R136, 0x3000, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323841472,
+            "source": "LOP3.LUT R140, R141, R140, RZ, 0x3c, !PT"
+          },
+          {
+            "pc": 4323841488,
+            "source": "LOP3.LUT R136, R157, 0xff, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323841504,
+            "source": "SHF.L.U32 R139, R139, 0x5, RZ"
+          },
+          {
+            "pc": 4323841520,
+            "source": "IMAD.SHL.U32 R140, R140, 0x10, RZ"
+          },
+          {
+            "pc": 4323841536,
+            "source": "IADD3 R166, R138, 0xfd00, RZ"
+          },
+          {
+            "pc": 4323841552,
+            "source": "IMAD R136, R136, 0xaaab, RZ"
+          },
+          {
+            "pc": 4323841568,
+            "source": "LOP3.LUT R159, R139, 0x700, RZ, 0xfc, !PT"
+          },
+          {
+            "pc": 4323841584,
+            "source": "LOP3.LUT R140, R140, 0x10, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323841600,
+            "source": "SHF.R.U32.HI R158, RZ, 0x11, R136"
+          },
+          {
+            "pc": 4323841616,
+            "source": "IADD3 R150, R140, R166, R159"
+          },
+          {
+            "pc": 4323841632,
+            "source": "PRMT R159, R158, 0x9910, RZ"
+          },
+          {
+            "pc": 4323841648,
+            "source": "LOP3.LUT R141, R139, 0x100, RZ, 0xfc, !PT"
+          },
+          {
+            "pc": 4323841664,
+            "source": "LOP3.LUT R143, R139, 0x200, RZ, 0xfc, !PT"
+          },
+          {
+            "pc": 4323841680,
+            "source": "IMAD R159, R159, 0x3, RZ"
+          },
+          {
+            "pc": 4323841696,
+            "source": "LOP3.LUT R145, R139, 0x300, RZ, 0xfc, !PT"
+          },
+          {
+            "pc": 4323841712,
+            "source": "LOP3.LUT R147, R139, 0x400, RZ, 0xfc, !PT"
+          },
+          {
+            "pc": 4323841728,
+            "source": "IMAD.MOV R159, RZ, RZ, -R159"
+          },
+          {
+            "pc": 4323841744,
+            "source": "LOP3.LUT R149, R139, 0x500, RZ, 0xfc, !PT"
+          },
+          {
+            "pc": 4323841760,
+            "source": "LOP3.LUT R151, R139, 0x600, RZ, 0xfc, !PT"
+          },
+          {
+            "pc": 4323841776,
+            "source": "IADD3 R138, R140, R166, R141"
+          },
+          {
+            "pc": 4323841792,
+            "source": "IADD3 R141, R140, R166, R143"
+          },
+          {
+            "pc": 4323841808,
+            "source": "IADD3 R142, R140, R166, R145"
+          },
+          {
+            "pc": 4323841824,
+            "source": "IADD3 R144, R140, R166, R147"
+          },
+          {
+            "pc": 4323841840,
+            "source": "IADD3 R146, R140, R166, R149"
+          },
+          {
+            "pc": 4323841856,
+            "source": "IADD3 R148, R140, R166, R151"
+          },
+          {
+            "pc": 4323841872,
+            "source": "LDSM.16.M88.2 R142, [R142]"
+          },
+          {
+            "pc": 4323841888,
+            "source": "IADD3 R162, R140, R166, R139"
+          },
+          {
+            "pc": 4323841904,
+            "source": "PRMT R160, R159, 0x7710, RZ"
+          },
+          {
+            "pc": 4323841920,
+            "source": "LDSM.16.M88.2 R138, [R138]"
+          },
+          {
+            "pc": 4323841936,
+            "source": "IADD3 R159, R160, R157, RZ"
+          },
+          {
+            "pc": 4323841952,
+            "source": "LDSM.16.M88.2 R136, [R162]"
+          },
+          {
+            "pc": 4323841968,
+            "source": "LDSM.16.M88.2 R140, [R141]"
+          },
+          {
+            "pc": 4323841984,
+            "source": "LDSM.16.M88.2 R144, [R144]"
+          },
+          {
+            "pc": 4323842000,
+            "source": "LDSM.16.M88.2 R146, [R146]"
+          },
+          {
+            "pc": 4323842016,
+            "source": "LDSM.16.M88.2 R148, [R148]"
+          },
+          {
+            "pc": 4323842032,
+            "source": "LDSM.16.M88.2 R150, [R150]"
+          },
+          {
+            "pc": 4323842048,
+            "source": "BAR.SYNC.DEFER_BLOCKING R161, 0x40"
+          },
+          {
+            "pc": 4323842064,
+            "source": "@P1   BRA 0x101b89a60"
+          },
+          {
+            "pc": 4323842080,
+            "source": "SHF.R.S32.HI R160, RZ, 0x6, R169"
+          },
+          {
+            "pc": 4323842096,
+            "source": "IMAD.SHL.U32 R161, R169, 0x2, RZ"
+          },
+          {
+            "pc": 4323842112,
+            "source": "IMAD.SHL.U32 R160, R160, 0x20, RZ"
+          },
+          {
+            "pc": 4323842128,
+            "source": "LOP3.LUT R162, R161, 0x40, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323842144,
+            "source": "LOP3.LUT R161, R160, 0xffffffe0, R169, 0xe2, !PT"
+          },
+          {
+            "pc": 4323842160,
+            "source": "IMAD R160, R163, 0x180, R132"
+          },
+          {
+            "pc": 4323842176,
+            "source": "IADD3 R167, R161, 0x40, RZ"
+          },
+          {
+            "pc": 4323842192,
+            "source": "LEA.HI.SX32 R165, R161, R162, 0x1f"
+          },
+          {
+            "pc": 4323842208,
+            "source": "LEA.HI.SX32 R171, R167, R162, 0x1f"
+          },
+          {
+            "pc": 4323842224,
+            "source": "SHF.R.U32.HI R164, RZ, 0x2, R165"
+          },
+          {
+            "pc": 4323842240,
+            "source": "SHF.L.U32 R163, R161, 0x4, RZ"
+          },
+          {
+            "pc": 4323842256,
+            "source": "SHF.R.U32.HI R168, RZ, 0x2, R171"
+          },
+          {
+            "pc": 4323842272,
+            "source": "LOP3.LUT R162, R164, R161, RZ, 0x3c, !PT"
+          },
+          {
+            "pc": 4323842288,
+            "source": "IMAD.IADD R161, R165, 0x1, R160"
+          },
+          {
+            "pc": 4323842304,
+            "source": "LOP3.LUT R164, R163, 0x10, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323842320,
+            "source": "IMAD R163, R165, 0x20, R166"
+          },
+          {
+            "pc": 4323842336,
+            "source": "LOP3.LUT R168, R168, R167, RZ, 0x3c, !PT"
+          },
+          {
+            "pc": 4323842352,
+            "source": "IMAD R166, R171, 0x20, R166"
+          },
+          {
+            "pc": 4323842368,
+            "source": "IADD3 R160, R171, R160, RZ"
+          },
+          {
+            "pc": 4323842384,
+            "source": "IMAD R161, R161, 0x20, R164"
+          },
+          {
+            "pc": 4323842400,
+            "source": "SHF.L.U32 R162, R162, 0x4, RZ"
+          },
+          {
+            "pc": 4323842416,
+            "source": "IMAD.SHL.U32 R165, R168, 0x10, RZ"
+          },
+          {
+            "pc": 4323842432,
+            "source": "IMAD R164, R160, 0x20, R164"
+          },
+          {
+            "pc": 4323842448,
+            "source": "IADD3 R160, P1, R161, c[0x0][0x168], RZ"
+          },
+          {
+            "pc": 4323842464,
+            "source": "LOP3.LUT R168, R162, 0x10, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323842480,
+            "source": "LOP3.LUT R167, R165, 0x10, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323842496,
+            "source": "IADD3 R162, P2, R164, c[0x0][0x168], RZ"
+          },
+          {
+            "pc": 4323842512,
+            "source": "LEA.HI.X.SX32 R161, R161, c[0x0][0x16c], 0x1, P1"
+          },
+          {
+            "pc": 4323842528,
+            "source": "IMAD.IADD R167, R167, 0x1, R166"
+          },
+          {
+            "pc": 4323842544,
+            "source": "IADD3 R165, R168, R163, RZ"
+          },
+          {
+            "pc": 4323842560,
+            "source": "LEA.HI.X.SX32 R163, R164, c[0x0][0x16c], 0x1, P2"
+          },
+          {
+            "pc": 4323842576,
+            "source": "@!PT  LDS RZ, [RZ]"
+          },
+          {
+            "pc": 4323842592,
+            "source": "@!PT  LDS RZ, [RZ]"
+          },
+          {
+            "pc": 4323842608,
+            "source": "@!PT  LDS RZ, [RZ]"
+          },
+          {
+            "pc": 4323842624,
+            "source": "LDGSTS.E.BYPASS.128 [R165][R160.64]"
+          },
+          {
+            "pc": 4323842640,
+            "source": "LDGSTS.E.BYPASS.128 [R167][R162.64]"
+          },
+          {
+            "pc": 4323842656,
+            "source": "LOP3.LUT R159, R159, 0xff, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323842672,
+            "source": "@P0   BRA 0x101b89e40"
+          },
+          {
+            "pc": 4323842688,
+            "source": "LDS R160, [0x13d08]"
+          },
+          {
+            "pc": 4323842704,
+            "source": "BSSY B0, 0x101b89e40"
+          },
+          {
+            "pc": 4323842720,
+            "source": "IMAD.SHL.U32 R160, R160, 0x2, RZ"
+          },
+          {
+            "pc": 4323842736,
+            "source": "ISETP.GE.AND P0, PT, R169, R160, PT"
+          },
+          {
+            "pc": 4323842752,
+            "source": "@P0   BRA 0x101b89e30"
+          },
+          {
+            "pc": 4323842768,
+            "source": "IADD3 R160, R133, R152, RZ"
+          },
+          {
+            "pc": 4323842784,
+            "source": "IMAD.MOV.U32 R161, RZ, RZ, 0x6400"
+          },
+          {
+            "pc": 4323842800,
+            "source": "LOP3.LUT R166, R152, 0x1, RZ, 0xc, !PT"
+          },
+          {
+            "pc": 4323842816,
+            "source": "IMAD.MOV.U32 R162, RZ, RZ, R169"
+          },
+          {
+            "pc": 4323842832,
+            "source": "IMAD R168, R160, R161, 0x6400"
+          },
+          {
+            "pc": 4323842848,
+            "source": "LDS.64 R178, [0x13d00]"
+          },
+          {
+            "pc": 4323842864,
+            "source": "SHF.R.S32.HI R161, RZ, 0x1, R162"
+          },
+          {
+            "pc": 4323842880,
+            "source": "IMAD.SHL.U32 R167, R162, 0x10, RZ"
+          },
+          {
+            "pc": 4323842896,
+            "source": "ISETP.GE.AND P5, PT, R179, 0x2, PT"
+          },
+          {
+            "pc": 4323842912,
+            "source": "ISETP.GE.AND P4, PT, R179, 0x3, PT"
+          },
+          {
+            "pc": 4323842928,
+            "source": "ISETP.GE.AND P3, PT, R179, 0x4, PT"
+          },
+          {
+            "pc": 4323842944,
+            "source": "ISETP.GE.AND P2, PT, R179, 0x5, PT"
+          },
+          {
+            "pc": 4323842960,
+            "source": "ISETP.GE.AND P1, PT, R179, 0x6, PT"
+          },
+          {
+            "pc": 4323842976,
+            "source": "ISETP.GE.AND P0, PT, R179, 0x7, PT"
+          },
+          {
+            "pc": 4323842992,
+            "source": "@P5   LDS R160, [0x13d50]"
+          },
+          {
+            "pc": 4323843008,
+            "source": "@P4   LDS R170, [0x13d54]"
+          },
+          {
+            "pc": 4323843024,
+            "source": "@P3   LDS R172, [0x13d58]"
+          },
+          {
+            "pc": 4323843040,
+            "source": "@P2   LDS R174, [0x13d5c]"
+          },
+          {
+            "pc": 4323843056,
+            "source": "@P1   LDS R164, [0x13d60]"
+          },
+          {
+            "pc": 4323843072,
+            "source": "@P0   LDS R176, [0x13d64]"
+          },
+          {
+            "pc": 4323843088,
+            "source": "ISETP.GE.AND P5, PT, R161, R160, P5"
+          },
+          {
+            "pc": 4323843104,
+            "source": "ISETP.GE.AND P4, PT, R161, R170, P4"
+          },
+          {
+            "pc": 4323843120,
+            "source": "SEL R160, RZ, 0x1, !P5"
+          },
+          {
+            "pc": 4323843136,
+            "source": "ISETP.GE.AND P3, PT, R161, R172, P3"
+          },
+          {
+            "pc": 4323843152,
+            "source": "SEL R160, R160, 0x2, !P4"
+          },
+          {
+            "pc": 4323843168,
+            "source": "ISETP.GE.AND P2, PT, R161, R174, P2"
+          },
+          {
+            "pc": 4323843184,
+            "source": "SEL R160, R160, 0x3, !P3"
+          },
+          {
+            "pc": 4323843200,
+            "source": "ISETP.GE.AND P1, PT, R161, R164, P1"
+          },
+          {
+            "pc": 4323843216,
+            "source": "SEL R160, R160, 0x4, !P2"
+          },
+          {
+            "pc": 4323843232,
+            "source": "ISETP.GE.AND P0, PT, R161, R176, P0"
+          },
+          {
+            "pc": 4323843248,
+            "source": "SEL R160, R160, 0x5, !P1"
+          },
+          {
+            "pc": 4323843264,
+            "source": "SEL R163, R160, 0x6, !P0"
+          },
+          {
+            "pc": 4323843280,
+            "source": "LDS R160, [R163.X4+0x13d0c]"
+          },
+          {
+            "pc": 4323843296,
+            "source": "LDS R165, [R163.X4+0x13d4c]"
+          },
+          {
+            "pc": 4323843312,
+            "source": "IADD3 R164, R160, R161, R168"
+          },
+          {
+            "pc": 4323843328,
+            "source": "IADD3 R160, R163, R178, RZ"
+          },
+          {
+            "pc": 4323843344,
+            "source": "IMAD.IADD R165, R164, 0x1, -R165"
+          },
+          {
+            "pc": 4323843360,
+            "source": "IMAD R164, R166, 0x2a2, R161"
+          },
+          {
+            "pc": 4323843376,
+            "source": "IMAD R160, R160, 0xa0, R165"
+          },
+          {
+            "pc": 4323843392,
+            "source": "LOP3.LUT R165, R167, 0x10, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323843408,
+            "source": "LOP3.LUT R167, R167, 0x10, R162, 0x48, !PT"
+          },
+          {
+            "pc": 4323843424,
+            "source": "LEA R165, R160, R165, 0x5"
+          },
+          {
+            "pc": 4323843440,
+            "source": "IADD3 R162, R162, 0x80, RZ"
+          },
+          {
+            "pc": 4323843456,
+            "source": "IMAD R167, R164, 0x30, R167"
+          },
+          {
+            "pc": 4323843472,
+            "source": "IADD3 R160, P0, R165, c[0x0][0x160], RZ"
+          },
+          {
+            "pc": 4323843488,
+            "source": "LEA.HI.X.SX32 R161, R165, c[0x0][0x164], 0x1, P0"
+          },
+          {
+            "pc": 4323843504,
+            "source": "@!PT  LDS RZ, [RZ]"
+          },
+          {
+            "pc": 4323843520,
+            "source": "@!PT  LDS RZ, [RZ]"
+          },
+          {
+            "pc": 4323843536,
+            "source": "@!PT  LDS RZ, [RZ]"
+          },
+          {
+            "pc": 4323843552,
+            "source": "LDGSTS.E.BYPASS.128 [R167][R160.64]"
+          },
+          {
+            "pc": 4323843568,
+            "source": "LDS R163, [0x13d08]"
+          },
+          {
+            "pc": 4323843584,
+            "source": "IMAD.SHL.U32 R163, R163, 0x2, RZ"
+          },
+          {
+            "pc": 4323843600,
+            "source": "ISETP.GE.AND P0, PT, R162, R163, PT"
+          },
+          {
+            "pc": 4323843616,
+            "source": "@!P0  BRA 0x101b89b20"
+          },
+          {
+            "pc": 4323843632,
+            "source": "BSYNC B0"
+          },
+          {
+            "pc": 4323843648,
+            "source": "IMAD R161, R2, 0x2, R158"
+          },
+          {
+            "pc": 4323843664,
+            "source": "LOP3.LUT P0, RZ, R153, R159, RZ, 0xfc, !PT"
+          },
+          {
+            "pc": 4323843680,
+            "source": "LDGDEPBAR"
+          },
+          {
+            "pc": 4323843696,
+            "source": "BSSY B0, 0x101b89fe0"
+          },
+          {
+            "pc": 4323843712,
+            "source": "MOV R160, 0x13d70"
+          },
+          {
+            "pc": 4323843728,
+            "source": "ISETP.LT.OR P0, PT, R161, 0x1, !P0"
+          },
+          {
+            "pc": 4323843744,
+            "source": "@P0   BRA 0x101b89fd0"
+          },
+          {
+            "pc": 4323843760,
+            "source": "LDS R160, [0x13d00]"
+          },
+          {
+            "pc": 4323843776,
+            "source": "IMAD R163, R153, 0x2, R159"
+          },
+          {
+            "pc": 4323843792,
+            "source": "S2R R164, SR_TID.X"
+          },
+          {
+            "pc": 4323843808,
+            "source": "LOP3.LUT R160, RZ, R160, RZ, 0x33, !PT"
+          },
+          {
+            "pc": 4323843824,
+            "source": "IMAD.IADD R160, R161, 0x1, R160"
+          },
+          {
+            "pc": 4323843840,
+            "source": "IMNMX R160, RZ, R160, !PT"
+          },
+          {
+            "pc": 4323843856,
+            "source": "LDS R161, [R160.X4+0x13d0c]"
+          },
+          {
+            "pc": 4323843872,
+            "source": "LDS R162, [R160.X4+0x13d4c]"
+          },
+          {
+            "pc": 4323843888,
+            "source": "LOP3.LUT R161, RZ, R161, RZ, 0x33, !PT"
+          },
+          {
+            "pc": 4323843904,
+            "source": "IADD3 R161, R161, R163, R162"
+          },
+          {
+            "pc": 4323843920,
+            "source": "SHF.R.U32.HI R162, RZ, 0x4, R164"
+          },
+          {
+            "pc": 4323843936,
+            "source": "SHF.R.U32.HI R163, RZ, 0x3, R161"
+          },
+          {
+            "pc": 4323843952,
+            "source": "LOP3.LUT R163, R163, R162, RZ, 0x3c, !PT"
+          },
+          {
+            "pc": 4323843968,
+            "source": "LOP3.LUT R162, R152, 0x1, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323843984,
+            "source": "SHF.L.U32 R163, R163, 0x4, RZ"
+          },
+          {
+            "pc": 4323844000,
+            "source": "IMAD R162, R162, 0x2a2, R161"
+          },
+          {
+            "pc": 4323844016,
+            "source": "LOP3.LUT R163, R163, 0x10, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323844032,
+            "source": "IMAD R160, R162, 0x30, R163"
+          },
+          {
+            "pc": 4323844048,
+            "source": "BSYNC B0"
+          },
+          {
+            "pc": 4323844064,
+            "source": "LDSM.16.M88.4 R160, [R160]"
+          },
+          {
+            "pc": 4323844080,
+            "source": "IMAD R164, R3, 0x2, R158"
+          },
+          {
+            "pc": 4323844096,
+            "source": "LOP3.LUT P0, RZ, R154, R159, RZ, 0xfc, !PT"
+          },
+          {
+            "pc": 4323844112,
+            "source": "BSSY B0, 0x101b8a200"
+          },
+          {
+            "pc": 4323844128,
+            "source": "ISETP.LT.OR P0, PT, R164, 0x1, !P0"
+          },
+          {
+            "pc": 4323844144,
+            "source": "IMMA.16832.S8.S8 R128, R160.ROW, R136.COL, R128"
+          },
+          {
+            "pc": 4323844160,
+            "source": "IMMA.16832.S8.S8 R52, R160.ROW, R138.COL, R52"
+          },
+          {
+            "pc": 4323844176,
+            "source": "IMMA.16832.S8.S8 R56, R160.ROW, R140.COL, R56"
+          },
+          {
+            "pc": 4323844192,
+            "source": "IMMA.16832.S8.S8 R60, R160.ROW, R142.COL, R60"
+          },
+          {
+            "pc": 4323844208,
+            "source": "IMMA.16832.S8.S8 R64, R160.ROW, R144.COL, R64"
+          },
+          {
+            "pc": 4323844224,
+            "source": "IMMA.16832.S8.S8 R68, R160.ROW, R146.COL, R68"
+          },
+          {
+            "pc": 4323844240,
+            "source": "IMMA.16832.S8.S8 R72, R160.ROW, R148.COL, R72"
+          },
+          {
+            "pc": 4323844256,
+            "source": "IMMA.16832.S8.S8 R76, R160.ROW, R150.COL, R76"
+          },
+          {
+            "pc": 4323844272,
+            "source": "IMAD.MOV.U32 R160, RZ, RZ, 0x13d70"
+          },
+          {
+            "pc": 4323844288,
+            "source": "@P0   BRA 0x101b8a1f0"
+          },
+          {
+            "pc": 4323844304,
+            "source": "LDS R160, [0x13d00]"
+          },
+          {
+            "pc": 4323844320,
+            "source": "IMAD R163, R154, 0x2, R159"
+          },
+          {
+            "pc": 4323844336,
+            "source": "LOP3.LUT R161, RZ, R160, RZ, 0x33, !PT"
+          },
+          {
+            "pc": 4323844352,
+            "source": "IADD3 R160, R161, R164, RZ"
+          },
+          {
+            "pc": 4323844368,
+            "source": "S2R R164, SR_TID.X"
+          },
+          {
+            "pc": 4323844384,
+            "source": "IMNMX R160, RZ, R160, !PT"
+          },
+          {
+            "pc": 4323844400,
+            "source": "LDS R161, [R160.X4+0x13d0c]"
+          },
+          {
+            "pc": 4323844416,
+            "source": "LDS R162, [R160.X4+0x13d4c]"
+          },
+          {
+            "pc": 4323844432,
+            "source": "LOP3.LUT R161, RZ, R161, RZ, 0x33, !PT"
+          },
+          {
+            "pc": 4323844448,
+            "source": "IADD3 R161, R161, R163, R162"
+          },
+          {
+            "pc": 4323844464,
+            "source": "SHF.R.U32.HI R163, RZ, 0x4, R164"
+          },
+          {
+            "pc": 4323844480,
+            "source": "SHF.R.U32.HI R162, RZ, 0x3, R161"
+          },
+          {
+            "pc": 4323844496,
+            "source": "LOP3.LUT R164, R152, 0x1, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323844512,
+            "source": "LOP3.LUT R162, R162, R163, RZ, 0x3c, !PT"
+          },
+          {
+            "pc": 4323844528,
+            "source": "IMAD R161, R164, 0x2a2, R161"
+          },
+          {
+            "pc": 4323844544,
+            "source": "IMAD.SHL.U32 R162, R162, 0x10, RZ"
+          },
+          {
+            "pc": 4323844560,
+            "source": "LOP3.LUT R162, R162, 0x10, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323844576,
+            "source": "IMAD R160, R161, 0x30, R162"
+          },
+          {
+            "pc": 4323844592,
+            "source": "BSYNC B0"
+          },
+          {
+            "pc": 4323844608,
+            "source": "LDSM.16.M88.4 R160, [R160]"
+          },
+          {
+            "pc": 4323844624,
+            "source": "LOP3.LUT P0, RZ, R155, R159, RZ, 0xfc, !PT"
+          },
+          {
+            "pc": 4323844640,
+            "source": "BSSY B0, 0x101b8a420"
+          },
+          {
+            "pc": 4323844656,
+            "source": "LEA R164, R134, R158, 0x1"
+          },
+          {
+            "pc": 4323844672,
+            "source": "ISETP.LT.OR P0, PT, R164, 0x1, !P0"
+          },
+          {
+            "pc": 4323844688,
+            "source": "IMMA.16832.S8.S8 R80, R160.ROW, R136.COL, R80"
+          },
+          {
+            "pc": 4323844704,
+            "source": "IMMA.16832.S8.S8 R84, R160.ROW, R138.COL, R84"
+          },
+          {
+            "pc": 4323844720,
+            "source": "IMMA.16832.S8.S8 R88, R160.ROW, R140.COL, R88"
+          },
+          {
+            "pc": 4323844736,
+            "source": "IMMA.16832.S8.S8 R92, R160.ROW, R142.COL, R92"
+          },
+          {
+            "pc": 4323844752,
+            "source": "IMMA.16832.S8.S8 R96, R160.ROW, R144.COL, R96"
+          },
+          {
+            "pc": 4323844768,
+            "source": "IMMA.16832.S8.S8 R100, R160.ROW, R146.COL, R100"
+          },
+          {
+            "pc": 4323844784,
+            "source": "IMMA.16832.S8.S8 R104, R160.ROW, R148.COL, R104"
+          },
+          {
+            "pc": 4323844800,
+            "source": "IMMA.16832.S8.S8 R108, R160.ROW, R150.COL, R108"
+          },
+          {
+            "pc": 4323844816,
+            "source": "IMAD.MOV.U32 R160, RZ, RZ, 0x13d70"
+          },
+          {
+            "pc": 4323844832,
+            "source": "@P0   BRA 0x101b8a410"
+          },
+          {
+            "pc": 4323844848,
+            "source": "LDS R160, [0x13d00]"
+          },
+          {
+            "pc": 4323844864,
+            "source": "LEA R163, R155, R159, 0x1"
+          },
+          {
+            "pc": 4323844880,
+            "source": "LOP3.LUT R161, RZ, R160, RZ, 0x33, !PT"
+          },
+          {
+            "pc": 4323844896,
+            "source": "IMAD.IADD R160, R161, 0x1, R164"
+          },
+          {
+            "pc": 4323844912,
+            "source": "S2R R164, SR_TID.X"
+          },
+          {
+            "pc": 4323844928,
+            "source": "IMNMX R160, RZ, R160, !PT"
+          },
+          {
+            "pc": 4323844944,
+            "source": "LDS R161, [R160.X4+0x13d0c]"
+          },
+          {
+            "pc": 4323844960,
+            "source": "LDS R162, [R160.X4+0x13d4c]"
+          },
+          {
+            "pc": 4323844976,
+            "source": "LOP3.LUT R161, RZ, R161, RZ, 0x33, !PT"
+          },
+          {
+            "pc": 4323844992,
+            "source": "IADD3 R161, R161, R163, R162"
+          },
+          {
+            "pc": 4323845008,
+            "source": "SHF.R.U32.HI R163, RZ, 0x4, R164"
+          },
+          {
+            "pc": 4323845024,
+            "source": "SHF.R.U32.HI R162, RZ, 0x3, R161"
+          },
+          {
+            "pc": 4323845040,
+            "source": "LOP3.LUT R164, R152, 0x1, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323845056,
+            "source": "LOP3.LUT R162, R162, R163, RZ, 0x3c, !PT"
+          },
+          {
+            "pc": 4323845072,
+            "source": "IMAD R161, R164, 0x2a2, R161"
+          },
+          {
+            "pc": 4323845088,
+            "source": "IMAD.SHL.U32 R162, R162, 0x10, RZ"
+          },
+          {
+            "pc": 4323845104,
+            "source": "LOP3.LUT R162, R162, 0x10, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323845120,
+            "source": "IMAD R160, R161, 0x30, R162"
+          },
+          {
+            "pc": 4323845136,
+            "source": "BSYNC B0"
+          },
+          {
+            "pc": 4323845152,
+            "source": "LDSM.16.M88.4 R160, [R160]"
+          },
+          {
+            "pc": 4323845168,
+            "source": "LOP3.LUT P0, RZ, R156, R159, RZ, 0xfc, !PT"
+          },
+          {
+            "pc": 4323845184,
+            "source": "BSSY B0, 0x101b8a650"
+          },
+          {
+            "pc": 4323845200,
+            "source": "IMMA.16832.S8.S8 R112, R160.ROW, R136.COL, R112"
+          },
+          {
+            "pc": 4323845216,
+            "source": "IMMA.16832.S8.S8 R116, R160.ROW, R138.COL, R116"
+          },
+          {
+            "pc": 4323845232,
+            "source": "IMMA.16832.S8.S8 R120, R160.ROW, R140.COL, R120"
+          },
+          {
+            "pc": 4323845248,
+            "source": "IMMA.16832.S8.S8 R124, R160.ROW, R142.COL, R124"
+          },
+          {
+            "pc": 4323845264,
+            "source": "IMMA.16832.S8.S8 R48, R160.ROW, R144.COL, R48"
+          },
+          {
+            "pc": 4323845280,
+            "source": "IMMA.16832.S8.S8 R44, R160.ROW, R146.COL, R44"
+          },
+          {
+            "pc": 4323845296,
+            "source": "IMMA.16832.S8.S8 R40, R160.ROW, R148.COL, R40"
+          },
+          {
+            "pc": 4323845312,
+            "source": "IMMA.16832.S8.S8 R36, R160.ROW, R150.COL, R36"
+          },
+          {
+            "pc": 4323845328,
+            "source": "IMAD R161, R135, 0x2, R158"
+          },
+          {
+            "pc": 4323845344,
+            "source": "MOV R158, 0x13d70"
+          },
+          {
+            "pc": 4323845360,
+            "source": "ISETP.LT.OR P0, PT, R161, 0x1, !P0"
+          },
+          {
+            "pc": 4323845376,
+            "source": "@!UPT UIADD3 URZ, URZ, URZ, URZ"
+          },
+          {
+            "pc": 4323845392,
+            "source": "@P0   BRA 0x101b8a640"
+          },
+          {
+            "pc": 4323845408,
+            "source": "LDS R158, [0x13d00]"
+          },
+          {
+            "pc": 4323845424,
+            "source": "IMAD R162, R156, 0x2, R159"
+          },
+          {
+            "pc": 4323845440,
+            "source": "S2R R163, SR_TID.X"
+          },
+          {
+            "pc": 4323845456,
+            "source": "LOP3.LUT R158, RZ, R158, RZ, 0x33, !PT"
+          },
+          {
+            "pc": 4323845472,
+            "source": "IMAD.IADD R158, R158, 0x1, R161"
+          },
+          {
+            "pc": 4323845488,
+            "source": "IMNMX R158, RZ, R158, !PT"
+          },
+          {
+            "pc": 4323845504,
+            "source": "LDS R160, [R158.X4+0x13d0c]"
+          },
+          {
+            "pc": 4323845520,
+            "source": "LDS R161, [R158.X4+0x13d4c]"
+          },
+          {
+            "pc": 4323845536,
+            "source": "LOP3.LUT R160, RZ, R160, RZ, 0x33, !PT"
+          },
+          {
+            "pc": 4323845552,
+            "source": "IADD3 R160, R160, R162, R161"
+          },
+          {
+            "pc": 4323845568,
+            "source": "SHF.R.U32.HI R162, RZ, 0x4, R163"
+          },
+          {
+            "pc": 4323845584,
+            "source": "SHF.R.U32.HI R159, RZ, 0x3, R160"
+          },
+          {
+            "pc": 4323845600,
+            "source": "LOP3.LUT R161, R152, 0x1, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323845616,
+            "source": "LOP3.LUT R159, R159, R162, RZ, 0x3c, !PT"
+          },
+          {
+            "pc": 4323845632,
+            "source": "IMAD R158, R161, 0x2a2, R160"
+          },
+          {
+            "pc": 4323845648,
+            "source": "SHF.L.U32 R159, R159, 0x4, RZ"
+          },
+          {
+            "pc": 4323845664,
+            "source": "LOP3.LUT R159, R159, 0x10, RZ, 0xc0, !PT"
+          },
+          {
+            "pc": 4323845680,
+            "source": "IMAD R158, R158, 0x30, R159"
+          },
+          {
+            "pc": 4323845696,
+            "source": "BSYNC B0"
+          },
+          {
+            "pc": 4323845712,
+            "source": "LDSM.16.M88.4 R160, [R158]"
+          },
+          {
+            "pc": 4323845728,
+            "source": "IADD3 R157, R157, 0x1, RZ"
+          },
+          {
+            "pc": 4323845744,
+            "source": "ISETP.GE.U32.AND P0, PT, R157, 0x9, PT"
+          },
+          {
+            "pc": 4323845760,
+            "source": "IMMA.16832.S8.S8 R32, R160.ROW, R136.COL, R32"
+          },
+          {
+            "pc": 4323845776,
+            "source": "IMMA.16832.S8.S8 R28, R160.ROW, R138.COL, R28"
+          },
+          {
+            "pc": 4323845792,
+            "source": "IMMA.16832.S8.S8 R24, R160.ROW, R140.COL, R24"
+          },
+          {
+            "pc": 4323845808,
+            "source": "IMMA.16832.S8.S8 R20, R160.ROW, R142.COL, R20"
+          },
+          {
+            "pc": 4323845824,
+            "source": "IMMA.16832.S8.S8 R16, R160.ROW, R144.COL, R16"
+          },
+          {
+            "pc": 4323845840,
+            "source": "IMMA.16832.S8.S8 R12, R160.ROW, R146.COL, R12"
+          },
+          {
+            "pc": 4323845856,
+            "source": "IMMA.16832.S8.S8 R8, R160.ROW, R148.COL, R8"
+          },
+          {
+            "pc": 4323845872,
+            "source": "IMMA.16832.S8.S8 R4, R160.ROW, R150.COL, R4"
+          },
+          {
+            "pc": 4323845888,
+            "source": "@P0   CALL.REL.NOINC 0x101b8a720"
+          },
+          {
+            "pc": 4323845904,
+            "source": "BRA 0x101b89490"
+          }
+        ]
+      }
+    },
+    "decision": {
+      "status": "one_bounded_compile_probe_justified_not_speedup_accepted",
+      "reason": "A specific mutable-shared-metadata dependency can be removed from repeated loops; exact address model passes, source estimates remove tens of millions of PC visits and most metadata reads with a plausible twoCTA register budget. This supports one resource/SASS qualification probe, not a timing guarantee.",
+      "compile_gate": "Require zero stack/local spills,<=255 regs,occupancyAPI>=2,same81280B shared and unchanged cache/tile/stage/barrier/MMA/quantization. Verify metadata loads moved outside repeated mainloop. Stop if false; do not add alternative variants.",
+      "numerical_performance_gate": "Strict S32/nativeI8/full18Conv qualification; same-condition C1 relative to original native must pass mean>=5% and all4pairs. Improving only slowPlugin is insufficient."
+    },
+    "timing_budget": {
+      "assumption": "All other original reference Profile layer times stay fixed; single instrumented Profile only, never a replacement for formal balanced full18Conv screen.",
+      "native_target_ms": 3.17249609375,
+      "current_candidate_target_ms": 6.834504504504505,
+      "target_budget_for5pct_reference_Profile_reduction_ms": 2.5466909960937496,
+      "required_candidate_target_reduction_percent": 62.737737689465725,
+      "source_resources": {
+        "reference": {
+          "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+          "telemetry": {
+            "timestamp_resolution_seconds": 1,
+            "interval_ms": 100,
+            "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+            "measured_loop_start_unix_ns": 1793257371797061226,
+            "measured_loop_end_unix_ns": 1793257378847596040,
+            "selected_samples": 65,
+            "all_samples": 65,
+            "first_selected_epoch_second": 1793257371,
+            "last_selected_epoch_second": 1793257378,
+            "metrics": {
+              "gpu_mhz_min": {
+                "count": 65,
+                "minimum": 997.0,
+                "mean": 1012.4,
+                "maximum": 1019.0
+              },
+              "gpu_mhz_max": {
+                "count": 65,
+                "minimum": 997.0,
+                "mean": 1012.4,
+                "maximum": 1019.0
+              },
+              "cpu_mhz_min": {
+                "count": 65,
+                "minimum": 363.0,
+                "mean": 612.2307692307693,
+                "maximum": 862.0
+              },
+              "cpu_mhz_max": {
+                "count": 65,
+                "minimum": 729.0,
+                "mean": 1238.5384615384614,
+                "maximum": 1728.0
+              },
+              "emc_mhz": {
+                "count": 65,
+                "minimum": 2133.0,
+                "mean": 3100.6,
+                "maximum": 3199.0
+              },
+              "cpu_temperature_c": {
+                "count": 65,
+                "minimum": 62.031,
+                "mean": 63.0549076923077,
+                "maximum": 63.968
+              },
+              "gpu_temperature_c": {
+                "count": 65,
+                "minimum": 63.812,
+                "mean": 66.65969230769231,
+                "maximum": 67.593
+              },
+              "board_power_w": {
+                "count": 65,
+                "minimum": 8.133,
+                "mean": 19.415123076923077,
+                "maximum": 21.521
+              },
+              "ram_used_mb": {
+                "count": 65,
+                "minimum": 1836.0,
+                "mean": 1944.4615384615386,
+                "maximum": 1955.0
+              },
+              "ram_total_mb": {
+                "count": 65,
+                "minimum": 7485.0,
+                "mean": 7485.0,
+                "maximum": 7485.0
+              },
+              "cpu_util_percent": {
+                "count": 65,
+                "minimum": 1.5,
+                "mean": 10.733333333333333,
+                "maximum": 23.166666666666668
+              },
+              "gpu_util_percent": {
+                "count": 65,
+                "minimum": 0.0,
+                "mean": 84.4,
+                "maximum": 99.0
+              },
+              "emc_util_percent": {
+                "count": 65,
+                "minimum": 19.0,
+                "mean": 31.4,
+                "maximum": 35.0
+              },
+              "cpu_listed_cores": {
+                "count": 65,
+                "minimum": 6,
+                "mean": 6.0,
+                "maximum": 6
+              }
+            }
+          },
+          "rss_mib": {
+            "count": 67,
+            "minimum": 231.5,
+            "mean": 508.10820895522386,
+            "maximum": 512.93359375
+          },
+          "observed_lifetime_hwm_mib": {
+            "count": 67,
+            "minimum": 231.5,
+            "mean": 508.10820895522386,
+            "maximum": 512.93359375
+          }
+        },
+        "candidate": {
+          "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+          "telemetry": {
+            "timestamp_resolution_seconds": 1,
+            "interval_ms": 100,
+            "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+            "measured_loop_start_unix_ns": 1793257379524478052,
+            "measured_loop_end_unix_ns": 1793257387268438513,
+            "selected_samples": 71,
+            "all_samples": 71,
+            "first_selected_epoch_second": 1793257379,
+            "last_selected_epoch_second": 1793257387,
+            "metrics": {
+              "gpu_mhz_min": {
+                "count": 71,
+                "minimum": 1001.0,
+                "mean": 1011.2253521126761,
+                "maximum": 1019.0
+              },
+              "gpu_mhz_max": {
+                "count": 71,
+                "minimum": 1001.0,
+                "mean": 1011.2253521126761,
+                "maximum": 1019.0
+              },
+              "cpu_mhz_min": {
+                "count": 71,
+                "minimum": 364.0,
+                "mean": 693.0281690140845,
+                "maximum": 729.0
+              },
+              "cpu_mhz_max": {
+                "count": 71,
+                "minimum": 729.0,
+                "mean": 1269.0704225352113,
+                "maximum": 1728.0
+              },
+              "emc_mhz": {
+                "count": 71,
+                "minimum": 2133.0,
+                "mean": 3123.9295774647885,
+                "maximum": 3199.0
+              },
+              "cpu_temperature_c": {
+                "count": 71,
+                "minimum": 62.25,
+                "mean": 63.059943661971836,
+                "maximum": 63.593
+              },
+              "gpu_temperature_c": {
+                "count": 71,
+                "minimum": 63.875,
+                "mean": 66.45121126760563,
+                "maximum": 67.062
+              },
+              "board_power_w": {
+                "count": 71,
+                "minimum": 8.133,
+                "mean": 17.763408450704226,
+                "maximum": 19.246
+              },
+              "ram_used_mb": {
+                "count": 71,
+                "minimum": 1860.0,
+                "mean": 1966.1830985915492,
+                "maximum": 1996.0
+              },
+              "ram_total_mb": {
+                "count": 71,
+                "minimum": 7485.0,
+                "mean": 7485.0,
+                "maximum": 7485.0
+              },
+              "cpu_util_percent": {
+                "count": 71,
+                "minimum": 0.0,
+                "mean": 10.481220657276996,
+                "maximum": 25.5
+              },
+              "gpu_util_percent": {
+                "count": 71,
+                "minimum": 0.0,
+                "mean": 87.49295774647888,
+                "maximum": 99.0
+              },
+              "emc_util_percent": {
+                "count": 71,
+                "minimum": 16.0,
+                "mean": 25.43661971830986,
+                "maximum": 30.0
+              },
+              "cpu_listed_cores": {
+                "count": 71,
+                "minimum": 6,
+                "mean": 6.0,
+                "maximum": 6
+              }
+            }
+          },
+          "rss_mib": {
+            "count": 74,
+            "minimum": 230.31640625,
+            "mean": 506.67546452702703,
+            "maximum": 511.046875
+          },
+          "observed_lifetime_hwm_mib": {
+            "count": 74,
+            "minimum": 230.31640625,
+            "mean": 506.67546452702703,
+            "maximum": 511.046875
+          }
+        }
+      },
+      "invocations": {
+        "reference": 256,
+        "candidate": 222
+      },
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      }
+    },
+    "limitations": [
+      "PC-visit estimates include predicated instructions whose actual issue accounting may differ. They cannot be equated with measured total dynamic instructions.",
+      "Estimated instruction savings and stall percentages cannot be added into predicted time savings.",
+      "The large gap to native is explicit; no claim that this one change will catch native.",
+      "L2 traffic/cache policy, matrix/math work, barriers and output epilogue remain fixed.",
+      "Sanitizer unavailable remains an existing limitation."
+    ]
+  },
+  "native_review": {
+    "status": "three_controls_native_qualification_host_verified",
+    "local_correctness_pass": true,
+    "original_Conv_scope": 18,
+    "remaining17Conv_Tactic_formats_verified": true,
+    "linked_kernel_SASS_same": true,
+    "independent_S32_pass": true,
+    "production_18Conv_native_exact": true,
+    "original_weights_scales": true,
+    "extra_MAC": 0,
+    "full_model_quality_pass": false,
+    "results": {
+      "generated": {
+        "bytes": 19660800,
+        "reference_sha256": "97202b26afe70cc4c323de9b30a3a84aaed3ecba9f81c2bf581ab601941b52d6",
+        "slow_sha256": "97202b26afe70cc4c323de9b30a3a84aaed3ecba9f81c2bf581ab601941b52d6",
+        "candidate_sha256": "97202b26afe70cc4c323de9b30a3a84aaed3ecba9f81c2bf581ab601941b52d6",
+        "byteexact": true
+      },
+      "real": {
+        "bytes": 19660800,
+        "reference_sha256": "ea4e85343b94ee03d6efa7247f3552f76cf00d6f7d97a70f4108a87f5a57dbc2",
+        "slow_sha256": "ea4e85343b94ee03d6efa7247f3552f76cf00d6f7d97a70f4108a87f5a57dbc2",
+        "candidate_sha256": "ea4e85343b94ee03d6efa7247f3552f76cf00d6f7d97a70f4108a87f5a57dbc2",
+        "byteexact": true
+      }
+    },
+    "resource": {
+      "registers": 229,
+      "local_bytes": 0,
+      "occupancy_API_max_blocks": 2,
+      "user_shared_bytes": 81280,
+      "no_inference": true
+    },
+    "existing_cache_values_unchanged": true,
+    "existing_cache_keys": 1148,
+    "new_cache_keys": 0,
+    "engine_sha256": "85241e143398d2fcc6a43d926c46d147a9a2bd3dc667650f025bca94e7e18469",
+    "plugin_sha256": "323f9caab2b0a562519ed1ea1b9655e654b37d3823ee4f25cb6f00ace9b0fc5d",
+    "sanitizer_status": "historical_same_environment_unavailable_GPU_debugging_disabled_not_retested_or_passed"
+  },
+  "measurement_identity": {
+    "libraries": {
+      "input_pack": {
+        "scope": "Original RAW Runtime plus native input-quantize/CHW32-pack version1 Plugin; same preload on both Engines, no Runtime recompile.",
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+        "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
+        "plugin_name": "VisDroneInputQuantizePack",
+        "plugin_version": "1",
+        "plugin_namespace": "JetsonVisDrone",
+        "local_timing_review_sha256": "f5d07bd11f085ca41dea032cd7bced8044d977b1ac66649dda1854fe9e085fee",
+        "local_correctness_scope": "Generated/real quantization and full preparation+Conv neighborhood exact.",
+        "local_process_memory_available": true
+      },
+      "concat_pack": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "sha256": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+        "source_sha256": "adf3d316e7e4d734fe3a158fa6566691432139c6b5b8eaad6ec63d2195b66e4e",
+        "version": "1"
+      },
+      "concat_pack_m1": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "sha256": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+        "source_sha256": "70ad846a93d8107d10d0f7e83b4ce1c7748c2eec35646495ce2530c43f555fda",
+        "plugin_name": "VisDroneConcatQuantizePackM1",
+        "version": "1",
+        "scale": 0.085205078125
+      },
+      "p3_layout": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "sha256": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
+        "source_sha256": "6a8c072fae07e7732277925b07a9c16611f8a371a81db64a079c257fa3730501",
+        "plugin_name": "VisDroneP3Layout",
+        "version": "1",
+        "plugin_namespace": "JetsonVisDrone"
+      },
+      "fp16_layout": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "sha256": "6c972ecf87936aa87161053fea3d44ba13995f0de1f4e547f40b2fec52e9dd81",
+        "source_sha256": "8d95f916a1778c6f490b04fadfe47fb562cb428ed6d8455a64cb42004e9c3239",
+        "plugin_name": "VisDroneFP16LayoutCopy",
+        "version": "1"
+      },
+      "spatial3": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv3_reuse_20261029_v1/plugin_v1/build/libspatial3.so",
+        "sha256": "d8aa9f7a518c78e3137966499b51445579f81f0c23d28db9d1b8ef1fae22d2f0",
+        "core_object_sha256": "b63c2b913615b1f1ee77a785a770f4f165fddd3bd37f8f1d9773d952d2a8c1e2",
+        "plugin_name": "VisDroneSpatial3",
+        "version": "1",
+        "plugin_namespace": "JetsonVisDrone"
+      },
+      "spatial3_address": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv3_address_20261029_v1/plugin_v1/build/libspatial3_address.so",
+        "sha256": "323f9caab2b0a562519ed1ea1b9655e654b37d3823ee4f25cb6f00ace9b0fc5d",
+        "core_object_sha256": "797d3c02f9d5f8d9fb4b2ff64cbc83bfac0d957ac1060f4b0fc3bd1009fefd6b",
+        "source_sha256": "24151b1513840edfc73b07b7c0d008d8b95577f45485c5f988846724e08410fa",
+        "plugin_name": "VisDroneSpatial3Address",
+        "version": "1",
+        "plugin_namespace": "JetsonVisDrone"
+      }
+    },
+    "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_conv3_reuse_20261029_v1/plugin_v1/build/libspatial3.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_conv3_address_20261029_v1/plugin_v1/build/libspatial3_address.so",
+    "checker_path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv3_20261028_v1/build_diagnostic/check_cv2",
+    "checker_sha256": "7c73281027d20b24b574867a8894b4e4a9165a04ea0bea4789d065db7eb62fe9",
+    "engines": {
+      "reference": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv3_20261028_v1/baseline_locked_v2/model.engine",
+        "sha256": "e3d997cb8bcfd34d69206bf69a0877aaf5926cba7d2131363b5888568e8547c3",
+        "onnx_sha256": "b9c8a2b95f1e5685fa22aab993ee7100c1d4500e3675c41e3b12d8a982ac6d93"
+      },
+      "slow": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv3_reuse_20261029_v1/plugin_v1/engine/model.engine",
+        "sha256": "31b61a62c386b84b275124f8358742daf607312af747ec4bc07493ee0e14da8f",
+        "onnx_sha256": "fbd64479fd16b17e7bfeccbbb0a9e3f6c9507160ac89e1699b9b7dc5a8aa0c1a"
+      },
+      "packed": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv3_address_20261029_v1/plugin_v1/engine/model.engine",
+        "sha256": "85241e143398d2fcc6a43d926c46d147a9a2bd3dc667650f025bca94e7e18469",
+        "onnx_sha256": "9db876a11ed819a4de7fc7d5bf9d617d1de8ff7fed22ef3144981f14434c2280"
+      }
+    },
+    "properties": {
+      "name": "Orin",
+      "runtime": 13020,
+      "driver": 13020,
+      "trt_header": "10.16.2.10",
+      "major": 8,
+      "minor": 7,
+      "multiProcessorCount": 8,
+      "totalGlobalMem": 7849050112,
+      "memoryBusWidth": 128,
+      "l2CacheSize": 4194304,
+      "sharedMemPerBlock": 49152,
+      "sharedMemPerBlockOptin": 166912,
+      "sharedMemPerMultiprocessor": 167936,
+      "reservedSharedMemPerBlock": 1024,
+      "textureAlignment": 512,
+      "integrated": 1,
+      "warpSize": 32,
+      "regsPerBlock": 65536,
+      "maxThreadsPerBlock": 1024
+    },
+    "trtexec_sha256": "94a5b196c4706ad2277841573c66381431115a11bb7dbaae3242ef523ec1ecf5"
+  },
+  "graph_delta": {
+    "status": "one_Plugin_type_name_only_relative_to_previous_graph",
+    "changed_nodes": 1,
+    "all_inputs_outputs_weights_scales_initializers_and17Conv_byteexact": true,
+    "new_quantization": false,
+    "extra_MAC": 0,
+    "onnx_checker": true
+  },
+  "static_loop_qualification": {
+    "status": "metadata_constant_address_LDS_moved_outside_repeated_MMA_loops",
+    "instructions": 4472,
+    "MMA_loops": [
+      {
+        "begin": 15632,
+        "end": 19888
+      },
+      {
+        "begin": 15184,
+        "end": 19952
+      }
+    ],
+    "identified_metadata_loads": 113,
+    "metadata_inside_MMA_loops": [],
+    "scope": "Actual compiled SASS constant metadata address sites; not a complete alias/perPC dynamic proof. Source-level precomputation and no-local-spill gate also required."
+  },
+  "old_hardware_scope": {
+    "scope": "historical_identity_matched_mechanism_not_current_round_timing",
+    "same_round_claim": false,
+    "source_study": "modelopt_conv3_reuse_20261029_v1",
+    "hardware_analysis_path": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_conv3_reuse_20261029_v1/hardware_analysis.json",
+    "hardware_analysis_sha256": "647a7e6fa3fc7d53fcaed21f3478495500d75c2762187e9439336a26d620ddd9",
+    "input_sha256": "473117355d9c89797908541084a3b461e223c945120b32e702511b02e1ccaf7f",
+    "engines": {
+      "reference": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv3_20261028_v1/baseline_locked_v2/model.engine",
+        "sha256": "e3d997cb8bcfd34d69206bf69a0877aaf5926cba7d2131363b5888568e8547c3",
+        "onnx_sha256": "b9c8a2b95f1e5685fa22aab993ee7100c1d4500e3675c41e3b12d8a982ac6d93"
+      },
+      "slow": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv3_reuse_20261029_v1/plugin_v1/engine/model.engine",
+        "sha256": "31b61a62c386b84b275124f8358742daf607312af747ec4bc07493ee0e14da8f",
+        "onnx_sha256": "fbd64479fd16b17e7bfeccbbb0a9e3f6c9507160ac89e1699b9b7dc5a8aa0c1a"
+      }
+    },
+    "historical_library_count": 6,
+    "current_library_count": 7,
+    "additional_library_not_executed_in_reference_Engines": true,
+    "original6library_identities_unchanged": true,
+    "derived": {
+      "reference": {
+        "grid": [
+          3,
+          200,
+          1
+        ],
+        "grid_matches_fixed_output_tile": true,
+        "CTA": 600,
+        "threads_per_CTA": 128,
+        "dynamic_IMMA": 8294400.0,
+        "dynamic_HMMA": 0.0,
+        "IMMA_MACs_if_shape16x8x32": 33973862400.0,
+        "logical_MACs": 33973862400,
+        "IMMA_MACs_match_logical_dense": true,
+        "registers": 240,
+        "allocated_registers": 240.0,
+        "barrier_count": 1,
+        "dynamic_shared": 65536,
+        "shared_including_driver": 66560,
+        "resident_CTA_register_limit": 2.0,
+        "resident_CTA_shared_limit": 2.0,
+        "resident_CTA_block_limit": 16.0,
+        "resident_CTA_warp_limit": 12.0,
+        "waves_per_SM": 37.5,
+        "local_load_sectors": 0.0,
+        "local_store_sectors": 0.0,
+        "L1_read_sector_bytes": 531091968.0,
+        "L1_write_sector_bytes": 9830400.0,
+        "L2_read_sector_bytes": 468905664.0,
+        "L2_write_sector_bytes": 9830816.0,
+        "global_read_sectors_per_request": 15.748713277157822,
+        "global_write_sectors_per_request": 8.0,
+        "modeled_input_request_bytes": 263213568,
+        "modeled_weight_request_bytes": 265420800,
+        "static_global_load_opcodes": {
+          "LDG.E.128": 24,
+          "LDG.E.64": 32,
+          "LDGDEPBAR": 3,
+          "LDGSTS.E.BYPASS.LTC128B.128": 8,
+          "LDGSTS.E.LTC128B.128": 12
+        },
+        "static_global_store_opcodes": {
+          "STG.E.64": 64
+        }
+      },
+      "slow": {
+        "grid": [
+          3,
+          200,
+          1
+        ],
+        "grid_matches_fixed_output_tile": true,
+        "CTA": 600,
+        "threads_per_CTA": 128,
+        "dynamic_IMMA": 8294400.0,
+        "dynamic_HMMA": 0.0,
+        "IMMA_MACs_if_shape16x8x32": 33973862400.0,
+        "logical_MACs": 33973862400,
+        "IMMA_MACs_match_logical_dense": true,
+        "registers": 186,
+        "allocated_registers": 192.0,
+        "barrier_count": 16,
+        "dynamic_shared": 81280,
+        "shared_including_driver": 82304,
+        "resident_CTA_register_limit": 2.0,
+        "resident_CTA_shared_limit": 2.0,
+        "resident_CTA_block_limit": 16.0,
+        "resident_CTA_warp_limit": 12.0,
+        "waves_per_SM": 37.5,
+        "local_load_sectors": 0.0,
+        "local_store_sectors": 0.0,
+        "L1_read_sector_bytes": 499568640.0,
+        "L1_write_sector_bytes": 9830400.0,
+        "L2_read_sector_bytes": 497515232.0,
+        "L2_write_sector_bytes": 9830816.0,
+        "global_read_sectors_per_request": 17.309207025013304,
+        "global_write_sectors_per_request": 16.0,
+        "modeled_input_request_bytes": 154460160,
+        "modeled_weight_request_bytes": 265420800,
+        "static_global_load_opcodes": {
+          "LDG.E": 32,
+          "LDGDEPBAR": 6,
+          "LDGSTS.E.BYPASS.128": 12
+        },
+        "static_global_store_opcodes": {
+          "STG.E": 128,
+          "STG.E.128": 5
+        }
+      }
+    },
+    "limitations": "Historical native/negative SASS and counters are for matched mechanism; current12round timing is the actual same-round comparison. No old counter time/power is combined with current formal. Only current candidate map/38metrics/SASS will be newly collected."
+  },
+  "tool_tests": {
+    "status": "pass",
+    "tests": 27,
+    "command": [
+      ".venv/bin/python",
+      "tests/modelopt_conv3_address_protocol_test.py"
+    ],
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "56f3a81449e82ce83252869cd2c197fbab42a4daf75f338de015eabdfd1ff404"
+  },
+  "real_entry_preflight": {
+    "status": "pass",
+    "real_entries": {
+      "local": {
+        "status": "pass",
+        "assets_verified": 89,
+        "no_inference": true,
+        "no_sudo": true
+      },
+      "counters": {
+        "status": "counter_preflight_pass",
+        "assets_verified": 89,
+        "hardware_cases": 2,
+        "metrics": 38,
+        "no_inference": true,
+        "no_sudo": true
+      }
+    },
+    "sudo_n": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "sudo: 需要密码\n"
+    },
+    "no_inference": true,
+    "no_measurement_created": true
+  },
+  "formal_plan": {
+    "rounds": 12,
+    "labels": [
+      "reference",
+      "slow",
+      "packed"
+    ],
+    "contexts": 1,
+    "Profiles": 2,
+    "current_hardware_reports": 2,
+    "current_targets": 1,
+    "metrics": 38
+  },
+  "new_full_model_AP": false,
+  "new_full_model_performance": false,
+  "adopt": false,
+  "sanitizer_unavailable_not_retested_or_passed": true,
+  "report": "outputs/modelopt_conv3_address_20261029_v1/preparation.md"
+}

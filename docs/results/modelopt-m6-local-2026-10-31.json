@@ -1,0 +1,27 @@
+{
+  "status": "model6_local_qualified_not_full_model_adopted",
+  "reference_mean_ms": 4.289783819273234,
+  "candidate_mean_ms": 3.4755581730518634,
+  "reduction_percent": 18.98057525796988,
+  "paired_ratios": [
+    0.8113188975936623,
+    0.8037840526686965,
+    0.8133997314360384,
+    0.812330900696675
+  ],
+  "all_pairs_faster": true,
+  "formal_local_gate_pass": true,
+  "reference_p95_ms": 4.53125,
+  "candidate_p95_ms": 3.74316,
+  "reference_p99_ms": 4.56152,
+  "candidate_p99_ms": 3.76685,
+  "reference_RSS_mean_mib": 408.0617360015773,
+  "candidate_RSS_mean_mib": 386.98805428134557,
+  "reference_gpu_mhz_mean": 1006.5107142857142,
+  "candidate_gpu_mhz_mean": 1005.9409722222222,
+  "reference_board_power_mean_w": 20.95245,
+  "candidate_board_power_mean_w": 21.21740972222222,
+  "model13_authorized_condition_satisfied": true,
+  "current_full_engine_unchanged": true,
+  "full_quality_pending": true
+}

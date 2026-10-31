@@ -1,0 +1,34 @@
+{
+  "status": "rejected_at_exploratory_screen",
+  "study": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_conv35_pack_20261031_v1",
+  "report": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_conv35_pack_20261031_v1/result.md",
+  "adopted": false,
+  "comparison": [
+    {
+      "index": 3,
+      "means_ms": {
+        "reference": 2.725579505444646,
+        "candidate": 4.421322608376194
+      },
+      "slowdown_percent": 62.215873708476074,
+      "profile_pack_ms": 1.74848,
+      "profile_conv_ms": 2.92276,
+      "profile_reference_ms": 2.75192
+    },
+    {
+      "index": 5,
+      "means_ms": {
+        "reference": 2.9871860765788165,
+        "candidate": 3.683942480097979
+      },
+      "slowdown_percent": 23.324841026212482,
+      "profile_pack_ms": 0.945903,
+      "profile_conv_ms": 2.8454,
+      "profile_reference_ms": 3.08428
+    }
+  ],
+  "formal_performance": false,
+  "full_validation": false,
+  "current_c1_fps": 56.8917606434,
+  "core_files_unchanged": 27
+}

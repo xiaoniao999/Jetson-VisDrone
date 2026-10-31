@@ -1,0 +1,207 @@
+{
+  "date": "2026-10-28",
+  "status": "authorized_offline_complete_native_editable_cache_in_progress",
+  "study": "modelopt_p3_20261028_v1",
+  "scope": "DetectP3 one local tactic/layout intervention only; original m1 model/640/scales/precision unchanged.",
+  "selected_reference": {
+    "scope": "Subsequent model optimization only; no deployment/video acceptance.",
+    "engine_label": "concat1_l5",
+    "engine_sha256": "e4ff8ce9c3ef6f003b6f1e3e3d59778c9ca04492b4597a5a117b8f1673bc4739",
+    "graph_sha256": "77d96d892aa035559cc80911cd9114cf96ef4da1812a0f2e337dc9102c2252bf",
+    "adopted_contexts": [
+      2
+    ],
+    "batch": 4,
+    "input_resolution": [
+      640,
+      640
+    ],
+    "runtime_sha256": "7bf4bc8e2450ffa932b8830d659c005f147ab6cd9f833efaec53f61c04e56f9f",
+    "runtime_extensions": {
+      "extensions": {
+        "input_pack": {
+          "scope": "Original RAW Runtime plus native input-quantize/CHW32-pack version1 Plugin; same preload on both Engines, no Runtime recompile.",
+          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+          "sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+          "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
+          "plugin_name": "VisDroneInputQuantizePack",
+          "plugin_version": "1",
+          "plugin_namespace": "JetsonVisDrone",
+          "local_timing_review_sha256": "f5d07bd11f085ca41dea032cd7bced8044d977b1ac66649dda1854fe9e085fee",
+          "local_correctness_scope": "Generated/real quantization and full preparation+Conv neighborhood exact.",
+          "local_process_memory_available": true
+        },
+        "concat_pack": {
+          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+          "sha256": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+          "source_sha256": "adf3d316e7e4d734fe3a158fa6566691432139c6b5b8eaad6ec63d2195b66e4e",
+          "version": "1"
+        },
+        "concat_pack_m1": {
+          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+          "sha256": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+          "source_sha256": "70ad846a93d8107d10d0f7e83b4ce1c7748c2eec35646495ce2530c43f555fda",
+          "plugin_name": "VisDroneConcatQuantizePackM1",
+          "version": "1",
+          "scale": 0.085205078125
+        }
+      },
+      "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so"
+    },
+    "quality_pass": true,
+    "all_original_precision_gates_unchanged": true,
+    "m1_adopted": true,
+    "source_result": "docs/results/modelopt-concat-m1-performance-2026-10-28.json",
+    "control_reference_retained": true
+  },
+  "graph_derivation": {
+    "scope": "Complete model.16 producer, both P3 heads, other model.17 consumer and outer model.18Concat/Q context; not bare copy or isolated depthwise.",
+    "parent_sha256": "77d96d892aa035559cc80911cd9114cf96ef4da1812a0f2e337dc9102c2252bf",
+    "original_inputs": [
+      "/model.16/Concat_output_0_QuantizeLinear_Output",
+      "/model.13/cv2/act/Mul_output_0"
+    ],
+    "original_outputs": [
+      "/model.23/cv3.0/cv3.0.2/Conv_output_0",
+      "/model.23/cv2.0/cv2.0.2/Conv_output_0",
+      "/model.18/Concat_output_0_QuantizeLinear_Output"
+    ],
+    "input_names": [
+      "a",
+      "b"
+    ],
+    "output_names": [
+      "cls",
+      "reg",
+      "neck"
+    ],
+    "shapes": [
+      [
+        4,
+        768,
+        80,
+        80
+      ],
+      [
+        4,
+        768,
+        40,
+        40
+      ],
+      [
+        4,
+        11,
+        80,
+        80
+      ],
+      [
+        4,
+        4,
+        80,
+        80
+      ],
+      [
+        4,
+        1152,
+        40,
+        40
+      ]
+    ],
+    "dtypes": [
+      3,
+      10,
+      10,
+      10,
+      3
+    ],
+    "input_formats": [
+      "int8:chw32",
+      "fp16:chw32"
+    ],
+    "output_formats": [
+      "fp16:chw",
+      "fp16:chw",
+      "int8:chw32"
+    ],
+    "original_Conv_count": 10,
+    "compute_nodes": [
+      "/model.16/cv2/conv/Conv",
+      "/model.17/conv/Conv",
+      "/model.23/cv2.0/cv2.0.0/conv/Conv",
+      "/model.23/cv3.0/cv3.0.0/cv3.0.0.0/conv/Conv",
+      "/model.23/cv2.0/cv2.0.1/conv/Conv",
+      "/model.23/cv3.0/cv3.0.0/cv3.0.0.1/conv/Conv",
+      "/model.23/cv2.0/cv2.0.2/Conv",
+      "/model.23/cv3.0/cv3.0.1/cv3.0.1.0/conv/Conv",
+      "/model.23/cv3.0/cv3.0.1/cv3.0.1.1/conv/Conv",
+      "/model.23/cv3.0/cv3.0.2/Conv"
+    ],
+    "no_graph_rewrite": true,
+    "all_extracted_initializers_byteexact": true,
+    "no_added_quantization": true,
+    "model17_outer_Q_preserved": true,
+    "files_sha256": {
+      "prefix.onnx": "75201baf26d0661813bb76643c189ed8813fd7b41dfafa5b39797e46bf037b80",
+      "neighborhood.onnx": "af2543d98649f9ac657e9d66652a4bf1d703a98ea86a365c17b3376d02259e14"
+    },
+    "limitations": [
+      "Extracted standalone neighborhood must reproduce full Engine tactics/formats before attributing its timing.",
+      "Prefix activations are a fixed native graph-derived real-input fixture, not proof of bit-identical internal tensors in the original full serialized Engine."
+    ]
+  },
+  "offline_analysis_path": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/offline_analysis.json",
+  "prior_integrity": {
+    "status": "pass",
+    "prior_studies": {
+      "modelopt_input_mapping_20261028_v1": {
+        "files": 1609,
+        "public_results": 2,
+        "sources": 6,
+        "manifest_sha256": "e20f92a8b24d23648acdd8dba4bba88f8e0bc944d44e19e3dafa2f85d380a62c"
+      },
+      "modelopt_concat_m1_20261028_v1": {
+        "files": 7713,
+        "public_results": 4,
+        "sources": 6,
+        "manifest_sha256": "e7e895182cd244ed0766127df882701765628fd8e158ec1e3f3b9012744e4043"
+      }
+    },
+    "original_core_verified": 27
+  },
+  "editable_API": {
+    "actual_header_sha256": "22b982bc1ed4fda61451c6a3c13ab52154d4508a82636d2b93248d23563cb855",
+    "has_EditableTimingCache": true,
+    "has_queryKeys_query_update": true,
+    "old_actual_exported_timing_cache_found": false,
+    "trtexec_exposes_editable_flag": false,
+    "custom_native_cache_helper_required": true,
+    "cache_ignore_mismatch": false
+  },
+  "builder_parameters": {
+    "stronglyTyped": true,
+    "tf32": false,
+    "editable_timing_cache": true,
+    "builder_level": 5,
+    "tiling_level": 0,
+    "workspace_mib": 2048,
+    "avgTiming": 8,
+    "maxAuxStreams": 0,
+    "reason": "Reuse acceptedBuilder5 settings; only editable mode added to expose native tactic records, later cache-key change must be isolated. No global parameter sweep."
+  },
+  "native_correctness_helper": {
+    "derived_from": "outputs/modelopt_concat_20261027_v1/stage_checker/checker_src/check_concat.cpp",
+    "scope": "Only expand bounded fixture exports to multiple FP16/INT8 outputs, no new timer/production Runtime change."
+  },
+  "original_precision_gates_unchanged": true,
+  "local_performance_measured": false,
+  "new_P3_NCU_collected": false,
+  "full_model_built": false,
+  "scope_reason": "Sharedmodel16 producer also feedsmodel17; preservemodel17 outermodel18Concat/Q to avoid losing fused quantization when extracting neighborhood.",
+  "guard_tests": 8,
+  "first_compile_failure_retained": true,
+  "failures": [
+    "MissingCUDAincludepath stoppedg++ before any GPU/Engine; attempt2 addsinclude."
+  ],
+  "acceptance": "Only originalcomplete-neighborhood5percent/fourpairgate allows fullBuilder5/full548val/originalclassgates/B4C1C2.",
+  "official_reference": "https://github.com/NVIDIA/TensorRT/blob/release/10.16/samples/sampleEditableTimingCache/README.md"
+}

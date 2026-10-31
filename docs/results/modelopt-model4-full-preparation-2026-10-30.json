@@ -1,0 +1,401 @@
+{
+  "status": "full548_original_quality_pass_pending_C1_primary_C2_formal_and_one_kernel",
+  "engines": {
+    "s2d_l5": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/full_model/engines/s2d_l5/model.engine",
+      "sha256": "28c61090fec243982b9f056ad8b6ed00a5da473b9695d83d9472fd6fed5ec787",
+      "onnx_sha256": "c350331855cece986323f29a9f5e0edac851f9c88a04f5ba644d5fb157c5abd7",
+      "label": "s2d_l5",
+      "batch": 4,
+      "builder_level": 5,
+      "tiling_level": 0,
+      "workspace_mib": 2048,
+      "max_aux_streams": 0,
+      "tactic_shared_memory_limit_bytes": null,
+      "quality_accepted": true,
+      "performance_accepted": false,
+      "runtime_extension_assets": {
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so": "6c972ecf87936aa87161053fea3d44ba13995f0de1f4e547f40b2fec52e9dd81",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so": "95d38c22897767f0d52a6d018c38cbaf66af88085977a2cf82614402897200a8",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so": "8a6e905317a1769e1a533ebc70e7f736e9dc6c6037b004077e6f42dcd559861e"
+      },
+      "accepted_contexts": [
+        1
+      ]
+    },
+    "m4_linear_l5": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/full_model/engines/m4_linear_l5/model.engine",
+      "sha256": "1deeb7387e836238bbcb4be3083ff77cf7801e76943f630f2d8ba3fb6a668110",
+      "onnx_sha256": "412a534ac0a7a433b35cc72c57a4c86313e26874725f228e3d9fd1990bac2b9a",
+      "label": "m4_linear_l5",
+      "batch": 4,
+      "builder_level": 5,
+      "tiling_level": 0,
+      "workspace_mib": 2048,
+      "max_aux_streams": 0,
+      "tactic_shared_memory_limit_bytes": null,
+      "quality_accepted": true,
+      "performance_accepted": false,
+      "runtime_extension_assets": {
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so": "6c972ecf87936aa87161053fea3d44ba13995f0de1f4e547f40b2fec52e9dd81",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so": "95d38c22897767f0d52a6d018c38cbaf66af88085977a2cf82614402897200a8",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so": "8a6e905317a1769e1a533ebc70e7f736e9dc6c6037b004077e6f42dcd559861e"
+      }
+    }
+  },
+  "quality_summary": {
+    "status": "native_C96_full_quality_reviewed",
+    "rows": [
+      {
+        "label": "s2d_l5",
+        "AP_percent": 28.07356201378716,
+        "AP50_percent": 48.07362001311507,
+        "quality_pass": true,
+        "engine_sha256": "28c61090fec243982b9f056ad8b6ed00a5da473b9695d83d9472fd6fed5ec787"
+      },
+      {
+        "label": "m4_linear_l5",
+        "AP_percent": 28.07356201378716,
+        "AP50_percent": 48.07362001311507,
+        "quality_pass": true,
+        "engine_sha256": "1deeb7387e836238bbcb4be3083ff77cf7801e76943f630f2d8ba3fb6a668110"
+      }
+    ],
+    "budgets": {
+      "s2d_l5": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      },
+      "m4_linear_l5": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      }
+    },
+    "diagnostic_only_labels": [],
+    "control_full548_reused": true
+  },
+  "comparisons": {
+    "FP16_batch1": {
+      "all_quality_targets_pass": true,
+      "candidate_minus_reference_pp": {
+        "AP": -0.44559151838949873,
+        "AP50": -0.3457476487246647
+      },
+      "per_class": {
+        "1": {
+          "name": "pedestrian",
+          "AP_delta_pp": -0.5989830222400738
+        },
+        "2": {
+          "name": "people",
+          "AP_delta_pp": -0.4381416221729939
+        },
+        "3": {
+          "name": "bicycle",
+          "AP_delta_pp": -0.30626709167109745
+        },
+        "4": {
+          "name": "car",
+          "AP_delta_pp": -0.5440169789003191
+        },
+        "5": {
+          "name": "van",
+          "AP_delta_pp": -0.25854836615473165
+        },
+        "6": {
+          "name": "truck",
+          "AP_delta_pp": -0.4490209304390036
+        },
+        "7": {
+          "name": "tricycle",
+          "AP_delta_pp": 0.07536322300873699
+        },
+        "8": {
+          "name": "awning-tricycle",
+          "AP_delta_pp": -0.3195696057592942
+        },
+        "9": {
+          "name": "bus",
+          "AP_delta_pp": -1.2023295410041046
+        },
+        "10": {
+          "name": "motor",
+          "AP_delta_pp": -0.6651239386194441
+        }
+      },
+      "thresholds_pp": {
+        "AP": 0.5,
+        "AP50": 1.0,
+        "per_class_AP": 2.0
+      }
+    },
+    "FP16_batch4": {
+      "all_quality_targets_pass": true,
+      "candidate_minus_reference_pp": {
+        "AP": -0.46114107197781085,
+        "AP50": -0.35925981580850475
+      },
+      "per_class": {
+        "1": {
+          "name": "pedestrian",
+          "AP_delta_pp": -0.5805829398825957
+        },
+        "2": {
+          "name": "people",
+          "AP_delta_pp": -0.4381583096643632
+        },
+        "3": {
+          "name": "bicycle",
+          "AP_delta_pp": -0.2772813668468793
+        },
+        "4": {
+          "name": "car",
+          "AP_delta_pp": -0.554311992768719
+        },
+        "5": {
+          "name": "van",
+          "AP_delta_pp": -0.30486793020855774
+        },
+        "6": {
+          "name": "truck",
+          "AP_delta_pp": -0.5201985833668488
+        },
+        "7": {
+          "name": "tricycle",
+          "AP_delta_pp": 0.05212742625505251
+        },
+        "8": {
+          "name": "awning-tricycle",
+          "AP_delta_pp": -0.37968960320140244
+        },
+        "9": {
+          "name": "bus",
+          "AP_delta_pp": -1.2097350535388351
+        },
+        "10": {
+          "name": "motor",
+          "AP_delta_pp": -0.6911260590196311
+        }
+      },
+      "thresholds_pp": {
+        "AP": 0.5,
+        "AP50": 1.0,
+        "per_class_AP": 2.0
+      }
+    }
+  },
+  "full548_RAW_and_metadata_bitexact_control": {
+    "images": 548,
+    "full_raw_and_metadata_bitexact": true,
+    "different_images": [],
+    "control_engine_sha256": "28c61090fec243982b9f056ad8b6ed00a5da473b9695d83d9472fd6fed5ec787",
+    "candidate_engine_sha256": "1deeb7387e836238bbcb4be3083ff77cf7801e76943f630f2d8ba3fb6a668110"
+  },
+  "full_Inspector": {
+    "reference_types": {
+      "CaskConvolution": 159,
+      "CaskJitConv": 7,
+      "CaskPooling": 3,
+      "Constant": 3,
+      "NoOp": 57,
+      "PluginV3": 8,
+      "Reformat": 116,
+      "Resize": 2,
+      "Scale": 3,
+      "Shuffle": 7,
+      "gemm": 6,
+      "kgen": 105
+    },
+    "candidate_types": {
+      "CaskConvolution": 159,
+      "CaskJitConv": 7,
+      "CaskPooling": 3,
+      "Constant": 3,
+      "NoOp": 33,
+      "PluginV3": 12,
+      "Reformat": 104,
+      "Resize": 2,
+      "Scale": 3,
+      "Shuffle": 7,
+      "gemm": 6,
+      "kgen": 103
+    },
+    "Cask_changes": [
+      {
+        "conv": "/model.10/m/m.0/attn/pe/conv/Conv",
+        "changes": {
+          "TacticName": [
+            "sm70_xmma_depthwise_convolution_fprop_tiling_i8f16_i32i32_f32_nhwckrsc_nhwc_tilesize1x8x8_1x3x3_1x1x1_1x1x1_stage2_warpsize4x1x1_g64_betaFalse_relu",
+            "sm70_xmma_depthwise_convolution_fprop_tiling_i8f16_i32i32_f32_nhwckrsc_nhwc_tilesize1x8x8_1x3x3_1x1x1_1x1x1_stage2_warpsize4x1x1_g64_betaFalse"
+          ],
+          "TacticValue": [
+            "0x9c3cfa052ff67aa2",
+            "0x0bbec5dcf9e37b38"
+          ]
+        }
+      },
+      {
+        "conv": "/model.10/m/m.1/attn/pe/conv/Conv",
+        "changes": {
+          "TacticName": [
+            "sm70_xmma_depthwise_convolution_fprop_tiling_i8f16_i32i32_f32_nhwckrsc_nhwc_tilesize1x8x8_1x3x3_1x1x1_1x1x1_stage2_warpsize4x1x1_g64_betaFalse_relu",
+            "sm70_xmma_depthwise_convolution_fprop_tiling_i8f16_i32i32_f32_nhwckrsc_nhwc_tilesize1x8x8_1x3x3_1x1x1_1x1x1_stage2_warpsize4x1x1_g64_betaFalse"
+          ],
+          "TacticValue": [
+            "0x9c3cfa052ff67aa2",
+            "0x0bbec5dcf9e37b38"
+          ]
+        }
+      },
+      {
+        "conv": "/model.13/cv1/conv/Conv",
+        "changes": {
+          "TacticName": [
+            "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_simple_t1r1s1_swish",
+            "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1_swish"
+          ],
+          "TacticValue": [
+            "0xc1a4243b1f1cfe6d",
+            "0x65a38dbc9e991257"
+          ]
+        }
+      },
+      {
+        "conv": "/model.22/m.0/m.0.1/attn/pe/conv/Conv",
+        "changes": {
+          "TacticName": [
+            "sm70_xmma_depthwise_convolution_fprop_tiling_i8f16_i32i32_f32_nhwckrsc_nhwc_tilesize1x8x8_1x3x3_1x1x1_1x1x1_stage2_warpsize4x1x1_g64_betaFalse_relu",
+            "sm70_xmma_depthwise_convolution_fprop_tiling_i8f16_i32i32_f32_nhwckrsc_nhwc_tilesize1x8x8_1x3x3_1x1x1_1x1x1_stage2_warpsize4x1x1_g64_betaFalse"
+          ],
+          "TacticValue": [
+            "0x9c3cfa052ff67aa2",
+            "0x0bbec5dcf9e37b38"
+          ]
+        }
+      },
+      {
+        "conv": "/model.23/cv3.2/cv3.2.1/cv3.2.1.0/conv/Conv",
+        "changes": {
+          "TacticName": [
+            "sm80_xmma_depthwise_convolution_fprop_tiling_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize1x10x10_1x3x3_1x1x1_1x1x1_stage2_warpsize4x1x1_g64_betaFalse_relu",
+            "sm80_xmma_depthwise_convolution_fprop_tiling_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize1x10x10_1x3x3_1x1x1_1x1x1_stage2_warpsize4x1x1_g64_betaFalse"
+          ],
+          "TacticValue": [
+            "0x374d640801f8e5fb",
+            "0xefb360b3e07a9c62"
+          ]
+        }
+      }
+    ],
+    "all5_Cask_changes_outside_original19": true,
+    "NoOp_reduction_not_copy_savings": true
+  },
+  "local_screen": {
+    "mean_reduction_percent": 9.18729798587713,
+    "full_original19Conv": true,
+    "C1": true,
+    "passed": true,
+    "raw121_three_audits_equal": true,
+    "resources": "LOCAL_ANALYSIS.json;same-round formal and separate Profile resources,not full-model inference rate"
+  },
+  "protocol": {
+    "formal_rounds": 16,
+    "batch": 4,
+    "contexts": [
+      1,
+      2
+    ],
+    "C1_primary": true,
+    "C2_capacity_only": true,
+    "minimum_batches": 400,
+    "minimum_duration_ms": 10000,
+    "warmup_ms": 2000,
+    "independent_Profiles": 2,
+    "candidate_only_mapping_reports": 1,
+    "candidate_only_C96_kernel_reports": 1,
+    "target_metrics": 38,
+    "reference425map_and_native3reports_reused": true
+  },
+  "qualification": {
+    "protocol_and_binding_tests": 14,
+    "TTY_stub_tests": 7,
+    "actual_host_prelude_pass": true,
+    "actual_formal_assets": 81,
+    "actual_counter_assets": 73,
+    "CPU_only_filter_syntax_probes": 2,
+    "not_GPU_counter_permission_proof": true
+  },
+  "new_full_FPS_available": false,
+  "candidate_adopted": false,
+  "control_retained": "s2d_l5",
+  "original_precision_gates_unchanged": true,
+  "original_YOLO26x_640_weights_scales_unchanged": true,
+  "video_accepted": false,
+  "target": {
+    "streams": 4,
+    "resolution": [
+      1280,
+      720
+    ],
+    "FPS_each": 15,
+    "total_detection_FPS": 60,
+    "excellent_capacity_FPS": 72
+  },
+  "source_files": {
+    "full_gate_sha256": "fb2a14bec7ce86b5e7e3f0f9efbe75016b1ed7333525a17620aee343b9448c7d",
+    "full_score_sha256": "d3eb922c5b4d2d0dad271749ffd20b18a78068260b73bc356b9cc014ad34090e",
+    "score_run_sha256": "06bff4e77a46bdf301da129c7a1415e932445cde2da52983510815104b257651",
+    "full_RAW_run_sha256": "db1a3a04108068279477715f4ae7e9e88dc3cb7fe752767377deff9b16c338c7",
+    "diagnostic_out_sha256": "a906e13b6c6e7252ab17f497d72df8b8e5f5c641f5790dce9a28ae908d04f3df"
+  },
+  "limits": [
+    "No whole-model performance or adoption claim before formal comparison.",
+    "5 Cask tactics changed outside local19;cannot attribute whole-model difference solely to four residuals.",
+    "34 fewer Inspector layers includes24 NoOps;not34 fewer CUDA kernels.",
+    "Native useful MAC accounting excludes inherited phase2 zero slots;format coverage not measured TensorCore efficiency.",
+    "Hardware target is same candidate:one first residual invocation;new38metrics only after actual map bound. No duplicated native evidence.",
+    "Original85/921 causes,compatibility warnings and sanitizer debugging limitation remain open."
+  ]
+}

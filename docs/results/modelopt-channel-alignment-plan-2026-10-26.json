@@ -1,0 +1,372 @@
+{
+  "date": "2026-10-26",
+  "status": "proposed_pending_user_confirmation",
+  "scope": "One local zero-padding graph optimization on current YOLO26x ModelOpt B; no new Engine/model inference executed.",
+  "user_intent": "继续优化模型一步一步到极限",
+  "current_requirements": "docs/results/four-stream-targets-2026-10-26.json",
+  "optimization_objective": "Improve the reproducible Jetson accuracy/capacity/latency/memory/power tradeoff of the existing model under four streams x15 FPS (60 FPS), with separately measured72 FPS full-pipeline capacity. Reaching a milestone does not prove a global optimum.",
+  "evidence": {
+    "review": "outputs/modelopt_alignment_review_20261026_v1/review.json",
+    "review_sha256": "4f4a3578e0dece59819d62dfe864b7460504012c20faad7ed0ac34f6f9f0f695",
+    "review_caller_sha256": "19403c393c34851f7c5c9a915e085bcab4d91e90c8e5eec496e4a9fbe86603b9",
+    "graph": "outputs/modelopt_capacity_20261025_v1/graphs/B/batch4/model.onnx",
+    "graph_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
+    "profile_source": "docs/results/modelopt-shmem-performance-2026-10-26.json",
+    "profile_source_sha256": "0be32429aa01524a7bc1b8efdaa1eb6c752f00bc9088b794037f2779e44ad745",
+    "original_block_Conv_count": 7,
+    "observed_block_reformats": 8,
+    "direct_DQ_Q_chains_found": 0,
+    "equal_scale_attention_Reshapes_already_native_NoOp": 3,
+    "build_skip_review": {
+      "default": {
+        "path": "outputs/modelopt_tactics_20261025_v1/pulled/engines/builder_l5/build.log",
+        "sha256": "c72e8937a2ca57b98f9f71d9a23c31ed359d7d48771dcfe1c3f09016f27e4f21",
+        "skipped_tactics": 10,
+        "all_skips_type_inference": true,
+        "interpretation": "These observed skips are type-inference failures; they do not establish workspace exhaustion."
+      },
+      "cap64": {
+        "path": "outputs/modelopt_shmem_20261026_v1/pulled/engines/shmem64_l5/build.log",
+        "sha256": "25dfae9de4c187017d601d98339bbac787a68b87b155447f8baa89c8309252e4",
+        "skipped_tactics": 10,
+        "all_skips_type_inference": true,
+        "interpretation": "These observed skips are type-inference failures; they do not establish workspace exhaustion."
+      }
+    }
+  },
+  "single_factor": {
+    "factor": "Hidden-channel zero-padding embedding",
+    "block": "model.2.m.0",
+    "before": 48,
+    "candidate": 64,
+    "external_channels_in_out": [
+      96,
+      96
+    ],
+    "spatial_hw": [
+      160,
+      160
+    ],
+    "padding_rule": "Embed original channels/weights/bias/scales without altering their values. Extra channels/weights/bias are zero; the final projection maps original concat columns correctly and returns the original96 channels. No runtime Pad/Slice operation is planned merely to implement this embedding.",
+    "why64": "The nearest larger multiple of32 to48, matching the observed CHW32 packing. This is an empirical layout hypothesis; original48 already runs INT8 Tensor Core tactics.",
+    "why_one_block": "Localize the cause and quantify padded-work cost before extending to the second similar block or the whole model."
+  },
+  "weight_mapping_and_cost": {
+    "convolutions": [
+      {
+        "node": "/model.2/m.0/cv1/conv/Conv",
+        "weight": "model.2.m.0.cv1.conv.weight",
+        "weight_shape_before": [
+          48,
+          96,
+          1,
+          1
+        ],
+        "weight_shape_proposed": [
+          64,
+          96,
+          1,
+          1
+        ],
+        "group": 1,
+        "output_hw": [
+          160,
+          160
+        ],
+        "original_effective_macs": 117964800,
+        "proposed_logical_macs": 157286400,
+        "extra_zero_macs": 39321600,
+        "native_format_status_before": "int8_input_weight_formats",
+        "mapping": "Original output rows [0:48] and original input columns retained; extra output/input channels and extra bias entries zero.",
+        "original_weight_tensor_sha256": "00c70c80214a7932543d3a5a7b223fa88a51856d8c63c59fcfb3741332922df6",
+        "weight_Q_axis": 0,
+        "scale_shape": [
+          48
+        ]
+      },
+      {
+        "node": "/model.2/m.0/cv2/conv/Conv",
+        "weight": "model.2.m.0.cv2.conv.weight",
+        "weight_shape_before": [
+          48,
+          96,
+          1,
+          1
+        ],
+        "weight_shape_proposed": [
+          64,
+          96,
+          1,
+          1
+        ],
+        "group": 1,
+        "output_hw": [
+          160,
+          160
+        ],
+        "original_effective_macs": 117964800,
+        "proposed_logical_macs": 157286400,
+        "extra_zero_macs": 39321600,
+        "native_format_status_before": "int8_input_weight_formats",
+        "mapping": "Original output rows [0:48] and original input columns retained; extra output/input channels and extra bias entries zero.",
+        "original_weight_tensor_sha256": "559d81b60a5255f984e752e1a32f75729e32e829c62b919d7742fb0797437c78",
+        "weight_Q_axis": 0,
+        "scale_shape": [
+          48
+        ]
+      },
+      {
+        "node": "/model.2/m.0/m/m.0/cv1/conv/Conv",
+        "weight": "model.2.m.0.m.0.cv1.conv.weight",
+        "weight_shape_before": [
+          48,
+          48,
+          3,
+          3
+        ],
+        "weight_shape_proposed": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "group": 1,
+        "output_hw": [
+          160,
+          160
+        ],
+        "original_effective_macs": 530841600,
+        "proposed_logical_macs": 943718400,
+        "extra_zero_macs": 412876800,
+        "native_format_status_before": "int8_input_weight_formats",
+        "mapping": "Original output rows [0:48] and original input columns retained; extra output/input channels and extra bias entries zero.",
+        "original_weight_tensor_sha256": "3a4af17b8f0bb4e555406e23ddd972682f717b2e43c0e16df2f2e18893766da5",
+        "weight_Q_axis": 0,
+        "scale_shape": [
+          48
+        ]
+      },
+      {
+        "node": "/model.2/m.0/m/m.0/cv2/conv/Conv",
+        "weight": "model.2.m.0.m.0.cv2.conv.weight",
+        "weight_shape_before": [
+          48,
+          48,
+          3,
+          3
+        ],
+        "weight_shape_proposed": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "group": 1,
+        "output_hw": [
+          160,
+          160
+        ],
+        "original_effective_macs": 530841600,
+        "proposed_logical_macs": 943718400,
+        "extra_zero_macs": 412876800,
+        "native_format_status_before": "int8_input_weight_formats",
+        "mapping": "Original output rows [0:48] and original input columns retained; extra output/input channels and extra bias entries zero.",
+        "original_weight_tensor_sha256": "cda0b9fadfa84c7107f9881753045e9ee051c2846a58415552e8860980e7b9df",
+        "weight_Q_axis": 0,
+        "scale_shape": [
+          48
+        ]
+      },
+      {
+        "node": "/model.2/m.0/m/m.1/cv1/conv/Conv",
+        "weight": "model.2.m.0.m.1.cv1.conv.weight",
+        "weight_shape_before": [
+          48,
+          48,
+          3,
+          3
+        ],
+        "weight_shape_proposed": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "group": 1,
+        "output_hw": [
+          160,
+          160
+        ],
+        "original_effective_macs": 530841600,
+        "proposed_logical_macs": 943718400,
+        "extra_zero_macs": 412876800,
+        "native_format_status_before": "int8_input_weight_formats",
+        "mapping": "Original output rows [0:48] and original input columns retained; extra output/input channels and extra bias entries zero.",
+        "original_weight_tensor_sha256": "4bfdb1332cba27af5af52150ada2484a942ae98c382dd3bb67b630c53855042d",
+        "weight_Q_axis": 0,
+        "scale_shape": [
+          48
+        ]
+      },
+      {
+        "node": "/model.2/m.0/m/m.1/cv2/conv/Conv",
+        "weight": "model.2.m.0.m.1.cv2.conv.weight",
+        "weight_shape_before": [
+          48,
+          48,
+          3,
+          3
+        ],
+        "weight_shape_proposed": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "group": 1,
+        "output_hw": [
+          160,
+          160
+        ],
+        "original_effective_macs": 530841600,
+        "proposed_logical_macs": 943718400,
+        "extra_zero_macs": 412876800,
+        "native_format_status_before": "int8_input_weight_formats",
+        "mapping": "Original output rows [0:48] and original input columns retained; extra output/input channels and extra bias entries zero.",
+        "original_weight_tensor_sha256": "639a5f2a7a9f66dc8dd56cc9352bdb72f234cef1d7c3d78bf3e3b11910d450d9",
+        "weight_Q_axis": 0,
+        "scale_shape": [
+          48
+        ]
+      },
+      {
+        "node": "/model.2/m.0/cv3/conv/Conv",
+        "weight": "model.2.m.0.cv3.conv.weight",
+        "weight_shape_before": [
+          96,
+          96,
+          1,
+          1
+        ],
+        "weight_shape_proposed": [
+          96,
+          128,
+          1,
+          1
+        ],
+        "group": 1,
+        "output_hw": [
+          160,
+          160
+        ],
+        "original_effective_macs": 235929600,
+        "proposed_logical_macs": 314572800,
+        "extra_zero_macs": 78643200,
+        "native_format_status_before": "int8_input_weight_formats",
+        "mapping": "Input columns [0:48] -> [0:48], [48:96] -> [64:112]; all other columns zero. Output channels unchanged.",
+        "original_weight_tensor_sha256": "fcf8e77fd341e62e6a462142bf149047f396b2e2e3d2c678af60178720908fd5",
+        "weight_Q_axis": 0,
+        "scale_shape": [
+          96
+        ]
+      }
+    ],
+    "original_model_effective_macs": 96986419200,
+    "extra_zero_macs_per_image": 1808793600,
+    "proposed_logical_macs_per_image": 98795212800,
+    "extra_zero_macs_percent_of_original": 1.8649967850344145,
+    "original_block_macs": 2595225600,
+    "proposed_block_logical_macs": 4404019200,
+    "cost_scope": "Original Conv/MatMul MAC accounting, per image. Added zeros may or may not be eliminated by TensorRT; not executed instruction counts or predicted latency.",
+    "INT8_reporting": "Report original useful MAC precision coverage (currently90.583635% INT8/9.131294% FP16/0.285071% unknown), extra padded INT8/FP16 work, and native observed formats separately. Do not inflate INT8 coverage by adding zero MACs."
+  },
+  "fixed_parameters": {
+    "model": "YOLO26x ModelOpt B",
+    "batch": 4,
+    "input_hw": [
+      640,
+      640
+    ],
+    "input_output_dtype": "FP32",
+    "head": "raw O2M + existing external class-aware NMS",
+    "builder_level": 5,
+    "tiling_level": 0,
+    "workspace_mib": 2048,
+    "avg_timing": 8,
+    "max_aux_streams": 0,
+    "tactic_shared_memory_cap": "default",
+    "strongly_typed": true,
+    "tf32": false,
+    "cuda_graph_in_formal": false,
+    "threads": 4,
+    "original_weight_values_and_original_scales": "unchanged",
+    "original_sensitive_precision_boundaries": "unchanged",
+    "new_synthetic_zero_output_channel_weight_scales": "Explicit positive representable scales and zero zero-points only for padded channels; original per-channel scale entries unchanged.",
+    "recalibration": false,
+    "retraining": false
+  },
+  "execution_after_confirmation": [
+    {
+      "step": 1,
+      "action": "Implement the private graph embedding with explicit old-to-new channel maps, shape/constant/consumer audits and zero-channel invariants. Keep model bindings and every unaffected tensor unchanged.",
+      "gate": "Reject on mapping errors, changed original learned values/scales, unintended consumers, unsupported axes or invalid ONNX shapes."
+    },
+    {
+      "step": 2,
+      "action": "Check function-preserving intent with representative real inputs using the host GPU; construct one candidate Engine natively on Jetson with the fixed recipe.",
+      "gate": "Host results are semantic screening only, not Jetson timing or quality acceptance; preserve all failures."
+    },
+    {
+      "step": 3,
+      "action": "Run actual native input/context regression, original numeric checks and full548-image val; independently map original useful MACs and padded work from Inspector.",
+      "gate": "AP loss<=0.5pp, AP50<=1pp and per-class AP<=2pp against existing accepted FP16 b1/b4 references. No silent tolerance changes; no formal production-qualified performance if quality fails."
+    },
+    {
+      "step": 4,
+      "action": "Compare retained default and candidate under C1/C2: four rounds per configuration,16 total, balanced forward/reverse ordering. Each round>=400 batches and>=10s; warmup>=50 batches and>=2000ms. Two separate Profiles.",
+      "gate": "RAW physical interval tolerance0.01ms unchanged, MONOTONIC secondary observations retained. Same input/runner/device/power conditions; no overlapping GPU durations summed into throughput."
+    },
+    {
+      "step": 5,
+      "action": "Decide from whole-model capacity/tail service time, AP, original useful INT8 coverage, padded work, memory, power and actual Profile changes.",
+      "gate": "Preserve candidate only when measured repeatable benefit and costs justify it. Negative or noise-level results stay documented. At most targeted bounded single-batch hardware-counter follow-up if required to resolve the observed change; no full counter-matrix default."
+    }
+  ],
+  "resources_and_logging": {
+    "power_mode": "25W id1, policy identity verified before and after",
+    "telemetry_interval_ms": 100,
+    "formal_window": "Conservative formal interior subsets, scope/counts stated explicitly",
+    "report": [
+      "CPU/GPU temperature min/mean/max",
+      "board input power min/mean/max",
+      "CPU/GPU/EMC frequency ranges",
+      "system utilization and RAM",
+      "process RSS/HWM with startup scope"
+    ],
+    "stdout_stderr": "Save to per-stage files on board, retrieve automatically, assistant reads full logs and exit/complete markers."
+  },
+  "artifacts_after_execution": [
+    "Private candidate ONNX + channel mapping / invariant audit",
+    "One native Engine + Inspector + build logs",
+    "548-image val / per-class quality gates",
+    "Original useful versus padded MAC ledger",
+    "16 same-round capacity measurements with RAW service tails and resources",
+    "Two separate Profiles and accept/reject analysis"
+  ],
+  "correct_result": "A justified keep/reject decision for this single optimization with all accuracy/timing gates intact and measured native resource context. An added64-channel dimension or fewer reformats alone is not success and is not four-stream video acceptance.",
+  "progression": "If beneficial, expand only the validated pattern in a later explained step; otherwise retain default and inspect the next measured bottleneck. Escalate to native graph fusion or a narrowly scoped plugin only after evidence warrants it. Quantization-scale refinement or QAT is a separate explained choice if sensitive precision boundaries become the limiting cost.",
+  "limits": [
+    "No global-optimum claim from finite candidate tests",
+    "Mathematical embedding does not guarantee identical native floating-point reductions or AP",
+    "More padded compute can be slower even with fewer layout copies",
+    "The observed48-channel/reformat association does not uniquely prove causation",
+    "Current fixed-input microbenchmarks exclude video decoding/preprocessing/transfers/NMS/batch wait; four-stream and1h/24h acceptance remain separate",
+    "Historical85/921 timing evidence and old Engine compatibility-warning cause remain open"
+  ],
+  "execution_state": {
+    "candidate_graph_created": false,
+    "native_build_started": false,
+    "GPU_inference_started": false,
+    "old_studies_repeated": false
+  }
+}

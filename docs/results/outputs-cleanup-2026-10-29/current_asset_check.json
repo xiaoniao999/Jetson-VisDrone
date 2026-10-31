@@ -1,0 +1,41 @@
+{
+  "status": "pass",
+  "assets": {
+    "selected_engine": {
+      "expected_sha256": "50a03cfb3cdc1645e518dbdf2317524b8d8e42c1a513f8e649f1b332bd54d986",
+      "verified_local_path": "outputs/modelopt_fp16_family_20261029_v1/full_pull/engines/copy4_l5/model.engine",
+      "local_present": true
+    },
+    "selected_graph": {
+      "expected_sha256": "f3b57fda20cbd3df35eff5da8ace1f66281f5f5db911d819f56a7bbc02efc8cd",
+      "verified_local_path": "outputs/modelopt_fp16_family_20261029_v1/full_model/graph/model.onnx",
+      "local_present": true
+    },
+    "input_pack": {
+      "expected_sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+      "verified_local_path": "outputs/modelopt_stem_20261027_v1/stage_full_build/build/libinput_pack.so",
+      "local_present": true
+    },
+    "concat_pack": {
+      "expected_sha256": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+      "verified_local_path": "outputs/modelopt_concat_20261027_v1/probe_pull/build_candidate/libconcat_pack.so",
+      "local_present": true
+    },
+    "concat_pack_m1": {
+      "expected_sha256": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+      "verified_local_path": "outputs/modelopt_concat_m1_20261028_v1/candidate_pull/build_candidate/libconcat_pack_m1.so",
+      "local_present": true
+    },
+    "p3_layout": {
+      "expected_sha256": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
+      "verified_local_path": "outputs/modelopt_p3_20261028_v1/preparation_qualified/stage_local/build_layout/libp3_layout.so",
+      "local_present": true
+    },
+    "fp16_layout": {
+      "expected_sha256": "6c972ecf87936aa87161053fea3d44ba13995f0de1f4e547f40b2fec52e9dd81",
+      "verified_local_path": "outputs/modelopt_fp16_layout_20261029_v1/pulled/build_candidate/libfp16_layout.so",
+      "local_present": true
+    }
+  },
+  "no_board_change": true
+}

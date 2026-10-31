@@ -1,0 +1,25 @@
+{
+  "status": "model16_full548_precision_pass_formal_preparation_qualified_waiting_interactive_sudo",
+  "full_engine_sha256": "55ae214051793545c8a00877f93b3064b0ca1b289db7dfa37a8ccc5edcb2dd1e",
+  "full_quality_pass": true,
+  "tools": 25,
+  "scope_clock_RAW_checks": 18,
+  "TTY_checks": 7,
+  "callers": 21,
+  "required_board_manifest_files": 54,
+  "actual_board_preflight_assets": 84,
+  "actual_CPU_clock_samples": 2,
+  "NTP_queries_passed": [
+    "NTPMessage",
+    "Frequency"
+  ],
+  "actual_host_preflight_pass": true,
+  "formal_not_started": true,
+  "sudo_requires_password": true,
+  "new_NCU_not_requested": true,
+  "primary_contexts": 1,
+  "secondary_contexts": 2,
+  "candidate_adopted": false,
+  "public_quality": "docs/results/modelopt-model16-full-preparation-2026-10-31.json",
+  "public_layout": "docs/results/modelopt-model16-layout-diff-2026-10-31.json"
+}

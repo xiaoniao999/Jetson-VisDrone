@@ -1,0 +1,321 @@
+{
+  "status": "native_reference_qualified_awaiting_privileged_reference_evidence",
+  "user_confirmed": true,
+  "C1_primary": true,
+  "original_Conv_scope": 18,
+  "parent": "copy4_l5",
+  "parent_engine_sha256": "50a03cfb3cdc1645e518dbdf2317524b8d8e42c1a513f8e649f1b332bd54d986",
+  "reference_engine_sha256": "17600d8d2cebcc3755924bfb004ed9d3f8062cde1b44b390afe53c43d36c301d",
+  "candidate_selected": false,
+  "Profile_pending": 1,
+  "hardware_reports_pending": 2,
+  "formal_capacity_collected": false,
+  "new_full_AP": false,
+  "entry": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_conv1_20261029_v1/run_evidence.sh",
+  "all_completed_native_entries_must_not_restart": true,
+  "graph": {
+    "status": "exact_current_parent_model1_graph_and_work_ledger_pass",
+    "parent_sha256": "f3b57fda20cbd3df35eff5da8ace1f66281f5f5db911d819f56a7bbc02efc8cd",
+    "target": "/model.1/conv/Conv",
+    "attrs": {
+      "dilations": [
+        1,
+        1
+      ],
+      "group": 1,
+      "kernel_shape": [
+        3,
+        3
+      ],
+      "pads": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "strides": [
+        2,
+        2
+      ]
+    },
+    "shapes": {
+      "images": [
+        4,
+        3,
+        640,
+        640
+      ],
+      "/model.0/act/Mul_output_0_QuantizeLinear_Output": [
+        4,
+        96,
+        320,
+        320
+      ],
+      "/model.1/act/Mul_output_0_QuantizeLinear_Output": [
+        4,
+        192,
+        160,
+        160
+      ],
+      "/model.2/cv2/act/Mul_output_0_QuantizeLinear_Output": [
+        4,
+        384,
+        160,
+        160
+      ]
+    },
+    "consumers": {
+      "/model.0/act/Mul_output_0_QuantizeLinear_Output": [
+        "/model.0/act/Mul_output_0_DequantizeLinear"
+      ],
+      "/model.1/act/Mul_output_0_QuantizeLinear_Output": [
+        "/model.1/act/Mul_output_0_DequantizeLinear"
+      ],
+      "/model.2/cv2/act/Mul_output_0_QuantizeLinear_Output": [
+        "/model.2/cv2/act/Mul_output_0_DequantizeLinear"
+      ]
+    },
+    "graphs": {
+      "conv": {
+        "sha256": "3ee3a2d86c456f95c13f6d51df413dcbcb8a1dec8a078587b30942e6f87639a0",
+        "source_input": "/model.0/act/Mul_output_0_QuantizeLinear_Output",
+        "source_output": "/model.1/act/Mul_output_0_QuantizeLinear_Output",
+        "input": "a",
+        "output": "out",
+        "nodes": 7,
+        "Conv": [
+          "/model.1/conv/Conv"
+        ],
+        "plugins": [],
+        "initializers_byteexact": true,
+        "original_nodes_byteexact": true,
+        "no_new_QDQ": true
+      },
+      "producer": {
+        "sha256": "ed3a62b24cdd97ebfcb6fede9dbb61fd034806eb2735045506b3df09a9ab34f4",
+        "source_input": "images",
+        "source_output": "/model.0/act/Mul_output_0_QuantizeLinear_Output",
+        "input": "images",
+        "output": "out",
+        "nodes": 8,
+        "Conv": [
+          "/model.0/conv/Conv"
+        ],
+        "plugins": [
+          {
+            "name": "images_QuantizePackPlugin",
+            "op_type": "VisDroneInputQuantizePack"
+          }
+        ],
+        "initializers_byteexact": true,
+        "original_nodes_byteexact": true,
+        "no_new_QDQ": true
+      },
+      "neighborhood": {
+        "sha256": "6c7078fa91633eaa5df6623366d79921065bfdb9609a90f009b7153a0ad5c6ae",
+        "source_input": "images",
+        "source_output": "/model.2/cv2/act/Mul_output_0_QuantizeLinear_Output",
+        "input": "images",
+        "output": "out",
+        "nodes": 136,
+        "Conv": [
+          "/model.0/conv/Conv",
+          "/model.1/conv/Conv",
+          "/model.2/cv1/conv/Conv",
+          "/model.2/m.0/cv1/conv/Conv",
+          "/model.2/m.0/cv2/conv/Conv",
+          "/model.2/m.0/m/m.0/cv1/conv/Conv",
+          "/model.2/m.0/m/m.0/cv2/conv/Conv",
+          "/model.2/m.0/m/m.1/cv1/conv/Conv",
+          "/model.2/m.0/m/m.1/cv2/conv/Conv",
+          "/model.2/m.0/cv3/conv/Conv",
+          "/model.2/m.1/cv1/conv/Conv",
+          "/model.2/m.1/cv2/conv/Conv",
+          "/model.2/m.1/m/m.0/cv1/conv/Conv",
+          "/model.2/m.1/m/m.0/cv2/conv/Conv",
+          "/model.2/m.1/m/m.1/cv1/conv/Conv",
+          "/model.2/m.1/m/m.1/cv2/conv/Conv",
+          "/model.2/m.1/cv3/conv/Conv",
+          "/model.2/cv2/conv/Conv"
+        ],
+        "plugins": [
+          {
+            "name": "images_QuantizePackPlugin",
+            "op_type": "VisDroneInputQuantizePack"
+          },
+          {
+            "name": "FP16LayoutM0M0CopyPlugin",
+            "op_type": "VisDroneFP16LayoutCopy"
+          },
+          {
+            "name": "FP16LayoutM0M1CopyPlugin",
+            "op_type": "VisDroneFP16LayoutCopy"
+          },
+          {
+            "name": "/model.2/m.0/ConcatQuantizePackPlugin",
+            "op_type": "VisDroneConcatQuantizePack"
+          },
+          {
+            "name": "FP16LayoutM1M0CopyPlugin",
+            "op_type": "VisDroneFP16LayoutCopy"
+          },
+          {
+            "name": "FP16LayoutM1M1CopyPlugin",
+            "op_type": "VisDroneFP16LayoutCopy"
+          },
+          {
+            "name": "/model.2/m.1/ConcatQuantizePackPlugin",
+            "op_type": "VisDroneConcatQuantizePackM1"
+          }
+        ],
+        "initializers_byteexact": true,
+        "original_nodes_byteexact": true,
+        "no_new_QDQ": true
+      }
+    },
+    "ledger": {
+      "logical_GEMM": {
+        "M": 102400,
+        "N": 192,
+        "K": 864
+      },
+      "MACs_per_B4": 16986931200,
+      "MACs_per_image": 4246732800,
+      "input_INT8_payload_bytes": 39321600,
+      "output_INT8_payload_bytes": 19660800,
+      "native_INT8_weight_bytes": 165888,
+      "source_weight_bytes": 331776,
+      "bias_bytes": 384,
+      "minimum_payload_bytes": 59148288,
+      "valid_input_MACs": 16916226048,
+      "logical_zero_padding_MACs": 70705152,
+      "spatial_reuse_histogram_one_axis": {
+        "1": 161,
+        "2": 159
+      },
+      "mean_spatial_taps_per_pixel": 2.240634765625,
+      "maximum_spatial_taps_per_pixel": 4,
+      "hypothetical_explicit_im2col_bytes": 88473600,
+      "NOT_an_existing_im2col_allocation": true,
+      "name_implied_tile_unverified": {
+        "M": 256,
+        "N": 64,
+        "K": 64,
+        "stages": 4,
+        "warps": [
+          4,
+          1,
+          1
+        ]
+      },
+      "falsifiable_work_hypotheses": {
+        "dense_logical_IMMA": 4147200,
+        "K_rounded_to_64_IMMA": 4300800,
+        "predicted_CTA_if_M256_N64": 1200,
+        "reason": "K=864 is 27x32 or 13.5x64. Actual iterator/IMMA must decide tail work; tactic names do not."
+      },
+      "limitations": [
+        "Payload/reuse is algorithmic, not actual L1/L2/DRAM traffic.",
+        "No padding, tensor utilization or speed conclusion without actual kernel counters/SASS.",
+        "Full neighborhood includes original FP32 input preparation, model0 producer and entire model2 consumer; do not time only model1."
+      ]
+    },
+    "neighborhood": "FP32 input packing + model0 producer + model1 target + entire model2 consumer,18Conv/7Plugin",
+    "boundary_reason": "Preserve all model2 Split/residual/Concat branches and original final Q; no invented quantization endpoint.",
+    "candidate_selected": false,
+    "graph_intervention": false,
+    "precision_gates_unchanged": true
+  },
+  "native": {
+    "status": "independent_current_parent18Conv_reference_review_pass",
+    "current_parent_all18Conv_match": true,
+    "generated_real_target_and_neighborhood_byteexact": true,
+    "checks": {
+      "generated_neighborhood": {
+        "bytes": 39321600,
+        "sha256": "883a4c2b8c19c6dc82d3d6866f690780acc82898191be71b526c8384c1c996a3",
+        "Conv_verified": 18,
+        "byteexact": true
+      },
+      "real_neighborhood": {
+        "bytes": 39321600,
+        "sha256": "a522bf1bb73a56f1803c0b039f4b2aa5344930140d263de731ed0af9b15ede7e",
+        "Conv_verified": 18,
+        "byteexact": true
+      },
+      "generated_conv": {
+        "bytes": 19660800,
+        "sha256": "765b4f7f5cfb9d14f4570d968519b5ca9eba32945168f1d39bf2b673eb742d26",
+        "Conv_verified": 1,
+        "byteexact": true
+      },
+      "real_conv": {
+        "bytes": 19660800,
+        "sha256": "9c061f9f8e7208db53dd873bedcd410688a3ccba56431f957ab24fab48cffc16",
+        "Conv_verified": 1,
+        "byteexact": true
+      }
+    },
+    "cache_keys": 1782,
+    "only_one_reference_key_restored": [
+      "0x6fac457bf629d6f2463ed4eb73ded054"
+    ],
+    "candidate_selected": false,
+    "new_NCU": false,
+    "new_performance": false,
+    "new_full_AP": false,
+    "fixture_limit": "Native current-parent prefix-generated real input and all current Conv contracts matched; not a dump of private tensors from the serialized full Engine."
+  },
+  "protocol": {
+    "Profile": 1,
+    "hardware_reports": 2,
+    "metrics": 38,
+    "callers": 19,
+    "tool_tests": 18,
+    "actual_entry_assets": 85,
+    "board_files": 44,
+    "host_files": 48,
+    "power_mode": "25W/id1 required",
+    "telemetry_interval_ms": 100,
+    "resource_scope": "Separate Profile/NCU whole processes including startup/warmup/replays,<=1s timestamp boundary uncertainty. No formal capacity or video FPS.",
+    "monitor": "Original verified trtexec direct RSS/HWM and diagnostic telemetry helpers; system-wide load/RAM/W separate from process RSS; HWM includes startup/warmup; NCU wrapper RSS is not inference process RSS."
+  },
+  "parameters": {
+    "model": "YOLO26x",
+    "input": [
+      4,
+      3,
+      640,
+      640
+    ],
+    "quantization": "Existing ModelOpt mixed INT8/FP16 weights/scales and sensitive FP16 retained",
+    "builder_level": 5,
+    "tiling_level": 0,
+    "workspace_mib": 2048,
+    "avg_timing": 8,
+    "max_aux_streams": 0,
+    "strongly_typed": true,
+    "TF32": false,
+    "cache": "Same-device editable cache; original values preserved,one model1 key restored to current accepted parent. No optimization candidate.",
+    "NCU": "application replay/strict/grid,clock-control none,cache-control none,pipeline-boost dynamic;warm>=50 batches and>=2RAWseconds,exactly1formal batch each replay"
+  },
+  "limitations": [
+    "No candidate,performance gain,full548val/AP or whole model FPS result.",
+    "Original INT8/FP16 useful MAC proportions/quality gates unchanged; precision and performance judged separately.",
+    "Builder costs are exploratory only; no hardware efficiency or tail-padding conclusion from tactic name.",
+    "Native generated/real current-prefix fixtures are not a dump of hidden tensors from the complete serialized Engine.",
+    "Current GPU sanitizer previously unavailable:debugging disabled;not passed. Historical85/921 and CUDA/TRT compatibility causes remain open.",
+    "Current model3 spatial reuse/address branch stopped. No blind search,new variant,video,retraining,model replacement or640 reduction."
+  ],
+  "promotion": "Only evidence-supported one candidate,generated/real qualification and full original18Conv C1 mean>=5% and all4pairs faster -> independent fullBuilder5/548val original AP/AP50/perclass lines/fullC1 RAW tails/RSS/temp/power/frequency; C2 separate.",
+  "sources_sha256": {
+    "outputs/modelopt_conv1_20261029_v1/selected_parent.json": "95feddfb7d70bba68ef886fe67c831fb1eea9e368b88d78797aa655e99dc1ed0",
+    "outputs/modelopt_conv1_20261029_v1/native_review.json": "f633f77da6c6ff1d6967d8d683ebc981491b8ece9e6358b2dc3211646d9ec675",
+    "outputs/modelopt_conv1_20261029_v1/NATIVE_BASELINE_COMPLETE.json": "5393eaa94dd98529fb5c79a3da7800249a10ff568c0b06f2d5177fbce7dc19bd",
+    "outputs/modelopt_conv1_20261029_v1/ncu_plan.json": "30d5b0202a1a44c3f00c18bb80cc4f3cb7228b761cab5df6f4130bd9ddf0ad73",
+    "outputs/modelopt_conv1_20261029_v1/EVIDENCE_READY.json": "636ec21a7374282630c19053565b55ee5ff81a6c6d5d69095d895d907ee4a2f7",
+    "outputs/modelopt_conv1_20261029_v1/CALLER_CLOSURE.json": "cc5364375fcd9a05c47c22c71b9b69d8a4bea4d80190648a0a6e543d805105a3",
+    "outputs/modelopt_conv1_20261029_v1/TOOL_TESTS.json": "ac5bcf5d2d8f2c14a35ceb669d1b3097ce2a10058c40677cb2d99cc0c28d6ded",
+    "outputs/modelopt_conv1_20261029_v1/logs/actual_evidence_entry_preflight.json": "411a4da8a6148030ba1519e2615123b834ebdc333aff7a9406cef3bcda6ed5f1"
+  }
+}

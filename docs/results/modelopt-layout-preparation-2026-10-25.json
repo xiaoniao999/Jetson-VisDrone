@@ -1,0 +1,174 @@
+{
+  "status": "ready_for_authenticated_formal_collection",
+  "date": "2026-10-25",
+  "scope": "Bounded paired-clock investigation, Reformat/native tactic analysis and single-factor CUDA Graph/layout experiments; existing ModelOpt weights/scales/masks retained initially",
+  "parameter_choices": {
+    "onnx": "Immutable ModelOpt B batch4; no weights/scales/mask changes",
+    "control": {
+      "builder_level": 3,
+      "tiling_level": 0
+    },
+    "candidate": {
+      "builder_level": 3,
+      "tiling_level": 1
+    },
+    "workspace_mib": 2048,
+    "max_aux_streams": 0,
+    "avg_timing": 8,
+    "max_tactics": "default -1",
+    "tactic_sources": "all available defaults",
+    "L2_tiling_hint": "TensorRT default, no cache reservation",
+    "why": "Most Reformat time is same-type layout/copy. Tiling tests cross-kernel caching with bounded extra search; level1 is conservative first nonzero setting. No optimality claim. Aux0 matches all current Engines and controls internal-stream concurrency."
+  },
+  "current": "Native full-val/Graph quality and RAW-primary correction verified; 16 formal rounds, 3 independent Profiles and 2 Nsight traces prepared. Awaiting interactive sudo authentication only.",
+  "timing_policy": {
+    "version": 2,
+    "primary": "CLOCK_MONOTONIC_RAW",
+    "threshold_ms": 0.01,
+    "MONOTONIC": "All secondary observations retained; original failed batches unchanged"
+  },
+  "quality": {
+    "status": "native_quality_review_complete",
+    "rows": [
+      {
+        "label": "old_B",
+        "launch": "enqueue",
+        "AP_percent": 28.116036242793886,
+        "AP50_percent": 48.1161840574059,
+        "quality_pass": true,
+        "raw_548_bitexact_previous_B": true,
+        "graph_full_raw_bitexact_enqueue": null
+      },
+      {
+        "label": "old_B",
+        "launch": "graph",
+        "AP_percent": 28.116036242793886,
+        "AP50_percent": 48.1161840574059,
+        "quality_pass": true,
+        "raw_548_bitexact_previous_B": true,
+        "graph_full_raw_bitexact_enqueue": true
+      },
+      {
+        "label": "control_t0",
+        "launch": "enqueue",
+        "AP_percent": 28.116036242793886,
+        "AP50_percent": 48.1161840574059,
+        "quality_pass": true,
+        "raw_548_bitexact_previous_B": true,
+        "graph_full_raw_bitexact_enqueue": null
+      },
+      {
+        "label": "tiling_t1",
+        "launch": "enqueue",
+        "AP_percent": 28.055535818188222,
+        "AP50_percent": 48.1114325097052,
+        "quality_pass": true,
+        "raw_548_bitexact_previous_B": false,
+        "graph_full_raw_bitexact_enqueue": null
+      }
+    ],
+    "graph_supported": true,
+    "budgets": {
+      "control_t0": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      },
+      "tiling_t1": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "unattributed": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "unattributed": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "unattributed": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      }
+    },
+    "runtime_clock_version": 2,
+    "quality_v1_v2_all_raw_bitexact": true,
+    "new_AP_scoring_performed_for_clock_revision": false
+  },
+  "current_clock_mechanism": {
+    "status": "current_cross_clock_mechanism_reproduced_and_bounded",
+    "scope": "Current 2898 diagnostic batches only; neither old 85 nor earlier 921 is retrospectively uniquely attributed",
+    "batches": 2898,
+    "MONOTONIC_containment_violations": 118,
+    "RAW_inner_violations": 0,
+    "ARM_counter_violations": 0,
+    "max_Event_minus_MONOTONIC_ms": 0.02729675781250762,
+    "max_RAW_read_edge_uncertainty_ms": 0.0013759999999933825,
+    "classification_counts": {
+      "Event fits tight RAW/ARM bounds while MONOTONIC is shorter": 118
+    },
+    "raw_manifest_items": 11,
+    "raw_manifest_sha256": "e25a727e0b3d809145ad28a36060826583001dceeb49aa1da70b71d57f452e3e",
+    "auditor_v1_sha256": "9c8073996ce2ca34d98cd9af48a16134c3335fbf9f6a331b1ceef4caffcd2dd3",
+    "correction": "Use CLOCK_MONOTONIC_RAW for new duration, host service interval, stop condition and primary throughput; keep MONOTONIC and same 0.01ms check as explicit secondary clock observations. No NTP/time/frequency writes.",
+    "historical_85_cause_resolved": false,
+    "prior_921_cause_resolved": false,
+    "event_repeat_mismatches": 0,
+    "completion_query_errors": 0
+  },
+  "corrected_preflight": {
+    "batches": 800,
+    "physical_RAW_ARM_interval_violations": 0,
+    "secondary_MONOTONIC_observations": 130,
+    "event_repeat_mismatches": 0,
+    "completion_query_errors": 0,
+    "scope": "No full resource monitoring; no accepted speed published"
+  },
+  "formal_plan": {
+    "configurations": 8,
+    "rounds": 16,
+    "minimum_batches_each": 400,
+    "minimum_duration_ms": 10000,
+    "warmup_ms": 2000,
+    "minimum_warmup_batches": 50,
+    "profiles": 3,
+    "nsight_short_traces": 2,
+    "monitor_interval_ms": 100,
+    "power_mode": "25W id1",
+    "same_four_thread_environment": true
+  },
+  "identity": {
+    "runner_sha256": "7bf4bc8e2450ffa932b8830d659c005f147ab6cd9f833efaec53f61c04e56f9f",
+    "quality_gate_sha256": "307e6b7797ab3e3ec52cf06ba72bdcd307a47df32e914c0405f8d0a98c2ba025",
+    "prepared_host_files": 60,
+    "prepared_board_files": 36,
+    "original_core_files": 27
+  },
+  "historical_85_cause_resolved": false,
+  "prior_921_cause_resolved": false,
+  "formal_performance_accepted": false,
+  "video_accepted": false,
+  "recalibrated": false,
+  "system_clock_or_frequency_policy_changed": false
+}

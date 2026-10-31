@@ -1,0 +1,175 @@
+{
+  "status": "formal_RAW_and_profiles_complete_counter_only_repair_pending_sudo",
+  "date": "2026-10-25",
+  "approved": true,
+  "scope": "Same ModelOpt B batch4 graph/scales/masks; native builder level3 to5; bounded operator evidence",
+  "quality": {
+    "status": "native_quality_reviewed",
+    "rows": [
+      {
+        "label": "control_l3",
+        "builder_level": 3,
+        "AP_percent": 28.116036242793886,
+        "AP50_percent": 48.1161840574059,
+        "quality_pass": true,
+        "raw548_exact": true,
+        "engine_sha256": "4d85658facbae57d7d7576daa177b67ccef99a35eb7305e0e43a7226d674d506"
+      },
+      {
+        "label": "builder_l5",
+        "builder_level": 5,
+        "AP_percent": 28.07356201378716,
+        "AP50_percent": 48.07362001311507,
+        "quality_pass": true,
+        "raw548_exact": false,
+        "engine_sha256": "3554358b27cb1b7130d2a2d59cad639e17d5e5c5e77f71e611539620c20f3343"
+      }
+    ],
+    "budgets": {
+      "control_l3": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      },
+      "builder_l5": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      }
+    },
+    "diagnostic_only_labels": []
+  },
+  "native_build": {
+    "returncode": 0,
+    "wall_seconds": 1415.4088279259995
+  },
+  "build_skipped_tactic_messages": 10,
+  "build_other_error_or_warning_messages": [],
+  "runner_reused_without_recompile": true,
+  "parameters": {
+    "builder_levels": [
+      3,
+      5
+    ],
+    "tiling_level": 0,
+    "batch": 4,
+    "contexts": [
+      1,
+      2
+    ],
+    "launch": "enqueue",
+    "workspace_mib": 2048,
+    "avg_timing": 8,
+    "max_aux_streams": 0,
+    "strongly_typed": true,
+    "TF32": false,
+    "tactic_sources": "TensorRT defaults",
+    "max_tactics": "default -1",
+    "timing_cache": "new private local cache only; no desktop timing cache",
+    "reason": "Level5 explores deeper native tactic search than accepted level3; increased build cost, no optimality or96FPS promise"
+  },
+  "ncu": {
+    "version": "2026.1.1.0",
+    "chip": "ga10b",
+    "metric_count": 14,
+    "mapping_captures": 2,
+    "single_kernel_cases": 6,
+    "clock_control": "none",
+    "cache_control": "none",
+    "replay_mode": "application",
+    "strict_pass_matching": true,
+    "C1_only": true,
+    "direct_DRAM_counters_available": false,
+    "hardware_collection_accepted": false,
+    "permission_probe_exit_code": 9,
+    "initial_filtered_probe_exit_code": 0,
+    "initial_filtered_probe_had_actual_kernels": false,
+    "import_SASS": false
+  },
+  "formal_rounds": 8,
+  "independent_profiles": 2,
+  "formal_performance_available": false,
+  "formal_96_capacity_accepted": false,
+  "video_accepted": false,
+  "historical_85_cause_resolved": false,
+  "prior_921_cause_resolved": false,
+  "offline_tests_passed": 12,
+  "readiness_host_files": 63,
+  "readiness_board_files": 55,
+  "prior_frozen_files_verified": 10669,
+  "original_core_files_unchanged": 27,
+  "Engine_deployment_replaced": false,
+  "commit_or_push": false,
+  "updated_date": "2026-10-26",
+  "resume_20261026": {
+    "status": "complete_val_and_input_identity_reverified_warning_retained",
+    "purpose": "Continue already-approved paired comparison on the current boot; not final compatibility or video acceptance",
+    "property_differences": {
+      "totalGlobalMem": {
+        "previous": 7849046016,
+        "current": 7849050112
+      }
+    },
+    "properties_stable_across_five_calls": true,
+    "original_core_files_verified": 27,
+    "verified_artifacts": {
+      "resume_20261026": 113,
+      "resume_20261026_full_val": 2201
+    },
+    "smoke_images_per_configuration": 8,
+    "smoke_configurations": 4,
+    "complete_val_images_per_Engine": 548,
+    "complete_val_Engines": 2,
+    "complete_val_raw_metadata_bitexact_previous_each_Engine": true,
+    "prior_scores_applicable_to_identical_outputs": true,
+    "compatibility_warning_present": true,
+    "compatibility_warning_resolved": false,
+    "memory_change_cause_uniquely_established": false,
+    "warning_cause_uniquely_established": false,
+    "strict_all_property_checks_retained": true,
+    "native_build_repeated": false,
+    "quantization_repeated": false,
+    "formal_measurement_started": false,
+    "performance_evidence": false
+  },
+  "formal_result": {
+    "path": "modelopt-tactic-performance-2026-10-26.json",
+    "summary_sha256": "edbdf90f1d1fe17677983e807d50556eab4f02cec8470545b764dc807e85310a",
+    "formal_data_audited": true,
+    "NCU_mapping_available": false,
+    "counter_retry_prepared": true,
+    "original_READY_historical_after_public_collector_maintenance": true
+  }
+}

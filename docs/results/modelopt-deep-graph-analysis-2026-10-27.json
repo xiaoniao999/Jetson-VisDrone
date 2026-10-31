@@ -1,0 +1,5582 @@
+{
+  "status": "offline_graph_engine_analysis_complete",
+  "date": "2026-10-27",
+  "graph_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
+  "engine": {
+    "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_tactics_20261025_v1/engines/builder_l5/model.engine",
+    "sha256": "3554358b27cb1b7130d2a2d59cad639e17d5e5c5e77f71e611539620c20f3343",
+    "onnx_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
+    "label": "default_l5",
+    "batch": 4,
+    "builder_level": 5,
+    "tiling_level": 0,
+    "max_aux_streams": 0,
+    "workspace_mib": 2048,
+    "quality_accepted": true,
+    "performance_accepted": false,
+    "tactic_shared_memory_limit_bytes": null,
+    "quality_qualification_scope": "Current unchanged full548 native val and C1/C2 eight-image smoke; not final compatibility or video acceptance."
+  },
+  "profile_invocations": 124,
+  "profile_layer_sum_ms": 83.165095,
+  "profile_source": "outputs/modelopt_shmem_20261026_v1/pulled/measurement/profile_default_l5",
+  "profile_input_sha256": {
+    "layers.json": "05c18fb18b8f1f9c88a67c3cd5491b354242f06139afd747c2efb725a9e34ea5",
+    "profile.json": "a6370c4a10bb6db9bd067b3eeb5cc103af461c9bf72bcd1f165efacdd5252ba6"
+  },
+  "profile_scope": "Separate instrumented trtexec C1; managed I/O and enqueue-ahead. Fused layer time is not primitive isolation or application service.",
+  "profile_resources": {
+    "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+    "telemetry": {
+      "timestamp_resolution_seconds": 1,
+      "interval_ms": 100,
+      "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+      "measured_loop_start_unix_ns": 1793018305830695066,
+      "measured_loop_end_unix_ns": 1793018327244533381,
+      "selected_samples": 190,
+      "all_samples": 190,
+      "first_selected_epoch_second": 1793018305,
+      "last_selected_epoch_second": 1793018327,
+      "metrics": {
+        "gpu_mhz_min": {
+          "count": 190,
+          "minimum": 995.0,
+          "mean": 1010.2421052631579,
+          "maximum": 1018.0
+        },
+        "gpu_mhz_max": {
+          "count": 190,
+          "minimum": 995.0,
+          "mean": 1010.2421052631579,
+          "maximum": 1018.0
+        },
+        "cpu_mhz_min": {
+          "count": 190,
+          "minimum": 364.0,
+          "mean": 691.2105263157895,
+          "maximum": 729.0
+        },
+        "cpu_mhz_max": {
+          "count": 190,
+          "minimum": 729.0,
+          "mean": 1667.6842105263158,
+          "maximum": 1728.0
+        },
+        "emc_mhz": {
+          "count": 190,
+          "minimum": 2133.0,
+          "mean": 3165.3368421052633,
+          "maximum": 3199.0
+        },
+        "cpu_temperature_c": {
+          "count": 190,
+          "minimum": 68.281,
+          "mean": 69.40966842105263,
+          "maximum": 69.968
+        },
+        "gpu_temperature_c": {
+          "count": 190,
+          "minimum": 68.781,
+          "mean": 71.99994210526316,
+          "maximum": 72.625
+        },
+        "board_power_w": {
+          "count": 190,
+          "minimum": 8.333,
+          "mean": 20.950405263157897,
+          "maximum": 21.915
+        },
+        "ram_used_mb": {
+          "count": 190,
+          "minimum": 1982.0,
+          "mean": 2314.1052631578946,
+          "maximum": 2333.0
+        },
+        "ram_total_mb": {
+          "count": 190,
+          "minimum": 7485.0,
+          "mean": 7485.0,
+          "maximum": 7485.0
+        },
+        "cpu_util_percent": {
+          "count": 190,
+          "minimum": 0.0,
+          "mean": 14.325438596491228,
+          "maximum": 25.666666666666668
+        },
+        "gpu_util_percent": {
+          "count": 190,
+          "minimum": 0.0,
+          "mean": 93.71578947368421,
+          "maximum": 99.0
+        },
+        "emc_util_percent": {
+          "count": 190,
+          "minimum": 19.0,
+          "mean": 40.15263157894737,
+          "maximum": 43.0
+        },
+        "cpu_listed_cores": {
+          "count": 190,
+          "minimum": 6,
+          "mean": 6.0,
+          "maximum": 6
+        }
+      }
+    },
+    "rss_mib": {
+      "count": 213,
+      "minimum": 0.25,
+      "mean": 802.8283817488262,
+      "maximum": 818.05078125
+    },
+    "observed_lifetime_hwm_mib": {
+      "count": 213,
+      "minimum": 0.25,
+      "mean": 804.0750990316901,
+      "maximum": 818.05078125
+    }
+  },
+  "power_mode": {
+    "name": "25W",
+    "id": 1
+  },
+  "operator_counts": {
+    "Cast": 2,
+    "Constant": 34,
+    "QuantizeLinear": 280,
+    "DequantizeLinear": 280,
+    "Conv": 166,
+    "Sigmoid": 148,
+    "Mul": 153,
+    "Split": 12,
+    "Add": 42,
+    "Concat": 32,
+    "MaxPool": 3,
+    "Reshape": 15,
+    "Transpose": 6,
+    "MatMul": 6,
+    "Softmax": 3,
+    "Resize": 2,
+    "Shape": 1,
+    "Gather": 1,
+    "Div": 2,
+    "Slice": 2,
+    "Sub": 2
+  },
+  "native_layer_counts": {
+    "Reformat": 130,
+    "NoOp": 29,
+    "CaskConvolution": 159,
+    "kgen": 105,
+    "CaskPooling": 3,
+    "CaskJitConv": 7,
+    "Scale": 3,
+    "Shuffle": 8,
+    "gemm": 6,
+    "Resize": 2,
+    "Constant": 3
+  },
+  "reformat_categories": [
+    {
+      "category": "same_FP16_layout",
+      "count": 45,
+      "average_ms": 5.430245838709677
+    },
+    {
+      "category": "same_INT8_layout",
+      "count": 8,
+      "average_ms": 3.392382419354839
+    },
+    {
+      "category": "FP16_to_INT8",
+      "count": 34,
+      "average_ms": 3.2195215322580646
+    },
+    {
+      "category": "INT8_to_FP16",
+      "count": 31,
+      "average_ms": 2.4462450806451614
+    },
+    {
+      "category": "same_INT8_description_copy",
+      "count": 4,
+      "average_ms": 1.771115322580645
+    },
+    {
+      "category": "FP32_to_INT8",
+      "count": 1,
+      "average_ms": 0.4210661290322581
+    },
+    {
+      "category": "same_FP16_description_copy",
+      "count": 6,
+      "average_ms": 0.05894883870967742
+    },
+    {
+      "category": "FP16_to_FP32",
+      "count": 1,
+      "average_ms": 0.032698064516129034
+    }
+  ],
+  "quantization_pair_counts": {
+    "weights": 142,
+    "activations": 138
+  },
+  "direct_DQ_Q_chains": [],
+  "native_original_MAC_budget": {
+    "total_macs": 96986419200,
+    "macs_by_status": {
+      "int8_input_weight_formats": 87853824000,
+      "ambiguous_multiple_layers": 92160000,
+      "opaque_or_mixed": 184320000,
+      "fp16_input_weight_formats": 8856115200
+    },
+    "counts_by_status": {
+      "int8_input_weight_formats": 142,
+      "ambiguous_multiple_layers": 3,
+      "opaque_or_mixed": 3,
+      "fp16_input_weight_formats": 24
+    },
+    "fraction_by_status": {
+      "int8_input_weight_formats": 0.9058363503330578,
+      "ambiguous_multiple_layers": 0.0009502361336792193,
+      "opaque_or_mixed": 0.0019004722673584386,
+      "fp16_input_weight_formats": 0.09131294126590457
+    }
+  },
+  "FP16_compute_nodes": [
+    {
+      "name": "/model.19/m.0/cv1/conv/Conv",
+      "operator": "Conv",
+      "macs": 117964800,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.19/m.0/cv1/conv/Conv + PWN(/model.19/m.0/cv1/act/Sigmoid, /model.19/m.0/cv1/act/Mul)"
+      ]
+    },
+    {
+      "name": "/model.19/m.0/cv2/conv/Conv",
+      "operator": "Conv",
+      "macs": 117964800,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.19/m.0/cv2/conv/Conv + PWN(/model.19/m.0/cv2/act/Sigmoid, /model.19/m.0/cv2/act/Mul)"
+      ]
+    },
+    {
+      "name": "/model.19/cv2/conv/Conv",
+      "operator": "Conv",
+      "macs": 1887436800,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.19/cv2/conv/Conv + PWN(/model.19/cv2/act/Sigmoid, /model.19/cv2/act/Mul)"
+      ]
+    },
+    {
+      "name": "/model.20/conv/Conv",
+      "operator": "Conv",
+      "macs": 2123366400,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.20/conv/Conv + PWN(/model.20/act/Sigmoid, /model.20/act/Mul)"
+      ]
+    },
+    {
+      "name": "/model.23/cv2.0/cv2.0.1/conv/Conv",
+      "operator": "Conv",
+      "macs": 530841600,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.23/cv2.0/cv2.0.1/conv/Conv + PWN(/model.23/cv2.0/cv2.0.1/act/Sigmoid, /model.23/cv2.0/cv2.0.1/act/Mul)"
+      ]
+    },
+    {
+      "name": "/model.23/cv2.0/cv2.0.2/Conv",
+      "operator": "Conv",
+      "macs": 2457600,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.23/cv2.0/cv2.0.2/Conv"
+      ]
+    },
+    {
+      "name": "/model.23/cv2.1/cv2.1.0/conv/Conv",
+      "operator": "Conv",
+      "macs": 1061683200,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.23/cv2.1/cv2.1.0/conv/Conv + PWN(/model.23/cv2.1/cv2.1.0/act/Sigmoid, /model.23/cv2.1/cv2.1.0/act/Mul)"
+      ]
+    },
+    {
+      "name": "/model.23/cv2.1/cv2.1.1/conv/Conv",
+      "operator": "Conv",
+      "macs": 132710400,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.23/cv2.1/cv2.1.1/conv/Conv + PWN(/model.23/cv2.1/cv2.1.1/act/Sigmoid, /model.23/cv2.1/cv2.1.1/act/Mul)"
+      ]
+    },
+    {
+      "name": "/model.23/cv2.1/cv2.1.2/Conv",
+      "operator": "Conv",
+      "macs": 614400,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.23/cv2.1/cv2.1.2/Conv"
+      ]
+    },
+    {
+      "name": "/model.23/cv2.2/cv2.2.1/conv/Conv",
+      "operator": "Conv",
+      "macs": 33177600,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.23/cv2.2/cv2.2.1/conv/Conv + PWN(/model.23/cv2.2/cv2.2.1/act/Sigmoid, /model.23/cv2.2/cv2.2.1/act/Mul)"
+      ]
+    },
+    {
+      "name": "/model.23/cv2.2/cv2.2.2/Conv",
+      "operator": "Conv",
+      "macs": 153600,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.23/cv2.2/cv2.2.2/Conv"
+      ]
+    },
+    {
+      "name": "/model.23/cv3.0/cv3.0.0/cv3.0.0.1/conv/Conv",
+      "operator": "Conv",
+      "macs": 943718400,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.23/cv3.0/cv3.0.0/cv3.0.0.1/conv/Conv + PWN(/model.23/cv3.0/cv3.0.0/cv3.0.0.1/act/Sigmoid, /model.23/cv3.0/cv3.0.0/cv3.0.0.1/act/Mul)"
+      ]
+    },
+    {
+      "name": "/model.23/cv3.0/cv3.0.1/cv3.0.1.0/conv/Conv",
+      "operator": "Conv",
+      "macs": 22118400,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.23/cv3.0/cv3.0.1/cv3.0.1.0/conv/Conv"
+      ]
+    },
+    {
+      "name": "/model.23/cv3.0/cv3.0.1/cv3.0.1.1/conv/Conv",
+      "operator": "Conv",
+      "macs": 943718400,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.23/cv3.0/cv3.0.1/cv3.0.1.1/conv/Conv + PWN(/model.23/cv3.0/cv3.0.1/cv3.0.1.1/act/Sigmoid, /model.23/cv3.0/cv3.0.1/cv3.0.1.1/act/Mul)"
+      ]
+    },
+    {
+      "name": "/model.23/cv3.0/cv3.0.2/Conv",
+      "operator": "Conv",
+      "macs": 27033600,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.23/cv3.0/cv3.0.2/Conv"
+      ]
+    },
+    {
+      "name": "/model.23/cv3.1/cv3.1.0/cv3.1.0.0/conv/Conv",
+      "operator": "Conv",
+      "macs": 11059200,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.23/cv3.1/cv3.1.0/cv3.1.0.0/conv/Conv"
+      ]
+    },
+    {
+      "name": "/model.23/cv3.1/cv3.1.0/cv3.1.0.1/conv/Conv",
+      "operator": "Conv",
+      "macs": 471859200,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.23/cv3.1/cv3.1.0/cv3.1.0.1/conv/Conv + PWN(/model.23/cv3.1/cv3.1.0/cv3.1.0.1/act/Sigmoid, /model.23/cv3.1/cv3.1.0/cv3.1.0.1/act/Mul)"
+      ]
+    },
+    {
+      "name": "/model.23/cv3.1/cv3.1.1/cv3.1.1.0/conv/Conv",
+      "operator": "Conv",
+      "macs": 5529600,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.23/cv3.1/cv3.1.1/cv3.1.1.0/conv/Conv"
+      ]
+    },
+    {
+      "name": "/model.23/cv3.1/cv3.1.1/cv3.1.1.1/conv/Conv",
+      "operator": "Conv",
+      "macs": 235929600,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.23/cv3.1/cv3.1.1/cv3.1.1.1/conv/Conv + PWN(/model.23/cv3.1/cv3.1.1/cv3.1.1.1/act/Sigmoid, /model.23/cv3.1/cv3.1.1/cv3.1.1.1/act/Mul)"
+      ]
+    },
+    {
+      "name": "/model.23/cv3.1/cv3.1.2/Conv",
+      "operator": "Conv",
+      "macs": 6758400,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.23/cv3.1/cv3.1.2/Conv"
+      ]
+    },
+    {
+      "name": "/model.23/cv3.2/cv3.2.0/cv3.2.0.1/conv/Conv",
+      "operator": "Conv",
+      "macs": 117964800,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.23/cv3.2/cv3.2.0/cv3.2.0.1/conv/Conv + PWN(/model.23/cv3.2/cv3.2.0/cv3.2.0.1/act/Sigmoid, /model.23/cv3.2/cv3.2.0/cv3.2.0.1/act/Mul)"
+      ]
+    },
+    {
+      "name": "/model.23/cv3.2/cv3.2.1/cv3.2.1.0/conv/Conv",
+      "operator": "Conv",
+      "macs": 1382400,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.23/cv3.2/cv3.2.1/cv3.2.1.0/conv/Conv"
+      ]
+    },
+    {
+      "name": "/model.23/cv3.2/cv3.2.1/cv3.2.1.1/conv/Conv",
+      "operator": "Conv",
+      "macs": 58982400,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.23/cv3.2/cv3.2.1/cv3.2.1.1/conv/Conv + PWN(/model.23/cv3.2/cv3.2.1/cv3.2.1.1/act/Sigmoid, /model.23/cv3.2/cv3.2.1/cv3.2.1.1/act/Mul)"
+      ]
+    },
+    {
+      "name": "/model.23/cv3.2/cv3.2.2/Conv",
+      "operator": "Conv",
+      "macs": 1689600,
+      "graph_status": "not_explicit_two_input_int8",
+      "dq_inputs": [
+        false,
+        true
+      ],
+      "native_status": "fp16_input_weight_formats",
+      "layers": [
+        "/model.23/cv3.2/cv3.2.2/Conv"
+      ]
+    }
+  ],
+  "ncu_selected_results": [
+    {
+      "id": "shmem64_l5_module2_cv2_conv",
+      "label": "shmem64_l5",
+      "target": "module2_cv2_conv",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x64x64_stage6_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1_swish_execute_kernel_trt",
+      "nvtx_layer": "model.2.cv2.conv.weight + model.2.cv2.conv.weight_QuantizeLinear + /model.2/cv2/conv/Conv + PWN(/model.2/cv2/act/Sigmoid, /model.2/cv2/act/Mul)",
+      "report_sha256": "c6708f14d8440845628e218e119679a95261b68518cbfe960c339e4612d63444",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 2455072.0,
+          "unit": "ns",
+          "raw_value": "2455072.0"
+        },
+        "l1tex__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 75.97645605071558,
+          "unit": "%",
+          "raw_value": "75.97645605071558"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 92.29899993468844,
+          "unit": "%",
+          "raw_value": "92.29899993468844"
+        },
+        "lts__t_sectors_op_read.sum": {
+          "value": 14801784.0,
+          "unit": "sector",
+          "raw_value": "14801784.0"
+        },
+        "lts__t_sectors_op_write.sum": {
+          "value": 1228813.0,
+          "unit": "sector",
+          "raw_value": "1228813.0"
+        },
+        "lts__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 41.91864170451752,
+          "unit": "%",
+          "raw_value": "41.91864170451752"
+        },
+        "sm__cycles_elapsed.avg.per_second": {
+          "value": 1008172876.3962932,
+          "unit": "hz",
+          "raw_value": "1008172876.3962932"
+        },
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+          "value": 37.23430258607907,
+          "unit": "%",
+          "raw_value": "37.23430258607907"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 57.894277670286534,
+          "unit": "%",
+          "raw_value": "57.894277670286534"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 24.314001316363964,
+          "unit": "%",
+          "raw_value": "24.314001316363964"
+        },
+        "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+          "value": 6.105340232855042,
+          "unit": "%",
+          "raw_value": "6.105340232855042"
+        },
+        "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": {
+          "value": 6.371033376897647,
+          "unit": "%",
+          "raw_value": "6.371033376897647"
+        },
+        "sm__inst_executed_pipe_tensor_op_imma.sum": {
+          "value": 3686400.0,
+          "unit": "inst",
+          "raw_value": "3686400.0"
+        },
+        "sm__inst_executed_pipe_tensor_op_hmma.sum": {
+          "value": 0.0,
+          "unit": "inst",
+          "raw_value": "0.0"
+        }
+      },
+      "launch": {
+        "launch__block_size": 128,
+        "launch__registers_per_thread": 91,
+        "launch__registers_per_thread_allocated": 96.0,
+        "launch__shared_mem_per_block": 50176,
+        "launch__shared_mem_per_block_driver": 1024,
+        "launch__shared_mem_per_block_dynamic": 49152,
+        "launch__occupancy_limit_blocks": 16.0,
+        "launch__occupancy_limit_registers": 5.0,
+        "launch__occupancy_limit_shared_mem": 3.0,
+        "launch__occupancy_limit_warps": 12.0,
+        "launch__waves_per_multiprocessor": 400.0
+      },
+      "resource_limited_resident_blocks_per_SM": 3.0,
+      "theoretical_warp_occupancy_percent": 25.0,
+      "replay_count": 9,
+      "all_replay_raw_outputs_bitexact": true,
+      "kernel_duration_ms": 2.455072,
+      "effective_SM_cycle_frequency_mhz": 1008.1728763962932,
+      "resources": {
+        "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+        "telemetry": {
+          "timestamp_resolution_seconds": 1,
+          "interval_ms": 100,
+          "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+          "measured_loop_start_unix_ns": 1793018410054322665,
+          "measured_loop_end_unix_ns": 1793018519726775563,
+          "selected_samples": 950,
+          "all_samples": 952,
+          "first_selected_epoch_second": 1793018410,
+          "last_selected_epoch_second": 1793018519,
+          "metrics": {
+            "gpu_mhz_min": {
+              "count": 950,
+              "minimum": 999.0,
+              "mean": 1011.8042105263158,
+              "maximum": 1019.0
+            },
+            "gpu_mhz_max": {
+              "count": 950,
+              "minimum": 999.0,
+              "mean": 1011.8042105263158,
+              "maximum": 1019.0
+            },
+            "cpu_mhz_min": {
+              "count": 950,
+              "minimum": 364.0,
+              "mean": 1158.121052631579,
+              "maximum": 1728.0
+            },
+            "cpu_mhz_max": {
+              "count": 950,
+              "minimum": 729.0,
+              "mean": 1629.6115789473683,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 950,
+              "minimum": 2133.0,
+              "mean": 2579.597894736842,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 950,
+              "minimum": 59.25,
+              "mean": 61.80072,
+              "maximum": 63.937
+            },
+            "gpu_temperature_c": {
+              "count": 950,
+              "minimum": 61.125,
+              "mean": 64.10897052631579,
+              "maximum": 66.937
+            },
+            "board_power_w": {
+              "count": 950,
+              "minimum": 6.049,
+              "mean": 14.059117894736842,
+              "maximum": 22.457
+            },
+            "ram_used_mb": {
+              "count": 950,
+              "minimum": 1487.0,
+              "mean": 2077.717894736842,
+              "maximum": 2280.0
+            },
+            "ram_total_mb": {
+              "count": 950,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 950,
+              "minimum": 0.0,
+              "mean": 31.605087719298243,
+              "maximum": 61.333333333333336
+            },
+            "gpu_util_percent": {
+              "count": 950,
+              "minimum": 0.0,
+              "mean": 44.34,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 950,
+              "minimum": 0.0,
+              "mean": 18.274736842105263,
+              "maximum": 37.0
+            },
+            "cpu_listed_cores": {
+              "count": 950,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          }
+        },
+        "rss_mib": {
+          "count": 1091,
+          "minimum": 0.2578125,
+          "mean": 5.986931427589368,
+          "maximum": 5.9921875
+        },
+        "observed_lifetime_hwm_mib": {
+          "count": 1091,
+          "minimum": 0.2578125,
+          "mean": 5.9947367667277724,
+          "maximum": 6.0
+        }
+      },
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      }
+    },
+    {
+      "id": "default_l5_module2_cv2_conv",
+      "label": "default_l5",
+      "target": "module2_cv2_conv",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1_swish_execute_kernel_trt",
+      "nvtx_layer": "model.2.cv2.conv.weight + model.2.cv2.conv.weight_QuantizeLinear + /model.2/cv2/conv/Conv + PWN(/model.2/cv2/act/Sigmoid, /model.2/cv2/act/Mul)",
+      "report_sha256": "0c5a91c935df2ed4797afbccd606e0ea2a82197e680d66b6fc865618969f3e0e",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 1701952.0,
+          "unit": "ns",
+          "raw_value": "1701952.0"
+        },
+        "l1tex__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 48.443714676859514,
+          "unit": "%",
+          "raw_value": "48.443714676859514"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 85.7047558158944,
+          "unit": "%",
+          "raw_value": "85.7047558158944"
+        },
+        "lts__t_sectors_op_read.sum": {
+          "value": 7415904.0,
+          "unit": "sector",
+          "raw_value": "7415904.0"
+        },
+        "lts__t_sectors_op_write.sum": {
+          "value": 1228813.0,
+          "unit": "sector",
+          "raw_value": "1228813.0"
+        },
+        "lts__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 33.605739872170304,
+          "unit": "%",
+          "raw_value": "33.605739872170304"
+        },
+        "sm__cycles_elapsed.avg.per_second": {
+          "value": 969962725.1532358,
+          "unit": "hz",
+          "raw_value": "969962725.1532358"
+        },
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+          "value": 55.82646305191934,
+          "unit": "%",
+          "raw_value": "55.82646305191934"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 55.82646305191934,
+          "unit": "%",
+          "raw_value": "55.82646305191934"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 16.320767828288364,
+          "unit": "%",
+          "raw_value": "16.320767828288364"
+        },
+        "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+          "value": 10.604534438793916,
+          "unit": "%",
+          "raw_value": "10.604534438793916"
+        },
+        "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": {
+          "value": 4.4149119950251094,
+          "unit": "%",
+          "raw_value": "4.4149119950251094"
+        },
+        "sm__inst_executed_pipe_tensor_op_imma.sum": {
+          "value": 3686400.0,
+          "unit": "inst",
+          "raw_value": "3686400.0"
+        },
+        "sm__inst_executed_pipe_tensor_op_hmma.sum": {
+          "value": 0.0,
+          "unit": "inst",
+          "raw_value": "0.0"
+        }
+      },
+      "launch": {
+        "launch__block_size": 128,
+        "launch__registers_per_thread": 244,
+        "launch__registers_per_thread_allocated": 248.0,
+        "launch__shared_mem_per_block": 66560,
+        "launch__shared_mem_per_block_driver": 1024,
+        "launch__shared_mem_per_block_dynamic": 65536,
+        "launch__occupancy_limit_blocks": 16.0,
+        "launch__occupancy_limit_registers": 2.0,
+        "launch__occupancy_limit_shared_mem": 2.0,
+        "launch__occupancy_limit_warps": 12.0,
+        "launch__waves_per_multiprocessor": 150.0
+      },
+      "resource_limited_resident_blocks_per_SM": 2.0,
+      "theoretical_warp_occupancy_percent": 16.666666666666668,
+      "replay_count": 9,
+      "all_replay_raw_outputs_bitexact": true,
+      "kernel_duration_ms": 1.701952,
+      "effective_SM_cycle_frequency_mhz": 969.9627251532357,
+      "resources": {
+        "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+        "telemetry": {
+          "timestamp_resolution_seconds": 1,
+          "interval_ms": 100,
+          "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+          "measured_loop_start_unix_ns": 1793018522928434961,
+          "measured_loop_end_unix_ns": 1793018629529800285,
+          "selected_samples": 930,
+          "all_samples": 930,
+          "first_selected_epoch_second": 1793018522,
+          "last_selected_epoch_second": 1793018629,
+          "metrics": {
+            "gpu_mhz_min": {
+              "count": 930,
+              "minimum": 1003.0,
+              "mean": 1012.0688172043011,
+              "maximum": 1019.0
+            },
+            "gpu_mhz_max": {
+              "count": 930,
+              "minimum": 1003.0,
+              "mean": 1012.0688172043011,
+              "maximum": 1019.0
+            },
+            "cpu_mhz_min": {
+              "count": 930,
+              "minimum": 632.0,
+              "mean": 1223.7193548387097,
+              "maximum": 1728.0
+            },
+            "cpu_mhz_max": {
+              "count": 930,
+              "minimum": 729.0,
+              "mean": 1628.752688172043,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 930,
+              "minimum": 2133.0,
+              "mean": 2559.4,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 930,
+              "minimum": 59.562,
+              "mean": 61.23749569892473,
+              "maximum": 63.093
+            },
+            "gpu_temperature_c": {
+              "count": 930,
+              "minimum": 61.25,
+              "mean": 63.30850967741935,
+              "maximum": 65.812
+            },
+            "board_power_w": {
+              "count": 930,
+              "minimum": 6.049,
+              "mean": 13.251881720430108,
+              "maximum": 21.172
+            },
+            "ram_used_mb": {
+              "count": 930,
+              "minimum": 1535.0,
+              "mean": 2145.7032258064514,
+              "maximum": 2376.0
+            },
+            "ram_total_mb": {
+              "count": 930,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 930,
+              "minimum": 0.0,
+              "mean": 33.37455197132616,
+              "maximum": 69.33333333333333
+            },
+            "gpu_util_percent": {
+              "count": 930,
+              "minimum": 0.0,
+              "mean": 38.155913978494624,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 930,
+              "minimum": 0.0,
+              "mean": 17.72043010752688,
+              "maximum": 36.0
+            },
+            "cpu_listed_cores": {
+              "count": 930,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          }
+        },
+        "rss_mib": {
+          "count": 1060,
+          "minimum": 0.38671875,
+          "mean": 5.986899321933962,
+          "maximum": 5.9921875
+        },
+        "observed_lifetime_hwm_mib": {
+          "count": 1060,
+          "minimum": 0.38671875,
+          "mean": 5.994704451650944,
+          "maximum": 6.0
+        }
+      },
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      }
+    },
+    {
+      "id": "shmem64_l5_module5_conv",
+      "label": "shmem64_l5",
+      "target": "module5_conv",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize64x64x64_stage6_warpsize2x2x1_g1_tensor16x8x32_t1r3s3_swish_execute_kernel_trt",
+      "nvtx_layer": "model.5.conv.weight + model.5.conv.weight_QuantizeLinear + /model.5/conv/Conv + PWN(/model.5/act/Sigmoid, /model.5/act/Mul)",
+      "report_sha256": "ad510ee36f179153c878808f427481e244a9a5f1c2c72250a2554b681e46cdff",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 5901120.0,
+          "unit": "ns",
+          "raw_value": "5901120.0"
+        },
+        "l1tex__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 71.40742207623977,
+          "unit": "%",
+          "raw_value": "71.40742207623977"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 58.99106700716803,
+          "unit": "%",
+          "raw_value": "58.99106700716803"
+        },
+        "lts__t_sectors_op_read.sum": {
+          "value": 27515917.0,
+          "unit": "sector",
+          "raw_value": "27515917.0"
+        },
+        "lts__t_sectors_op_write.sum": {
+          "value": 153613.0,
+          "unit": "sector",
+          "raw_value": "153613.0"
+        },
+        "lts__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 36.89616949936292,
+          "unit": "%",
+          "raw_value": "36.89616949936292"
+        },
+        "sm__cycles_elapsed.avg.per_second": {
+          "value": 853589657.5565315,
+          "unit": "hz",
+          "raw_value": "853589657.5565315"
+        },
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+          "value": 41.16625820034603,
+          "unit": "%",
+          "raw_value": "41.16625820034603"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 41.16625820034603,
+          "unit": "%",
+          "raw_value": "41.16625820034603"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 24.893874498901063,
+          "unit": "%",
+          "raw_value": "24.893874498901063"
+        },
+        "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+          "value": 15.072323146961145,
+          "unit": "%",
+          "raw_value": "15.072323146961145"
+        },
+        "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": {
+          "value": 5.6388159317704645,
+          "unit": "%",
+          "raw_value": "5.6388159317704645"
+        },
+        "sm__inst_executed_pipe_tensor_op_imma.sum": {
+          "value": 8294400.0,
+          "unit": "inst",
+          "raw_value": "8294400.0"
+        },
+        "sm__inst_executed_pipe_tensor_op_hmma.sum": {
+          "value": 0.0,
+          "unit": "inst",
+          "raw_value": "0.0"
+        }
+      },
+      "launch": {
+        "launch__block_size": 128,
+        "launch__registers_per_thread": 96,
+        "launch__registers_per_thread_allocated": 96.0,
+        "launch__shared_mem_per_block": 50176,
+        "launch__shared_mem_per_block_driver": 1024,
+        "launch__shared_mem_per_block_dynamic": 49152,
+        "launch__occupancy_limit_blocks": 16.0,
+        "launch__occupancy_limit_registers": 5.0,
+        "launch__occupancy_limit_shared_mem": 3.0,
+        "launch__occupancy_limit_warps": 12.0,
+        "launch__waves_per_multiprocessor": 50.0
+      },
+      "resource_limited_resident_blocks_per_SM": 3.0,
+      "theoretical_warp_occupancy_percent": 25.0,
+      "replay_count": 9,
+      "all_replay_raw_outputs_bitexact": true,
+      "kernel_duration_ms": 5.90112,
+      "effective_SM_cycle_frequency_mhz": 853.5896575565315,
+      "resources": {
+        "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+        "telemetry": {
+          "timestamp_resolution_seconds": 1,
+          "interval_ms": 100,
+          "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+          "measured_loop_start_unix_ns": 1793018632445335766,
+          "measured_loop_end_unix_ns": 1793018741734819387,
+          "selected_samples": 937,
+          "all_samples": 937,
+          "first_selected_epoch_second": 1793018632,
+          "last_selected_epoch_second": 1793018741,
+          "metrics": {
+            "gpu_mhz_min": {
+              "count": 937,
+              "minimum": 1003.0,
+              "mean": 1012.0106723585913,
+              "maximum": 1019.0
+            },
+            "gpu_mhz_max": {
+              "count": 937,
+              "minimum": 1003.0,
+              "mean": 1012.0106723585913,
+              "maximum": 1019.0
+            },
+            "cpu_mhz_min": {
+              "count": 937,
+              "minimum": 480.0,
+              "mean": 1166.0181430096052,
+              "maximum": 1728.0
+            },
+            "cpu_mhz_max": {
+              "count": 937,
+              "minimum": 729.0,
+              "mean": 1625.2273212379937,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 937,
+              "minimum": 2133.0,
+              "mean": 2586.931696905016,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 937,
+              "minimum": 58.875,
+              "mean": 61.830473852721454,
+              "maximum": 64.75
+            },
+            "gpu_temperature_c": {
+              "count": 937,
+              "minimum": 60.75,
+              "mean": 64.09319423692637,
+              "maximum": 67.343
+            },
+            "board_power_w": {
+              "count": 937,
+              "minimum": 6.089,
+              "mean": 14.156149413020277,
+              "maximum": 22.418
+            },
+            "ram_used_mb": {
+              "count": 937,
+              "minimum": 1666.0,
+              "mean": 2243.1334044823907,
+              "maximum": 2475.0
+            },
+            "ram_total_mb": {
+              "count": 937,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 937,
+              "minimum": 0.0,
+              "mean": 32.16524368552117,
+              "maximum": 58.666666666666664
+            },
+            "gpu_util_percent": {
+              "count": 937,
+              "minimum": 0.0,
+              "mean": 45.132337246531485,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 937,
+              "minimum": 0.0,
+              "mean": 18.24119530416222,
+              "maximum": 37.0
+            },
+            "cpu_listed_cores": {
+              "count": 937,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          }
+        },
+        "rss_mib": {
+          "count": 1087,
+          "minimum": 0.37890625,
+          "mean": 5.987023487810488,
+          "maximum": 5.9921875
+        },
+        "observed_lifetime_hwm_mib": {
+          "count": 1087,
+          "minimum": 0.37890625,
+          "mean": 5.994828800597976,
+          "maximum": 6.0
+        }
+      },
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      }
+    },
+    {
+      "id": "default_l5_module5_conv",
+      "label": "default_l5",
+      "target": "module5_conv",
+      "kernel_name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x256x64_stage4_warpsize2x4x1_g1_tensor16x8x32_t1r3s3_swish_execute_kernel_trt",
+      "nvtx_layer": "model.5.conv.weight + model.5.conv.weight_QuantizeLinear + /model.5/conv/Conv + PWN(/model.5/act/Sigmoid, /model.5/act/Mul)",
+      "report_sha256": "b2ea3b4d22a9011325ccb6fa27a6e8de315a22f5a9e2e8e77655bc00331bffec",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 3102656.0,
+          "unit": "ns",
+          "raw_value": "3102656.0"
+        },
+        "l1tex__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 61.11560607403788,
+          "unit": "%",
+          "raw_value": "61.11560607403788"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 67.49246678632097,
+          "unit": "%",
+          "raw_value": "67.49246678632097"
+        },
+        "lts__t_sectors_op_read.sum": {
+          "value": 10669533.0,
+          "unit": "sector",
+          "raw_value": "10669533.0"
+        },
+        "lts__t_sectors_op_write.sum": {
+          "value": 153613.0,
+          "unit": "sector",
+          "raw_value": "153613.0"
+        },
+        "lts__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 23.670404111785988,
+          "unit": "%",
+          "raw_value": "23.670404111785988"
+        },
+        "sm__cycles_elapsed.avg.per_second": {
+          "value": 745317882.4851998,
+          "unit": "hz",
+          "raw_value": "745317882.4851998"
+        },
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+          "value": 89.67054636502606,
+          "unit": "%",
+          "raw_value": "89.67054636502606"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 89.67054636502606,
+          "unit": "%",
+          "raw_value": "89.67054636502606"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 16.621624930465277,
+          "unit": "%",
+          "raw_value": "16.621624930465277"
+        },
+        "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+          "value": 1.7596106697177718,
+          "unit": "%",
+          "raw_value": "1.7596106697177718"
+        },
+        "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": {
+          "value": 36.83169995912199,
+          "unit": "%",
+          "raw_value": "36.83169995912199"
+        },
+        "sm__inst_executed_pipe_tensor_op_imma.sum": {
+          "value": 8294400.0,
+          "unit": "inst",
+          "raw_value": "8294400.0"
+        },
+        "sm__inst_executed_pipe_tensor_op_hmma.sum": {
+          "value": 0.0,
+          "unit": "inst",
+          "raw_value": "0.0"
+        }
+      },
+      "launch": {
+        "launch__block_size": 256,
+        "launch__registers_per_thread": 244,
+        "launch__registers_per_thread_allocated": 248.0,
+        "launch__shared_mem_per_block": 99328,
+        "launch__shared_mem_per_block_driver": 1024,
+        "launch__shared_mem_per_block_dynamic": 98304,
+        "launch__occupancy_limit_blocks": 16.0,
+        "launch__occupancy_limit_registers": 1.0,
+        "launch__occupancy_limit_shared_mem": 1.0,
+        "launch__occupancy_limit_warps": 6.0,
+        "launch__waves_per_multiprocessor": 18.75
+      },
+      "resource_limited_resident_blocks_per_SM": 1.0,
+      "theoretical_warp_occupancy_percent": 16.666666666666668,
+      "replay_count": 9,
+      "all_replay_raw_outputs_bitexact": true,
+      "kernel_duration_ms": 3.102656,
+      "effective_SM_cycle_frequency_mhz": 745.3178824851998,
+      "resources": {
+        "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+        "telemetry": {
+          "timestamp_resolution_seconds": 1,
+          "interval_ms": 100,
+          "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+          "measured_loop_start_unix_ns": 1793018744645542934,
+          "measured_loop_end_unix_ns": 1793018851731882810,
+          "selected_samples": 933,
+          "all_samples": 933,
+          "first_selected_epoch_second": 1793018744,
+          "last_selected_epoch_second": 1793018851,
+          "metrics": {
+            "gpu_mhz_min": {
+              "count": 933,
+              "minimum": 1002.0,
+              "mean": 1012.4372990353697,
+              "maximum": 1019.0
+            },
+            "gpu_mhz_max": {
+              "count": 933,
+              "minimum": 1002.0,
+              "mean": 1012.4372990353697,
+              "maximum": 1019.0
+            },
+            "cpu_mhz_min": {
+              "count": 933,
+              "minimum": 729.0,
+              "mean": 1244.8628081457664,
+              "maximum": 1728.0
+            },
+            "cpu_mhz_max": {
+              "count": 933,
+              "minimum": 729.0,
+              "mean": 1626.7717041800643,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 933,
+              "minimum": 2133.0,
+              "mean": 2560.3140407288315,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 933,
+              "minimum": 60.125,
+              "mean": 62.21979099678457,
+              "maximum": 64.281
+            },
+            "gpu_temperature_c": {
+              "count": 933,
+              "minimum": 61.937,
+              "mean": 64.15364415862808,
+              "maximum": 66.718
+            },
+            "board_power_w": {
+              "count": 933,
+              "minimum": 6.209,
+              "mean": 13.275551982851018,
+              "maximum": 21.133
+            },
+            "ram_used_mb": {
+              "count": 933,
+              "minimum": 1744.0,
+              "mean": 2334.650589496249,
+              "maximum": 2565.0
+            },
+            "ram_total_mb": {
+              "count": 933,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 933,
+              "minimum": 0.0,
+              "mean": 33.62790282243658,
+              "maximum": 64.83333333333333
+            },
+            "gpu_util_percent": {
+              "count": 933,
+              "minimum": 0.0,
+              "mean": 38.51554126473741,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 933,
+              "minimum": 0.0,
+              "mean": 17.622722400857448,
+              "maximum": 36.0
+            },
+            "cpu_listed_cores": {
+              "count": 933,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          }
+        },
+        "rss_mib": {
+          "count": 1066,
+          "minimum": 0.38671875,
+          "mean": 5.986932750938086,
+          "maximum": 5.99609375
+        },
+        "observed_lifetime_hwm_mib": {
+          "count": 1066,
+          "minimum": 0.38671875,
+          "mean": 5.994734257739212,
+          "maximum": 6.0
+        }
+      },
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      }
+    },
+    {
+      "id": "shmem64_l5_input_CHW4_to_CHW32",
+      "label": "shmem64_l5",
+      "target": "input_CHW4_to_CHW32",
+      "kernel_name": "cuInt8::ncqhw4ToNc32hw32(const char4 *, char4 *, nvinfer1::rt::ReducedDivisorBase<int>, int, int, nvinfer1::rt::ReducedDivisorBase<int>, nvinfer1::rt::ReducedDivisorBase<int>, int, int, const float *, const float *)",
+      "nvtx_layer": "Reformatting CopyNode for Input Tensor 0 to model.0.conv.weight + model.0.conv.weight_QuantizeLinear + /model.0/conv/Conv + PWN(/model.0/act/Sigmoid, /model.0/act/Mul)",
+      "report_sha256": "8c82eb57aa561ca47cd0be1254acb494a98554b8c6c42e3bca400e685acdf0af",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 2129952.0,
+          "unit": "ns",
+          "raw_value": "2129952.0"
+        },
+        "l1tex__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 29.962486078977708,
+          "unit": "%",
+          "raw_value": "29.962486078977708"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 94.11430891908704,
+          "unit": "%",
+          "raw_value": "94.11430891908704"
+        },
+        "lts__t_sectors_op_read.sum": {
+          "value": 204969.0,
+          "unit": "sector",
+          "raw_value": "204969.0"
+        },
+        "lts__t_sectors_op_write.sum": {
+          "value": 3276813.0,
+          "unit": "sector",
+          "raw_value": "3276813.0"
+        },
+        "lts__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 25.87750430158276,
+          "unit": "%",
+          "raw_value": "25.87750430158276"
+        },
+        "sm__cycles_elapsed.avg.per_second": {
+          "value": 1007129268.6407958,
+          "unit": "hz",
+          "raw_value": "1007129268.6407958"
+        },
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+          "value": 1.193396971848418,
+          "unit": "%",
+          "raw_value": "1.193396971848418"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 61.47279579346214,
+          "unit": "%",
+          "raw_value": "61.47279579346214"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 91.71995296985742,
+          "unit": "%",
+          "raw_value": "91.71995296985742"
+        },
+        "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+          "value": 58.56968131953624,
+          "unit": "%",
+          "raw_value": "58.56968131953624"
+        },
+        "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": {
+          "value": 3.1426423148870244,
+          "unit": "%",
+          "raw_value": "3.1426423148870244"
+        },
+        "sm__inst_executed_pipe_tensor_op_imma.sum": {
+          "value": 0.0,
+          "unit": "inst",
+          "raw_value": "0.0"
+        },
+        "sm__inst_executed_pipe_tensor_op_hmma.sum": {
+          "value": 409600.0,
+          "unit": "inst",
+          "raw_value": "409600.0"
+        }
+      },
+      "launch": {
+        "launch__block_size": 128,
+        "launch__registers_per_thread": 23,
+        "launch__registers_per_thread_allocated": 24.0,
+        "launch__shared_mem_per_block": 1024,
+        "launch__shared_mem_per_block_driver": 1024,
+        "launch__shared_mem_per_block_dynamic": 0,
+        "launch__occupancy_limit_blocks": 16.0,
+        "launch__occupancy_limit_registers": 21.0,
+        "launch__occupancy_limit_shared_mem": 16.0,
+        "launch__occupancy_limit_warps": 12.0,
+        "launch__waves_per_multiprocessor": 1066.6666666666667
+      },
+      "resource_limited_resident_blocks_per_SM": 12.0,
+      "theoretical_warp_occupancy_percent": 100.0,
+      "replay_count": 9,
+      "all_replay_raw_outputs_bitexact": true,
+      "kernel_duration_ms": 2.129952,
+      "effective_SM_cycle_frequency_mhz": 1007.1292686407958,
+      "resources": {
+        "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+        "telemetry": {
+          "timestamp_resolution_seconds": 1,
+          "interval_ms": 100,
+          "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+          "measured_loop_start_unix_ns": 1793018854695824979,
+          "measured_loop_end_unix_ns": 1793018964286244605,
+          "selected_samples": 953,
+          "all_samples": 953,
+          "first_selected_epoch_second": 1793018854,
+          "last_selected_epoch_second": 1793018964,
+          "metrics": {
+            "gpu_mhz_min": {
+              "count": 953,
+              "minimum": 1002.0,
+              "mean": 1012.1017838405037,
+              "maximum": 1019.0
+            },
+            "gpu_mhz_max": {
+              "count": 953,
+              "minimum": 1002.0,
+              "mean": 1012.1017838405037,
+              "maximum": 1019.0
+            },
+            "cpu_mhz_min": {
+              "count": 953,
+              "minimum": 670.0,
+              "mean": 1185.601259181532,
+              "maximum": 1728.0
+            },
+            "cpu_mhz_max": {
+              "count": 953,
+              "minimum": 729.0,
+              "mean": 1630.928646379853,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 953,
+              "minimum": 2133.0,
+              "mean": 2581.547743966422,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 953,
+              "minimum": 60.218,
+              "mean": 62.826627492130115,
+              "maximum": 65.187
+            },
+            "gpu_temperature_c": {
+              "count": 953,
+              "minimum": 61.875,
+              "mean": 64.95846274921301,
+              "maximum": 67.968
+            },
+            "board_power_w": {
+              "count": 953,
+              "minimum": 6.169,
+              "mean": 14.10026757607555,
+              "maximum": 22.496
+            },
+            "ram_used_mb": {
+              "count": 953,
+              "minimum": 1786.0,
+              "mean": 2385.750262329486,
+              "maximum": 2613.0
+            },
+            "ram_total_mb": {
+              "count": 953,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 953,
+              "minimum": 0.0,
+              "mean": 31.613326337880377,
+              "maximum": 60.5
+            },
+            "gpu_util_percent": {
+              "count": 953,
+              "minimum": 0.0,
+              "mean": 44.14690451206716,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 953,
+              "minimum": 0.0,
+              "mean": 18.30430220356768,
+              "maximum": 37.0
+            },
+            "cpu_listed_cores": {
+              "count": 953,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          }
+        },
+        "rss_mib": {
+          "count": 1090,
+          "minimum": 0.16015625,
+          "mean": 5.986837012614679,
+          "maximum": 5.9921875
+        },
+        "observed_lifetime_hwm_mib": {
+          "count": 1090,
+          "minimum": 0.16015625,
+          "mean": 5.994642345183486,
+          "maximum": 6.0
+        }
+      },
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      }
+    },
+    {
+      "id": "default_l5_input_CHW4_to_CHW32",
+      "label": "default_l5",
+      "target": "input_CHW4_to_CHW32",
+      "kernel_name": "cuInt8::ncqhw4ToNc32hw32(const char4 *, char4 *, nvinfer1::rt::ReducedDivisorBase<int>, int, int, nvinfer1::rt::ReducedDivisorBase<int>, nvinfer1::rt::ReducedDivisorBase<int>, int, int, const float *, const float *)",
+      "nvtx_layer": "Reformatting CopyNode for Input Tensor 0 to model.0.conv.weight + model.0.conv.weight_QuantizeLinear + /model.0/conv/Conv + PWN(/model.0/act/Sigmoid, /model.0/act/Mul)",
+      "report_sha256": "400fe20bdf182f7f8d380c8a602c630b27b05f799d67a37c14c5a3459a110341",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 2124096.0,
+          "unit": "ns",
+          "raw_value": "2124096.0"
+        },
+        "l1tex__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 29.912954396317826,
+          "unit": "%",
+          "raw_value": "29.912954396317826"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 94.11433594760767,
+          "unit": "%",
+          "raw_value": "94.11433594760767"
+        },
+        "lts__t_sectors_op_read.sum": {
+          "value": 204968.0,
+          "unit": "sector",
+          "raw_value": "204968.0"
+        },
+        "lts__t_sectors_op_write.sum": {
+          "value": 3276813.0,
+          "unit": "sector",
+          "raw_value": "3276813.0"
+        },
+        "lts__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 25.940028039793972,
+          "unit": "%",
+          "raw_value": "25.940028039793972"
+        },
+        "sm__cycles_elapsed.avg.per_second": {
+          "value": 1011597404.2604476,
+          "unit": "hz",
+          "raw_value": "1011597404.2604476"
+        },
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+          "value": 1.191401432474066,
+          "unit": "%",
+          "raw_value": "1.191401432474066"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 61.37000402563375,
+          "unit": "%",
+          "raw_value": "61.37000402563375"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 91.37101652691916,
+          "unit": "%",
+          "raw_value": "91.37101652691916"
+        },
+        "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+          "value": 58.33916000225218,
+          "unit": "%",
+          "raw_value": "58.33916000225218"
+        },
+        "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": {
+          "value": 3.1495084033681855,
+          "unit": "%",
+          "raw_value": "3.1495084033681855"
+        },
+        "sm__inst_executed_pipe_tensor_op_imma.sum": {
+          "value": 0.0,
+          "unit": "inst",
+          "raw_value": "0.0"
+        },
+        "sm__inst_executed_pipe_tensor_op_hmma.sum": {
+          "value": 409600.0,
+          "unit": "inst",
+          "raw_value": "409600.0"
+        }
+      },
+      "launch": {
+        "launch__block_size": 128,
+        "launch__registers_per_thread": 23,
+        "launch__registers_per_thread_allocated": 24.0,
+        "launch__shared_mem_per_block": 1024,
+        "launch__shared_mem_per_block_driver": 1024,
+        "launch__shared_mem_per_block_dynamic": 0,
+        "launch__occupancy_limit_blocks": 16.0,
+        "launch__occupancy_limit_registers": 21.0,
+        "launch__occupancy_limit_shared_mem": 16.0,
+        "launch__occupancy_limit_warps": 12.0,
+        "launch__waves_per_multiprocessor": 1066.6666666666667
+      },
+      "resource_limited_resident_blocks_per_SM": 12.0,
+      "theoretical_warp_occupancy_percent": 100.0,
+      "replay_count": 9,
+      "all_replay_raw_outputs_bitexact": true,
+      "kernel_duration_ms": 2.124096,
+      "effective_SM_cycle_frequency_mhz": 1011.5974042604477,
+      "resources": {
+        "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+        "telemetry": {
+          "timestamp_resolution_seconds": 1,
+          "interval_ms": 100,
+          "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+          "measured_loop_start_unix_ns": 1793018967249051967,
+          "measured_loop_end_unix_ns": 1793019074737308524,
+          "selected_samples": 939,
+          "all_samples": 939,
+          "first_selected_epoch_second": 1793018967,
+          "last_selected_epoch_second": 1793019074,
+          "metrics": {
+            "gpu_mhz_min": {
+              "count": 939,
+              "minimum": 1002.0,
+              "mean": 1012.2523961661342,
+              "maximum": 1019.0
+            },
+            "gpu_mhz_max": {
+              "count": 939,
+              "minimum": 1002.0,
+              "mean": 1012.2523961661342,
+              "maximum": 1019.0
+            },
+            "cpu_mhz_min": {
+              "count": 939,
+              "minimum": 729.0,
+              "mean": 1219.1458998935038,
+              "maximum": 1728.0
+            },
+            "cpu_mhz_max": {
+              "count": 939,
+              "minimum": 729.0,
+              "mean": 1626.1139510117146,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 939,
+              "minimum": 2133.0,
+              "mean": 2557.583599574015,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 939,
+              "minimum": 61.093,
+              "mean": 62.870601703940366,
+              "maximum": 65.0
+            },
+            "gpu_temperature_c": {
+              "count": 939,
+              "minimum": 62.625,
+              "mean": 64.70256762513313,
+              "maximum": 67.125
+            },
+            "board_power_w": {
+              "count": 939,
+              "minimum": 6.129,
+              "mean": 13.25826517571885,
+              "maximum": 21.133
+            },
+            "ram_used_mb": {
+              "count": 939,
+              "minimum": 1823.0,
+              "mean": 2436.6038338658145,
+              "maximum": 2657.0
+            },
+            "ram_total_mb": {
+              "count": 939,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 939,
+              "minimum": 0.0,
+              "mean": 33.24423145189918,
+              "maximum": 59.833333333333336
+            },
+            "gpu_util_percent": {
+              "count": 939,
+              "minimum": 0.0,
+              "mean": 37.74866879659212,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 939,
+              "minimum": 0.0,
+              "mean": 17.588924387646433,
+              "maximum": 36.0
+            },
+            "cpu_listed_cores": {
+              "count": 939,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          }
+        },
+        "rss_mib": {
+          "count": 1069,
+          "minimum": 0.45703125,
+          "mean": 5.987009617633302,
+          "maximum": 5.9921875
+        },
+        "observed_lifetime_hwm_mib": {
+          "count": 1069,
+          "minimum": 0.45703125,
+          "mean": 5.994814809401309,
+          "maximum": 6.0
+        }
+      },
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      }
+    }
+  ],
+  "ncu_mechanism": {
+    "pairs": [
+      {
+        "target": "module2_cv2_conv",
+        "default_l5": {
+          "tile_from_function_name": "128x128x64",
+          "pipeline_stages_from_function_name": 4,
+          "grid_blocks": 2400,
+          "shared_bytes_including_driver": 66560,
+          "allocated_registers_per_thread": 248.0,
+          "resident_blocks_per_SM": 2.0,
+          "actual_active_warps_percent": 16.320767828288364,
+          "Tensor_activity_percent": 55.82646305191934
+        },
+        "shmem64_l5": {
+          "tile_from_function_name": "64x64x64",
+          "pipeline_stages_from_function_name": 6,
+          "grid_blocks": 9600,
+          "shared_bytes_including_driver": 50176,
+          "allocated_registers_per_thread": 96.0,
+          "resident_blocks_per_SM": 3.0,
+          "actual_active_warps_percent": 24.314001316363964,
+          "Tensor_activity_percent": 37.23430258607907
+        }
+      },
+      {
+        "target": "module5_conv",
+        "default_l5": {
+          "tile_from_function_name": "128x256x64",
+          "pipeline_stages_from_function_name": 4,
+          "grid_blocks": 150,
+          "shared_bytes_including_driver": 99328,
+          "allocated_registers_per_thread": 248.0,
+          "resident_blocks_per_SM": 1.0,
+          "actual_active_warps_percent": 16.621624930465277,
+          "Tensor_activity_percent": 89.67054636502606
+        },
+        "shmem64_l5": {
+          "tile_from_function_name": "64x64x64",
+          "pipeline_stages_from_function_name": 6,
+          "grid_blocks": 1200,
+          "shared_bytes_including_driver": 50176,
+          "allocated_registers_per_thread": 96.0,
+          "resident_blocks_per_SM": 3.0,
+          "actual_active_warps_percent": 24.893874498901063,
+          "Tensor_activity_percent": 41.16625820034603
+        }
+      }
+    ],
+    "interpretation": "Cap replaces the selected large-tile kernels with smaller-tile kernels, raises warp occupancy, but Tensor activity and independent whole-model performance regress. Grid/register/shared-memory changes support altered scheduling/reuse behavior; individual costs are not uniquely isolated. Same selected Conv IMMA counts and native MAC formats do not imply same performance.",
+    "no_SASS_opcode_or_accumulator_claim": true
+  },
+  "interpretation": [
+    "ONNX nodes, fused native layers and actual selected CUDA functions are separate objects.",
+    "No direct DQ-Q chain found; equal-scale attention reshape patterns were already native NoOp in prior audit.",
+    "model.2 residual48-channel branches have real packing/alias/FP16 pointwise boundaries. Padding64 is a testable hypothesis, not a proven cause or speedup.",
+    "model.3/model.5 dense INT8 Conv are real compute costs; model.5 selected NCU Tensor activity is high despite low warp occupancy.",
+    "The model.0 input pack32 path is a concrete secondary fusion opportunity but small in whole-Engine terms.",
+    "Sensitive FP16 neck/head positions are empirical quality fallbacks; removing those Q/DQ boundaries is not a semantics-preserving reformat cleanup.",
+    "Inspector type/shape descriptions omit allocation alias/stride details; unresolved edges stay explicit."
+  ],
+  "limitations": [
+    "Separate trtexec C1 profile, not application C2 service or video FPS.",
+    "Only selected kernels have NCU data; no whole-model DRAM/ISA claim.",
+    "Native name hints are heuristic; cross-module attribution is not unique primitive isolation."
+  ],
+  "module_costs": [
+    {
+      "group": "model.2",
+      "average_ms": 15.011995161290322,
+      "percentage": 18.05083630493096,
+      "reformat_ms": 6.206263709677419
+    },
+    {
+      "group": "model.23",
+      "average_ms": 7.851020806451613,
+      "percentage": 9.440283578647525,
+      "reformat_ms": 0.2605000806451613
+    },
+    {
+      "group": "model.4",
+      "average_ms": 7.061422580645161,
+      "percentage": 8.49084893204915,
+      "reformat_ms": 1.4917870967741935
+    },
+    {
+      "group": "model.16",
+      "average_ms": 6.098876612903226,
+      "percentage": 7.333457158803493,
+      "reformat_ms": 1.495508064516129
+    },
+    {
+      "group": "model.19",
+      "average_ms": 5.821156451612903,
+      "percentage": 6.999518790440754,
+      "reformat_ms": 1.5652640322580644
+    },
+    {
+      "group": "model.13",
+      "average_ms": 4.132733951612903,
+      "percentage": 4.969313089359067,
+      "reformat_ms": 0.8027216129032259
+    },
+    {
+      "group": "model.10",
+      "average_ms": 3.921935080645161,
+      "percentage": 4.715842723013978,
+      "reformat_ms": 0.4529524193548387
+    },
+    {
+      "group": "model.6",
+      "average_ms": 3.908106370967742,
+      "percentage": 4.699214701754074,
+      "reformat_ms": 0.8009572580645161
+    },
+    {
+      "group": "model.0",
+      "average_ms": 3.8672258064516125,
+      "percentage": 4.650058785421471,
+      "reformat_ms": 1.7260483870967742
+    },
+    {
+      "group": "model.2+model.3",
+      "average_ms": 3.189741935483871,
+      "percentage": 3.8354335259087615,
+      "reformat_ms": 0
+    },
+    {
+      "group": "model.4+model.5",
+      "average_ms": 3.016935483870968,
+      "percentage": 3.6276462906354743,
+      "reformat_ms": 0
+    },
+    {
+      "group": "model.22",
+      "average_ms": 2.377216935483871,
+      "percentage": 2.8584310947806544,
+      "reformat_ms": 0.33845467741935487
+    },
+    {
+      "group": "model.0+model.1",
+      "average_ms": 2.205475806451613,
+      "percentage": 2.6519248327097,
+      "reformat_ms": 0
+    },
+    {
+      "group": "model.16+model.23",
+      "average_ms": 1.9301104838709677,
+      "percentage": 2.320817987246895,
+      "reformat_ms": 0.5303322580645161
+    },
+    {
+      "group": "model.20",
+      "average_ms": 1.791225806451613,
+      "percentage": 2.1538192272270154,
+      "reformat_ms": 0
+    },
+    {
+      "group": "model.8",
+      "average_ms": 1.3486235483870967,
+      "percentage": 1.6216220860291168,
+      "reformat_ms": 0.3024410483870968
+    },
+    {
+      "group": "model.15+model.16",
+      "average_ms": 1.2640806451612905,
+      "percentage": 1.5199653714834216,
+      "reformat_ms": 0
+    },
+    {
+      "group": "model.16+model.17+model.18",
+      "average_ms": 0.9747419354838709,
+      "percentage": 1.1720565406482983,
+      "reformat_ms": 0
+    },
+    {
+      "group": "model.6+model.7",
+      "average_ms": 0.8488064516129031,
+      "percentage": 1.0206282474791897,
+      "reformat_ms": 0
+    },
+    {
+      "group": "model.9",
+      "average_ms": 0.8248424193548387,
+      "percentage": 0.9918132352940121,
+      "reformat_ms": 0.16153806451612904
+    },
+    {
+      "group": "model.1+model.2",
+      "average_ms": 0.7061564516129032,
+      "percentage": 0.8491019599182845,
+      "reformat_ms": 0
+    },
+    {
+      "group": "model.18+model.19",
+      "average_ms": 0.5890879032258064,
+      "percentage": 0.7083355141069778,
+      "reformat_ms": 0
+    },
+    {
+      "group": "model.12+model.13",
+      "average_ms": 0.5856887096774194,
+      "percentage": 0.7042482301949147,
+      "reformat_ms": 0
+    },
+    {
+      "group": "model.3+model.4",
+      "average_ms": 0.5657104838709678,
+      "percentage": 0.6802258614277634,
+      "reformat_ms": 0
+    },
+    {
+      "group": "model.14",
+      "average_ms": 0.4741798387096774,
+      "percentage": 0.5701668935863988,
+      "reformat_ms": 0
+    },
+    {
+      "group": "unattributed",
+      "average_ms": 0.45376419354838715,
+      "percentage": 0.5456185597435886,
+      "reformat_ms": 0.45376419354838715
+    },
+    {
+      "group": "model.14+model.15",
+      "average_ms": 0.41400564516129035,
+      "percentage": 0.49781178649683544,
+      "reformat_ms": 0
+    },
+    {
+      "group": "model.5+model.6",
+      "average_ms": 0.3772895161290323,
+      "percentage": 0.453663302048813,
+      "reformat_ms": 0
+    },
+    {
+      "group": "model.22+model.23",
+      "average_ms": 0.3082685483870968,
+      "percentage": 0.37067059009202935,
+      "reformat_ms": 0.08158064516129032
+    },
+    {
+      "group": "model.21+model.22",
+      "average_ms": 0.23143951612903224,
+      "percentage": 0.27828924638279107,
+      "reformat_ms": 0
+    },
+    {
+      "group": "model.13+model.14",
+      "average_ms": 0.19453951612903228,
+      "percentage": 0.23391967042066422,
+      "reformat_ms": 0
+    },
+    {
+      "group": "model.13+model.18",
+      "average_ms": 0.1810475806451613,
+      "percentage": 0.2176965957234358,
+      "reformat_ms": 0
+    },
+    {
+      "group": "model.7+model.8",
+      "average_ms": 0.11406370967741936,
+      "percentage": 0.13715334501502024,
+      "reformat_ms": 0
+    },
+    {
+      "group": "model.11+model.12",
+      "average_ms": 0.10695483870967741,
+      "percentage": 0.12860544283593667,
+      "reformat_ms": 0
+    },
+    {
+      "group": "model.21",
+      "average_ms": 0.10210967741935484,
+      "percentage": 0.12277948749935877,
+      "reformat_ms": 0.10210967741935484
+    },
+    {
+      "group": "model.11",
+      "average_ms": 0.09563306451612903,
+      "percentage": 0.11499182982491517,
+      "reformat_ms": 0
+    },
+    {
+      "group": "model.9+model.10",
+      "average_ms": 0.09491370967741936,
+      "percentage": 0.11412685776096253,
+      "reformat_ms": 0
+    },
+    {
+      "group": "model.10+model.21",
+      "average_ms": 0.048224032258064514,
+      "percentage": 0.05798590413209354,
+      "reformat_ms": 0
+    },
+    {
+      "group": "model.8+model.9",
+      "average_ms": 0.047230725806451615,
+      "percentage": 0.056791525106117687,
+      "reformat_ms": 0
+    },
+    {
+      "group": "model.10+model.11",
+      "average_ms": 0.028513064516129033,
+      "percentage": 0.03428489382009248,
+      "reformat_ms": 0
+    }
+  ],
+  "top_reformats": [
+    {
+      "rank": 1,
+      "index": 2,
+      "name": "Reformatting CopyNode for Input Tensor 0 to model.0.conv.weight + model.0.conv.weight_QuantizeLinear + /model.0/conv/Conv + PWN(/model.0/act/Sigmoid, /model.0/act/Mul)",
+      "average_ms": 1.7260483870967742,
+      "reported_average_ms": 1.72605,
+      "percentage": 2.075448103674714,
+      "category": "same_INT8_layout",
+      "inputs": [
+        {
+          "Name": "images_QuantizeLinear_Output",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            3,
+            640,
+            640
+          ],
+          "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+        }
+      ],
+      "outputs": [
+        {
+          "Name": "Reformatted Input Tensor 0 to model.0.conv.weight + model.0.conv.weight_QuantizeLinear + /model.0/conv/Conv + PWN(/model.0/act/Sigmoid, /model.0/act/Mul)",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            3,
+            640,
+            640
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+        }
+      ],
+      "upstream": [
+        {
+          "index": 1,
+          "name": "images_cast_to_fp16",
+          "type": "NoOp",
+          "shape": [
+            4,
+            3,
+            640,
+            640
+          ],
+          "format": "Four wide channel vectorized row major Int8 format",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": []
+        }
+      ],
+      "downstream": [
+        {
+          "index": 3,
+          "name": "model.0.conv.weight + model.0.conv.weight_QuantizeLinear + /model.0/conv/Conv + PWN(/model.0/act/Sigmoid, /model.0/act/Mul)",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            3,
+            640,
+            640
+          ],
+          "format": "Thirty-two wide channel vectorized row major Int8 format",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "model.0.conv.weight_QuantizeLinear",
+            "/model.0/conv/Conv",
+            "/model.0/act/Sigmoid",
+            "/model.0/act/Mul",
+            "/model.0/act/Mul_output_0_QuantizeLinear",
+            "images_DequantizeLinear",
+            "model.0.conv.weight_DequantizeLinear"
+          ]
+        }
+      ],
+      "onnx_metadata": [],
+      "module_group_hint": "model.0",
+      "constraint": "Format description alone does not expose allocation offsets/strides. Same precision/shape/format is not proof of redundancy.",
+      "opportunity": "Investigate alias/concat placement and adjacent layouts; test total neighborhood cost, never remove by type equality alone."
+    },
+    {
+      "rank": 2,
+      "index": 19,
+      "name": "Reformatting CopyNode for Output Tensor 0 to model.2.m.0.m.1.cv2.conv.weight + model.2.m.0.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.0/m/m.1/cv2/conv/Conv",
+      "average_ms": 0.552541129032258,
+      "reported_average_ms": 0.552541,
+      "percentage": 0.6643906665798411,
+      "category": "same_FP16_layout",
+      "inputs": [
+        {
+          "Name": "Reformatted Output Tensor 0 to model.2.m.0.m.1.cv2.conv.weight + model.2.m.0.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.0/m/m.1/cv2/conv/Conv",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+        }
+      ],
+      "outputs": [
+        {
+          "Name": "/model.2/m.0/m/m.1/cv2/conv/Conv_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+        }
+      ],
+      "upstream": [
+        {
+          "index": 18,
+          "name": "model.2.m.0.m.1.cv2.conv.weight + model.2.m.0.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.0/m/m.1/cv2/conv/Conv",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Thirty-two wide channel vectorized row major FP16 format",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "model.2.m.0.m.1.cv2.conv.weight_QuantizeLinear",
+            "/model.2/m.0/m/m.1/cv2/conv/Conv",
+            "/model.2/m.0/m/m.1/cv1/act/Mul_output_0_DequantizeLinear",
+            "model.2.m.0.m.1.cv2.conv.weight_DequantizeLinear"
+          ]
+        }
+      ],
+      "downstream": [
+        {
+          "index": 22,
+          "name": "__myl_CastCastMulTanhMulAddMulAddCast_myl22_0",
+          "type": "kgen",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Half",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "/model.2/m.0/m/m.1/cv2/act/Sigmoid",
+            "/model.2/m.0/m/m.1/cv2/act/Mul",
+            "/model.2/m.0/m/m.1/Add"
+          ]
+        }
+      ],
+      "onnx_metadata": [],
+      "module_group_hint": "model.2",
+      "constraint": "Format description alone does not expose allocation offsets/strides. Same precision/shape/format is not proof of redundancy.",
+      "opportunity": "Investigate alias/concat placement and adjacent layouts; test total neighborhood cost, never remove by type equality alone."
+    },
+    {
+      "rank": 3,
+      "index": 308,
+      "name": "Reformatting CopyNode for Input Tensor 0 to model.23.cv3.0.0.0.conv.weight + model.23.cv3.0.0.0.conv.weight_QuantizeLinear + /model.23/cv3.0/cv3.0.0/cv3.0.0.0/conv/Conv",
+      "average_ms": 0.5303322580645161,
+      "reported_average_ms": 0.530332,
+      "percentage": 0.6376861086547381,
+      "category": "same_INT8_layout",
+      "inputs": [
+        {
+          "Name": "/model.16/cv2/act/Mul_output_0_QuantizeLinear_Output",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            384,
+            80,
+            80
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+        }
+      ],
+      "outputs": [
+        {
+          "Name": "Reformatted Input Tensor 0 to model.23.cv3.0.0.0.conv.weight + model.23.cv3.0.0.0.conv.weight_QuantizeLinear + /model.23/cv3.0/cv3.0.0/cv3.0.0.0/conv/Conv",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            384,
+            80,
+            80
+          ],
+          "Format/Datatype": "Channel major INT8 format where channel % 16 == 0"
+        }
+      ],
+      "upstream": [
+        {
+          "index": 306,
+          "name": "model.16.cv2.conv.weight + model.16.cv2.conv.weight_QuantizeLinear + /model.16/cv2/conv/Conv + PWN(/model.16/cv2/act/Sigmoid, /model.16/cv2/act/Mul)",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            384,
+            80,
+            80
+          ],
+          "format": "Thirty-two wide channel vectorized row major Int8 format",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "model.16.cv2.conv.weight_QuantizeLinear",
+            "/model.16/cv2/conv/Conv",
+            "/model.16/cv2/act/Sigmoid",
+            "/model.16/cv2/act/Mul",
+            "/model.16/cv2/act/Mul_output_0_QuantizeLinear",
+            "/model.16/Concat_output_0_DequantizeLinear",
+            "model.16.cv2.conv.weight_DequantizeLinear"
+          ]
+        }
+      ],
+      "downstream": [
+        {
+          "index": 309,
+          "name": "model.23.cv3.0.0.0.conv.weight + model.23.cv3.0.0.0.conv.weight_QuantizeLinear + /model.23/cv3.0/cv3.0.0/cv3.0.0.0/conv/Conv",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            384,
+            80,
+            80
+          ],
+          "format": "Channel major INT8 format where channel % 16 == 0",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "model.23.cv3.0.0.0.conv.weight_QuantizeLinear",
+            "/model.23/cv3.0/cv3.0.0/cv3.0.0.0/conv/Conv",
+            "/model.16/cv2/act/Mul_output_0_DequantizeLinear",
+            "model.23.cv3.0.0.0.conv.weight_DequantizeLinear"
+          ]
+        }
+      ],
+      "onnx_metadata": [],
+      "module_group_hint": "model.16+model.23",
+      "constraint": "Format description alone does not expose allocation offsets/strides. Same precision/shape/format is not proof of redundancy.",
+      "opportunity": "Investigate alias/concat placement and adjacent layouts; test total neighborhood cost, never remove by type equality alone."
+    },
+    {
+      "rank": 4,
+      "index": 32,
+      "name": "Reformatting CopyNode for Output Tensor 0 to model.2.m.1.m.0.cv2.conv.weight + model.2.m.1.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.1/m/m.0/cv2/conv/Conv",
+      "average_ms": 0.5050814516129032,
+      "reported_average_ms": 0.505081,
+      "percentage": 0.6073238437506784,
+      "category": "same_FP16_layout",
+      "inputs": [
+        {
+          "Name": "Reformatted Output Tensor 0 to model.2.m.1.m.0.cv2.conv.weight + model.2.m.1.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.1/m/m.0/cv2/conv/Conv",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+        }
+      ],
+      "outputs": [
+        {
+          "Name": "/model.2/m.1/m/m.0/cv2/conv/Conv_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+        }
+      ],
+      "upstream": [
+        {
+          "index": 31,
+          "name": "model.2.m.1.m.0.cv2.conv.weight + model.2.m.1.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.1/m/m.0/cv2/conv/Conv",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Thirty-two wide channel vectorized row major FP16 format",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "model.2.m.1.m.0.cv2.conv.weight_QuantizeLinear",
+            "/model.2/m.1/m/m.0/cv2/conv/Conv",
+            "/model.2/m.1/m/m.0/cv1/act/Mul_output_0_DequantizeLinear",
+            "model.2.m.1.m.0.cv2.conv.weight_DequantizeLinear"
+          ]
+        }
+      ],
+      "downstream": [
+        {
+          "index": 35,
+          "name": "__myl_CastCastMulTanhMulAddMulAddCast_myl35_0",
+          "type": "kgen",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Half",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "/model.2/m.1/m/m.0/cv2/act/Sigmoid",
+            "/model.2/m.1/m/m.0/cv2/act/Mul",
+            "/model.2/m.1/m/m.0/Add"
+          ]
+        }
+      ],
+      "onnx_metadata": [],
+      "module_group_hint": "model.2",
+      "constraint": "Format description alone does not expose allocation offsets/strides. Same precision/shape/format is not proof of redundancy.",
+      "opportunity": "Investigate alias/concat placement and adjacent layouts; test total neighborhood cost, never remove by type equality alone."
+    },
+    {
+      "rank": 5,
+      "index": 8,
+      "name": "Reformatting CopyNode for Output Tensor 0 to model.2.m.0.cv2.conv.weight + model.2.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.0/cv2/conv/Conv + PWN(/model.2/m.0/cv2/act/Sigmoid, /model.2/m.0/cv2/act/Mul)",
+      "average_ms": 0.5007548387096774,
+      "reported_average_ms": 0.500755,
+      "percentage": 0.6021214052718601,
+      "category": "same_INT8_description_copy",
+      "inputs": [
+        {
+          "Name": "Reformatted Output Tensor 0 to model.2.m.0.cv2.conv.weight + model.2.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.0/cv2/conv/Conv + PWN(/model.2/m.0/cv2/act/Sigmoid, /model.2/m.0/cv2/act/Mul)",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+        }
+      ],
+      "outputs": [
+        {
+          "Name": "/model.2/m.0/Concat_output_0_QuantizeLinear_Output",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+        }
+      ],
+      "upstream": [
+        {
+          "index": 7,
+          "name": "model.2.m.0.cv2.conv.weight + model.2.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.0/cv2/conv/Conv + PWN(/model.2/m.0/cv2/act/Sigmoid, /model.2/m.0/cv2/act/Mul)",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Thirty-two wide channel vectorized row major Int8 format",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "model.2.m.0.cv2.conv.weight_QuantizeLinear",
+            "/model.2/m.0/cv2/conv/Conv",
+            "/model.2/m.0/cv2/act/Sigmoid",
+            "/model.2/m.0/cv2/act/Mul",
+            "/model.2/m.0/Concat_output_0_QuantizeLinear",
+            "/model.2/Split_output_1_DequantizeLinear",
+            "model.2.m.0.cv2.conv.weight_DequantizeLinear"
+          ]
+        }
+      ],
+      "downstream": [
+        {
+          "index": 25,
+          "name": "model.2.m.0.cv3.conv.weight + model.2.m.0.cv3.conv.weight_QuantizeLinear + /model.2/m.0/cv3/conv/Conv + PWN(/model.2/m.0/cv3/act/Sigmoid, /model.2/m.0/cv3/act/Mul)",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            96,
+            160,
+            160
+          ],
+          "format": "Thirty-two wide channel vectorized row major Int8 format",
+          "same_shape": false,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "model.2.m.0.cv3.conv.weight_QuantizeLinear",
+            "/model.2/m.0/cv3/conv/Conv",
+            "/model.2/m.0/cv3/act/Sigmoid",
+            "/model.2/m.0/cv3/act/Mul",
+            "/model.2/m.0/cv3/act/Mul_output_0_QuantizeLinear",
+            "/model.2/m.0/Concat_output_0_DequantizeLinear",
+            "model.2.m.0.cv3.conv.weight_DequantizeLinear"
+          ]
+        }
+      ],
+      "onnx_metadata": [],
+      "module_group_hint": "model.2",
+      "constraint": "Format description alone does not expose allocation offsets/strides. Same precision/shape/format is not proof of redundancy.",
+      "opportunity": "Investigate alias/concat placement and adjacent layouts; test total neighborhood cost, never remove by type equality alone."
+    },
+    {
+      "rank": 6,
+      "index": 28,
+      "name": "Reformatting CopyNode for Output Tensor 0 to model.2.m.1.cv2.conv.weight + model.2.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.1/cv2/conv/Conv + PWN(/model.2/m.1/cv2/act/Sigmoid, /model.2/m.1/cv2/act/Mul)",
+      "average_ms": 0.4984887096774194,
+      "reported_average_ms": 0.498489,
+      "percentage": 0.5993965493304846,
+      "category": "same_INT8_description_copy",
+      "inputs": [
+        {
+          "Name": "Reformatted Output Tensor 0 to model.2.m.1.cv2.conv.weight + model.2.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.1/cv2/conv/Conv + PWN(/model.2/m.1/cv2/act/Sigmoid, /model.2/m.1/cv2/act/Mul)",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+        }
+      ],
+      "outputs": [
+        {
+          "Name": "/model.2/m.1/Concat_output_0_QuantizeLinear_Output",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+        }
+      ],
+      "upstream": [
+        {
+          "index": 27,
+          "name": "model.2.m.1.cv2.conv.weight + model.2.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.1/cv2/conv/Conv + PWN(/model.2/m.1/cv2/act/Sigmoid, /model.2/m.1/cv2/act/Mul)",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Thirty-two wide channel vectorized row major Int8 format",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "model.2.m.1.cv2.conv.weight_QuantizeLinear",
+            "/model.2/m.1/cv2/conv/Conv",
+            "/model.2/m.1/cv2/act/Sigmoid",
+            "/model.2/m.1/cv2/act/Mul",
+            "/model.2/m.1/Concat_output_0_QuantizeLinear",
+            "/model.2/m.0/cv3/act/Mul_output_0_DequantizeLinear",
+            "model.2.m.1.cv2.conv.weight_DequantizeLinear"
+          ]
+        }
+      ],
+      "downstream": [
+        {
+          "index": 45,
+          "name": "model.2.m.1.cv3.conv.weight + model.2.m.1.cv3.conv.weight_QuantizeLinear + /model.2/m.1/cv3/conv/Conv + PWN(/model.2/m.1/cv3/act/Sigmoid, /model.2/m.1/cv3/act/Mul)",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            96,
+            160,
+            160
+          ],
+          "format": "Thirty-two wide channel vectorized row major Int8 format",
+          "same_shape": false,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "model.2.m.1.cv3.conv.weight_QuantizeLinear",
+            "/model.2/m.1/cv3/conv/Conv",
+            "/model.2/m.1/cv3/act/Sigmoid",
+            "/model.2/m.1/cv3/act/Mul",
+            "/model.2/Concat_output_0_QuantizeLinear",
+            "/model.2/m.1/Concat_output_0_DequantizeLinear",
+            "model.2.m.1.cv3.conv.weight_DequantizeLinear"
+          ]
+        }
+      ],
+      "onnx_metadata": [],
+      "module_group_hint": "model.2",
+      "constraint": "Format description alone does not expose allocation offsets/strides. Same precision/shape/format is not proof of redundancy.",
+      "opportunity": "Investigate alias/concat placement and adjacent layouts; test total neighborhood cost, never remove by type equality alone."
+    },
+    {
+      "rank": 7,
+      "index": 39,
+      "name": "Reformatting CopyNode for Output Tensor 0 to model.2.m.1.m.1.cv2.conv.weight + model.2.m.1.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.1/m/m.1/cv2/conv/Conv",
+      "average_ms": 0.4811798387096774,
+      "reported_average_ms": 0.48118,
+      "percentage": 0.5785838863163415,
+      "category": "same_FP16_layout",
+      "inputs": [
+        {
+          "Name": "Reformatted Output Tensor 0 to model.2.m.1.m.1.cv2.conv.weight + model.2.m.1.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.1/m/m.1/cv2/conv/Conv",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+        }
+      ],
+      "outputs": [
+        {
+          "Name": "/model.2/m.1/m/m.1/cv2/conv/Conv_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+        }
+      ],
+      "upstream": [
+        {
+          "index": 38,
+          "name": "model.2.m.1.m.1.cv2.conv.weight + model.2.m.1.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.1/m/m.1/cv2/conv/Conv",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Thirty-two wide channel vectorized row major FP16 format",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "model.2.m.1.m.1.cv2.conv.weight_QuantizeLinear",
+            "/model.2/m.1/m/m.1/cv2/conv/Conv",
+            "/model.2/m.1/m/m.1/cv1/act/Mul_output_0_DequantizeLinear",
+            "model.2.m.1.m.1.cv2.conv.weight_DequantizeLinear"
+          ]
+        }
+      ],
+      "downstream": [
+        {
+          "index": 42,
+          "name": "__myl_CastCastMulTanhMulAddMulAddCast_myl42_0",
+          "type": "kgen",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Half",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "/model.2/m.1/m/m.1/cv2/act/Sigmoid",
+            "/model.2/m.1/m/m.1/cv2/act/Mul",
+            "/model.2/m.1/m/m.1/Add"
+          ]
+        }
+      ],
+      "onnx_metadata": [],
+      "module_group_hint": "model.2",
+      "constraint": "Format description alone does not expose allocation offsets/strides. Same precision/shape/format is not proof of redundancy.",
+      "opportunity": "Investigate alias/concat placement and adjacent layouts; test total neighborhood cost, never remove by type equality alone."
+    },
+    {
+      "rank": 8,
+      "index": 12,
+      "name": "Reformatting CopyNode for Output Tensor 0 to model.2.m.0.m.0.cv2.conv.weight + model.2.m.0.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.0/m/m.0/cv2/conv/Conv",
+      "average_ms": 0.47891370967741936,
+      "reported_average_ms": 0.478914,
+      "percentage": 0.5758590303749661,
+      "category": "same_FP16_layout",
+      "inputs": [
+        {
+          "Name": "Reformatted Output Tensor 0 to model.2.m.0.m.0.cv2.conv.weight + model.2.m.0.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.0/m/m.0/cv2/conv/Conv",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+        }
+      ],
+      "outputs": [
+        {
+          "Name": "/model.2/m.0/m/m.0/cv2/conv/Conv_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+        }
+      ],
+      "upstream": [
+        {
+          "index": 11,
+          "name": "model.2.m.0.m.0.cv2.conv.weight + model.2.m.0.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.0/m/m.0/cv2/conv/Conv",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Thirty-two wide channel vectorized row major FP16 format",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "model.2.m.0.m.0.cv2.conv.weight_QuantizeLinear",
+            "/model.2/m.0/m/m.0/cv2/conv/Conv",
+            "/model.2/m.0/m/m.0/cv1/act/Mul_output_0_DequantizeLinear",
+            "model.2.m.0.m.0.cv2.conv.weight_DequantizeLinear"
+          ]
+        }
+      ],
+      "downstream": [
+        {
+          "index": 15,
+          "name": "__myl_CastCastMulTanhMulAddMulAddCast_myl15_0",
+          "type": "kgen",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Half",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "/model.2/m.0/m/m.0/cv2/act/Sigmoid",
+            "/model.2/m.0/m/m.0/cv2/act/Mul",
+            "/model.2/m.0/m/m.0/Add"
+          ]
+        }
+      ],
+      "onnx_metadata": [],
+      "module_group_hint": "model.2",
+      "constraint": "Format description alone does not expose allocation offsets/strides. Same precision/shape/format is not proof of redundancy.",
+      "opportunity": "Investigate alias/concat placement and adjacent layouts; test total neighborhood cost, never remove by type equality alone."
+    },
+    {
+      "rank": 9,
+      "index": 6,
+      "name": "Reformatting CopyNode for Input Tensor 0 to model.2.m.0.cv2.conv.weight + model.2.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.0/cv2/conv/Conv + PWN(/model.2/m.0/cv2/act/Sigmoid, /model.2/m.0/cv2/act/Mul)",
+      "average_ms": 0.44623145161290323,
+      "reported_average_ms": 0.446231,
+      "percentage": 0.5365609834425167,
+      "category": "same_INT8_description_copy",
+      "inputs": [
+        {
+          "Name": "/model.2/Split_output_1",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            96,
+            160,
+            160
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+        }
+      ],
+      "outputs": [
+        {
+          "Name": "Reformatted Input Tensor 0 to model.2.m.0.cv2.conv.weight + model.2.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.0/cv2/conv/Conv + PWN(/model.2/m.0/cv2/act/Sigmoid, /model.2/m.0/cv2/act/Mul)",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            96,
+            160,
+            160
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+        }
+      ],
+      "upstream": [
+        {
+          "index": 5,
+          "name": "model.2.cv1.conv.weight + model.2.cv1.conv.weight_QuantizeLinear + /model.2/cv1/conv/Conv + PWN(/model.2/cv1/act/Sigmoid, /model.2/cv1/act/Mul)",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            192,
+            160,
+            160
+          ],
+          "format": "Thirty-two wide channel vectorized row major Int8 format",
+          "same_shape": false,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "model.2.cv1.conv.weight_QuantizeLinear",
+            "/model.2/cv1/conv/Conv",
+            "/model.2/cv1/act/Sigmoid",
+            "/model.2/cv1/act/Mul",
+            "/model.2/Split_output_1_QuantizeLinear",
+            "/model.2/Concat_output_0_QuantizeLinear",
+            "/model.1/act/Mul_output_0_DequantizeLinear",
+            "model.2.cv1.conv.weight_DequantizeLinear"
+          ]
+        }
+      ],
+      "downstream": [
+        {
+          "index": 7,
+          "name": "model.2.m.0.cv2.conv.weight + model.2.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.0/cv2/conv/Conv + PWN(/model.2/m.0/cv2/act/Sigmoid, /model.2/m.0/cv2/act/Mul)",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            96,
+            160,
+            160
+          ],
+          "format": "Thirty-two wide channel vectorized row major Int8 format",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "model.2.m.0.cv2.conv.weight_QuantizeLinear",
+            "/model.2/m.0/cv2/conv/Conv",
+            "/model.2/m.0/cv2/act/Sigmoid",
+            "/model.2/m.0/cv2/act/Mul",
+            "/model.2/m.0/Concat_output_0_QuantizeLinear",
+            "/model.2/Split_output_1_DequantizeLinear",
+            "model.2.m.0.cv2.conv.weight_DequantizeLinear"
+          ]
+        }
+      ],
+      "onnx_metadata": [],
+      "module_group_hint": "model.2",
+      "constraint": "Format description alone does not expose allocation offsets/strides. Same precision/shape/format is not proof of redundancy.",
+      "opportunity": "Investigate alias/concat placement and adjacent layouts; test total neighborhood cost, never remove by type equality alone."
+    },
+    {
+      "rank": 10,
+      "index": 44,
+      "name": "/model.2/m.1/Concat_/model.2/m.1/m/m.1/Add_output_0_clone_0 copy",
+      "average_ms": 0.4267266129032258,
+      "reported_average_ms": 0.426727,
+      "percentage": 0.5131078283542222,
+      "category": "same_INT8_layout",
+      "inputs": [
+        {
+          "Name": "/model.2/m.1/Concat_/model.2/m.1/m/m.1/Add_output_0_clone_0",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Row major Int8 format"
+        }
+      ],
+      "outputs": [
+        {
+          "Name": "/model.2/m.1/Concat_output_0_QuantizeLinear_Output",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+        }
+      ],
+      "upstream": [
+        {
+          "index": 43,
+          "name": "__myl_MulMinMaxRounCast_myl43_0",
+          "type": "kgen",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Int8",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": []
+        }
+      ],
+      "downstream": [
+        {
+          "index": 45,
+          "name": "model.2.m.1.cv3.conv.weight + model.2.m.1.cv3.conv.weight_QuantizeLinear + /model.2/m.1/cv3/conv/Conv + PWN(/model.2/m.1/cv3/act/Sigmoid, /model.2/m.1/cv3/act/Mul)",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            96,
+            160,
+            160
+          ],
+          "format": "Thirty-two wide channel vectorized row major Int8 format",
+          "same_shape": false,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "model.2.m.1.cv3.conv.weight_QuantizeLinear",
+            "/model.2/m.1/cv3/conv/Conv",
+            "/model.2/m.1/cv3/act/Sigmoid",
+            "/model.2/m.1/cv3/act/Mul",
+            "/model.2/Concat_output_0_QuantizeLinear",
+            "/model.2/m.1/Concat_output_0_DequantizeLinear",
+            "model.2.m.1.cv3.conv.weight_DequantizeLinear"
+          ]
+        }
+      ],
+      "onnx_metadata": [
+        "/model.2/m.1/Concat"
+      ],
+      "module_group_hint": "model.2",
+      "constraint": "Format description alone does not expose allocation offsets/strides. Same precision/shape/format is not proof of redundancy.",
+      "opportunity": "Investigate alias/concat placement and adjacent layouts; test total neighborhood cost, never remove by type equality alone."
+    },
+    {
+      "rank": 11,
+      "index": 24,
+      "name": "/model.2/m.0/Concat_/model.2/m.0/m/m.1/Add_output_0_clone_0 copy",
+      "average_ms": 0.42355645161290323,
+      "reported_average_ms": 0.423556,
+      "percentage": 0.5092959391351664,
+      "category": "same_INT8_layout",
+      "inputs": [
+        {
+          "Name": "/model.2/m.0/Concat_/model.2/m.0/m/m.1/Add_output_0_clone_0",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Row major Int8 format"
+        }
+      ],
+      "outputs": [
+        {
+          "Name": "/model.2/m.0/Concat_output_0_QuantizeLinear_Output",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+        }
+      ],
+      "upstream": [
+        {
+          "index": 23,
+          "name": "__myl_MulMinMaxRounCast_myl23_0",
+          "type": "kgen",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Int8",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": []
+        }
+      ],
+      "downstream": [
+        {
+          "index": 25,
+          "name": "model.2.m.0.cv3.conv.weight + model.2.m.0.cv3.conv.weight_QuantizeLinear + /model.2/m.0/cv3/conv/Conv + PWN(/model.2/m.0/cv3/act/Sigmoid, /model.2/m.0/cv3/act/Mul)",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            96,
+            160,
+            160
+          ],
+          "format": "Thirty-two wide channel vectorized row major Int8 format",
+          "same_shape": false,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "model.2.m.0.cv3.conv.weight_QuantizeLinear",
+            "/model.2/m.0/cv3/conv/Conv",
+            "/model.2/m.0/cv3/act/Sigmoid",
+            "/model.2/m.0/cv3/act/Mul",
+            "/model.2/m.0/cv3/act/Mul_output_0_QuantizeLinear",
+            "/model.2/m.0/Concat_output_0_DequantizeLinear",
+            "model.2.m.0.cv3.conv.weight_DequantizeLinear"
+          ]
+        }
+      ],
+      "onnx_metadata": [
+        "/model.2/m.0/Concat"
+      ],
+      "module_group_hint": "model.2",
+      "constraint": "Format description alone does not expose allocation offsets/strides. Same precision/shape/format is not proof of redundancy.",
+      "opportunity": "Investigate alias/concat placement and adjacent layouts; test total neighborhood cost, never remove by type equality alone."
+    },
+    {
+      "rank": 12,
+      "index": 0,
+      "name": "images_QuantizeLinear",
+      "average_ms": 0.4210661290322581,
+      "reported_average_ms": 0.421066,
+      "percentage": 0.5063015066985231,
+      "category": "FP32_to_INT8",
+      "inputs": [
+        {
+          "Name": "images",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            3,
+            640,
+            640
+          ],
+          "Format/Datatype": "Row major linear FP32"
+        }
+      ],
+      "outputs": [
+        {
+          "Name": "images_cast_to_fp16",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            3,
+            640,
+            640
+          ],
+          "Format/Datatype": "Four wide channel vectorized row major Int8 format"
+        }
+      ],
+      "upstream": [],
+      "downstream": [
+        {
+          "index": 1,
+          "name": "images_cast_to_fp16",
+          "type": "NoOp",
+          "shape": [
+            4,
+            3,
+            640,
+            640
+          ],
+          "format": "Four wide channel vectorized row major Int8 format",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": []
+        }
+      ],
+      "onnx_metadata": [
+        "images_QuantizeLinear"
+      ],
+      "module_group_hint": "unattributed",
+      "constraint": "Format description alone does not expose allocation offsets/strides. Same precision/shape/format is not proof of redundancy.",
+      "opportunity": "Respect calibrated scales and sensitivity boundary; commute/fuse only when semantic conditions hold, otherwise a quantization change needs new quality acceptance."
+    },
+    {
+      "rank": 13,
+      "index": 16,
+      "name": "/model.2/m.0/m/m.0/Add_output_0_QuantizeLinear",
+      "average_ms": 0.3761991935483871,
+      "reported_average_ms": 0.376199,
+      "percentage": 0.4523522681581583,
+      "category": "FP16_to_INT8",
+      "inputs": [
+        {
+          "Name": "/model.2/m.0/m/m.0/Add_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+        }
+      ],
+      "outputs": [
+        {
+          "Name": "/model.2/m.0/m/m.0/Add_output_0_QuantizeLinear_Output",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+        }
+      ],
+      "upstream": [
+        {
+          "index": 15,
+          "name": "__myl_CastCastMulTanhMulAddMulAddCast_myl15_0",
+          "type": "kgen",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Half",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "/model.2/m.0/m/m.0/cv2/act/Sigmoid",
+            "/model.2/m.0/m/m.0/cv2/act/Mul",
+            "/model.2/m.0/m/m.0/Add"
+          ]
+        }
+      ],
+      "downstream": [
+        {
+          "index": 17,
+          "name": "model.2.m.0.m.1.cv1.conv.weight + model.2.m.0.m.1.cv1.conv.weight_QuantizeLinear + /model.2/m.0/m/m.1/cv1/conv/Conv + PWN(/model.2/m.0/m/m.1/cv1/act/Sigmoid, /model.2/m.0/m/m.1/cv1/act/Mul)",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Thirty-two wide channel vectorized row major Int8 format",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "model.2.m.0.m.1.cv1.conv.weight_QuantizeLinear",
+            "/model.2/m.0/m/m.1/cv1/conv/Conv",
+            "/model.2/m.0/m/m.1/cv1/act/Sigmoid",
+            "/model.2/m.0/m/m.1/cv1/act/Mul",
+            "/model.2/m.0/m/m.1/cv1/act/Mul_output_0_QuantizeLinear",
+            "/model.2/m.0/m/m.0/Add_output_0_DequantizeLinear",
+            "model.2.m.0.m.1.cv1.conv.weight_DequantizeLinear"
+          ]
+        },
+        {
+          "index": 20,
+          "name": "/model.2/m.0/m/m.0/Add_output_0_DequantizeLinear_clone_1",
+          "type": "Reformat",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Thirty-two wide channel vectorized row major Int8 format",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "/model.2/m.0/m/m.0/Add_output_0_DequantizeLinear"
+          ]
+        }
+      ],
+      "onnx_metadata": [
+        "/model.2/m.0/m/m.0/Add_output_0_QuantizeLinear"
+      ],
+      "module_group_hint": "model.2",
+      "constraint": "Format description alone does not expose allocation offsets/strides. Same precision/shape/format is not proof of redundancy.",
+      "opportunity": "Respect calibrated scales and sensitivity boundary; commute/fuse only when semantic conditions hold, otherwise a quantization change needs new quality acceptance."
+    },
+    {
+      "rank": 14,
+      "index": 36,
+      "name": "/model.2/m.1/m/m.0/Add_output_0_QuantizeLinear",
+      "average_ms": 0.3761774193548387,
+      "reported_average_ms": 0.376178,
+      "percentage": 0.4523260862683302,
+      "category": "FP16_to_INT8",
+      "inputs": [
+        {
+          "Name": "/model.2/m.1/m/m.0/Add_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+        }
+      ],
+      "outputs": [
+        {
+          "Name": "/model.2/m.1/m/m.0/Add_output_0_QuantizeLinear_Output",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+        }
+      ],
+      "upstream": [
+        {
+          "index": 35,
+          "name": "__myl_CastCastMulTanhMulAddMulAddCast_myl35_0",
+          "type": "kgen",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Half",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "/model.2/m.1/m/m.0/cv2/act/Sigmoid",
+            "/model.2/m.1/m/m.0/cv2/act/Mul",
+            "/model.2/m.1/m/m.0/Add"
+          ]
+        }
+      ],
+      "downstream": [
+        {
+          "index": 37,
+          "name": "model.2.m.1.m.1.cv1.conv.weight + model.2.m.1.m.1.cv1.conv.weight_QuantizeLinear + /model.2/m.1/m/m.1/cv1/conv/Conv + PWN(/model.2/m.1/m/m.1/cv1/act/Sigmoid, /model.2/m.1/m/m.1/cv1/act/Mul)",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Thirty-two wide channel vectorized row major Int8 format",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "model.2.m.1.m.1.cv1.conv.weight_QuantizeLinear",
+            "/model.2/m.1/m/m.1/cv1/conv/Conv",
+            "/model.2/m.1/m/m.1/cv1/act/Sigmoid",
+            "/model.2/m.1/m/m.1/cv1/act/Mul",
+            "/model.2/m.1/m/m.1/cv1/act/Mul_output_0_QuantizeLinear",
+            "/model.2/m.1/m/m.0/Add_output_0_DequantizeLinear",
+            "model.2.m.1.m.1.cv1.conv.weight_DequantizeLinear"
+          ]
+        },
+        {
+          "index": 40,
+          "name": "/model.2/m.1/m/m.0/Add_output_0_DequantizeLinear_clone_1",
+          "type": "Reformat",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Thirty-two wide channel vectorized row major Int8 format",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "/model.2/m.1/m/m.0/Add_output_0_DequantizeLinear"
+          ]
+        }
+      ],
+      "onnx_metadata": [
+        "/model.2/m.1/m/m.0/Add_output_0_QuantizeLinear"
+      ],
+      "module_group_hint": "model.2",
+      "constraint": "Format description alone does not expose allocation offsets/strides. Same precision/shape/format is not proof of redundancy.",
+      "opportunity": "Respect calibrated scales and sensitivity boundary; commute/fuse only when semantic conditions hold, otherwise a quantization change needs new quality acceptance."
+    },
+    {
+      "rank": 15,
+      "index": 329,
+      "name": "Reformatting CopyNode for Output Tensor 0 to model.19.cv1.conv.weight + model.19.cv1.conv.weight_QuantizeLinear + /model.19/cv1/conv/Conv + PWN(/model.19/cv1/act/Sigmoid, /model.19/cv1/act/Mul)",
+      "average_ms": 0.344375,
+      "reported_average_ms": 0.344375,
+      "percentage": 0.4140859816248632,
+      "category": "same_FP16_layout",
+      "inputs": [
+        {
+          "Name": "Reformatted Output Tensor 0 to model.19.cv1.conv.weight + model.19.cv1.conv.weight_QuantizeLinear + /model.19/cv1/conv/Conv + PWN(/model.19/cv1/act/Sigmoid, /model.19/cv1/act/Mul)",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            768,
+            40,
+            40
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+        }
+      ],
+      "outputs": [
+        {
+          "Name": "/model.19/cv1/act/Mul_output_0",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            768,
+            40,
+            40
+          ],
+          "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+        }
+      ],
+      "upstream": [
+        {
+          "index": 328,
+          "name": "model.19.cv1.conv.weight + model.19.cv1.conv.weight_QuantizeLinear + /model.19/cv1/conv/Conv + PWN(/model.19/cv1/act/Sigmoid, /model.19/cv1/act/Mul)",
+          "type": "CaskJitConv",
+          "shape": [
+            4,
+            768,
+            40,
+            40
+          ],
+          "format": "Thirty-two wide channel vectorized row major FP16 format",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "model.19.cv1.conv.weight_QuantizeLinear",
+            "/model.19/cv1/conv/Conv",
+            "/model.18/Concat_output_0_DequantizeLinear",
+            "model.19.cv1.conv.weight_DequantizeLinear",
+            "/model.19/cv1/act/Sigmoid",
+            "/model.19/cv1/act/Mul"
+          ]
+        }
+      ],
+      "downstream": [
+        {
+          "index": 330,
+          "name": "/model.19/m.0/cv1/conv/Conv + PWN(/model.19/m.0/cv1/act/Sigmoid, /model.19/m.0/cv1/act/Mul)",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            384,
+            40,
+            40
+          ],
+          "format": "Channel major FP16 format where channel % 8 == 0",
+          "same_shape": false,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "/model.19/m.0/cv1/conv/Conv",
+            "/model.19/m.0/cv1/act/Sigmoid",
+            "/model.19/m.0/cv1/act/Mul"
+          ]
+        },
+        {
+          "index": 344,
+          "name": "/model.19/m.0/cv2/conv/Conv + PWN(/model.19/m.0/cv2/act/Sigmoid, /model.19/m.0/cv2/act/Mul)",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            384,
+            40,
+            40
+          ],
+          "format": "Channel major FP16 format where channel % 8 == 0",
+          "same_shape": false,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "/model.19/m.0/cv2/conv/Conv",
+            "/model.19/m.0/cv2/act/Sigmoid",
+            "/model.19/m.0/cv2/act/Mul"
+          ]
+        },
+        {
+          "index": 364,
+          "name": "__myl_Move_myl356_0",
+          "type": "kgen",
+          "shape": [
+            4,
+            384,
+            40,
+            40
+          ],
+          "format": "Half",
+          "same_shape": false,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": []
+        },
+        {
+          "index": 365,
+          "name": "__myl_Move_myl357_0",
+          "type": "kgen",
+          "shape": [
+            4,
+            384,
+            40,
+            40
+          ],
+          "format": "Half",
+          "same_shape": false,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": []
+        }
+      ],
+      "onnx_metadata": [],
+      "module_group_hint": "model.19",
+      "constraint": "Format description alone does not expose allocation offsets/strides. Same precision/shape/format is not proof of redundancy.",
+      "opportunity": "Investigate alias/concat placement and adjacent layouts; test total neighborhood cost, never remove by type equality alone."
+    },
+    {
+      "rank": 16,
+      "index": 26,
+      "name": "Reformatting CopyNode for Input Tensor 0 to model.2.m.1.cv2.conv.weight + model.2.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.1/cv2/conv/Conv + PWN(/model.2/m.1/cv2/act/Sigmoid, /model.2/m.1/cv2/act/Mul)",
+      "average_ms": 0.3256403225806451,
+      "reported_average_ms": 0.32564,
+      "percentage": 0.39155888967678704,
+      "category": "same_INT8_description_copy",
+      "inputs": [
+        {
+          "Name": "/model.2/Concat_output_0_QuantizeLinear_Output",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            96,
+            160,
+            160
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+        }
+      ],
+      "outputs": [
+        {
+          "Name": "Reformatted Input Tensor 0 to model.2.m.1.cv2.conv.weight + model.2.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.1/cv2/conv/Conv + PWN(/model.2/m.1/cv2/act/Sigmoid, /model.2/m.1/cv2/act/Mul)",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            96,
+            160,
+            160
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+        }
+      ],
+      "upstream": [
+        {
+          "index": 25,
+          "name": "model.2.m.0.cv3.conv.weight + model.2.m.0.cv3.conv.weight_QuantizeLinear + /model.2/m.0/cv3/conv/Conv + PWN(/model.2/m.0/cv3/act/Sigmoid, /model.2/m.0/cv3/act/Mul)",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            96,
+            160,
+            160
+          ],
+          "format": "Thirty-two wide channel vectorized row major Int8 format",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "model.2.m.0.cv3.conv.weight_QuantizeLinear",
+            "/model.2/m.0/cv3/conv/Conv",
+            "/model.2/m.0/cv3/act/Sigmoid",
+            "/model.2/m.0/cv3/act/Mul",
+            "/model.2/m.0/cv3/act/Mul_output_0_QuantizeLinear",
+            "/model.2/m.0/Concat_output_0_DequantizeLinear",
+            "model.2.m.0.cv3.conv.weight_DequantizeLinear"
+          ]
+        }
+      ],
+      "downstream": [
+        {
+          "index": 27,
+          "name": "model.2.m.1.cv2.conv.weight + model.2.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.1/cv2/conv/Conv + PWN(/model.2/m.1/cv2/act/Sigmoid, /model.2/m.1/cv2/act/Mul)",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            96,
+            160,
+            160
+          ],
+          "format": "Thirty-two wide channel vectorized row major Int8 format",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "model.2.m.1.cv2.conv.weight_QuantizeLinear",
+            "/model.2/m.1/cv2/conv/Conv",
+            "/model.2/m.1/cv2/act/Sigmoid",
+            "/model.2/m.1/cv2/act/Mul",
+            "/model.2/m.1/Concat_output_0_QuantizeLinear",
+            "/model.2/m.0/cv3/act/Mul_output_0_DequantizeLinear",
+            "model.2.m.1.cv2.conv.weight_DequantizeLinear"
+          ]
+        }
+      ],
+      "onnx_metadata": [],
+      "module_group_hint": "model.2",
+      "constraint": "Format description alone does not expose allocation offsets/strides. Same precision/shape/format is not proof of redundancy.",
+      "opportunity": "Investigate alias/concat placement and adjacent layouts; test total neighborhood cost, never remove by type equality alone."
+    },
+    {
+      "rank": 17,
+      "index": 33,
+      "name": "/model.2/m.1/cv1/act/Mul_output_0_DequantizeLinear_clone_1",
+      "average_ms": 0.20438548387096775,
+      "reported_average_ms": 0.204385,
+      "percentage": 0.2457587331211102,
+      "category": "INT8_to_FP16",
+      "inputs": [
+        {
+          "Name": "/model.2/m.1/cv1/act/Mul_output_0_QuantizeLinear_Output",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+        }
+      ],
+      "outputs": [
+        {
+          "Name": "/model.2/m.1/cv1/act/Mul_output_0_DequantizeLinear_Output_clone_1",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+        }
+      ],
+      "upstream": [
+        {
+          "index": 29,
+          "name": "model.2.m.1.cv1.conv.weight + model.2.m.1.cv1.conv.weight_QuantizeLinear + /model.2/m.1/cv1/conv/Conv + PWN(/model.2/m.1/cv1/act/Sigmoid, /model.2/m.1/cv1/act/Mul)",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Thirty-two wide channel vectorized row major Int8 format",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "model.2.m.1.cv1.conv.weight_QuantizeLinear",
+            "/model.2/m.1/cv1/conv/Conv",
+            "/model.2/m.1/cv1/act/Sigmoid",
+            "/model.2/m.1/cv1/act/Mul",
+            "/model.2/m.1/cv1/act/Mul_output_0_QuantizeLinear",
+            "/model.2/m.0/cv3/act/Mul_output_0_DequantizeLinear",
+            "model.2.m.1.cv1.conv.weight_DequantizeLinear"
+          ]
+        }
+      ],
+      "downstream": [
+        {
+          "index": 34,
+          "name": "Reformatting CopyNode for Input Tensor 1 to PWN(PWN(/model.2/m.1/m/m.0/cv2/act/Sigmoid, /model.2/m.1/m/m.0/cv2/act/Mul), /model.2/m.1/m/m.0/Add)",
+          "type": "NoOp",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Channel major FP16 format where channel % 8 == 0",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": []
+        }
+      ],
+      "onnx_metadata": [
+        "/model.2/m.1/cv1/act/Mul_output_0_DequantizeLinear"
+      ],
+      "module_group_hint": "model.2",
+      "constraint": "Format description alone does not expose allocation offsets/strides. Same precision/shape/format is not proof of redundancy.",
+      "opportunity": "Respect calibrated scales and sensitivity boundary; commute/fuse only when semantic conditions hold, otherwise a quantization change needs new quality acceptance."
+    },
+    {
+      "rank": 18,
+      "index": 20,
+      "name": "/model.2/m.0/m/m.0/Add_output_0_DequantizeLinear_clone_1",
+      "average_ms": 0.20394838709677418,
+      "reported_average_ms": 0.203948,
+      "percentage": 0.2452331559253004,
+      "category": "INT8_to_FP16",
+      "inputs": [
+        {
+          "Name": "/model.2/m.0/m/m.0/Add_output_0_QuantizeLinear_Output",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+        }
+      ],
+      "outputs": [
+        {
+          "Name": "/model.2/m.0/m/m.0/Add_output_0_DequantizeLinear_Output_clone_1",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+        }
+      ],
+      "upstream": [
+        {
+          "index": 16,
+          "name": "/model.2/m.0/m/m.0/Add_output_0_QuantizeLinear",
+          "type": "Reformat",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Thirty-two wide channel vectorized row major Int8 format",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "/model.2/m.0/m/m.0/Add_output_0_QuantizeLinear"
+          ]
+        }
+      ],
+      "downstream": [
+        {
+          "index": 21,
+          "name": "Reformatting CopyNode for Input Tensor 1 to PWN(PWN(/model.2/m.0/m/m.1/cv2/act/Sigmoid, /model.2/m.0/m/m.1/cv2/act/Mul), /model.2/m.0/m/m.1/Add)",
+          "type": "NoOp",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Channel major FP16 format where channel % 8 == 0",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": []
+        }
+      ],
+      "onnx_metadata": [
+        "/model.2/m.0/m/m.0/Add_output_0_DequantizeLinear"
+      ],
+      "module_group_hint": "model.2",
+      "constraint": "Format description alone does not expose allocation offsets/strides. Same precision/shape/format is not proof of redundancy.",
+      "opportunity": "Respect calibrated scales and sensitivity boundary; commute/fuse only when semantic conditions hold, otherwise a quantization change needs new quality acceptance."
+    },
+    {
+      "rank": 19,
+      "index": 40,
+      "name": "/model.2/m.1/m/m.0/Add_output_0_DequantizeLinear_clone_1",
+      "average_ms": 0.20361290322580647,
+      "reported_average_ms": 0.203613,
+      "percentage": 0.24482976088202207,
+      "category": "INT8_to_FP16",
+      "inputs": [
+        {
+          "Name": "/model.2/m.1/m/m.0/Add_output_0_QuantizeLinear_Output",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+        }
+      ],
+      "outputs": [
+        {
+          "Name": "/model.2/m.1/m/m.0/Add_output_0_DequantizeLinear_Output_clone_1",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+        }
+      ],
+      "upstream": [
+        {
+          "index": 36,
+          "name": "/model.2/m.1/m/m.0/Add_output_0_QuantizeLinear",
+          "type": "Reformat",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Thirty-two wide channel vectorized row major Int8 format",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "/model.2/m.1/m/m.0/Add_output_0_QuantizeLinear"
+          ]
+        }
+      ],
+      "downstream": [
+        {
+          "index": 41,
+          "name": "Reformatting CopyNode for Input Tensor 1 to PWN(PWN(/model.2/m.1/m/m.1/cv2/act/Sigmoid, /model.2/m.1/m/m.1/cv2/act/Mul), /model.2/m.1/m/m.1/Add)",
+          "type": "NoOp",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Channel major FP16 format where channel % 8 == 0",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": []
+        }
+      ],
+      "onnx_metadata": [
+        "/model.2/m.1/m/m.0/Add_output_0_DequantizeLinear"
+      ],
+      "module_group_hint": "model.2",
+      "constraint": "Format description alone does not expose allocation offsets/strides. Same precision/shape/format is not proof of redundancy.",
+      "opportunity": "Respect calibrated scales and sensitivity boundary; commute/fuse only when semantic conditions hold, otherwise a quantization change needs new quality acceptance."
+    },
+    {
+      "rank": 20,
+      "index": 13,
+      "name": "/model.2/m.0/cv1/act/Mul_output_0_DequantizeLinear_clone_1",
+      "average_ms": 0.2028258064516129,
+      "reported_average_ms": 0.202826,
+      "percentage": 0.24388333404971513,
+      "category": "INT8_to_FP16",
+      "inputs": [
+        {
+          "Name": "/model.2/m.0/cv1/act/Mul_output_0_QuantizeLinear_Output",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+        }
+      ],
+      "outputs": [
+        {
+          "Name": "/model.2/m.0/cv1/act/Mul_output_0_DequantizeLinear_Output_clone_1",
+          "Location": "Device",
+          "Dimensions": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+        }
+      ],
+      "upstream": [
+        {
+          "index": 9,
+          "name": "model.2.m.0.cv1.conv.weight + model.2.m.0.cv1.conv.weight_QuantizeLinear + /model.2/m.0/cv1/conv/Conv + PWN(/model.2/m.0/cv1/act/Sigmoid, /model.2/m.0/cv1/act/Mul)",
+          "type": "CaskConvolution",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Thirty-two wide channel vectorized row major Int8 format",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": [
+            "model.2.m.0.cv1.conv.weight_QuantizeLinear",
+            "/model.2/m.0/cv1/conv/Conv",
+            "/model.2/m.0/cv1/act/Sigmoid",
+            "/model.2/m.0/cv1/act/Mul",
+            "/model.2/m.0/cv1/act/Mul_output_0_QuantizeLinear",
+            "/model.2/Split_output_1_DequantizeLinear",
+            "model.2.m.0.cv1.conv.weight_DequantizeLinear"
+          ]
+        }
+      ],
+      "downstream": [
+        {
+          "index": 14,
+          "name": "Reformatting CopyNode for Input Tensor 1 to PWN(PWN(/model.2/m.0/m/m.0/cv2/act/Sigmoid, /model.2/m.0/m/m.0/cv2/act/Mul), /model.2/m.0/m/m.0/Add)",
+          "type": "NoOp",
+          "shape": [
+            4,
+            48,
+            160,
+            160
+          ],
+          "format": "Channel major FP16 format where channel % 8 == 0",
+          "same_shape": true,
+          "match": "native_name; shape mismatch may be alias/slice",
+          "onnx_nodes": []
+        }
+      ],
+      "onnx_metadata": [
+        "/model.2/m.0/cv1/act/Mul_output_0_DequantizeLinear"
+      ],
+      "module_group_hint": "model.2",
+      "constraint": "Format description alone does not expose allocation offsets/strides. Same precision/shape/format is not proof of redundancy.",
+      "opportunity": "Respect calibrated scales and sensitivity boundary; commute/fuse only when semantic conditions hold, otherwise a quantization change needs new quality acceptance."
+    }
+  ],
+  "full_inventory_path": "outputs/modelopt_deep_20261027_v1/analysis/complete_graph_engine.json",
+  "scale_join_summary": {
+    "total": 80,
+    "all_inputs_quantized": 6,
+    "equal_scales": 0,
+    "different_scales": 6
+  },
+  "qdq_and_fusion_review": {
+    "quant_pairs": {
+      "weights": 142,
+      "activations": 138
+    },
+    "same_source_equal_parameter_duplicate_pairs": [],
+    "direct_DQ_Q_chains": [],
+    "original_sensitive_removed_activation_pairs": 59,
+    "original_sensitive_removed_weight_pairs": 24,
+    "FP16_membership": [
+      {
+        "compute": "/model.19/m.0/cv1/conv/Conv",
+        "original_macs": 117964800,
+        "native_layers": [
+          "/model.19/m.0/cv1/conv/Conv + PWN(/model.19/m.0/cv1/act/Sigmoid, /model.19/m.0/cv1/act/Mul)"
+        ],
+        "current_activation_input": "/model.19/Split_output_1",
+        "related_removed_pairs": [
+          {
+            "q": "model.19.m.0.cv1.conv.weight_QuantizeLinear",
+            "source": "model.19.m.0.cv1.conv.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.19/Split_output_1_QuantizeLinear",
+            "source": "/model.19/Split_output_1",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.19/m.0/cv2/conv/Conv",
+        "original_macs": 117964800,
+        "native_layers": [
+          "/model.19/m.0/cv2/conv/Conv + PWN(/model.19/m.0/cv2/act/Sigmoid, /model.19/m.0/cv2/act/Mul)"
+        ],
+        "current_activation_input": "/model.19/Split_output_1",
+        "related_removed_pairs": [
+          {
+            "q": "model.19.m.0.cv2.conv.weight_QuantizeLinear",
+            "source": "model.19.m.0.cv2.conv.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.19/Split_output_1_QuantizeLinear",
+            "source": "/model.19/Split_output_1",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.19/cv2/conv/Conv",
+        "original_macs": 1887436800,
+        "native_layers": [
+          "/model.19/cv2/conv/Conv + PWN(/model.19/cv2/act/Sigmoid, /model.19/cv2/act/Mul)"
+        ],
+        "current_activation_input": "/model.19/Concat_output_0",
+        "related_removed_pairs": [
+          {
+            "q": "model.19.cv2.conv.weight_QuantizeLinear",
+            "source": "model.19.cv2.conv.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.19/Concat_output_0_QuantizeLinear",
+            "source": "/model.19/Concat_output_0",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.20/conv/Conv",
+        "original_macs": 2123366400,
+        "native_layers": [
+          "/model.20/conv/Conv + PWN(/model.20/act/Sigmoid, /model.20/act/Mul)"
+        ],
+        "current_activation_input": "/model.19/cv2/act/Mul_output_0",
+        "related_removed_pairs": [
+          {
+            "q": "model.20.conv.weight_QuantizeLinear",
+            "source": "model.20.conv.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.19/cv2/act/Mul_output_0_QuantizeLinear",
+            "source": "/model.19/cv2/act/Mul_output_0",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.23/cv2.0/cv2.0.1/conv/Conv",
+        "original_macs": 530841600,
+        "native_layers": [
+          "/model.23/cv2.0/cv2.0.1/conv/Conv + PWN(/model.23/cv2.0/cv2.0.1/act/Sigmoid, /model.23/cv2.0/cv2.0.1/act/Mul)"
+        ],
+        "current_activation_input": "/model.23/cv2.0/cv2.0.0/act/Mul_output_0",
+        "related_removed_pairs": [
+          {
+            "q": "model.23.cv2.0.1.conv.weight_QuantizeLinear",
+            "source": "model.23.cv2.0.1.conv.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.23/cv2.0/cv2.0.0/act/Mul_output_0_QuantizeLinear",
+            "source": "/model.23/cv2.0/cv2.0.0/act/Mul_output_0",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.23/cv2.0/cv2.0.2/Conv",
+        "original_macs": 2457600,
+        "native_layers": [
+          "/model.23/cv2.0/cv2.0.2/Conv"
+        ],
+        "current_activation_input": "/model.23/cv2.0/cv2.0.1/act/Mul_output_0",
+        "related_removed_pairs": [
+          {
+            "q": "model.23.cv2.0.2.weight_QuantizeLinear",
+            "source": "model.23.cv2.0.2.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.23/cv2.0/cv2.0.1/act/Mul_output_0_QuantizeLinear",
+            "source": "/model.23/cv2.0/cv2.0.1/act/Mul_output_0",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.23/cv2.1/cv2.1.0/conv/Conv",
+        "original_macs": 1061683200,
+        "native_layers": [
+          "/model.23/cv2.1/cv2.1.0/conv/Conv + PWN(/model.23/cv2.1/cv2.1.0/act/Sigmoid, /model.23/cv2.1/cv2.1.0/act/Mul)"
+        ],
+        "current_activation_input": "/model.19/cv2/act/Mul_output_0",
+        "related_removed_pairs": [
+          {
+            "q": "model.23.cv2.1.0.conv.weight_QuantizeLinear",
+            "source": "model.23.cv2.1.0.conv.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.19/cv2/act/Mul_output_0_QuantizeLinear",
+            "source": "/model.19/cv2/act/Mul_output_0",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.23/cv2.1/cv2.1.1/conv/Conv",
+        "original_macs": 132710400,
+        "native_layers": [
+          "/model.23/cv2.1/cv2.1.1/conv/Conv + PWN(/model.23/cv2.1/cv2.1.1/act/Sigmoid, /model.23/cv2.1/cv2.1.1/act/Mul)"
+        ],
+        "current_activation_input": "/model.23/cv2.1/cv2.1.0/act/Mul_output_0",
+        "related_removed_pairs": [
+          {
+            "q": "model.23.cv2.1.1.conv.weight_QuantizeLinear",
+            "source": "model.23.cv2.1.1.conv.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.23/cv2.1/cv2.1.0/act/Mul_output_0_QuantizeLinear",
+            "source": "/model.23/cv2.1/cv2.1.0/act/Mul_output_0",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.23/cv2.1/cv2.1.2/Conv",
+        "original_macs": 614400,
+        "native_layers": [
+          "/model.23/cv2.1/cv2.1.2/Conv"
+        ],
+        "current_activation_input": "/model.23/cv2.1/cv2.1.1/act/Mul_output_0",
+        "related_removed_pairs": [
+          {
+            "q": "model.23.cv2.1.2.weight_QuantizeLinear",
+            "source": "model.23.cv2.1.2.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.23/cv2.1/cv2.1.1/act/Mul_output_0_QuantizeLinear",
+            "source": "/model.23/cv2.1/cv2.1.1/act/Mul_output_0",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.23/cv2.2/cv2.2.1/conv/Conv",
+        "original_macs": 33177600,
+        "native_layers": [
+          "/model.23/cv2.2/cv2.2.1/conv/Conv + PWN(/model.23/cv2.2/cv2.2.1/act/Sigmoid, /model.23/cv2.2/cv2.2.1/act/Mul)"
+        ],
+        "current_activation_input": "/model.23/cv2.2/cv2.2.0/act/Mul_output_0",
+        "related_removed_pairs": [
+          {
+            "q": "model.23.cv2.2.1.conv.weight_QuantizeLinear",
+            "source": "model.23.cv2.2.1.conv.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.23/cv2.2/cv2.2.0/act/Mul_output_0_QuantizeLinear",
+            "source": "/model.23/cv2.2/cv2.2.0/act/Mul_output_0",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.23/cv2.2/cv2.2.2/Conv",
+        "original_macs": 153600,
+        "native_layers": [
+          "/model.23/cv2.2/cv2.2.2/Conv"
+        ],
+        "current_activation_input": "/model.23/cv2.2/cv2.2.1/act/Mul_output_0",
+        "related_removed_pairs": [
+          {
+            "q": "model.23.cv2.2.2.weight_QuantizeLinear",
+            "source": "model.23.cv2.2.2.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.23/cv2.2/cv2.2.1/act/Mul_output_0_QuantizeLinear",
+            "source": "/model.23/cv2.2/cv2.2.1/act/Mul_output_0",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.23/cv3.0/cv3.0.0/cv3.0.0.1/conv/Conv",
+        "original_macs": 943718400,
+        "native_layers": [
+          "/model.23/cv3.0/cv3.0.0/cv3.0.0.1/conv/Conv + PWN(/model.23/cv3.0/cv3.0.0/cv3.0.0.1/act/Sigmoid, /model.23/cv3.0/cv3.0.0/cv3.0.0.1/act/Mul)"
+        ],
+        "current_activation_input": "/model.23/cv3.0/cv3.0.0/cv3.0.0.0/act/Mul_output_0",
+        "related_removed_pairs": [
+          {
+            "q": "model.23.cv3.0.0.1.conv.weight_QuantizeLinear",
+            "source": "model.23.cv3.0.0.1.conv.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.23/cv3.0/cv3.0.0/cv3.0.0.0/act/Mul_output_0_QuantizeLinear",
+            "source": "/model.23/cv3.0/cv3.0.0/cv3.0.0.0/act/Mul_output_0",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.23/cv3.0/cv3.0.1/cv3.0.1.0/conv/Conv",
+        "original_macs": 22118400,
+        "native_layers": [
+          "/model.23/cv3.0/cv3.0.1/cv3.0.1.0/conv/Conv"
+        ],
+        "current_activation_input": "/model.23/cv3.0/cv3.0.0/cv3.0.0.1/act/Mul_output_0",
+        "related_removed_pairs": [
+          {
+            "q": "model.23.cv3.0.1.0.conv.weight_QuantizeLinear",
+            "source": "model.23.cv3.0.1.0.conv.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.23/cv3.0/cv3.0.0/cv3.0.0.1/act/Mul_output_0_QuantizeLinear",
+            "source": "/model.23/cv3.0/cv3.0.0/cv3.0.0.1/act/Mul_output_0",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.23/cv3.0/cv3.0.1/cv3.0.1.1/conv/Conv",
+        "original_macs": 943718400,
+        "native_layers": [
+          "/model.23/cv3.0/cv3.0.1/cv3.0.1.1/conv/Conv + PWN(/model.23/cv3.0/cv3.0.1/cv3.0.1.1/act/Sigmoid, /model.23/cv3.0/cv3.0.1/cv3.0.1.1/act/Mul)"
+        ],
+        "current_activation_input": "/model.23/cv3.0/cv3.0.1/cv3.0.1.0/act/Mul_output_0",
+        "related_removed_pairs": [
+          {
+            "q": "model.23.cv3.0.1.1.conv.weight_QuantizeLinear",
+            "source": "model.23.cv3.0.1.1.conv.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.23/cv3.0/cv3.0.1/cv3.0.1.0/act/Mul_output_0_QuantizeLinear",
+            "source": "/model.23/cv3.0/cv3.0.1/cv3.0.1.0/act/Mul_output_0",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.23/cv3.0/cv3.0.2/Conv",
+        "original_macs": 27033600,
+        "native_layers": [
+          "/model.23/cv3.0/cv3.0.2/Conv"
+        ],
+        "current_activation_input": "/model.23/cv3.0/cv3.0.1/cv3.0.1.1/act/Mul_output_0",
+        "related_removed_pairs": [
+          {
+            "q": "model.23.cv3.0.2.weight_QuantizeLinear",
+            "source": "model.23.cv3.0.2.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.23/cv3.0/cv3.0.1/cv3.0.1.1/act/Mul_output_0_QuantizeLinear",
+            "source": "/model.23/cv3.0/cv3.0.1/cv3.0.1.1/act/Mul_output_0",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.23/cv3.1/cv3.1.0/cv3.1.0.0/conv/Conv",
+        "original_macs": 11059200,
+        "native_layers": [
+          "/model.23/cv3.1/cv3.1.0/cv3.1.0.0/conv/Conv"
+        ],
+        "current_activation_input": "/model.19/cv2/act/Mul_output_0",
+        "related_removed_pairs": [
+          {
+            "q": "model.23.cv3.1.0.0.conv.weight_QuantizeLinear",
+            "source": "model.23.cv3.1.0.0.conv.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.19/cv2/act/Mul_output_0_QuantizeLinear",
+            "source": "/model.19/cv2/act/Mul_output_0",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.23/cv3.1/cv3.1.0/cv3.1.0.1/conv/Conv",
+        "original_macs": 471859200,
+        "native_layers": [
+          "/model.23/cv3.1/cv3.1.0/cv3.1.0.1/conv/Conv + PWN(/model.23/cv3.1/cv3.1.0/cv3.1.0.1/act/Sigmoid, /model.23/cv3.1/cv3.1.0/cv3.1.0.1/act/Mul)"
+        ],
+        "current_activation_input": "/model.23/cv3.1/cv3.1.0/cv3.1.0.0/act/Mul_output_0",
+        "related_removed_pairs": [
+          {
+            "q": "model.23.cv3.1.0.1.conv.weight_QuantizeLinear",
+            "source": "model.23.cv3.1.0.1.conv.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.23/cv3.1/cv3.1.0/cv3.1.0.0/act/Mul_output_0_QuantizeLinear",
+            "source": "/model.23/cv3.1/cv3.1.0/cv3.1.0.0/act/Mul_output_0",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.23/cv3.1/cv3.1.1/cv3.1.1.0/conv/Conv",
+        "original_macs": 5529600,
+        "native_layers": [
+          "/model.23/cv3.1/cv3.1.1/cv3.1.1.0/conv/Conv"
+        ],
+        "current_activation_input": "/model.23/cv3.1/cv3.1.0/cv3.1.0.1/act/Mul_output_0",
+        "related_removed_pairs": [
+          {
+            "q": "model.23.cv3.1.1.0.conv.weight_QuantizeLinear",
+            "source": "model.23.cv3.1.1.0.conv.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.23/cv3.1/cv3.1.0/cv3.1.0.1/act/Mul_output_0_QuantizeLinear",
+            "source": "/model.23/cv3.1/cv3.1.0/cv3.1.0.1/act/Mul_output_0",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.23/cv3.1/cv3.1.1/cv3.1.1.1/conv/Conv",
+        "original_macs": 235929600,
+        "native_layers": [
+          "/model.23/cv3.1/cv3.1.1/cv3.1.1.1/conv/Conv + PWN(/model.23/cv3.1/cv3.1.1/cv3.1.1.1/act/Sigmoid, /model.23/cv3.1/cv3.1.1/cv3.1.1.1/act/Mul)"
+        ],
+        "current_activation_input": "/model.23/cv3.1/cv3.1.1/cv3.1.1.0/act/Mul_output_0",
+        "related_removed_pairs": [
+          {
+            "q": "model.23.cv3.1.1.1.conv.weight_QuantizeLinear",
+            "source": "model.23.cv3.1.1.1.conv.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.23/cv3.1/cv3.1.1/cv3.1.1.0/act/Mul_output_0_QuantizeLinear",
+            "source": "/model.23/cv3.1/cv3.1.1/cv3.1.1.0/act/Mul_output_0",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.23/cv3.1/cv3.1.2/Conv",
+        "original_macs": 6758400,
+        "native_layers": [
+          "/model.23/cv3.1/cv3.1.2/Conv"
+        ],
+        "current_activation_input": "/model.23/cv3.1/cv3.1.1/cv3.1.1.1/act/Mul_output_0",
+        "related_removed_pairs": [
+          {
+            "q": "model.23.cv3.1.2.weight_QuantizeLinear",
+            "source": "model.23.cv3.1.2.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.23/cv3.1/cv3.1.1/cv3.1.1.1/act/Mul_output_0_QuantizeLinear",
+            "source": "/model.23/cv3.1/cv3.1.1/cv3.1.1.1/act/Mul_output_0",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.23/cv3.2/cv3.2.0/cv3.2.0.1/conv/Conv",
+        "original_macs": 117964800,
+        "native_layers": [
+          "/model.23/cv3.2/cv3.2.0/cv3.2.0.1/conv/Conv + PWN(/model.23/cv3.2/cv3.2.0/cv3.2.0.1/act/Sigmoid, /model.23/cv3.2/cv3.2.0/cv3.2.0.1/act/Mul)"
+        ],
+        "current_activation_input": "/model.23/cv3.2/cv3.2.0/cv3.2.0.0/act/Mul_output_0",
+        "related_removed_pairs": [
+          {
+            "q": "model.23.cv3.2.0.1.conv.weight_QuantizeLinear",
+            "source": "model.23.cv3.2.0.1.conv.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.23/cv3.2/cv3.2.0/cv3.2.0.0/act/Mul_output_0_QuantizeLinear",
+            "source": "/model.23/cv3.2/cv3.2.0/cv3.2.0.0/act/Mul_output_0",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.23/cv3.2/cv3.2.1/cv3.2.1.0/conv/Conv",
+        "original_macs": 1382400,
+        "native_layers": [
+          "/model.23/cv3.2/cv3.2.1/cv3.2.1.0/conv/Conv"
+        ],
+        "current_activation_input": "/model.23/cv3.2/cv3.2.0/cv3.2.0.1/act/Mul_output_0",
+        "related_removed_pairs": [
+          {
+            "q": "model.23.cv3.2.1.0.conv.weight_QuantizeLinear",
+            "source": "model.23.cv3.2.1.0.conv.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.23/cv3.2/cv3.2.0/cv3.2.0.1/act/Mul_output_0_QuantizeLinear",
+            "source": "/model.23/cv3.2/cv3.2.0/cv3.2.0.1/act/Mul_output_0",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.23/cv3.2/cv3.2.1/cv3.2.1.1/conv/Conv",
+        "original_macs": 58982400,
+        "native_layers": [
+          "/model.23/cv3.2/cv3.2.1/cv3.2.1.1/conv/Conv + PWN(/model.23/cv3.2/cv3.2.1/cv3.2.1.1/act/Sigmoid, /model.23/cv3.2/cv3.2.1/cv3.2.1.1/act/Mul)"
+        ],
+        "current_activation_input": "/model.23/cv3.2/cv3.2.1/cv3.2.1.0/act/Mul_output_0",
+        "related_removed_pairs": [
+          {
+            "q": "model.23.cv3.2.1.1.conv.weight_QuantizeLinear",
+            "source": "model.23.cv3.2.1.1.conv.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.23/cv3.2/cv3.2.1/cv3.2.1.0/act/Mul_output_0_QuantizeLinear",
+            "source": "/model.23/cv3.2/cv3.2.1/cv3.2.1.0/act/Mul_output_0",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      },
+      {
+        "compute": "/model.23/cv3.2/cv3.2.2/Conv",
+        "original_macs": 1689600,
+        "native_layers": [
+          "/model.23/cv3.2/cv3.2.2/Conv"
+        ],
+        "current_activation_input": "/model.23/cv3.2/cv3.2.1/cv3.2.1.1/act/Mul_output_0",
+        "related_removed_pairs": [
+          {
+            "q": "model.23.cv3.2.2.weight_QuantizeLinear",
+            "source": "model.23.cv3.2.2.weight",
+            "weight": true
+          },
+          {
+            "q": "/model.23/cv3.2/cv3.2.1/cv3.2.1.1/act/Mul_output_0_QuantizeLinear",
+            "source": "/model.23/cv3.2/cv3.2.1/cv3.2.1.1/act/Mul_output_0",
+            "weight": false
+          }
+        ],
+        "evidence_scope": "Membership in accepted conditional fallback / weight-closure set. Not a proof that each individual FP16 node is independently indispensable."
+      }
+    ],
+    "shape_op_counts": {
+      "Cast": 2,
+      "Split": 12,
+      "Reshape": 15,
+      "Transpose": 6,
+      "Shape": 1,
+      "Gather": 1
+    },
+    "native_NoOp_count": 29,
+    "notes": [
+      "142 weight Q/DQ pairs are largely represented in stored INT8 weights and fused metadata; they are not142 runtime quantization kernels.",
+      "Remaining activation boundaries have calibrated scales; deleting them changes the quantized function.",
+      "Only six MatMul joins have all directly identifiable quantized data inputs; all six use different scales. Mixed floating/quantized joins must not be mislabeled equal-scale.",
+      "Concat-output Q may propagate backwards into its inputs even when direct input Q/DQ is absent; graph edge inventory distinguishes this from same-scale DQ elimination.",
+      "No direct DQ-Q chain and no equal-source/equal-parameter duplicate Q/DQ pair exists. Three equal-scale attention Reshape patterns already map to native NoOp.",
+      "Native scalar SiLU+Add is already fused to Myelin kgen, but adjoining Cask INT8 Conv, FP16 arithmetic and packing/concat layouts remain separate layers. A source-level SiLU+Add fusion alone would duplicate existing optimization.",
+      "A costly CHW32 reformat may enable a faster adjacent Conv. Existing data do not isolate a per-copy net benefit; keep total neighborhood and whole-model measurement as the decision rule."
+    ]
+  },
+  "candidate_ranking": [
+    {
+      "rank": 1,
+      "position": "model.2 residual/Concat sub-block layout boundaries",
+      "evidence": "Repeated CHW32 INT8 copy and FP16 CHW32-to-channel-major conversion around SiLU+Add; all top20 Reformat endpoints retained in full inventory.",
+      "feasible_action": "One-block function-preserving hidden-channel embedding48->64 and existing native Builder5 optimization",
+      "why_not_simple_deletion": "Same format descriptions hide alias/concat placement/stride constraints; FP16 residual branches and quantizer scales carry semantics.",
+      "precision_risk": "Original values/scales/boundaries preserved; native floating-point fusion/tactics can still change AP.",
+      "complexity": "moderate graph rewrite, no plugin or Runtime change",
+      "whole_engine_potential": "Localized subset only; no60 FPS promise; if useful, later expand the same tested pattern",
+      "selected_this_round": true
+    },
+    {
+      "rank": 2,
+      "position": "model.0 input quantization + CHW4->CHW32 pack",
+      "evidence": "Largest individual Reformat; actual NCU conversion function/long-scoreboard pressure observed.",
+      "feasible_action": "Future fused quantize/pack boundary or carefully evaluated stem precision/tactic; total preparation cost must be included.",
+      "why_not_simple_deletion": "Conv expects CHW32 while upstream quantizer writes CHW4. Merely changing an internal allowed format is ignored by TensorRT.",
+      "precision_risk": "Must reproduce cast, scale, rounding, saturation and padding semantics",
+      "complexity": "boundary graph rewrite plus kernel/plugin/allocator integration",
+      "whole_engine_potential": "Bounded by this local preparation path; cannot by itself close whole-model gap",
+      "selected_this_round": false
+    },
+    {
+      "rank": 3,
+      "position": "model.19/20 and model.23 P3 sensitive FP16 paths",
+      "evidence": "24 native FP16 Conv remain; existing conditional full-val screens motivated the fallbacks. Large per-layer FP16 Conv and adjacent format transitions are real.",
+      "feasible_action": "First inspect contiguous FP16 region layout/fusion; a later narrow plugin or ModelOpt scale refinement may be required.",
+      "why_not_simple_deletion": "Removing sensitive boundaries or forcing INT8 changes the learned quantized function, not redundant bookkeeping.",
+      "precision_risk": "High if precision/scales change; original gates remain hard constraints",
+      "complexity": "moderate to high",
+      "whole_engine_potential": "Nontrivial region, but useful AP/INT8/FP16 cost and native runtime must be measured together",
+      "selected_this_round": false
+    },
+    {
+      "rank": 4,
+      "position": "model.3 and model.5 dense INT8 convolution tactics",
+      "evidence": "Real high-cost Conv; selected model.5 NCU Tensor activity near90% despite low warp occupancy.",
+      "feasible_action": "Editable Timing Cache controlled local alternatives with unchanged graph if a justified alternative exists",
+      "why_not_simple_deletion": "Useful dense convolution work; lower occupancy alone is not a speedup opportunity. Global64KiB already regressed.",
+      "precision_risk": "Numerical paths may change even with same MAC formats",
+      "complexity": "moderate native builder API/timing-cache tooling",
+      "whole_engine_potential": "Unknown, no blind global parameter sweep",
+      "selected_this_round": false
+    },
+    {
+      "rank": 5,
+      "position": "Three equal-scale attention Reshapes and direct DQ-Q cleanup",
+      "evidence": "Three native NoOp entries, no direct DQ-Q chain",
+      "feasible_action": "None this round: optimization is already performed or pattern absent",
+      "complexity": "low but no supported useful work removed",
+      "selected_this_round": false
+    }
+  ],
+  "selected_experiment": {
+    "status": "completed_candidate_rejected_quality_failed",
+    "user_authorized_direct_experiment": true,
+    "scope": "existingYOLO26x ModelOptB, no video/model replacement/resolution reduction/training",
+    "candidate": "align64_l5",
+    "baseline": "default_l5",
+    "ranking": "analysis/candidate_ranking.json",
+    "quality_gates_unchanged": true,
+    "fixed_build": {
+      "builder_level": 5,
+      "tiling": 0,
+      "workspace_mib": 2048,
+      "avg_timing": 8,
+      "max_aux_streams": 0,
+      "tactic_shared_memory": "default",
+      "stronglyTyped": true,
+      "tf32": false
+    },
+    "formal_plan": "default/candidate x context1/2,4 repeats/configuration,16 rounds; separate paired Profiles; original RAW physical checks and resource windows"
+  },
+  "selected_parameter_cost": {
+    "hidden_channels": [
+      48,
+      64
+    ],
+    "block": "model.2.m.0",
+    "convs": 7,
+    "extra_zero_macs_per_image": 1808793600,
+    "original_model_effective_macs": 96986419200,
+    "extra_logical_MAC_percent": 1.8649967850344142,
+    "original_useful_precision_budget_unchanged_by_intent": true,
+    "actual_native_formats_pending": false,
+    "original_useful_native_MAC_budget": {
+      "total_macs": 96986419200,
+      "macs_by_status": {
+        "int8_input_weight_formats": 87853824000,
+        "ambiguous_multiple_layers": 92160000,
+        "opaque_or_mixed": 184320000,
+        "fp16_input_weight_formats": 8856115200
+      },
+      "counts_by_status": {
+        "int8_input_weight_formats": 142,
+        "ambiguous_multiple_layers": 3,
+        "opaque_or_mixed": 3,
+        "fp16_input_weight_formats": 24
+      },
+      "fraction_by_status": {
+        "int8_input_weight_formats": 0.9058363503330578,
+        "ambiguous_multiple_layers": 0.0009502361336792193,
+        "opaque_or_mixed": 0.0019004722673584386,
+        "fp16_input_weight_formats": 0.09131294126590457
+      }
+    },
+    "padded_logical_native_MAC_budget": {
+      "total_macs": 98795212800,
+      "macs_by_status": {
+        "int8_input_weight_formats": 89662617600,
+        "ambiguous_multiple_layers": 92160000,
+        "opaque_or_mixed": 184320000,
+        "fp16_input_weight_formats": 8856115200
+      },
+      "counts_by_status": {
+        "int8_input_weight_formats": 142,
+        "ambiguous_multiple_layers": 3,
+        "opaque_or_mixed": 3,
+        "fp16_input_weight_formats": 24
+      },
+      "fraction_by_status": {
+        "int8_input_weight_formats": 0.9075603468916259,
+        "ambiguous_multiple_layers": 0.0009328387215134375,
+        "opaque_or_mixed": 0.001865677443026875,
+        "fp16_input_weight_formats": 0.08964113694383379
+      }
+    }
+  },
+  "full_inventory_sha256": "327179a3996664b598df18b8f7f8871e32e2d9fa2c4b05893fb8f3304e520958",
+  "native_experiment_status": "diagnostic_graph_candidate_accuracy_failed_RAW_audited",
+  "sources_online": [
+    {
+      "title": "TensorRT I/O formats",
+      "url": "https://docs.nvidia.com/deeplearning/tensorrt/10.x.x/inference-library/io-formats-sparsity.html",
+      "use": "Internal setAllowedFormats has no effect; external/plugin layouts and compiler-selected reformats are distinct."
+    },
+    {
+      "title": "TensorRT explicit quantization",
+      "url": "https://docs.nvidia.com/deeplearning/tensorrt/10.x.x/inference-library/work-quantized-types.html",
+      "use": "Q/DQ propagation/fusion preserves quantization semantics; scale-equality conditions apply to some rewrites."
+    },
+    {
+      "title": "Editable Timing Cache official sample",
+      "url": "https://github.com/NVIDIA/TensorRT/tree/release/10.16/samples/sampleEditableTimingCache",
+      "use": "Later targeted tactic replacement needs profiling key/hash/cache records and rebuild; an existing serialized Engine is not edited in place."
+    }
+  ],
+  "operator_groups_review": {
+    "depthwise_count": 9,
+    "depthwise_convolutions": [
+      {
+        "name": "/model.10/m/m.0/attn/pe/conv/Conv",
+        "attributes": {
+          "dilations": [
+            1,
+            1
+          ],
+          "group": 384,
+          "kernel_shape": [
+            3,
+            3
+          ],
+          "pads": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "strides": [
+            1,
+            1
+          ]
+        },
+        "weight_shape": [
+          384,
+          1,
+          3,
+          3
+        ],
+        "weight_dtype": "float16",
+        "weight_source": "model.10.m.0.attn.pe.conv.weight",
+        "depthwise": true,
+        "original_macs_per_image": 1382400,
+        "native_precision": "int8_input_weight_formats",
+        "native_layers": [
+          {
+            "name": "model.10.m.0.attn.pe.conv.weight + model.10.m.0.attn.pe.conv.weight_QuantizeLinear + /model.10/m/m.0/attn/pe/conv/Conv",
+            "type": "CaskConvolution",
+            "profile_ms": 0.0653042741935484,
+            "tactic": "sm70_xmma_depthwise_convolution_fprop_tiling_i8f16_i32i32_f32_nhwckrsc_nhwc_tilesize1x8x8_1x3x3_1x1x1_1x1x1_stage2_warpsize4x1x1_g64_betaFalse",
+            "inputs": [
+              {
+                "Name": "Reformatted Input Tensor 0 to model.10.m.0.attn.pe.conv.weight + model.10.m.0.attn.pe.conv.weight_QuantizeLinear + /model.10/m/m.0/attn/pe/conv/Conv",
+                "Location": "Device",
+                "Dimensions": [
+                  4,
+                  384,
+                  20,
+                  20
+                ],
+                "Format/Datatype": "Channel major INT8 format where channel % 16 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "/model.10/m/m.0/attn/pe/conv/Conv_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  4,
+                  384,
+                  20,
+                  20
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "/model.10/m/m.1/attn/pe/conv/Conv",
+        "attributes": {
+          "dilations": [
+            1,
+            1
+          ],
+          "group": 384,
+          "kernel_shape": [
+            3,
+            3
+          ],
+          "pads": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "strides": [
+            1,
+            1
+          ]
+        },
+        "weight_shape": [
+          384,
+          1,
+          3,
+          3
+        ],
+        "weight_dtype": "float16",
+        "weight_source": "model.10.m.1.attn.pe.conv.weight",
+        "depthwise": true,
+        "original_macs_per_image": 1382400,
+        "native_precision": "int8_input_weight_formats",
+        "native_layers": [
+          {
+            "name": "model.10.m.1.attn.pe.conv.weight + model.10.m.1.attn.pe.conv.weight_QuantizeLinear + /model.10/m/m.1/attn/pe/conv/Conv",
+            "type": "CaskConvolution",
+            "profile_ms": 0.06577370967741934,
+            "tactic": "sm70_xmma_depthwise_convolution_fprop_tiling_i8f16_i32i32_f32_nhwckrsc_nhwc_tilesize1x8x8_1x3x3_1x1x1_1x1x1_stage2_warpsize4x1x1_g64_betaFalse",
+            "inputs": [
+              {
+                "Name": "Reformatted Input Tensor 0 to model.10.m.1.attn.pe.conv.weight + model.10.m.1.attn.pe.conv.weight_QuantizeLinear + /model.10/m/m.1/attn/pe/conv/Conv",
+                "Location": "Device",
+                "Dimensions": [
+                  4,
+                  384,
+                  20,
+                  20
+                ],
+                "Format/Datatype": "Channel major INT8 format where channel % 16 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "/model.10/m/m.1/attn/pe/conv/Conv_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  4,
+                  384,
+                  20,
+                  20
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "/model.23/cv3.0/cv3.0.0/cv3.0.0.0/conv/Conv",
+        "attributes": {
+          "dilations": [
+            1,
+            1
+          ],
+          "group": 384,
+          "kernel_shape": [
+            3,
+            3
+          ],
+          "pads": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "strides": [
+            1,
+            1
+          ]
+        },
+        "weight_shape": [
+          384,
+          1,
+          3,
+          3
+        ],
+        "weight_dtype": "float16",
+        "weight_source": "model.23.cv3.0.0.0.conv.weight",
+        "depthwise": true,
+        "original_macs_per_image": 22118400,
+        "native_precision": "int8_input_weight_formats",
+        "native_layers": [
+          {
+            "name": "model.23.cv3.0.0.0.conv.weight + model.23.cv3.0.0.0.conv.weight_QuantizeLinear + /model.23/cv3.0/cv3.0.0/cv3.0.0.0/conv/Conv",
+            "type": "CaskConvolution",
+            "profile_ms": 0.5955806451612904,
+            "tactic": "sm80_xmma_depthwise_convolution_fprop_tiling_i8f16_i8i32_f32_nhwckrsc_nhwc_tilesize1x8x8_1x3x3_1x1x1_1x1x1_stage6_warpsize4x1x1_g64_betaFalse",
+            "inputs": [
+              {
+                "Name": "Reformatted Input Tensor 0 to model.23.cv3.0.0.0.conv.weight + model.23.cv3.0.0.0.conv.weight_QuantizeLinear + /model.23/cv3.0/cv3.0.0/cv3.0.0.0/conv/Conv",
+                "Location": "Device",
+                "Dimensions": [
+                  4,
+                  384,
+                  80,
+                  80
+                ],
+                "Format/Datatype": "Channel major INT8 format where channel % 16 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "/model.23/cv3.0/cv3.0.0/cv3.0.0.0/conv/Conv_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  4,
+                  384,
+                  80,
+                  80
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "/model.23/cv3.0/cv3.0.1/cv3.0.1.0/conv/Conv",
+        "attributes": {
+          "dilations": [
+            1,
+            1
+          ],
+          "group": 384,
+          "kernel_shape": [
+            3,
+            3
+          ],
+          "pads": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "strides": [
+            1,
+            1
+          ]
+        },
+        "weight_shape": [
+          384,
+          1,
+          3,
+          3
+        ],
+        "weight_dtype": "float16",
+        "weight_source": "model.23.cv3.0.1.0.conv.weight",
+        "depthwise": true,
+        "original_macs_per_image": 22118400,
+        "native_precision": "fp16_input_weight_formats",
+        "native_layers": [
+          {
+            "name": "/model.23/cv3.0/cv3.0.1/cv3.0.1.0/conv/Conv",
+            "type": "CaskConvolution",
+            "profile_ms": 0.6684282258064516,
+            "tactic": "sm80_xmma_depthwise_convolution_fprop_tiling_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize1x10x10_1x3x3_1x1x1_1x1x1_stage2_warpsize4x1x1_g64_betaFalse",
+            "inputs": [
+              {
+                "Name": "/model.23/cv3.0/cv3.0.0/cv3.0.0.1/act/Mul_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  4,
+                  384,
+                  80,
+                  80
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "/model.23/cv3.0/cv3.0.1/cv3.0.1.0/conv/Conv_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  4,
+                  384,
+                  80,
+                  80
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "/model.23/cv3.1/cv3.1.0/cv3.1.0.0/conv/Conv",
+        "attributes": {
+          "dilations": [
+            1,
+            1
+          ],
+          "group": 768,
+          "kernel_shape": [
+            3,
+            3
+          ],
+          "pads": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "strides": [
+            1,
+            1
+          ]
+        },
+        "weight_shape": [
+          768,
+          1,
+          3,
+          3
+        ],
+        "weight_dtype": "float16",
+        "weight_source": "model.23.cv3.1.0.0.conv.weight",
+        "depthwise": true,
+        "original_macs_per_image": 11059200,
+        "native_precision": "fp16_input_weight_formats",
+        "native_layers": [
+          {
+            "name": "/model.23/cv3.1/cv3.1.0/cv3.1.0.0/conv/Conv",
+            "type": "CaskConvolution",
+            "profile_ms": 0.2955032258064516,
+            "tactic": "sm80_xmma_depthwise_convolution_fprop_tiling_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize1x8x8_1x3x3_1x1x1_1x1x1_stage4_warpsize4x1x1_g32_betaFalse",
+            "inputs": [
+              {
+                "Name": "/model.19/cv2/act/Mul_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  4,
+                  768,
+                  40,
+                  40
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "/model.23/cv3.1/cv3.1.0/cv3.1.0.0/conv/Conv_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  4,
+                  768,
+                  40,
+                  40
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "/model.23/cv3.1/cv3.1.1/cv3.1.1.0/conv/Conv",
+        "attributes": {
+          "dilations": [
+            1,
+            1
+          ],
+          "group": 384,
+          "kernel_shape": [
+            3,
+            3
+          ],
+          "pads": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "strides": [
+            1,
+            1
+          ]
+        },
+        "weight_shape": [
+          384,
+          1,
+          3,
+          3
+        ],
+        "weight_dtype": "float16",
+        "weight_source": "model.23.cv3.1.1.0.conv.weight",
+        "depthwise": true,
+        "original_macs_per_image": 5529600,
+        "native_precision": "fp16_input_weight_formats",
+        "native_layers": [
+          {
+            "name": "/model.23/cv3.1/cv3.1.1/cv3.1.1.0/conv/Conv",
+            "type": "CaskConvolution",
+            "profile_ms": 0.14828145161290324,
+            "tactic": "sm80_xmma_depthwise_convolution_fprop_tiling_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize1x10x10_1x3x3_1x1x1_1x1x1_stage2_warpsize4x1x1_g64_betaFalse",
+            "inputs": [
+              {
+                "Name": "/model.23/cv3.1/cv3.1.0/cv3.1.0.1/act/Mul_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  4,
+                  384,
+                  40,
+                  40
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "/model.23/cv3.1/cv3.1.1/cv3.1.1.0/conv/Conv_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  4,
+                  384,
+                  40,
+                  40
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "/model.22/m.0/m.0.1/attn/pe/conv/Conv",
+        "attributes": {
+          "dilations": [
+            1,
+            1
+          ],
+          "group": 384,
+          "kernel_shape": [
+            3,
+            3
+          ],
+          "pads": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "strides": [
+            1,
+            1
+          ]
+        },
+        "weight_shape": [
+          384,
+          1,
+          3,
+          3
+        ],
+        "weight_dtype": "float16",
+        "weight_source": "model.22.m.0.1.attn.pe.conv.weight",
+        "depthwise": true,
+        "original_macs_per_image": 1382400,
+        "native_precision": "int8_input_weight_formats",
+        "native_layers": [
+          {
+            "name": "model.22.m.0.1.attn.pe.conv.weight + model.22.m.0.1.attn.pe.conv.weight_QuantizeLinear + /model.22/m.0/m.0.1/attn/pe/conv/Conv",
+            "type": "CaskConvolution",
+            "profile_ms": 0.0659107258064516,
+            "tactic": "sm70_xmma_depthwise_convolution_fprop_tiling_i8f16_i32i32_f32_nhwckrsc_nhwc_tilesize1x8x8_1x3x3_1x1x1_1x1x1_stage2_warpsize4x1x1_g64_betaFalse",
+            "inputs": [
+              {
+                "Name": "Reformatted Input Tensor 0 to model.22.m.0.1.attn.pe.conv.weight + model.22.m.0.1.attn.pe.conv.weight_QuantizeLinear + /model.22/m.0/m.0.1/attn/pe/conv/Conv",
+                "Location": "Device",
+                "Dimensions": [
+                  4,
+                  384,
+                  20,
+                  20
+                ],
+                "Format/Datatype": "Channel major INT8 format where channel % 16 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "/model.22/m.0/m.0.1/attn/pe/conv/Conv_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  4,
+                  384,
+                  20,
+                  20
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "/model.23/cv3.2/cv3.2.0/cv3.2.0.0/conv/Conv",
+        "attributes": {
+          "dilations": [
+            1,
+            1
+          ],
+          "group": 768,
+          "kernel_shape": [
+            3,
+            3
+          ],
+          "pads": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "strides": [
+            1,
+            1
+          ]
+        },
+        "weight_shape": [
+          768,
+          1,
+          3,
+          3
+        ],
+        "weight_dtype": "float16",
+        "weight_source": "model.23.cv3.2.0.0.conv.weight",
+        "depthwise": true,
+        "original_macs_per_image": 2764800,
+        "native_precision": "int8_input_weight_formats",
+        "native_layers": [
+          {
+            "name": "model.23.cv3.2.0.0.conv.weight + model.23.cv3.2.0.0.conv.weight_QuantizeLinear + /model.23/cv3.2/cv3.2.0/cv3.2.0.0/conv/Conv",
+            "type": "CaskConvolution",
+            "profile_ms": 0.09617338709677418,
+            "tactic": "sm80_xmma_depthwise_convolution_fprop_tiling_i8f16_i32i32_f32_nhwckrsc_nhwc_tilesize1x4x4_1x3x3_1x1x1_1x1x1_stage4_warpsize4x1x1_g128_betaFalse",
+            "inputs": [
+              {
+                "Name": "Reformatted Input Tensor 0 to model.23.cv3.2.0.0.conv.weight + model.23.cv3.2.0.0.conv.weight_QuantizeLinear + /model.23/cv3.2/cv3.2.0/cv3.2.0.0/conv/Conv",
+                "Location": "Device",
+                "Dimensions": [
+                  4,
+                  768,
+                  20,
+                  20
+                ],
+                "Format/Datatype": "Channel major INT8 format where channel % 16 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "/model.23/cv3.2/cv3.2.0/cv3.2.0.0/conv/Conv_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  4,
+                  768,
+                  20,
+                  20
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 16 == 0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "/model.23/cv3.2/cv3.2.1/cv3.2.1.0/conv/Conv",
+        "attributes": {
+          "dilations": [
+            1,
+            1
+          ],
+          "group": 384,
+          "kernel_shape": [
+            3,
+            3
+          ],
+          "pads": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "strides": [
+            1,
+            1
+          ]
+        },
+        "weight_shape": [
+          384,
+          1,
+          3,
+          3
+        ],
+        "weight_dtype": "float16",
+        "weight_source": "model.23.cv3.2.1.0.conv.weight",
+        "depthwise": true,
+        "original_macs_per_image": 1382400,
+        "native_precision": "fp16_input_weight_formats",
+        "native_layers": [
+          {
+            "name": "/model.23/cv3.2/cv3.2.1/cv3.2.1.0/conv/Conv",
+            "type": "CaskConvolution",
+            "profile_ms": 0.03937080645161291,
+            "tactic": "sm80_xmma_depthwise_convolution_fprop_tiling_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize1x10x10_1x3x3_1x1x1_1x1x1_stage2_warpsize4x1x1_g64_betaFalse",
+            "inputs": [
+              {
+                "Name": "/model.23/cv3.2/cv3.2.0/cv3.2.0.1/act/Mul_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  4,
+                  384,
+                  20,
+                  20
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "/model.23/cv3.2/cv3.2.1/cv3.2.1.0/conv/Conv_output_0",
+                "Location": "Device",
+                "Dimensions": [
+                  4,
+                  384,
+                  20,
+                  20
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "full_operator_and_priority_inventory": "outputs/modelopt_deep_20261027_v1/analysis/operator_and_priority_review.json",
+    "notes": [
+      "Dense model.3/5, depthwise classification layers and residual pointwise code are different kernel families.",
+      "The P3 classification input packing feeds a depthwise Conv (groups384), not evidence of a dense Tensor Core convolution. Existing selected NCU dense Conv counters cannot be extrapolated to it.",
+      "Some required formats may reduce overall convolution cost; no per-copy removal counterfactual has proven net benefit.",
+      "Top-priority graph changes may still regress due to added useful or zero work; actual whole-Engine measurement decides."
+    ]
+  },
+  "native_quality": {
+    "status": "native_quality_reviewed",
+    "rows": [
+      {
+        "label": "default_l5",
+        "builder_level": 5,
+        "AP_percent": 28.07356201378716,
+        "AP50_percent": 48.07362001311507,
+        "quality_pass": true,
+        "raw548_exact": true,
+        "engine_sha256": "3554358b27cb1b7130d2a2d59cad639e17d5e5c5e77f71e611539620c20f3343"
+      },
+      {
+        "label": "align64_l5",
+        "builder_level": 5,
+        "AP_percent": 28.011383460469936,
+        "AP50_percent": 48.04795387438524,
+        "quality_pass": false,
+        "raw548_exact": false,
+        "engine_sha256": "8dab4a227ec93c7ae49c5326c9d60a2bf368ad4a1be2fb4c5316c04f806ce575"
+      }
+    ],
+    "budgets": {
+      "default_l5": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      },
+      "align64_l5": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      }
+    },
+    "diagnostic_only_labels": [
+      "align64_l5"
+    ]
+  },
+  "candidate_adopted": false,
+  "candidate_rejection_reason": "Failed original overallAP<=0.5pp loss against bothFP16batch1 andFP16batch4. Explicit diagnostic timings do not grant quality acceptance.",
+  "native_build_comparison": {
+    "scope": "Exact original Conv/MatMul metadata mapping and native signature comparison; not primitive/kernel time or a uniquely isolated graph-change causal effect.",
+    "control_inspector_sha256": "40d3bb271f6ae63f5700918fa585d109b3801662bfdcffd211d7b696b6c53a40",
+    "candidate_inspector_sha256": "8aad45a9ab12b87c3e81c03dcc9fb264451e8e1334a3037e1e0af06d4e3997e0",
+    "control_layer_types": {
+      "Reformat": 130,
+      "NoOp": 29,
+      "CaskConvolution": 159,
+      "kgen": 105,
+      "CaskPooling": 3,
+      "CaskJitConv": 7,
+      "Scale": 3,
+      "Shuffle": 8,
+      "gemm": 6,
+      "Resize": 2,
+      "Constant": 3
+    },
+    "candidate_layer_types": {
+      "Reformat": 129,
+      "NoOp": 36,
+      "CaskConvolution": 159,
+      "kgen": 104,
+      "CaskPooling": 3,
+      "CaskJitConv": 7,
+      "Scale": 3,
+      "Shuffle": 7,
+      "gemm": 6,
+      "Resize": 2,
+      "Constant": 3
+    },
+    "original_compute_nodes": 172,
+    "selected_block_compute_nodes": 7,
+    "outside_selected_block_tactic_changes": 14,
+    "outside_selected_block_native_signature_changes": 24,
+    "unresolved_or_multi_layer_mappings": [
+      "/model.10/m/m.0/attn/MatMul",
+      "/model.10/m/m.1/attn/MatMul",
+      "/model.22/m.0/m.0.1/attn/MatMul"
+    ],
+    "attribution_limit": "One source-graph factor can alter compiler decisions beyond the selected block. Report all spillover; do not attribute all whole-Engine changes solely to eliminated local copies."
+  },
+  "sources_online_verified_2026_10_27": true,
+  "native_same_round_performance_result": "docs/results/modelopt-deep-performance-2026-10-27.json",
+  "native_runtime_comparison": {
+    "scope": "Exact original Conv/MatMul metadata mapping and native signature comparison; not primitive/kernel time or a uniquely isolated graph-change causal effect.",
+    "control_inspector_sha256": "05c18fb18b8f1f9c88a67c3cd5491b354242f06139afd747c2efb725a9e34ea5",
+    "candidate_inspector_sha256": "2c37b5a6d2f80cb3872e6de1b56574329bb9d4672e302c557b26329b58f51dbd",
+    "control_layer_types": {
+      "Reformat": 130,
+      "NoOp": 29,
+      "CaskConvolution": 159,
+      "kgen": 105,
+      "CaskPooling": 3,
+      "CaskJitConv": 7,
+      "Scale": 3,
+      "Shuffle": 8,
+      "gemm": 6,
+      "Resize": 2,
+      "Constant": 3
+    },
+    "candidate_layer_types": {
+      "Reformat": 129,
+      "NoOp": 36,
+      "CaskConvolution": 159,
+      "kgen": 104,
+      "CaskPooling": 3,
+      "CaskJitConv": 7,
+      "Scale": 3,
+      "Shuffle": 7,
+      "gemm": 6,
+      "Resize": 2,
+      "Constant": 3
+    },
+    "original_compute_nodes": 172,
+    "selected_block_compute_nodes": 7,
+    "outside_selected_block_tactic_changes": 14,
+    "outside_selected_block_native_signature_changes": 24,
+    "unresolved_or_multi_layer_mappings": [
+      "/model.10/m/m.0/attn/MatMul",
+      "/model.10/m/m.1/attn/MatMul",
+      "/model.22/m.0/m.0.1/attn/MatMul"
+    ],
+    "attribution_limit": "One source-graph factor can alter compiler decisions beyond the selected block. Report all spillover; do not attribute all whole-Engine changes solely to eliminated local copies."
+  },
+  "same_round_performance_comparisons": [
+    {
+      "factor": "one model.2.m.0 hidden48-to64 zero embedding; default native Builder5",
+      "contexts": 1,
+      "baseline": "default_l5_c1",
+      "candidate": "align64_l5_c1",
+      "capacity_ratio": 1.006137402840449,
+      "capacity_change_percent": 0.6137402840449058,
+      "paired_pass_ratios": [
+        1.0063880022284835,
+        1.0049624981015897,
+        1.0044783018711294,
+        1.008725601973315
+      ],
+      "candidate_quality_pass": false,
+      "host_batch_p95_change_ms": -0.8148800000000023,
+      "launch_api_mean_change_ms": 0.43113250000000036,
+      "AP_change_pp": -0.06217855331722433,
+      "mean_RSS_change_mib": 6.069507774390331
+    },
+    {
+      "factor": "one model.2.m.0 hidden48-to64 zero embedding; default native Builder5",
+      "contexts": 2,
+      "baseline": "default_l5_c2",
+      "candidate": "align64_l5_c2",
+      "capacity_ratio": 1.0068821929379832,
+      "capacity_change_percent": 0.68821929379832,
+      "paired_pass_ratios": [
+        1.0034934424509327,
+        1.0080591420816,
+        1.0073425323137661,
+        1.0086223258877063
+      ],
+      "candidate_quality_pass": false,
+      "host_batch_p95_change_ms": -1.4064960000000042,
+      "launch_api_mean_change_ms": 0.12861721999999887,
+      "AP_change_pp": -0.06217855331722433,
+      "mean_RSS_change_mib": 13.237470900226526
+    }
+  ],
+  "same_round_performance_resources": [
+    {
+      "id": "default_l5_c1",
+      "cpu_temperature_c": {
+        "count": 1091,
+        "minimum": 54.25,
+        "mean": 66.87598900091659,
+        "maximum": 72.093
+      },
+      "gpu_temperature_c": {
+        "count": 1091,
+        "minimum": 58.406,
+        "mean": 70.1315380384968,
+        "maximum": 74.781
+      },
+      "board_input_power_w": {
+        "count": 1091,
+        "minimum": 20.852,
+        "mean": 21.42495783684693,
+        "maximum": 21.721
+      },
+      "cpu_mhz": [
+        363.0,
+        1728.0
+      ],
+      "gpu_mhz": [
+        1002.0,
+        1016.0
+      ],
+      "emc_mhz": [
+        3199.0,
+        3199.0
+      ],
+      "samples": 1091
+    },
+    {
+      "id": "align64_l5_c1",
+      "cpu_temperature_c": {
+        "count": 1073,
+        "minimum": 61.0,
+        "mean": 68.06851910531222,
+        "maximum": 71.593
+      },
+      "gpu_temperature_c": {
+        "count": 1073,
+        "minimum": 65.031,
+        "mean": 71.22374370922647,
+        "maximum": 74.343
+      },
+      "board_input_power_w": {
+        "count": 1073,
+        "minimum": 21.172,
+        "mean": 21.547843429636533,
+        "maximum": 21.799
+      },
+      "cpu_mhz": [
+        363.0,
+        1728.0
+      ],
+      "gpu_mhz": [
+        1003.0,
+        1016.0
+      ],
+      "emc_mhz": [
+        3199.0,
+        3199.0
+      ],
+      "samples": 1073
+    },
+    {
+      "id": "default_l5_c2",
+      "cpu_temperature_c": {
+        "count": 1063,
+        "minimum": 64.531,
+        "mean": 68.77908748824083,
+        "maximum": 70.937
+      },
+      "gpu_temperature_c": {
+        "count": 1063,
+        "minimum": 68.187,
+        "mean": 71.89420696142992,
+        "maximum": 73.718
+      },
+      "board_input_power_w": {
+        "count": 1063,
+        "minimum": 21.874,
+        "mean": 22.0559388523048,
+        "maximum": 22.265
+      },
+      "cpu_mhz": [
+        363.0,
+        1728.0
+      ],
+      "gpu_mhz": [
+        1005.0,
+        1016.0
+      ],
+      "emc_mhz": [
+        3199.0,
+        3199.0
+      ],
+      "samples": 1063
+    },
+    {
+      "id": "align64_l5_c2",
+      "cpu_temperature_c": {
+        "count": 1053,
+        "minimum": 66.968,
+        "mean": 69.24556695156694,
+        "maximum": 70.843
+      },
+      "gpu_temperature_c": {
+        "count": 1053,
+        "minimum": 70.218,
+        "mean": 72.29143304843305,
+        "maximum": 73.531
+      },
+      "board_input_power_w": {
+        "count": 1053,
+        "minimum": 22.031,
+        "mean": 22.16757264957265,
+        "maximum": 22.38
+      },
+      "cpu_mhz": [
+        363.0,
+        1728.0
+      ],
+      "gpu_mhz": [
+        1005.0,
+        1016.0
+      ],
+      "emc_mhz": [
+        3199.0,
+        3199.0
+      ],
+      "samples": 1053
+    }
+  ]
+}

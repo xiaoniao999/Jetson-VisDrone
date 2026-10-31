@@ -1,0 +1,539 @@
+{
+  "status": "one_four_site_C96_residual_candidate_qualified_pending_C1_local_performance",
+  "scope": "fixed original19Conv plus originalResize/Concat side path, both consumers retained",
+  "original_engine": {
+    "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/full_model/engines/s2d_l5/model.engine",
+    "sha256": "28c61090fec243982b9f056ad8b6ed00a5da473b9695d83d9472fd6fed5ec787",
+    "onnx_sha256": "c350331855cece986323f29a9f5e0edac851f9c88a04f5ba644d5fb157c5abd7",
+    "label": "s2d_l5",
+    "batch": 4,
+    "builder_level": 5,
+    "tiling_level": 0,
+    "workspace_mib": 2048,
+    "max_aux_streams": 0,
+    "tactic_shared_memory_limit_bytes": null,
+    "quality_accepted": true,
+    "performance_accepted": true,
+    "runtime_extension_assets": {
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so": "6c972ecf87936aa87161053fea3d44ba13995f0de1f4e547f40b2fec52e9dd81",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so": "95d38c22897767f0d52a6d018c38cbaf66af88085977a2cf82614402897200a8"
+    },
+    "accepted_contexts": [
+      1
+    ]
+  },
+  "measurement_identity": {
+    "libraries": {
+      "input_pack": {
+        "scope": "Original RAW Runtime plus native input-quantize/CHW32-pack version1 Plugin; same preload on both Engines, no Runtime recompile.",
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+        "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
+        "plugin_name": "VisDroneInputQuantizePack",
+        "plugin_version": "1",
+        "plugin_namespace": "JetsonVisDrone",
+        "local_timing_review_sha256": "f5d07bd11f085ca41dea032cd7bced8044d977b1ac66649dda1854fe9e085fee",
+        "local_correctness_scope": "Generated/real quantization and full preparation+Conv neighborhood exact.",
+        "local_process_memory_available": true
+      },
+      "concat_pack": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "sha256": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+        "source_sha256": "adf3d316e7e4d734fe3a158fa6566691432139c6b5b8eaad6ec63d2195b66e4e",
+        "version": "1"
+      },
+      "concat_pack_m1": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "sha256": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+        "source_sha256": "70ad846a93d8107d10d0f7e83b4ce1c7748c2eec35646495ce2530c43f555fda",
+        "plugin_name": "VisDroneConcatQuantizePackM1",
+        "version": "1",
+        "scale": 0.085205078125
+      },
+      "p3_layout": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "sha256": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
+        "source_sha256": "6a8c072fae07e7732277925b07a9c16611f8a371a81db64a079c257fa3730501",
+        "plugin_name": "VisDroneP3Layout",
+        "version": "1",
+        "plugin_namespace": "JetsonVisDrone"
+      },
+      "fp16_layout": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "sha256": "6c972ecf87936aa87161053fea3d44ba13995f0de1f4e547f40b2fec52e9dd81",
+        "source_sha256": "8d95f916a1778c6f490b04fadfe47fb562cb428ed6d8455a64cb42004e9c3239",
+        "plugin_name": "VisDroneFP16LayoutCopy",
+        "version": "1"
+      },
+      "stem_s2d": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "sha256": "95d38c22897767f0d52a6d018c38cbaf66af88085977a2cf82614402897200a8"
+      },
+      "m4_linear96": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "sha256": "8a6e905317a1769e1a533ebc70e7f736e9dc6c6037b004077e6f42dcd559861e",
+        "name": "VisDroneM4Residual96",
+        "version": "1",
+        "namespace": "JetsonVisDrone"
+      }
+    },
+    "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+    "supported_static_batch": 4,
+    "original_semantic_Conv_count": 19,
+    "candidate_native_Conv_count": 19,
+    "original_scope_not_shrunk": true,
+    "engines": {
+      "reference": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/reference/model.engine",
+        "sha256": "2922d898947a22bf3f5b9548bd1f89cd6d4d506a3c111169c02053d9ddd72bc7"
+      },
+      "packed": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/candidate/model.engine",
+        "sha256": "8726b3916498b6ad732853206280bc02867fe90d57856f55d971aee3b623cb0c"
+      }
+    },
+    "checker_path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/numeric/build/check_native",
+    "checker_sha256": "6d43361b020be229b4ff26374cf8ee24d8195ba1b177417ca24e234c86d2d4ce",
+    "properties": {
+      "name": "Orin",
+      "runtime": 13020,
+      "driver": 13020,
+      "trt_header": "10.16.2.10",
+      "major": 8,
+      "minor": 7,
+      "multiProcessorCount": 8,
+      "totalGlobalMem": 7849050112,
+      "memoryBusWidth": 128,
+      "l2CacheSize": 4194304,
+      "sharedMemPerBlock": 49152,
+      "sharedMemPerBlockOptin": 166912,
+      "sharedMemPerMultiprocessor": 167936,
+      "reservedSharedMemPerBlock": 1024,
+      "textureAlignment": 512,
+      "integrated": 1,
+      "warpSize": 32,
+      "regsPerBlock": 65536,
+      "maxThreadsPerBlock": 1024
+    },
+    "inputs_sha256": {
+      "a": "473117355d9c89797908541084a3b461e223c945120b32e702511b02e1ccaf7f",
+      "b": "3314e882514f3ba98f13205b04037a4806f12609d35b1fbed778faa076fb5150"
+    }
+  },
+  "numerical": {
+    "status": "native_numeric_byteexact",
+    "cases": [
+      {
+        "case": 0,
+        "chunk": 0,
+        "elements": 2457600
+      },
+      {
+        "case": 0,
+        "chunk": 1,
+        "elements": 2457600
+      },
+      {
+        "case": 0,
+        "chunk": 2,
+        "elements": 2457600
+      },
+      {
+        "case": 0,
+        "chunk": 3,
+        "elements": 2457600
+      },
+      {
+        "case": 0,
+        "chunk": 4,
+        "elements": 2457600
+      },
+      {
+        "case": 0,
+        "chunk": 5,
+        "elements": 2457600
+      },
+      {
+        "case": 0,
+        "chunk": 6,
+        "elements": 2457600
+      },
+      {
+        "case": 1,
+        "chunk": 0,
+        "elements": 2457600
+      },
+      {
+        "case": 1,
+        "chunk": 1,
+        "elements": 2457600
+      },
+      {
+        "case": 1,
+        "chunk": 2,
+        "elements": 2457600
+      },
+      {
+        "case": 1,
+        "chunk": 3,
+        "elements": 2457600
+      },
+      {
+        "case": 1,
+        "chunk": 4,
+        "elements": 2457600
+      },
+      {
+        "case": 1,
+        "chunk": 5,
+        "elements": 2457600
+      },
+      {
+        "case": 1,
+        "chunk": 6,
+        "elements": 2457600
+      },
+      {
+        "case": 2,
+        "chunk": 0,
+        "elements": 2457600
+      },
+      {
+        "case": 2,
+        "chunk": 1,
+        "elements": 2457600
+      },
+      {
+        "case": 2,
+        "chunk": 2,
+        "elements": 2457600
+      },
+      {
+        "case": 2,
+        "chunk": 3,
+        "elements": 2457600
+      },
+      {
+        "case": 2,
+        "chunk": 4,
+        "elements": 2457600
+      },
+      {
+        "case": 2,
+        "chunk": 5,
+        "elements": 2457600
+      },
+      {
+        "case": 2,
+        "chunk": 6,
+        "elements": 2457600
+      },
+      {
+        "case": 3,
+        "chunk": 0,
+        "elements": 2457600
+      },
+      {
+        "case": 3,
+        "chunk": 1,
+        "elements": 2457600
+      },
+      {
+        "case": 3,
+        "chunk": 2,
+        "elements": 2457600
+      },
+      {
+        "case": 3,
+        "chunk": 3,
+        "elements": 2457600
+      },
+      {
+        "case": 3,
+        "chunk": 4,
+        "elements": 2457600
+      },
+      {
+        "case": 3,
+        "chunk": 5,
+        "elements": 2457600
+      },
+      {
+        "case": 3,
+        "chunk": 6,
+        "elements": 2457600
+      }
+    ],
+    "no_timing": true,
+    "all_finite_Half_by_all_INT8_per_scale": true,
+    "unique_pairs_per_scale": 16252928,
+    "nonfinite_domain": "not covered; require original quantized-Conv finite bound before production use"
+  },
+  "source_graph": {
+    "status": "one_four_site_residual_graph_rewritten_no_performance",
+    "parent_sha256": "c350331855cece986323f29a9f5e0edac851f9c88a04f5ba644d5fb157c5abd7",
+    "candidate_sha256": "412a534ac0a7a433b35cc72c57a4c86313e26874725f228e3d9fd1990bac2b9a",
+    "changes": [
+      {
+        "stem": "/model.4/m.0/m/m.0",
+        "direct_Q": true,
+        "removed": [
+          "/model.4/m.0/m/m.0/cv2/act/Sigmoid",
+          "/model.4/m.0/m/m.0/cv2/act/Mul",
+          "/model.4/m.0/m/m.0/Add",
+          "/model.4/m.0/m/m.0/Add_output_0_QuantizeLinear"
+        ],
+        "output": "/model.4/m.0/m/m.0/Add_output_0_QuantizeLinear_Output",
+        "bridge": [],
+        "Concat_kept": true
+      },
+      {
+        "stem": "/model.4/m.0/m/m.1",
+        "direct_Q": false,
+        "removed": [
+          "/model.4/m.0/m/m.1/cv2/act/Sigmoid",
+          "/model.4/m.0/m/m.1/cv2/act/Mul",
+          "/model.4/m.0/m/m.1/Add"
+        ],
+        "output": "/model.4/m.0/m/m.1/Residual96LinearQuantized",
+        "bridge": [
+          "/model.4/m.0/m/m.1/OriginalConcatScaleInverseDQ"
+        ],
+        "Concat_kept": true
+      },
+      {
+        "stem": "/model.4/m.1/m/m.0",
+        "direct_Q": true,
+        "removed": [
+          "/model.4/m.1/m/m.0/cv2/act/Sigmoid",
+          "/model.4/m.1/m/m.0/cv2/act/Mul",
+          "/model.4/m.1/m/m.0/Add",
+          "/model.4/m.1/m/m.0/Add_output_0_QuantizeLinear"
+        ],
+        "output": "/model.4/m.1/m/m.0/Add_output_0_QuantizeLinear_Output",
+        "bridge": [],
+        "Concat_kept": true
+      },
+      {
+        "stem": "/model.4/m.1/m/m.1",
+        "direct_Q": false,
+        "removed": [
+          "/model.4/m.1/m/m.1/cv2/act/Sigmoid",
+          "/model.4/m.1/m/m.1/cv2/act/Mul",
+          "/model.4/m.1/m/m.1/Add"
+        ],
+        "output": "/model.4/m.1/m/m.1/Residual96LinearQuantized",
+        "bridge": [
+          "/model.4/m.1/m/m.1/OriginalConcatScaleInverseDQ"
+        ],
+        "Concat_kept": true
+      }
+    ],
+    "local": {
+      "reference": {
+        "sha256": "26ee491b05588dc4162296865fde363b48ea12c69eff22a00462616c1905bdf9",
+        "Conv": 19,
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": [
+          "cls",
+          "neck"
+        ]
+      },
+      "candidate": {
+        "sha256": "26f1535b14ab4f533a3817f43e9629d5ff7cdf141248a592af4fed8438537f4b",
+        "Conv": 19,
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "outputs": [
+          "cls",
+          "neck"
+        ]
+      }
+    },
+    "finite_bounds": [
+      {
+        "conv": "/model.4/m.0/m/m.0/cv2/conv/Conv",
+        "K": 864,
+        "accumulator_absolute_bound": 14155776,
+        "conservative_raw_float_bound": 3492.727309736328,
+        "finite_Half_proven": true,
+        "note": "Int8 operand magnitude <=128; per-channel weight scales bounded by max; 1.00001 margin covers few FP32 operations, no overflowing int32."
+      },
+      {
+        "conv": "/model.4/m.0/m/m.1/cv2/conv/Conv",
+        "K": 864,
+        "accumulator_absolute_bound": 14155776,
+        "conservative_raw_float_bound": 12340.494009174805,
+        "finite_Half_proven": true,
+        "note": "Int8 operand magnitude <=128; per-channel weight scales bounded by max; 1.00001 margin covers few FP32 operations, no overflowing int32."
+      },
+      {
+        "conv": "/model.4/m.1/m/m.0/cv2/conv/Conv",
+        "K": 864,
+        "accumulator_absolute_bound": 14155776,
+        "conservative_raw_float_bound": 2421.7935048022464,
+        "finite_Half_proven": true,
+        "note": "Int8 operand magnitude <=128; per-channel weight scales bounded by max; 1.00001 margin covers few FP32 operations, no overflowing int32."
+      },
+      {
+        "conv": "/model.4/m.1/m/m.1/cv2/conv/Conv",
+        "K": 864,
+        "accumulator_absolute_bound": 14155776,
+        "conservative_raw_float_bound": 4359.01917569336,
+        "finite_Half_proven": true,
+        "note": "Int8 operand magnitude <=128; per-channel weight scales bounded by max; 1.00001 margin covers few FP32 operations, no overflowing int32."
+      }
+    ],
+    "other_original_nodes_byteexact": true,
+    "all_initializers_byteexact": true,
+    "original19Conv_preserved": true,
+    "new_scales": false,
+    "new_training": false,
+    "bridge_native_all_codes_exact": true,
+    "promotion_gate": "original full19Conv >=5% mean reduction and all four pairs faster, then full val/original class gates and C1 primary full-model evaluation"
+  },
+  "runtime_identity": {
+    "reference": [],
+    "candidate": [],
+    "all19_reference_tactics_formats_match": true,
+    "all19_candidate_tactics_formats_match": true
+  },
+  "device_code": {
+    "status": "production_and_numerical_probe_full128bit_SASS_equal",
+    "instructions": 200,
+    "full128bit_SHA256": "48fe3b2ea13ae6459d0e1bd86924f146dc635f96b088100deca2741a282b63cc",
+    "library_sha256": "8a6e905317a1769e1a533ebc70e7f736e9dc6c6037b004077e6f42dcd559861e",
+    "object_sha256": "5054f27a3769cf2cc4e52bc09fe2b08c793a340372e022f1b3b8859e896581ac",
+    "registers": 29,
+    "spill_load_bytes": 0,
+    "spill_store_bytes": 0,
+    "static_shared_bytes": 0,
+    "barriers": 0
+  },
+  "native_review": {
+    "status": "original_full19Conv_and_four_residual_bitwise_qualified",
+    "all19_reference_tactics_match_current_full": true,
+    "all19_candidate_Conv_tactics_formats_preserved": true,
+    "other_fused_arithmetic_preserved": true,
+    "note": "Arithmetic outside selected residual rewrite is byteexact in source;all19 Conv/outer existing kgen/Resize preserve implementation. Two additional innerConcat gather kernels belong to selected bridge path and are fully included.",
+    "results": {
+      "generated_reference": {
+        "cls": "a57b295abcff2b189dffa70f95f1c9cacf1196c9bc0928b4cf628b1977ebcaea",
+        "neck": "22ca9e0fa7f7e4c69f3bf8058080848f7241717f4a2cc6544a656667f9b4d940"
+      },
+      "generated_candidate": {
+        "cls": "a57b295abcff2b189dffa70f95f1c9cacf1196c9bc0928b4cf628b1977ebcaea",
+        "neck": "22ca9e0fa7f7e4c69f3bf8058080848f7241717f4a2cc6544a656667f9b4d940"
+      },
+      "real_reference": {
+        "cls": "8ae8db659721c2ad66bc3b27b940c3ed6e9d1c8b19d3bc67e00b45ee513a76bd",
+        "neck": "7eca29875591efd9673821ed7bce1385ea5a7de857603df9d6ae4223feb0e6f6"
+      },
+      "real_candidate": {
+        "cls": "8ae8db659721c2ad66bc3b27b940c3ed6e9d1c8b19d3bc67e00b45ee513a76bd",
+        "neck": "7eca29875591efd9673821ed7bce1385ea5a7de857603df9d6ae4223feb0e6f6"
+      }
+    },
+    "lineage": {
+      "generated": {
+        "a": {
+          "endpoint": "/model.2/Concat_output_0_QuantizeLinear_Output",
+          "prefix_engine_sha256": "7618e0e032061c0ac09a021527c1139780def42c21b50f32db076985fe4ff1f6",
+          "images_sha256": "be47f32069e65c115e1dae13a92c6c12f88ca3c5358553d0cf54f221a107d17c",
+          "sha256": "31f4d25a6880ef6ebc8a5e11089ff3cfd5117bfcb7fa4c35c889493e4d15bb1e"
+        },
+        "b": {
+          "endpoint": "/model.13/cv2/act/Mul_output_0",
+          "source": "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_dw_20261030_v1/fusion_candidate_v1/neighborhood_fixtures/generated/b.bin",
+          "sha256": "6e8708793448adffba062fb342c5eb026184337489ac25a4ad338b4eb6b4692b",
+          "format": "Half CHW32"
+        },
+        "scope": "Numerical boundary features with recorded independent lineage; not joint full-image accuracy or capacity"
+      },
+      "real": {
+        "a": {
+          "endpoint": "/model.2/Concat_output_0_QuantizeLinear_Output",
+          "prefix_engine_sha256": "7618e0e032061c0ac09a021527c1139780def42c21b50f32db076985fe4ff1f6",
+          "images_sha256": "c964b81914f4cd492d4af3d92d9b549db830b0d484f58d37bb02bdffff976814",
+          "sha256": "473117355d9c89797908541084a3b461e223c945120b32e702511b02e1ccaf7f"
+        },
+        "b": {
+          "endpoint": "/model.13/cv2/act/Mul_output_0",
+          "source": "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_dw_20261030_v1/fusion_candidate_v1/neighborhood_fixtures/real/b.bin",
+          "sha256": "3314e882514f3ba98f13205b04037a4806f12609d35b1fbed778faa076fb5150",
+          "format": "Half CHW32"
+        },
+        "scope": "Numerical boundary features with recorded independent lineage; not joint full-image accuracy or capacity"
+      }
+    },
+    "original_semantic_Conv_count": 19,
+    "candidate_adopted": false,
+    "local_performance_measured": false,
+    "full_val_not_run": true
+  },
+  "tests": {
+    "status": "pass",
+    "tests": 17,
+    "scope": "actual SASS DAG mutations,original19Conv/Concat/source graph,finite bounds and32 native comparison receipts",
+    "source": "tests/modelopt_m4_linear_test.py",
+    "source_sha256": "7b8c83279ce140cb622f432a1edca016f2797fa9b9040328cc54da803a5d7ca7",
+    "numeric_and_graph_tests": 11,
+    "TTY_launcher_regressions": 6,
+    "TTY_stubs_not_real_GPU_or_network": true,
+    "actual_host_preflight": true,
+    "actual_board_preflight_assets": 79,
+    "launcher_tests_sha256": "61492362757d87960f325b7ed970cbb1280dc33911ec6e74a013903f65145be2"
+  },
+  "board_preflight_assets": 79,
+  "callers": 16,
+  "reference_layers": {
+    "Conv": 19,
+    "Reformat": 12,
+    "kgen": 8,
+    "NoOp": 2,
+    "Resize": 1,
+    "total": 42
+  },
+  "candidate_layers": {
+    "Conv": 19,
+    "Reformat": 0,
+    "kgen": 6,
+    "PluginV3": 4,
+    "Resize": 1,
+    "total": 30
+  },
+  "added_innerConcat_gather": 2,
+  "removed_NoOp_not_copy_savings": true,
+  "performance_protocol": {
+    "batch": 4,
+    "contexts": 1,
+    "rounds": 8,
+    "independent_profiles": 2,
+    "minimum_mean_improvement_percent": 5,
+    "all4pairs_faster_required": true,
+    "root": "local_linear_v1",
+    "no_new_NCU": true
+  },
+  "next_gate": "local first;only pass advances independent fullBuilder5 and548val original AP/AP50/class then full C1 primary/C2 capacity",
+  "candidate_adopted": false,
+  "new_full_val": false,
+  "new_FPS": false,
+  "high_hardware_efficiency_proven": false,
+  "limitations": [
+    "Native math oracle kernel differs in address implementation:all packed arithmetic DAGs symbolically equal,actualcubin bound and finiteCartesian outputs exact;full19 additionally byteexact.",
+    "Real boundary a generated from current accepted prefix/real0; b reuses recorded model13 real Half features with independent image lineage. This is boundary-feature correctness,not joint full-image accuracy.",
+    "4.9MB/39MB historic phase2 outputs had same shapes as desired a but wrong endpoint;guarded before use and regenerated.",
+    "NewConcat gather/alias and full19cost remain in paired timing;nofree-bridge or DRAM/saturation claim.",
+    "trtexec managed I/O/enqueue-ahead pure GPU measurement is distinct from blocking Runtime/video FPS.",
+    "Original precision,640,YOLO26x/ModelOpt and four720p15FPS/60detection/72capacity goals remain;E2E/no-drop/1h24h not accepted."
+  ]
+}

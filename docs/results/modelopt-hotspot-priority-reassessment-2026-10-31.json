@@ -1,0 +1,161 @@
+{
+  "status": "offline_priority_reassessment_advice_only_not_experiment_authorization",
+  "reference_engine_sha256": "55ae214051793545c8a00877f93b3064b0ca1b289db7dfa37a8ccc5edcb2dd1e",
+  "source_runtime_accounts_sha256": "2118c95de8dff33b5ccb75d2535fa5051816aa81f5944c4b894a52180f0b7b23",
+  "profile_sum_ms": 74.49017988976378,
+  "invocations": 127,
+  "resources": {
+    "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+    "telemetry": {
+      "timestamp_resolution_seconds": 1,
+      "interval_ms": 100,
+      "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+      "measured_loop_start_unix_ns": 1793410194354147019,
+      "measured_loop_end_unix_ns": 1793410214088577501,
+      "selected_samples": 175,
+      "all_samples": 175,
+      "first_selected_epoch_second": 1793410194,
+      "last_selected_epoch_second": 1793410214,
+      "metrics": {
+        "gpu_mhz_min": {
+          "count": 175,
+          "minimum": 998.0,
+          "mean": 1011.1942857142857,
+          "maximum": 1018.0
+        },
+        "gpu_mhz_max": {
+          "count": 175,
+          "minimum": 998.0,
+          "mean": 1011.1942857142857,
+          "maximum": 1018.0
+        },
+        "cpu_mhz_min": {
+          "count": 175,
+          "minimum": 363.0,
+          "mean": 697.7371428571429,
+          "maximum": 1728.0
+        },
+        "cpu_mhz_max": {
+          "count": 175,
+          "minimum": 729.0,
+          "mean": 1502.6857142857143,
+          "maximum": 1728.0
+        },
+        "emc_mhz": {
+          "count": 175,
+          "minimum": 2133.0,
+          "mean": 3144.177142857143,
+          "maximum": 3199.0
+        },
+        "cpu_temperature_c": {
+          "count": 175,
+          "minimum": 71.562,
+          "mean": 72.81570857142857,
+          "maximum": 74.375
+        },
+        "gpu_temperature_c": {
+          "count": 175,
+          "minimum": 71.656,
+          "mean": 75.15228,
+          "maximum": 75.812
+        },
+        "board_power_w": {
+          "count": 175,
+          "minimum": 8.2,
+          "mean": 20.96206857142857,
+          "maximum": 22.304
+        },
+        "ram_used_mb": {
+          "count": 175,
+          "minimum": 2226.0,
+          "mean": 2538.457142857143,
+          "maximum": 2606.0
+        },
+        "ram_total_mb": {
+          "count": 175,
+          "minimum": 7485.0,
+          "mean": 7485.0,
+          "maximum": 7485.0
+        },
+        "cpu_util_percent": {
+          "count": 175,
+          "minimum": 0.0,
+          "mean": 14.951428571428572,
+          "maximum": 46.833333333333336
+        },
+        "gpu_util_percent": {
+          "count": 175,
+          "minimum": 0.0,
+          "mean": 92.8,
+          "maximum": 99.0
+        },
+        "emc_util_percent": {
+          "count": 175,
+          "minimum": 21.0,
+          "mean": 40.17142857142857,
+          "maximum": 43.0
+        },
+        "cpu_listed_cores": {
+          "count": 175,
+          "minimum": 6,
+          "mean": 6.0,
+          "maximum": 6
+        }
+      }
+    },
+    "rss_mib": {
+      "count": 195,
+      "minimum": 0.3515625,
+      "mean": 735.9564903846153,
+      "maximum": 747.9765625
+    },
+    "observed_lifetime_hwm_mib": {
+      "count": 195,
+      "minimum": 0.3515625,
+      "mean": 736.0599559294872,
+      "maximum": 747.9765625
+    }
+  },
+  "power_mode": {
+    "name": "25W",
+    "id": 1
+  },
+  "convolution_fused_layers_ms": 52.889420787401576,
+  "convolution_fused_layers_fraction": 0.7100187013331335,
+  "not_primitive_Conv_time": true,
+  "priority": [
+    {
+      "rank": 1,
+      "position": "model.2 complete block dataflow and accepted Plugin interfaces",
+      "cost_ms": 4.989753543307087,
+      "profile_fraction": 0.06698538721065385,
+      "whole_module_ms": 11.920482677165355,
+      "cost_not_recoverable_budget": true,
+      "mechanism_to_investigate": "Reduce repeated materialization across residual math,quantization,layout and accepted Concat interfaces;not a repeat single-site scalar or fixed-address Plugin."
+    },
+    {
+      "rank": 2,
+      "position": "model.20 fused FP16 Conv efficiency evidence",
+      "cost_ms": 1.819543307086614,
+      "profile_fraction": 0.02442661985484949,
+      "implementation_not_yet_justified": true,
+      "mechanism_to_investigate": "Actual current Kernel/SASS/work/traffic/register/shared/dependency budget before any candidate;preserve sensitive FP16."
+    },
+    {
+      "rank": 3,
+      "position": "model.3 and model.5 large INT8 convolutions,conditional reserve",
+      "cost_ms": 6.179685039370078,
+      "profile_fraction": 0.0829597276918279,
+      "prior_negative_mechanisms_not_repeated": true,
+      "mechanism_to_investigate": "Only a new supported reduction of work/traffic or resource/pipeline mechanism;not nearest Tactic,old shared-space reuse or address precompute."
+    }
+  ],
+  "model19_single_copy_ms": 0.4227196850393701,
+  "model19_RF_ms": 1.6353665354330706,
+  "model19_downgraded_to_low_cost_budget_reserve": true,
+  "no_new_GPU": true,
+  "no_new_study": true,
+  "no_candidate_implemented": true,
+  "original_model_precision_resolution_and_gates_unchanged": true,
+  "scope_overlap_not_additive": true
+}

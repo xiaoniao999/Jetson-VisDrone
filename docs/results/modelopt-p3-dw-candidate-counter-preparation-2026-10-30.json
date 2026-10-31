@@ -1,0 +1,181 @@
+{
+  "status": "failed_local_candidate_hardware_diagnostics_qualified_waiting_sudo",
+  "date": "2026-10-30",
+  "study": "modelopt_p3_dw_20261030_v1",
+  "local_formal_result": "docs/results/modelopt-p3-dw-local-performance-2026-10-30.json",
+  "local_result_sha256": "167c32f5e1b3a03341cf8ad4dab7010d81669eab7f8d069e7eaefd6270d172c0",
+  "candidate_adopted": false,
+  "promote_to_full": false,
+  "diagnostic_reports": 2,
+  "new_mapping_reports": 1,
+  "target_metrics": 38,
+  "target_SASS": true,
+  "new_native_reference_reports": 0,
+  "new_variants": 0,
+  "new_capacity_rounds": 0,
+  "new_Profile_reports": 0,
+  "new_full_model_or_val": false,
+  "tests": {
+    "status": "pass",
+    "tests": 14,
+    "source_sha256": "c21ac3821e01d219222954d217ef91b5e5dcdfb9e1bf2ce002c64a473014f920",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "fbfc01a9c617a5768e430eec73a41406674c897f136c61c9f71035750e9ed9de",
+    "actual_host_preflight": true,
+    "owned_TTY_network_stub": true,
+    "network_or_GPU_in_stub_test": false,
+    "actual_single_batch_qualification": true,
+    "no_formal_repeat": true
+  },
+  "callers": 22,
+  "actual_board_preflight": {
+    "status": "pass",
+    "entry": {
+      "status": "pass",
+      "assets_verified": 86,
+      "no_inference": true,
+      "no_sudo": true,
+      "reports": 2,
+      "formal_failed": true
+    },
+    "command": [
+      "/usr/bin/python3",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_dw_20261030_v1/counter_candidate_v1/callers/modelopt_p3_dw_candidate_counters.py",
+      "--study",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_dw_20261030_v1/counter_candidate_v1",
+      "--preflight-only"
+    ],
+    "sudo_returncode": 1,
+    "sudo_stderr": "sudo: 需要密码\n",
+    "no_measurement": true,
+    "no_counter_started": true
+  },
+  "protocol": {
+    "mapping_launch_cap": 64,
+    "target_launch_cap": 1,
+    "target_import_sass": true,
+    "NVTX": "P3Diagnostic",
+    "profile_from_start": "on_with_qualified_NVTX_only_one_formal_batch",
+    "warmup_min_batches": 50,
+    "warmup_min_RAW_seconds": 2
+  },
+  "static_address_ledger": {
+    "status": "static_address_and_SASS_accounting_not_actual_counter_or_speed",
+    "source_sha256": "724ad3b897590aece2f1368fa825f717bd33b36ae5649bfd4adb80544d1284d0",
+    "sass_sha256": "5f457eff0f0e03bc4b3aa175ad5c80fd32056f9e4b33bf9bb4cdb6f5cb2e827b",
+    "SASS_global_load_instructions": [
+      {
+        "PC": "0460",
+        "text": "LDG.E.128 R8, [R8.64] "
+      },
+      {
+        "PC": "0580",
+        "text": "@!P0 LDG.E.128 R12, [R12.64] "
+      },
+      {
+        "PC": "15f0",
+        "text": "LDG.E R35, [R8.64] "
+      },
+      {
+        "PC": "1620",
+        "text": "LDG.E R28, [R8.64+0x4] "
+      },
+      {
+        "PC": "1690",
+        "text": "LDG.E R36, [R8.64+0x1c] "
+      },
+      {
+        "PC": "16c0",
+        "text": "LDG.E R24, [R6.64] "
+      },
+      {
+        "PC": "16d0",
+        "text": "LDG.E R11, [R6.64+0x4] "
+      },
+      {
+        "PC": "1730",
+        "text": "LDG.E R21, [R8.64+0x8] "
+      },
+      {
+        "PC": "1750",
+        "text": "LDG.E R17, [R8.64+0xc] "
+      },
+      {
+        "PC": "1770",
+        "text": "LDG.E R26, [R8.64+0x10] "
+      },
+      {
+        "PC": "1790",
+        "text": "LDG.E R3, [R8.64+0x14] "
+      },
+      {
+        "PC": "17a0",
+        "text": "LDG.E R19, [R8.64+0x18] "
+      },
+      {
+        "PC": "1850",
+        "text": "LDG.E R20, [R6.64+0x18] "
+      },
+      {
+        "PC": "18f0",
+        "text": "LDG.E R9, [R6.64+0xc] "
+      },
+      {
+        "PC": "1910",
+        "text": "LDG.E R14, [R6.64+0x8] "
+      },
+      {
+        "PC": "1960",
+        "text": "LDG.E R8, [R6.64+0x1c] "
+      },
+      {
+        "PC": "1970",
+        "text": "LDG.E R16, [R6.64+0x14] "
+      },
+      {
+        "PC": "1990",
+        "text": "LDG.E R4, [R6.64+0x10] "
+      }
+    ],
+    "block": 256,
+    "grid": 4800,
+    "warps": 38400,
+    "threads": 1228800,
+    "output_elements": 9830400,
+    "scalar_MAC_work": 88473600,
+    "registers": 40,
+    "static_shared": 3488,
+    "spill_bytes": 0,
+    "address_predictions": {
+      "input_requests": 33120,
+      "input_sectors": 460992,
+      "filter_requests": 4800,
+      "filter_sectors": 43200,
+      "scale_bias_requests": 614400,
+      "scale_bias_sectors": 2457600,
+      "output_requests": 38400,
+      "output_sectors": 614400,
+      "read_requests": 652320,
+      "read_sectors": 2961792,
+      "input_sector_bytes": 14751744,
+      "filter_sector_bytes": 1382400,
+      "scale_bias_sector_bytes": 78643200,
+      "output_sector_bytes": 19660800,
+      "read_sector_bytes": 94777344
+    },
+    "scale_bias_unique_bytes": 3072,
+    "parameter_read_observation": "Sixteen scalar LDG.E sites; each warp accesses four unique4B values repeated across8 pixels per site. Four32B sectors per request under32B-aligned allocations. Cache reuse can reduce L2/DRAM but does not make L1 requests or dependency work disappear.",
+    "scope": "Prediction assumes the qualified fixed grid, production raw=null, existing memory instruction mapping and aligned cudaMalloc arrays. Compare with actual candidate counters before claiming dynamic work. Native counters are historical full-engine context; no paired NCU speed ratio. Sector bytes are L1 work,not DRAM bytes or time."
+  },
+  "hardware_cause_verified": false,
+  "entry": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_p3_dw_20261030_v1/counter_candidate_v1/run_counters.sh",
+  "original_precision_gates_unchanged": true,
+  "C1_primary": true,
+  "selected_reference_sha256": "28c61090fec243982b9f056ad8b6ed00a5da473b9695d83d9472fd6fed5ec787",
+  "limitations": [
+    "Failed candidate hardware diagnosis only,no new optimization or full Engine.",
+    "Historical native counters used a different full Engine/fixture context;do not form paired speed ratios.",
+    "Current candidate map/target must preserve three output hashes and complete original10Conv one-batch work.",
+    "Whole-process100ms resources include load/warm/replays;wrapper RSS is not Runtime RSS."
+  ]
+}

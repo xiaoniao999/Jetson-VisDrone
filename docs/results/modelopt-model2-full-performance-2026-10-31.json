@@ -1,0 +1,2815 @@
+{
+  "date": "2026-10-31",
+  "status": "native_m2_C48_full_model_RAW_audited",
+  "scope": "Four model2 C48 residual postops in full model after original19Conv C1 gate; weights/scales and inherited phase2 stem unchanged, original useful MAC budget excludes inherited zero slots. Same original RAW binary and all eight qualified libraries on control/candidate; fullval and capacity separate; no video acceptance.",
+  "configurations": [
+    {
+      "id": "m16_linear_l5_c1",
+      "label": "m16_linear_l5",
+      "contexts": 1,
+      "batch": 4,
+      "launch": "enqueue",
+      "images": 6400,
+      "batches": 1600,
+      "formal_RAW_duration_ms": 116966.752192,
+      "completed_images_per_second": 54.71640342286713,
+      "individual_round_fps": [
+        55.17984329853732,
+        54.628321378449634,
+        54.72411924293647,
+        54.339972838642765
+      ],
+      "round_ids": [
+        "01_m16_linear_l5_c1",
+        "08_m16_linear_l5_c1",
+        "09_m16_linear_l5_c1",
+        "16_m16_linear_l5_c1"
+      ],
+      "quality_pass": true,
+      "AP_percent": 28.12087854267035,
+      "AP50_percent": 48.08978127131221,
+      "gpu_batch_span_ms": {
+        "count": 1600,
+        "minimum_ms": 71.37971496582031,
+        "mean_ms": 73.01313829898834,
+        "p50_ms": 73.06979370117188,
+        "p95_ms": 74.1968002319336,
+        "p99_ms": 74.73641967773438,
+        "maximum_ms": 76.3851547241211
+      },
+      "host_RAW_batch_submit_to_completion_ms": {
+        "count": 1600,
+        "minimum_ms": 71.401952,
+        "mean_ms": 73.08713,
+        "p50_ms": 73.146912,
+        "p95_ms": 74.235488,
+        "p99_ms": 74.848928,
+        "maximum_ms": 76.492512
+      },
+      "launch_api_ms": {
+        "count": 1600,
+        "minimum_ms": 7.600736,
+        "mean_ms": 11.81291602,
+        "p50_ms": 11.799712,
+        "p95_ms": 12.815296,
+        "p99_ms": 13.424096,
+        "maximum_ms": 22.005312
+      },
+      "rss_mib": {
+        "count": 1082,
+        "minimum": 787.19140625,
+        "mean": 791.0264592479206,
+        "maximum": 795.77734375
+      },
+      "observed_process_lifetime_hwm_max_mib": 806.37109375,
+      "context_device_memory_requirement_bytes": 127590400,
+      "system_cpu_temperature_c": {
+        "count": 942,
+        "minimum": 54.437,
+        "mean": 67.58880573248408,
+        "maximum": 73.218
+      },
+      "system_gpu_temperature_c": {
+        "count": 942,
+        "minimum": 58.656,
+        "mean": 70.78506263269638,
+        "maximum": 75.468
+      },
+      "board_input_power_w": {
+        "count": 942,
+        "minimum": 21.051,
+        "mean": 21.543423566878978,
+        "maximum": 21.954
+      },
+      "active_cpu_mhz_range": [
+        363.0,
+        1728.0
+      ],
+      "gpu_mhz_range": [
+        1003.0,
+        1016.0
+      ],
+      "emc_mhz_range": [
+        3199.0,
+        3199.0
+      ],
+      "system_cpu_util_percent": {
+        "count": 942,
+        "minimum": 1.5,
+        "mean": 5.788747346072187,
+        "maximum": 32.0
+      },
+      "system_gpu_util_percent": {
+        "count": 942,
+        "minimum": 98.0,
+        "mean": 98.82271762208067,
+        "maximum": 99.0
+      },
+      "system_emc_util_percent": {
+        "count": 942,
+        "minimum": 42.0,
+        "mean": 43.23566878980892,
+        "maximum": 44.0
+      },
+      "system_ram_used_mb": {
+        "count": 942,
+        "minimum": 2498.0,
+        "mean": 2545.88110403397,
+        "maximum": 2611.0
+      },
+      "system_ram_total_mb": {
+        "count": 942,
+        "minimum": 7485.0,
+        "mean": 7485.0,
+        "maximum": 7485.0
+      },
+      "telemetry_samples": 942,
+      "formal_resource_windows_unix_ns": [
+        [
+          1793418201000000000,
+          1793418228000000000
+        ],
+        [
+          1793418438000000000,
+          1793418465000000000
+        ],
+        [
+          1793418473000000000,
+          1793418500000000000
+        ],
+        [
+          1793418712000000000,
+          1793418740000000000
+        ]
+      ],
+      "strict_RAW_physical_failures": 0,
+      "secondary_MONOTONIC_observations": 0
+    },
+    {
+      "id": "m2_fused_l5_c1",
+      "label": "m2_fused_l5",
+      "contexts": 1,
+      "batch": 4,
+      "launch": "enqueue",
+      "images": 6400,
+      "batches": 1600,
+      "formal_RAW_duration_ms": 112494.32128,
+      "completed_images_per_second": 56.89176064336889,
+      "individual_round_fps": [
+        57.310714790146825,
+        56.7781839748361,
+        57.010538874719096,
+        56.474229183330586
+      ],
+      "round_ids": [
+        "02_m2_fused_l5_c1",
+        "07_m2_fused_l5_c1",
+        "10_m2_fused_l5_c1",
+        "15_m2_fused_l5_c1"
+      ],
+      "quality_pass": true,
+      "AP_percent": 28.07356201378716,
+      "AP50_percent": 48.07362001311507,
+      "gpu_batch_span_ms": {
+        "count": 1600,
+        "minimum_ms": 69.03056335449219,
+        "mean_ms": 70.21584302425384,
+        "p50_ms": 69.93417358398438,
+        "p95_ms": 71.58924865722656,
+        "p99_ms": 72.37305450439453,
+        "maximum_ms": 74.79817962646484
+      },
+      "host_RAW_batch_submit_to_completion_ms": {
+        "count": 1600,
+        "minimum_ms": 69.072096,
+        "mean_ms": 70.2909057,
+        "p50_ms": 70.018336,
+        "p95_ms": 71.690816,
+        "p99_ms": 72.473184,
+        "maximum_ms": 74.865344
+      },
+      "launch_api_ms": {
+        "count": 1600,
+        "minimum_ms": 6.99824,
+        "mean_ms": 11.00972968,
+        "p50_ms": 11.104384,
+        "p95_ms": 11.925888,
+        "p99_ms": 12.640672,
+        "maximum_ms": 20.234144
+      },
+      "rss_mib": {
+        "count": 1051,
+        "minimum": 775.30859375,
+        "mean": 779.4245510228354,
+        "maximum": 785.12109375
+      },
+      "observed_process_lifetime_hwm_max_mib": 796.78125,
+      "context_device_memory_requirement_bytes": 120217600,
+      "system_cpu_temperature_c": {
+        "count": 918,
+        "minimum": 60.156,
+        "mean": 68.88293137254902,
+        "maximum": 73.437
+      },
+      "system_gpu_temperature_c": {
+        "count": 918,
+        "minimum": 64.468,
+        "mean": 72.0254008714597,
+        "maximum": 75.937
+      },
+      "board_input_power_w": {
+        "count": 918,
+        "minimum": 21.249,
+        "mean": 21.54985076252723,
+        "maximum": 21.917
+      },
+      "active_cpu_mhz_range": [
+        363.0,
+        1728.0
+      ],
+      "gpu_mhz_range": [
+        1001.0,
+        1015.0
+      ],
+      "emc_mhz_range": [
+        3199.0,
+        3199.0
+      ],
+      "system_cpu_util_percent": {
+        "count": 918,
+        "minimum": 0.0,
+        "mean": 5.738198983297023,
+        "maximum": 24.166666666666668
+      },
+      "system_gpu_util_percent": {
+        "count": 918,
+        "minimum": 97.0,
+        "mean": 98.78213507625273,
+        "maximum": 99.0
+      },
+      "system_emc_util_percent": {
+        "count": 918,
+        "minimum": 40.0,
+        "mean": 41.58714596949891,
+        "maximum": 42.0
+      },
+      "system_ram_used_mb": {
+        "count": 918,
+        "minimum": 2517.0,
+        "mean": 2554.8202614379084,
+        "maximum": 2636.0
+      },
+      "system_ram_total_mb": {
+        "count": 918,
+        "minimum": 7485.0,
+        "mean": 7485.0,
+        "maximum": 7485.0
+      },
+      "telemetry_samples": 918,
+      "formal_resource_windows_unix_ns": [
+        [
+          1793418235000000000,
+          1793418261000000000
+        ],
+        [
+          1793418404000000000,
+          1793418431000000000
+        ],
+        [
+          1793418507000000000,
+          1793418533000000000
+        ],
+        [
+          1793418678000000000,
+          1793418705000000000
+        ]
+      ],
+      "strict_RAW_physical_failures": 0,
+      "secondary_MONOTONIC_observations": 0
+    },
+    {
+      "id": "m16_linear_l5_c2",
+      "label": "m16_linear_l5",
+      "contexts": 2,
+      "batch": 4,
+      "launch": "enqueue",
+      "images": 6400,
+      "batches": 1600,
+      "formal_RAW_duration_ms": 115588.744512,
+      "completed_images_per_second": 55.368712819054586,
+      "individual_round_fps": [
+        56.07863613742126,
+        55.38974144101929,
+        55.06714770698365,
+        54.95311572169877
+      ],
+      "round_ids": [
+        "03_m16_linear_l5_c2",
+        "06_m16_linear_l5_c2",
+        "11_m16_linear_l5_c2",
+        "14_m16_linear_l5_c2"
+      ],
+      "quality_pass": true,
+      "AP_percent": 28.12087854267035,
+      "AP50_percent": 48.08978127131221,
+      "gpu_batch_span_ms": {
+        "count": 1600,
+        "minimum_ms": 112.4004135131836,
+        "mean_ms": 144.32357396125792,
+        "p50_ms": 144.47967529296875,
+        "p95_ms": 147.1348114013672,
+        "p99_ms": 150.30841064453125,
+        "maximum_ms": 151.79689025878906
+      },
+      "host_RAW_batch_submit_to_completion_ms": {
+        "count": 1600,
+        "minimum_ms": 112.463616,
+        "mean_ms": 144.4066078,
+        "p50_ms": 144.567904,
+        "p95_ms": 147.220352,
+        "p99_ms": 150.38528,
+        "maximum_ms": 151.88736
+      },
+      "launch_api_ms": {
+        "count": 1600,
+        "minimum_ms": 7.727808,
+        "mean_ms": 13.00090112,
+        "p50_ms": 13.04672,
+        "p95_ms": 14.260192,
+        "p99_ms": 15.334368,
+        "maximum_ms": 19.571648
+      },
+      "rss_mib": {
+        "count": 1071,
+        "minimum": 973.62890625,
+        "mean": 977.7630463643791,
+        "maximum": 984.796875
+      },
+      "observed_process_lifetime_hwm_max_mib": 997.23046875,
+      "context_device_memory_requirement_bytes": 127590400,
+      "system_cpu_temperature_c": {
+        "count": 932,
+        "minimum": 63.531,
+        "mean": 69.70180579399141,
+        "maximum": 74.093
+      },
+      "system_gpu_temperature_c": {
+        "count": 932,
+        "minimum": 67.531,
+        "mean": 72.7437135193133,
+        "maximum": 76.406
+      },
+      "board_input_power_w": {
+        "count": 932,
+        "minimum": 22.106,
+        "mean": 22.279671673819742,
+        "maximum": 22.536
+      },
+      "active_cpu_mhz_range": [
+        363.0,
+        1728.0
+      ],
+      "gpu_mhz_range": [
+        1002.0,
+        1016.0
+      ],
+      "emc_mhz_range": [
+        3199.0,
+        3199.0
+      ],
+      "system_cpu_util_percent": {
+        "count": 932,
+        "minimum": 1.6666666666666667,
+        "mean": 6.346208869814021,
+        "maximum": 26.0
+      },
+      "system_gpu_util_percent": {
+        "count": 932,
+        "minimum": 99.0,
+        "mean": 99.00321888412017,
+        "maximum": 100.0
+      },
+      "system_emc_util_percent": {
+        "count": 932,
+        "minimum": 47.0,
+        "mean": 48.22103004291846,
+        "maximum": 49.0
+      },
+      "system_ram_used_mb": {
+        "count": 932,
+        "minimum": 2553.0,
+        "mean": 2590.474248927039,
+        "maximum": 2646.0
+      },
+      "system_ram_total_mb": {
+        "count": 932,
+        "minimum": 7485.0,
+        "mean": 7485.0,
+        "maximum": 7485.0
+      },
+      "telemetry_samples": 932,
+      "formal_resource_windows_unix_ns": [
+        [
+          1793418269000000000,
+          1793418296000000000
+        ],
+        [
+          1793418370000000000,
+          1793418397000000000
+        ],
+        [
+          1793418541000000000,
+          1793418568000000000
+        ],
+        [
+          1793418644000000000,
+          1793418671000000000
+        ]
+      ],
+      "strict_RAW_physical_failures": 0,
+      "secondary_MONOTONIC_observations": 0
+    },
+    {
+      "id": "m2_fused_l5_c2",
+      "label": "m2_fused_l5",
+      "contexts": 2,
+      "batch": 4,
+      "launch": "enqueue",
+      "images": 6400,
+      "batches": 1600,
+      "formal_RAW_duration_ms": 111827.680384,
+      "completed_images_per_second": 57.23091079081073,
+      "individual_round_fps": [
+        57.63213074832756,
+        57.56913964727317,
+        56.893716825977776,
+        56.838148801500566
+      ],
+      "round_ids": [
+        "04_m2_fused_l5_c2",
+        "05_m2_fused_l5_c2",
+        "12_m2_fused_l5_c2",
+        "13_m2_fused_l5_c2"
+      ],
+      "quality_pass": true,
+      "AP_percent": 28.07356201378716,
+      "AP50_percent": 48.07362001311507,
+      "gpu_batch_span_ms": {
+        "count": 1600,
+        "minimum_ms": 107.81890869140625,
+        "mean_ms": 139.62710363864898,
+        "p50_ms": 139.58038330078125,
+        "p95_ms": 142.53756713867188,
+        "p99_ms": 145.40476989746094,
+        "maximum_ms": 148.40675354003906
+      },
+      "host_RAW_batch_submit_to_completion_ms": {
+        "count": 1600,
+        "minimum_ms": 107.870304,
+        "mean_ms": 139.7090966,
+        "p50_ms": 139.671008,
+        "p95_ms": 142.613664,
+        "p99_ms": 145.498688,
+        "maximum_ms": 148.479744
+      },
+      "launch_api_ms": {
+        "count": 1600,
+        "minimum_ms": 7.541856,
+        "mean_ms": 12.73071868,
+        "p50_ms": 12.784288,
+        "p95_ms": 14.190112,
+        "p99_ms": 14.867232,
+        "maximum_ms": 17.163264
+      },
+      "rss_mib": {
+        "count": 1032,
+        "minimum": 956.3671875,
+        "mean": 958.3435342478198,
+        "maximum": 964.2578125
+      },
+      "observed_process_lifetime_hwm_max_mib": 975.38671875,
+      "context_device_memory_requirement_bytes": 120217600,
+      "system_cpu_temperature_c": {
+        "count": 899,
+        "minimum": 65.968,
+        "mean": 69.90250945494995,
+        "maximum": 73.718
+      },
+      "system_gpu_temperature_c": {
+        "count": 899,
+        "minimum": 69.531,
+        "mean": 72.98549833147942,
+        "maximum": 75.875
+      },
+      "board_input_power_w": {
+        "count": 899,
+        "minimum": 22.109,
+        "mean": 22.2510255839822,
+        "maximum": 22.497
+      },
+      "active_cpu_mhz_range": [
+        363.0,
+        1728.0
+      ],
+      "gpu_mhz_range": [
+        1006.0,
+        1016.0
+      ],
+      "emc_mhz_range": [
+        3199.0,
+        3199.0
+      ],
+      "system_cpu_util_percent": {
+        "count": 899,
+        "minimum": 1.5,
+        "mean": 6.403040415276233,
+        "maximum": 32.0
+      },
+      "system_gpu_util_percent": {
+        "count": 899,
+        "minimum": 99.0,
+        "mean": 99.00444938820912,
+        "maximum": 100.0
+      },
+      "system_emc_util_percent": {
+        "count": 899,
+        "minimum": 45.0,
+        "mean": 45.985539488320356,
+        "maximum": 47.0
+      },
+      "system_ram_used_mb": {
+        "count": 899,
+        "minimum": 2549.0,
+        "mean": 2590.028921023359,
+        "maximum": 2663.0
+      },
+      "system_ram_total_mb": {
+        "count": 899,
+        "minimum": 7485.0,
+        "mean": 7485.0,
+        "maximum": 7485.0
+      },
+      "telemetry_samples": 899,
+      "formal_resource_windows_unix_ns": [
+        [
+          1793418303000000000,
+          1793418329000000000
+        ],
+        [
+          1793418336000000000,
+          1793418362000000000
+        ],
+        [
+          1793418576000000000,
+          1793418602000000000
+        ],
+        [
+          1793418610000000000,
+          1793418636000000000
+        ]
+      ],
+      "strict_RAW_physical_failures": 0,
+      "secondary_MONOTONIC_observations": 0
+    }
+  ],
+  "single_factor_comparisons": [
+    {
+      "contexts": 1,
+      "control": "m16_linear_l5_c1",
+      "candidate": "m2_fused_l5_c1",
+      "capacity_ratio": 1.039756948271798,
+      "capacity_change_percent": 3.97569482717981,
+      "paired_rounds": [
+        {
+          "control_round": "01_m16_linear_l5_c1",
+          "candidate_round": "02_m2_fused_l5_c1",
+          "capacity_ratio": 1.0386168456492515
+        },
+        {
+          "control_round": "08_m16_linear_l5_c1",
+          "candidate_round": "07_m2_fused_l5_c1",
+          "capacity_ratio": 1.0393543594629757
+        },
+        {
+          "control_round": "09_m16_linear_l5_c1",
+          "candidate_round": "10_m2_fused_l5_c1",
+          "capacity_ratio": 1.041780839297432
+        },
+        {
+          "control_round": "16_m16_linear_l5_c1",
+          "candidate_round": "15_m2_fused_l5_c1",
+          "capacity_ratio": 1.0392759921140426
+        }
+      ],
+      "paired_pass_ratios": [
+        1.0386168456492515,
+        1.0393543594629757,
+        1.041780839297432,
+        1.0392759921140426
+      ],
+      "all_four_capacity_pairs_improve": true,
+      "tail_latency_nonregression": true,
+      "precision_pass": true,
+      "adoption_criteria_pass": true,
+      "AP_change_pp": -0.047316528883190045,
+      "mean_RSS_change_mib": -11.60190822508514,
+      "host_RAW_mean_change_ms": -2.7962243000000058,
+      "host_RAW_p95_change_ms": -2.5446720000000056,
+      "host_RAW_p99_change_ms": -2.3757439999999974,
+      "GPU_span_mean_change_ms": -2.797295274734495,
+      "GPU_span_p95_change_ms": -2.6075515747070312,
+      "GPU_span_p99_change_ms": -2.3633651733398438
+    },
+    {
+      "contexts": 2,
+      "control": "m16_linear_l5_c2",
+      "candidate": "m2_fused_l5_c2",
+      "capacity_ratio": 1.0336326758731385,
+      "capacity_change_percent": 3.363267587313845,
+      "paired_rounds": [
+        {
+          "control_round": "03_m16_linear_l5_c2",
+          "candidate_round": "04_m2_fused_l5_c2",
+          "capacity_ratio": 1.0277020754766475
+        },
+        {
+          "control_round": "06_m16_linear_l5_c2",
+          "candidate_round": "05_m2_fused_l5_c2",
+          "capacity_ratio": 1.0393466037131545
+        },
+        {
+          "control_round": "11_m16_linear_l5_c2",
+          "candidate_round": "12_m2_fused_l5_c2",
+          "capacity_ratio": 1.03316985162757
+        },
+        {
+          "control_round": "14_m16_linear_l5_c2",
+          "candidate_round": "13_m2_fused_l5_c2",
+          "capacity_ratio": 1.0343025696549808
+        }
+      ],
+      "paired_pass_ratios": [
+        1.0277020754766475,
+        1.0393466037131545,
+        1.03316985162757,
+        1.0343025696549808
+      ],
+      "all_four_capacity_pairs_improve": true,
+      "tail_latency_nonregression": true,
+      "precision_pass": true,
+      "adoption_criteria_pass": true,
+      "AP_change_pp": -0.047316528883190045,
+      "mean_RSS_change_mib": -19.419512116559304,
+      "host_RAW_mean_change_ms": -4.69751119999998,
+      "host_RAW_p95_change_ms": -4.606687999999991,
+      "host_RAW_p99_change_ms": -4.886592000000007,
+      "GPU_span_mean_change_ms": -4.6964703226089455,
+      "GPU_span_p95_change_ms": -4.5972442626953125,
+      "GPU_span_p99_change_ms": -4.9036407470703125
+    }
+  ],
+  "primary_contexts": 1,
+  "secondary_contexts": 2,
+  "quality": {
+    "status": "native_C48_full_quality_reviewed",
+    "rows": [
+      {
+        "label": "m16_linear_l5",
+        "AP_percent": 28.12087854267035,
+        "AP50_percent": 48.08978127131221,
+        "quality_pass": true,
+        "engine_sha256": "55ae214051793545c8a00877f93b3064b0ca1b289db7dfa37a8ccc5edcb2dd1e"
+      },
+      {
+        "label": "m2_fused_l5",
+        "AP_percent": 28.07356201378716,
+        "AP50_percent": 48.07362001311507,
+        "quality_pass": true,
+        "engine_sha256": "53022e908906a091a0c869ba78bedabfb2538402342f843cb6c971ec01ab49e7"
+      }
+    ],
+    "budgets": {
+      "m16_linear_l5": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      },
+      "m2_fused_l5": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      }
+    },
+    "diagnostic_only_labels": [],
+    "control_full548_reused": true
+  },
+  "profiles": {
+    "profile_m16_linear_l5": {
+      "label": "m16_linear_l5",
+      "invocations": 127,
+      "profile_sum_ms": 74.33256392125985,
+      "by_type": [
+        {
+          "group": "CaskConvolution",
+          "layers": 159,
+          "average_ms": 50.11538614173229,
+          "percentage": 67.42049984286737
+        },
+        {
+          "group": "kgen",
+          "layers": 100,
+          "average_ms": 8.365379606299213,
+          "percentage": 11.25399039801805
+        },
+        {
+          "group": "Reformat",
+          "layers": 93,
+          "average_ms": 6.625949275590551,
+          "percentage": 8.913925372746982
+        },
+        {
+          "group": "PluginV3",
+          "layers": 16,
+          "average_ms": 3.4089614173228346,
+          "percentage": 4.586094219666541
+        },
+        {
+          "group": "CaskJitConv",
+          "layers": 7,
+          "average_ms": 2.678503937007874,
+          "percentage": 3.6034058233820656
+        },
+        {
+          "group": "gemm",
+          "layers": 6,
+          "average_ms": 1.239151968503937,
+          "percentage": 1.6670378406650483
+        },
+        {
+          "group": "Shuffle",
+          "layers": 7,
+          "average_ms": 0.8443808661417322,
+          "percentage": 1.1359501429766112
+        },
+        {
+          "group": "Resize",
+          "layers": 2,
+          "average_ms": 0.5931496062992125,
+          "percentage": 0.7979673712419408
+        },
+        {
+          "group": "CaskPooling",
+          "layers": 3,
+          "average_ms": 0.39835118110236223,
+          "percentage": 0.5359039969673773
+        },
+        {
+          "group": "Scale",
+          "layers": 3,
+          "average_ms": 0.06334992125984251,
+          "percentage": 0.08522499146800426
+        },
+        {
+          "group": "NoOp",
+          "layers": 42,
+          "average_ms": 0.0,
+          "percentage": 0.0
+        },
+        {
+          "group": "Constant",
+          "layers": 3,
+          "average_ms": 0.0,
+          "percentage": 0.0
+        }
+      ],
+      "by_module": [
+        {
+          "group": "unattributed",
+          "layers": 107,
+          "average_ms": 10.034700078740158,
+          "percentage": 13.499736252027942
+        },
+        {
+          "group": "model.2",
+          "layers": 34,
+          "average_ms": 9.973206299212599,
+          "percentage": 13.417008338064553
+        },
+        {
+          "group": "model.23",
+          "layers": 56,
+          "average_ms": 8.159779118110237,
+          "percentage": 10.977394950016595
+        },
+        {
+          "group": "model.4",
+          "layers": 20,
+          "average_ms": 5.779302362204724,
+          "percentage": 7.774926704165234
+        },
+        {
+          "group": "model.19",
+          "layers": 33,
+          "average_ms": 5.7765927559055115,
+          "percentage": 7.771281456165874
+        },
+        {
+          "group": "model.16",
+          "layers": 20,
+          "average_ms": 5.550209448818897,
+          "percentage": 7.466726769573305
+        },
+        {
+          "group": "model.13",
+          "layers": 28,
+          "average_ms": 4.316099921259842,
+          "percentage": 5.806472551965068
+        },
+        {
+          "group": "model.6",
+          "layers": 28,
+          "average_ms": 3.9011725196850393,
+          "percentage": 5.248268476004048
+        },
+        {
+          "group": "model.3",
+          "layers": 1,
+          "average_ms": 3.1898188976377955,
+          "percentage": 4.2912806035007165
+        },
+        {
+          "group": "model.5",
+          "layers": 1,
+          "average_ms": 3.00196062992126,
+          "percentage": 4.038553860594965
+        },
+        {
+          "group": "model.10",
+          "layers": 38,
+          "average_ms": 2.650746929133858,
+          "percentage": 3.5660641706665497
+        },
+        {
+          "group": "model.1",
+          "layers": 1,
+          "average_ms": 2.218015748031496,
+          "percentage": 2.9839085738802584
+        },
+        {
+          "group": "model.22",
+          "layers": 27,
+          "average_ms": 1.9705874015748033,
+          "percentage": 2.651041882077736
+        },
+        {
+          "group": "model.20",
+          "layers": 1,
+          "average_ms": 1.8254015748031496,
+          "percentage": 2.45572260461349
+        },
+        {
+          "group": "model.0",
+          "layers": 1,
+          "average_ms": 1.5900787401574803,
+          "percentage": 2.1391415232788735
+        },
+        {
+          "group": "model.8",
+          "layers": 33,
+          "average_ms": 1.3013502362204725,
+          "percentage": 1.7507135063967214
+        },
+        {
+          "group": "model.7",
+          "layers": 1,
+          "average_ms": 0.9095433070866141,
+          "percentage": 1.223613526973305
+        },
+        {
+          "group": "model.9",
+          "layers": 7,
+          "average_ms": 0.757168031496063,
+          "percentage": 1.018622245155068
+        },
+        {
+          "group": "model.17",
+          "layers": 1,
+          "average_ms": 0.6953433070866142,
+          "percentage": 0.9354491092533661
+        },
+        {
+          "group": "model.14",
+          "layers": 1,
+          "average_ms": 0.4979527559055118,
+          "percentage": 0.6698985338821233
+        },
+        {
+          "group": "model.21",
+          "layers": 1,
+          "average_ms": 0.13833700787401573,
+          "percentage": 0.18610552438438085
+        },
+        {
+          "group": "model.11",
+          "layers": 1,
+          "average_ms": 0.09519685039370078,
+          "percentage": 0.12806883735981767
+        }
+      ],
+      "native_mac_budget": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      },
+      "top_layers": [
+        {
+          "name": "model.3.conv.weight + model.3.conv.weight_QuantizeLinear + /model.3/conv/Conv + PWN(/model.3/act/Sigmoid, /model.3/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.3",
+          "average_ms": 3.1898188976377955,
+          "reported_average_ms": 3.18982,
+          "median_ms": 3.19014,
+          "total_ms": 405.107,
+          "percentage": 4.29128,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "model.5.conv.weight + model.5.conv.weight_QuantizeLinear + /model.5/conv/Conv + PWN(/model.5/act/Sigmoid, /model.5/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.5",
+          "average_ms": 3.00196062992126,
+          "reported_average_ms": 3.00196,
+          "median_ms": 3.04122,
+          "total_ms": 381.249,
+          "percentage": 4.03855,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x256x64_stage4_warpsize2x4x1_g1_tensor16x8x32_t1r3s3_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "model.1.conv.weight + model.1.conv.weight_QuantizeLinear + /model.1/conv/Conv + PWN(/model.1/act/Sigmoid, /model.1/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.1",
+          "average_ms": 2.218015748031496,
+          "reported_average_ms": 2.21802,
+          "median_ms": 2.21885,
+          "total_ms": 281.688,
+          "percentage": 2.98391,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "model.2.cv2.conv.weight + model.2.cv2.conv.weight_QuantizeLinear + /model.2/cv2/conv/Conv + PWN(/model.2/cv2/act/Sigmoid, /model.2/cv2/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.2",
+          "average_ms": 1.9175433070866141,
+          "reported_average_ms": 1.91754,
+          "median_ms": 1.91747,
+          "total_ms": 243.528,
+          "percentage": 2.57968,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "/model.20/conv/Conv + PWN(/model.20/act/Sigmoid, /model.20/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.20",
+          "average_ms": 1.8254015748031496,
+          "reported_average_ms": 1.8254,
+          "median_ms": 1.83008,
+          "total_ms": 231.826,
+          "percentage": 2.45572,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_linkable",
+          "input_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ],
+          "output_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ]
+        },
+        {
+          "name": "model.0.conv.weight + model.0.conv.weight_QuantizeLinear + /model.0/conv/Conv + PWN(/model.0/act/Sigmoid, /model.0/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.0",
+          "average_ms": 1.5900787401574803,
+          "reported_average_ms": 1.59008,
+          "median_ms": 1.58966,
+          "total_ms": 201.94,
+          "percentage": 2.13915,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "model.4.cv2.conv.weight + model.4.cv2.conv.weight_QuantizeLinear + /model.4/cv2/conv/Conv + PWN(/model.4/cv2/act/Sigmoid, /model.4/cv2/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.4",
+          "average_ms": 1.5821496062992126,
+          "reported_average_ms": 1.58215,
+          "median_ms": 1.62886,
+          "total_ms": 200.933,
+          "percentage": 2.12847,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "/model.19/cv2/conv/Conv + PWN(/model.19/cv2/act/Sigmoid, /model.19/cv2/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.19",
+          "average_ms": 1.2498503937007874,
+          "reported_average_ms": 1.24985,
+          "median_ms": 1.23094,
+          "total_ms": 158.731,
+          "percentage": 1.68143,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_simple_t1r1s1_linkable",
+          "input_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ],
+          "output_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ]
+        },
+        {
+          "name": "model.16.cv1.conv.weight + model.16.cv1.conv.weight_QuantizeLinear + /model.16/cv1/conv/Conv + PWN(/model.16/cv1/act/Sigmoid, /model.16/cv1/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.16",
+          "average_ms": 1.2298818897637795,
+          "reported_average_ms": 1.22988,
+          "median_ms": 1.18749,
+          "total_ms": 156.195,
+          "percentage": 1.65457,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "/model.23/cv3.0/cv3.0.1/cv3.0.1.1/conv/Conv + PWN(/model.23/cv3.0/cv3.0.1/cv3.0.1.1/act/Sigmoid, /model.23/cv3.0/cv3.0.1/cv3.0.1.1/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.23",
+          "average_ms": 0.9945039370078741,
+          "reported_average_ms": 0.994503,
+          "median_ms": 0.970496,
+          "total_ms": 126.302,
+          "percentage": 1.33791,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_simple_t1r1s1_linkable",
+          "input_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ],
+          "output_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ]
+        },
+        {
+          "name": "model.23.cv2.0.0.conv.weight + model.23.cv2.0.0.conv.weight_QuantizeLinear + /model.23/cv2.0/cv2.0.0/conv/Conv + PWN(/model.23/cv2.0/cv2.0.0/act/Sigmoid, /model.23/cv2.0/cv2.0.0/act/Mul)",
+          "layer_type": "CaskJitConv",
+          "module_group": "model.23",
+          "average_ms": 0.9216535433070866,
+          "reported_average_ms": 0.92165,
+          "median_ms": 0.801088,
+          "total_ms": 117.05,
+          "percentage": 1.2399,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major FP16 format"
+          ]
+        },
+        {
+          "name": "model.7.conv.weight + model.7.conv.weight_QuantizeLinear + /model.7/conv/Conv + PWN(/model.7/act/Sigmoid, /model.7/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.7",
+          "average_ms": 0.9095433070866141,
+          "reported_average_ms": 0.909544,
+          "median_ms": 0.93152,
+          "total_ms": 115.512,
+          "percentage": 1.22361,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x256x64_stage4_warpsize2x4x1_g1_tensor16x8x32_t1r3s3_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "/model.23/cv2.1/cv2.1.0/conv/Conv + PWN(/model.23/cv2.1/cv2.1.0/act/Sigmoid, /model.23/cv2.1/cv2.1.0/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.23",
+          "average_ms": 0.8726299212598425,
+          "reported_average_ms": 0.872633,
+          "median_ms": 0.856288,
+          "total_ms": 110.824,
+          "percentage": 1.17396,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_linkable",
+          "input_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ],
+          "output_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ]
+        },
+        {
+          "name": "model.23.cv3.0.0.0.conv.weight + model.23.cv3.0.0.0.conv.weight_QuantizeLinear + /model.23/cv3.0/cv3.0.0/cv3.0.0.0/conv/Conv",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.23",
+          "average_ms": 0.8568582677165354,
+          "reported_average_ms": 0.856856,
+          "median_ms": 0.884736,
+          "total_ms": 108.821,
+          "percentage": 1.15273,
+          "tactic": "sm80_xmma_depthwise_convolution_fprop_tiling_i8f16_i8i32_f32_nhwckrsc_nhwc_tilesize1x8x8_1x3x3_1x1x1_1x1x1_stage6_warpsize4x1x1_g64_betaFalse",
+          "input_formats": [
+            "Channel major INT8 format where channel % 16 == 0"
+          ],
+          "output_formats": [
+            "Channel major FP16 format where channel % 16 == 0"
+          ]
+        },
+        {
+          "name": "/model.23/cv3.0/cv3.0.0/cv3.0.0.1/conv/Conv + PWN(/model.23/cv3.0/cv3.0.0/cv3.0.0.1/act/Sigmoid, /model.23/cv3.0/cv3.0.0/cv3.0.0.1/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.23",
+          "average_ms": 0.7975590551181103,
+          "reported_average_ms": 0.79756,
+          "median_ms": 0.773344,
+          "total_ms": 101.29,
+          "percentage": 1.07296,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_simple_t1r1s1_linkable",
+          "input_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ],
+          "output_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ]
+        },
+        {
+          "name": "model.2.cv1.conv.weight + model.2.cv1.conv.weight_QuantizeLinear + /model.2/cv1/conv/Conv + PWN(/model.2/cv1/act/Sigmoid, /model.2/cv1/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.2",
+          "average_ms": 0.7312795275590551,
+          "reported_average_ms": 0.731279,
+          "median_ms": 0.77168,
+          "total_ms": 92.8725,
+          "percentage": 0.983794,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_simple_t1r1s1_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        }
+      ],
+      "resources": {
+        "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+        "telemetry": {
+          "timestamp_resolution_seconds": 1,
+          "interval_ms": 100,
+          "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+          "measured_loop_start_unix_ns": 1793418741656642830,
+          "measured_loop_end_unix_ns": 1793418761283719118,
+          "selected_samples": 174,
+          "all_samples": 174,
+          "first_selected_epoch_second": 1793418741,
+          "last_selected_epoch_second": 1793418761,
+          "metrics": {
+            "gpu_mhz_min": {
+              "count": 174,
+              "minimum": 998.0,
+              "mean": 1011.0344827586207,
+              "maximum": 1018.0
+            },
+            "gpu_mhz_max": {
+              "count": 174,
+              "minimum": 998.0,
+              "mean": 1011.0344827586207,
+              "maximum": 1018.0
+            },
+            "cpu_mhz_min": {
+              "count": 174,
+              "minimum": 363.0,
+              "mean": 669.1379310344828,
+              "maximum": 1728.0
+            },
+            "cpu_mhz_max": {
+              "count": 174,
+              "minimum": 729.0,
+              "mean": 1489.9827586206898,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 174,
+              "minimum": 2133.0,
+              "mean": 3149.9885057471265,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 174,
+              "minimum": 70.812,
+              "mean": 72.04812068965516,
+              "maximum": 73.093
+            },
+            "gpu_temperature_c": {
+              "count": 174,
+              "minimum": 71.093,
+              "mean": 74.44233908045977,
+              "maximum": 75.187
+            },
+            "board_power_w": {
+              "count": 174,
+              "minimum": 8.081,
+              "mean": 20.95312643678161,
+              "maximum": 22.227
+            },
+            "ram_used_mb": {
+              "count": 174,
+              "minimum": 2276.0,
+              "mean": 2513.1494252873563,
+              "maximum": 2584.0
+            },
+            "ram_total_mb": {
+              "count": 174,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 174,
+              "minimum": 0.0,
+              "mean": 14.488505747126437,
+              "maximum": 35.833333333333336
+            },
+            "gpu_util_percent": {
+              "count": 174,
+              "minimum": 0.0,
+              "mean": 92.56896551724138,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 174,
+              "minimum": 20.0,
+              "mean": 40.45402298850575,
+              "maximum": 43.0
+            },
+            "cpu_listed_cores": {
+              "count": 174,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          }
+        },
+        "rss_mib": {
+          "count": 194,
+          "minimum": 0.265625,
+          "mean": 739.4539706829897,
+          "maximum": 751.25390625
+        },
+        "observed_lifetime_hwm_mib": {
+          "count": 194,
+          "minimum": 0.265625,
+          "mean": 739.5592783505155,
+          "maximum": 751.25390625
+        }
+      },
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      }
+    },
+    "profile_m2_fused_l5": {
+      "label": "m2_fused_l5",
+      "invocations": 128,
+      "profile_sum_ms": 72.10483365625,
+      "by_type": [
+        {
+          "group": "CaskConvolution",
+          "layers": 159,
+          "average_ms": 50.325803125,
+          "percentage": 69.795325185717
+        },
+        {
+          "group": "kgen",
+          "layers": 94,
+          "average_ms": 7.0988106718749995,
+          "percentage": 9.845124538692671
+        },
+        {
+          "group": "Reformat",
+          "layers": 89,
+          "average_ms": 4.957974578125,
+          "percentage": 6.876064095455058
+        },
+        {
+          "group": "PluginV3",
+          "layers": 14,
+          "average_ms": 3.64621171875,
+          "percentage": 5.056820096323666
+        },
+        {
+          "group": "CaskJitConv",
+          "layers": 7,
+          "average_ms": 2.92206328125,
+          "percentage": 4.052520660654374
+        },
+        {
+          "group": "gemm",
+          "layers": 6,
+          "average_ms": 1.24308671875,
+          "percentage": 1.7239991491780526
+        },
+        {
+          "group": "Shuffle",
+          "layers": 7,
+          "average_ms": 0.842156921875,
+          "percentage": 1.1679618122272757
+        },
+        {
+          "group": "Resize",
+          "layers": 2,
+          "average_ms": 0.6058914062499999,
+          "percentage": 0.8402923570124369
+        },
+        {
+          "group": "CaskPooling",
+          "layers": 3,
+          "average_ms": 0.39915078125000003,
+          "percentage": 0.5535700743072194
+        },
+        {
+          "group": "Scale",
+          "layers": 3,
+          "average_ms": 0.063684453125,
+          "percentage": 0.08832203043225505
+        },
+        {
+          "group": "NoOp",
+          "layers": 40,
+          "average_ms": 0.0,
+          "percentage": 0.0
+        },
+        {
+          "group": "Constant",
+          "layers": 3,
+          "average_ms": 0.0,
+          "percentage": 0.0
+        }
+      ],
+      "by_module": [
+        {
+          "group": "model.2",
+          "layers": 20,
+          "average_ms": 9.65979609375,
+          "percentage": 13.39687730201524
+        },
+        {
+          "group": "model.23",
+          "layers": 58,
+          "average_ms": 8.4646249375,
+          "percentage": 11.739330788631937
+        },
+        {
+          "group": "unattributed",
+          "layers": 97,
+          "average_ms": 7.836058484375,
+          "percentage": 10.867591098999473
+        },
+        {
+          "group": "model.19",
+          "layers": 37,
+          "average_ms": 5.869727890625,
+          "percentage": 8.14054702436196
+        },
+        {
+          "group": "model.4",
+          "layers": 20,
+          "average_ms": 5.77096328125,
+          "percentage": 8.003573392544366
+        },
+        {
+          "group": "model.16",
+          "layers": 20,
+          "average_ms": 5.54518515625,
+          "percentage": 7.690448580307274
+        },
+        {
+          "group": "model.13",
+          "layers": 32,
+          "average_ms": 4.23945703125,
+          "percentage": 5.879573970673083
+        },
+        {
+          "group": "model.6",
+          "layers": 32,
+          "average_ms": 3.901654140625,
+          "percentage": 5.411085419357052
+        },
+        {
+          "group": "model.3",
+          "layers": 1,
+          "average_ms": 3.1895625,
+          "percentage": 4.423507188444267
+        },
+        {
+          "group": "model.5",
+          "layers": 1,
+          "average_ms": 3.01453125,
+          "percentage": 4.18076167316517
+        },
+        {
+          "group": "model.10",
+          "layers": 38,
+          "average_ms": 2.652164765625,
+          "percentage": 3.678206621027427
+        },
+        {
+          "group": "model.1",
+          "layers": 1,
+          "average_ms": 2.21909375,
+          "percentage": 3.0775936056925506
+        },
+        {
+          "group": "model.22",
+          "layers": 26,
+          "average_ms": 1.982090390625,
+          "percentage": 2.748900857429818
+        },
+        {
+          "group": "model.20",
+          "layers": 1,
+          "average_ms": 1.8193984375,
+          "percentage": 2.5232683375621323
+        },
+        {
+          "group": "model.0",
+          "layers": 1,
+          "average_ms": 1.5934140625,
+          "percentage": 2.2098574834752203
+        },
+        {
+          "group": "model.8",
+          "layers": 29,
+          "average_ms": 1.335467265625,
+          "percentage": 1.8521189189502314
+        },
+        {
+          "group": "model.7",
+          "layers": 1,
+          "average_ms": 0.8822265625,
+          "percentage": 1.2235331776866656
+        },
+        {
+          "group": "model.9",
+          "layers": 8,
+          "average_ms": 0.7579965625,
+          "percentage": 1.051242370398697
+        },
+        {
+          "group": "model.17",
+          "layers": 1,
+          "average_ms": 0.63854453125,
+          "percentage": 0.885577982599855
+        },
+        {
+          "group": "model.14",
+          "layers": 1,
+          "average_ms": 0.51005859375,
+          "percentage": 0.7073847450805241
+        },
+        {
+          "group": "model.21",
+          "layers": 1,
+          "average_ms": 0.12698515625,
+          "percentage": 0.17611184966514798
+        },
+        {
+          "group": "model.11",
+          "layers": 1,
+          "average_ms": 0.0958328125,
+          "percentage": 0.1329076119319128
+        }
+      ],
+      "native_mac_budget": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      },
+      "top_layers": [
+        {
+          "name": "model.3.conv.weight + model.3.conv.weight_QuantizeLinear + /model.3/conv/Conv + PWN(/model.3/act/Sigmoid, /model.3/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.3",
+          "average_ms": 3.1895625,
+          "reported_average_ms": 3.18956,
+          "median_ms": 3.18952,
+          "total_ms": 408.264,
+          "percentage": 4.42351,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "model.5.conv.weight + model.5.conv.weight_QuantizeLinear + /model.5/conv/Conv + PWN(/model.5/act/Sigmoid, /model.5/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.5",
+          "average_ms": 3.01453125,
+          "reported_average_ms": 3.01453,
+          "median_ms": 3.06301,
+          "total_ms": 385.86,
+          "percentage": 4.18076,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x256x64_stage4_warpsize2x4x1_g1_tensor16x8x32_t1r3s3_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "model.1.conv.weight + model.1.conv.weight_QuantizeLinear + /model.1/conv/Conv + PWN(/model.1/act/Sigmoid, /model.1/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.1",
+          "average_ms": 2.21909375,
+          "reported_average_ms": 2.21909,
+          "median_ms": 2.21794,
+          "total_ms": 284.044,
+          "percentage": 3.07759,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "model.2.cv2.conv.weight + model.2.cv2.conv.weight_QuantizeLinear + /model.2/cv2/conv/Conv + PWN(/model.2/cv2/act/Sigmoid, /model.2/cv2/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.2",
+          "average_ms": 1.9173515625,
+          "reported_average_ms": 1.91735,
+          "median_ms": 1.91734,
+          "total_ms": 245.421,
+          "percentage": 2.65911,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "/model.20/conv/Conv + PWN(/model.20/act/Sigmoid, /model.20/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.20",
+          "average_ms": 1.8193984375,
+          "reported_average_ms": 1.8194,
+          "median_ms": 1.82107,
+          "total_ms": 232.883,
+          "percentage": 2.52327,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_linkable",
+          "input_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ],
+          "output_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ]
+        },
+        {
+          "name": "model.0.conv.weight + model.0.conv.weight_QuantizeLinear + /model.0/conv/Conv + PWN(/model.0/act/Sigmoid, /model.0/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.0",
+          "average_ms": 1.5934140625,
+          "reported_average_ms": 1.59342,
+          "median_ms": 1.59334,
+          "total_ms": 203.957,
+          "percentage": 2.20986,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "model.4.cv2.conv.weight + model.4.cv2.conv.weight_QuantizeLinear + /model.4/cv2/conv/Conv + PWN(/model.4/cv2/act/Sigmoid, /model.4/cv2/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.4",
+          "average_ms": 1.5898515625,
+          "reported_average_ms": 1.58985,
+          "median_ms": 1.62858,
+          "total_ms": 203.501,
+          "percentage": 2.20492,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "/model.19/cv2/conv/Conv + PWN(/model.19/cv2/act/Sigmoid, /model.19/cv2/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.19",
+          "average_ms": 1.279328125,
+          "reported_average_ms": 1.27933,
+          "median_ms": 1.27842,
+          "total_ms": 163.754,
+          "percentage": 1.77426,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_simple_t1r1s1_linkable",
+          "input_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ],
+          "output_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ]
+        },
+        {
+          "name": "model.16.cv1.conv.weight + model.16.cv1.conv.weight_QuantizeLinear + /model.16/cv1/conv/Conv + PWN(/model.16/cv1/act/Sigmoid, /model.16/cv1/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.16",
+          "average_ms": 1.2168203125,
+          "reported_average_ms": 1.21682,
+          "median_ms": 1.21723,
+          "total_ms": 155.753,
+          "percentage": 1.68757,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "model.23.cv2.0.0.conv.weight + model.23.cv2.0.0.conv.weight_QuantizeLinear + /model.23/cv2.0/cv2.0.0/conv/Conv + PWN(/model.23/cv2.0/cv2.0.0/act/Sigmoid, /model.23/cv2.0/cv2.0.0/act/Mul)",
+          "layer_type": "CaskJitConv",
+          "module_group": "model.23",
+          "average_ms": 1.0912421875,
+          "reported_average_ms": 1.09124,
+          "median_ms": 1.20614,
+          "total_ms": 139.679,
+          "percentage": 1.51341,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major FP16 format"
+          ]
+        },
+        {
+          "name": "/model.23/cv3.0/cv3.0.1/cv3.0.1.1/conv/Conv + PWN(/model.23/cv3.0/cv3.0.1/cv3.0.1.1/act/Sigmoid, /model.23/cv3.0/cv3.0.1/cv3.0.1.1/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.23",
+          "average_ms": 1.0336171875,
+          "reported_average_ms": 1.03362,
+          "median_ms": 1.0327,
+          "total_ms": 132.303,
+          "percentage": 1.43349,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_simple_t1r1s1_linkable",
+          "input_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ],
+          "output_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ]
+        },
+        {
+          "name": "model.7.conv.weight + model.7.conv.weight_QuantizeLinear + /model.7/conv/Conv + PWN(/model.7/act/Sigmoid, /model.7/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.7",
+          "average_ms": 0.8822265625,
+          "reported_average_ms": 0.882226,
+          "median_ms": 0.840912,
+          "total_ms": 112.925,
+          "percentage": 1.22353,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x256x64_stage4_warpsize2x4x1_g1_tensor16x8x32_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        },
+        {
+          "name": "/model.23/cv2.1/cv2.1.0/conv/Conv + PWN(/model.23/cv2.1/cv2.1.0/act/Sigmoid, /model.23/cv2.1/cv2.1.0/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.23",
+          "average_ms": 0.87140625,
+          "reported_average_ms": 0.871406,
+          "median_ms": 0.864032,
+          "total_ms": 111.54,
+          "percentage": 1.20853,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_linkable",
+          "input_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ],
+          "output_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ]
+        },
+        {
+          "name": "model.23.cv3.0.0.0.conv.weight + model.23.cv3.0.0.0.conv.weight_QuantizeLinear + /model.23/cv3.0/cv3.0.0/cv3.0.0.0/conv/Conv",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.23",
+          "average_ms": 0.826734375,
+          "reported_average_ms": 0.826731,
+          "median_ms": 0.829728,
+          "total_ms": 105.822,
+          "percentage": 1.14657,
+          "tactic": "sm80_xmma_depthwise_convolution_fprop_tiling_i8f16_i8i32_f32_nhwckrsc_nhwc_tilesize1x8x8_1x3x3_1x1x1_1x1x1_stage6_warpsize4x1x1_g64_betaFalse",
+          "input_formats": [
+            "Channel major INT8 format where channel % 16 == 0"
+          ],
+          "output_formats": [
+            "Channel major FP16 format where channel % 16 == 0"
+          ]
+        },
+        {
+          "name": "/model.23/cv3.0/cv3.0.0/cv3.0.0.1/conv/Conv + PWN(/model.23/cv3.0/cv3.0.0/cv3.0.0.1/act/Sigmoid, /model.23/cv3.0/cv3.0.0/cv3.0.0.1/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.23",
+          "average_ms": 0.78013359375,
+          "reported_average_ms": 0.780134,
+          "median_ms": 0.774928,
+          "total_ms": 99.8571,
+          "percentage": 1.08194,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_simple_t1r1s1_linkable",
+          "input_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ],
+          "output_formats": [
+            "Channel major FP16 format where channel % 8 == 0"
+          ]
+        },
+        {
+          "name": "model.2.cv1.conv.weight + model.2.cv1.conv.weight_QuantizeLinear + /model.2/cv1/conv/Conv + PWN(/model.2/cv1/act/Sigmoid, /model.2/cv1/act/Mul)",
+          "layer_type": "CaskConvolution",
+          "module_group": "model.2",
+          "average_ms": 0.7535484375,
+          "reported_average_ms": 0.753548,
+          "median_ms": 0.81352,
+          "total_ms": 96.4542,
+          "percentage": 1.04507,
+          "tactic": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_simple_t1r1s1_swish",
+          "input_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ],
+          "output_formats": [
+            "Thirty-two wide channel vectorized row major Int8 format"
+          ]
+        }
+      ],
+      "resources": {
+        "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+        "telemetry": {
+          "timestamp_resolution_seconds": 1,
+          "interval_ms": 100,
+          "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+          "measured_loop_start_unix_ns": 1793418761964065400,
+          "measured_loop_end_unix_ns": 1793418781181824804,
+          "selected_samples": 171,
+          "all_samples": 171,
+          "first_selected_epoch_second": 1793418761,
+          "last_selected_epoch_second": 1793418781,
+          "metrics": {
+            "gpu_mhz_min": {
+              "count": 171,
+              "minimum": 1005.0,
+              "mean": 1010.6432748538011,
+              "maximum": 1018.0
+            },
+            "gpu_mhz_max": {
+              "count": 171,
+              "minimum": 1005.0,
+              "mean": 1010.6432748538011,
+              "maximum": 1018.0
+            },
+            "cpu_mhz_min": {
+              "count": 171,
+              "minimum": 364.0,
+              "mean": 653.8771929824561,
+              "maximum": 1728.0
+            },
+            "cpu_mhz_max": {
+              "count": 171,
+              "minimum": 729.0,
+              "mean": 1453.3976608187133,
+              "maximum": 1728.0
+            },
+            "emc_mhz": {
+              "count": 171,
+              "minimum": 2133.0,
+              "mean": 3142.8947368421054,
+              "maximum": 3199.0
+            },
+            "cpu_temperature_c": {
+              "count": 171,
+              "minimum": 70.656,
+              "mean": 71.99505847953216,
+              "maximum": 72.843
+            },
+            "gpu_temperature_c": {
+              "count": 171,
+              "minimum": 71.125,
+              "mean": 74.32751461988305,
+              "maximum": 75.062
+            },
+            "board_power_w": {
+              "count": 171,
+              "minimum": 8.041,
+              "mean": 20.825637426900585,
+              "maximum": 22.149
+            },
+            "ram_used_mb": {
+              "count": 171,
+              "minimum": 2260.0,
+              "mean": 2562.315789473684,
+              "maximum": 2642.0
+            },
+            "ram_total_mb": {
+              "count": 171,
+              "minimum": 7485.0,
+              "mean": 7485.0,
+              "maximum": 7485.0
+            },
+            "cpu_util_percent": {
+              "count": 171,
+              "minimum": 1.3333333333333333,
+              "mean": 14.226120857699804,
+              "maximum": 33.166666666666664
+            },
+            "gpu_util_percent": {
+              "count": 171,
+              "minimum": 0.0,
+              "mean": 92.80116959064327,
+              "maximum": 99.0
+            },
+            "emc_util_percent": {
+              "count": 171,
+              "minimum": 20.0,
+              "mean": 38.32163742690059,
+              "maximum": 41.0
+            },
+            "cpu_listed_cores": {
+              "count": 171,
+              "minimum": 6,
+              "mean": 6.0,
+              "maximum": 6
+            }
+          }
+        },
+        "rss_mib": {
+          "count": 190,
+          "minimum": 0.3828125,
+          "mean": 730.144962993421,
+          "maximum": 742.484375
+        },
+        "observed_lifetime_hwm_mib": {
+          "count": 190,
+          "minimum": 0.3828125,
+          "mean": 730.252775493421,
+          "maximum": 742.484375
+        }
+      },
+      "power_mode": {
+        "name": "25W",
+        "id": 1
+      }
+    }
+  },
+  "profile_account": {
+    "total_profile_delta_ms": -2.2277302650098534,
+    "four_C48_postops_delta_ms": -2.6396771530511813,
+    "original19Conv_only_delta_ms": 0.13064277189960727,
+    "all_other_layers_delta_ms": 0.2813041161417207
+  },
+  "compatibility_log_review": {
+    "01_m16_linear_l5_c1": {
+      "compatibility_warning": false,
+      "error_lines": []
+    },
+    "02_m2_fused_l5_c1": {
+      "compatibility_warning": false,
+      "error_lines": []
+    },
+    "03_m16_linear_l5_c2": {
+      "compatibility_warning": false,
+      "error_lines": []
+    },
+    "04_m2_fused_l5_c2": {
+      "compatibility_warning": false,
+      "error_lines": []
+    },
+    "05_m2_fused_l5_c2": {
+      "compatibility_warning": false,
+      "error_lines": []
+    },
+    "06_m16_linear_l5_c2": {
+      "compatibility_warning": false,
+      "error_lines": []
+    },
+    "07_m2_fused_l5_c1": {
+      "compatibility_warning": false,
+      "error_lines": []
+    },
+    "08_m16_linear_l5_c1": {
+      "compatibility_warning": false,
+      "error_lines": []
+    },
+    "09_m16_linear_l5_c1": {
+      "compatibility_warning": false,
+      "error_lines": []
+    },
+    "10_m2_fused_l5_c1": {
+      "compatibility_warning": false,
+      "error_lines": []
+    },
+    "11_m16_linear_l5_c2": {
+      "compatibility_warning": false,
+      "error_lines": []
+    },
+    "12_m2_fused_l5_c2": {
+      "compatibility_warning": false,
+      "error_lines": []
+    },
+    "13_m2_fused_l5_c2": {
+      "compatibility_warning": false,
+      "error_lines": []
+    },
+    "14_m16_linear_l5_c2": {
+      "compatibility_warning": false,
+      "error_lines": []
+    },
+    "15_m2_fused_l5_c1": {
+      "compatibility_warning": false,
+      "error_lines": []
+    },
+    "16_m16_linear_l5_c1": {
+      "compatibility_warning": false,
+      "error_lines": []
+    },
+    "profile_m16_linear_l5": {
+      "compatibility_warning": false,
+      "error_lines": []
+    },
+    "profile_m2_fused_l5": {
+      "compatibility_warning": false,
+      "error_lines": []
+    }
+  },
+  "best_context1_quality_qualified": {
+    "id": "m2_fused_l5_c1",
+    "label": "m2_fused_l5",
+    "contexts": 1,
+    "batch": 4,
+    "launch": "enqueue",
+    "images": 6400,
+    "batches": 1600,
+    "formal_RAW_duration_ms": 112494.32128,
+    "completed_images_per_second": 56.89176064336889,
+    "individual_round_fps": [
+      57.310714790146825,
+      56.7781839748361,
+      57.010538874719096,
+      56.474229183330586
+    ],
+    "round_ids": [
+      "02_m2_fused_l5_c1",
+      "07_m2_fused_l5_c1",
+      "10_m2_fused_l5_c1",
+      "15_m2_fused_l5_c1"
+    ],
+    "quality_pass": true,
+    "AP_percent": 28.07356201378716,
+    "AP50_percent": 48.07362001311507,
+    "gpu_batch_span_ms": {
+      "count": 1600,
+      "minimum_ms": 69.03056335449219,
+      "mean_ms": 70.21584302425384,
+      "p50_ms": 69.93417358398438,
+      "p95_ms": 71.58924865722656,
+      "p99_ms": 72.37305450439453,
+      "maximum_ms": 74.79817962646484
+    },
+    "host_RAW_batch_submit_to_completion_ms": {
+      "count": 1600,
+      "minimum_ms": 69.072096,
+      "mean_ms": 70.2909057,
+      "p50_ms": 70.018336,
+      "p95_ms": 71.690816,
+      "p99_ms": 72.473184,
+      "maximum_ms": 74.865344
+    },
+    "launch_api_ms": {
+      "count": 1600,
+      "minimum_ms": 6.99824,
+      "mean_ms": 11.00972968,
+      "p50_ms": 11.104384,
+      "p95_ms": 11.925888,
+      "p99_ms": 12.640672,
+      "maximum_ms": 20.234144
+    },
+    "rss_mib": {
+      "count": 1051,
+      "minimum": 775.30859375,
+      "mean": 779.4245510228354,
+      "maximum": 785.12109375
+    },
+    "observed_process_lifetime_hwm_max_mib": 796.78125,
+    "context_device_memory_requirement_bytes": 120217600,
+    "system_cpu_temperature_c": {
+      "count": 918,
+      "minimum": 60.156,
+      "mean": 68.88293137254902,
+      "maximum": 73.437
+    },
+    "system_gpu_temperature_c": {
+      "count": 918,
+      "minimum": 64.468,
+      "mean": 72.0254008714597,
+      "maximum": 75.937
+    },
+    "board_input_power_w": {
+      "count": 918,
+      "minimum": 21.249,
+      "mean": 21.54985076252723,
+      "maximum": 21.917
+    },
+    "active_cpu_mhz_range": [
+      363.0,
+      1728.0
+    ],
+    "gpu_mhz_range": [
+      1001.0,
+      1015.0
+    ],
+    "emc_mhz_range": [
+      3199.0,
+      3199.0
+    ],
+    "system_cpu_util_percent": {
+      "count": 918,
+      "minimum": 0.0,
+      "mean": 5.738198983297023,
+      "maximum": 24.166666666666668
+    },
+    "system_gpu_util_percent": {
+      "count": 918,
+      "minimum": 97.0,
+      "mean": 98.78213507625273,
+      "maximum": 99.0
+    },
+    "system_emc_util_percent": {
+      "count": 918,
+      "minimum": 40.0,
+      "mean": 41.58714596949891,
+      "maximum": 42.0
+    },
+    "system_ram_used_mb": {
+      "count": 918,
+      "minimum": 2517.0,
+      "mean": 2554.8202614379084,
+      "maximum": 2636.0
+    },
+    "system_ram_total_mb": {
+      "count": 918,
+      "minimum": 7485.0,
+      "mean": 7485.0,
+      "maximum": 7485.0
+    },
+    "telemetry_samples": 918,
+    "formal_resource_windows_unix_ns": [
+      [
+        1793418235000000000,
+        1793418261000000000
+      ],
+      [
+        1793418404000000000,
+        1793418431000000000
+      ],
+      [
+        1793418507000000000,
+        1793418533000000000
+      ],
+      [
+        1793418678000000000,
+        1793418705000000000
+      ]
+    ],
+    "strict_RAW_physical_failures": 0,
+    "secondary_MONOTONIC_observations": 0
+  },
+  "selected_context1_reference": {
+    "id": "m2_fused_l5_c1",
+    "label": "m2_fused_l5",
+    "contexts": 1,
+    "batch": 4,
+    "launch": "enqueue",
+    "images": 6400,
+    "batches": 1600,
+    "formal_RAW_duration_ms": 112494.32128,
+    "completed_images_per_second": 56.89176064336889,
+    "individual_round_fps": [
+      57.310714790146825,
+      56.7781839748361,
+      57.010538874719096,
+      56.474229183330586
+    ],
+    "round_ids": [
+      "02_m2_fused_l5_c1",
+      "07_m2_fused_l5_c1",
+      "10_m2_fused_l5_c1",
+      "15_m2_fused_l5_c1"
+    ],
+    "quality_pass": true,
+    "AP_percent": 28.07356201378716,
+    "AP50_percent": 48.07362001311507,
+    "gpu_batch_span_ms": {
+      "count": 1600,
+      "minimum_ms": 69.03056335449219,
+      "mean_ms": 70.21584302425384,
+      "p50_ms": 69.93417358398438,
+      "p95_ms": 71.58924865722656,
+      "p99_ms": 72.37305450439453,
+      "maximum_ms": 74.79817962646484
+    },
+    "host_RAW_batch_submit_to_completion_ms": {
+      "count": 1600,
+      "minimum_ms": 69.072096,
+      "mean_ms": 70.2909057,
+      "p50_ms": 70.018336,
+      "p95_ms": 71.690816,
+      "p99_ms": 72.473184,
+      "maximum_ms": 74.865344
+    },
+    "launch_api_ms": {
+      "count": 1600,
+      "minimum_ms": 6.99824,
+      "mean_ms": 11.00972968,
+      "p50_ms": 11.104384,
+      "p95_ms": 11.925888,
+      "p99_ms": 12.640672,
+      "maximum_ms": 20.234144
+    },
+    "rss_mib": {
+      "count": 1051,
+      "minimum": 775.30859375,
+      "mean": 779.4245510228354,
+      "maximum": 785.12109375
+    },
+    "observed_process_lifetime_hwm_max_mib": 796.78125,
+    "context_device_memory_requirement_bytes": 120217600,
+    "system_cpu_temperature_c": {
+      "count": 918,
+      "minimum": 60.156,
+      "mean": 68.88293137254902,
+      "maximum": 73.437
+    },
+    "system_gpu_temperature_c": {
+      "count": 918,
+      "minimum": 64.468,
+      "mean": 72.0254008714597,
+      "maximum": 75.937
+    },
+    "board_input_power_w": {
+      "count": 918,
+      "minimum": 21.249,
+      "mean": 21.54985076252723,
+      "maximum": 21.917
+    },
+    "active_cpu_mhz_range": [
+      363.0,
+      1728.0
+    ],
+    "gpu_mhz_range": [
+      1001.0,
+      1015.0
+    ],
+    "emc_mhz_range": [
+      3199.0,
+      3199.0
+    ],
+    "system_cpu_util_percent": {
+      "count": 918,
+      "minimum": 0.0,
+      "mean": 5.738198983297023,
+      "maximum": 24.166666666666668
+    },
+    "system_gpu_util_percent": {
+      "count": 918,
+      "minimum": 97.0,
+      "mean": 98.78213507625273,
+      "maximum": 99.0
+    },
+    "system_emc_util_percent": {
+      "count": 918,
+      "minimum": 40.0,
+      "mean": 41.58714596949891,
+      "maximum": 42.0
+    },
+    "system_ram_used_mb": {
+      "count": 918,
+      "minimum": 2517.0,
+      "mean": 2554.8202614379084,
+      "maximum": 2636.0
+    },
+    "system_ram_total_mb": {
+      "count": 918,
+      "minimum": 7485.0,
+      "mean": 7485.0,
+      "maximum": 7485.0
+    },
+    "telemetry_samples": 918,
+    "formal_resource_windows_unix_ns": [
+      [
+        1793418235000000000,
+        1793418261000000000
+      ],
+      [
+        1793418404000000000,
+        1793418431000000000
+      ],
+      [
+        1793418507000000000,
+        1793418533000000000
+      ],
+      [
+        1793418678000000000,
+        1793418705000000000
+      ]
+    ],
+    "strict_RAW_physical_failures": 0,
+    "secondary_MONOTONIC_observations": 0
+  },
+  "context2_capacity_only_best": {
+    "id": "m2_fused_l5_c2",
+    "label": "m2_fused_l5",
+    "contexts": 2,
+    "batch": 4,
+    "launch": "enqueue",
+    "images": 6400,
+    "batches": 1600,
+    "formal_RAW_duration_ms": 111827.680384,
+    "completed_images_per_second": 57.23091079081073,
+    "individual_round_fps": [
+      57.63213074832756,
+      57.56913964727317,
+      56.893716825977776,
+      56.838148801500566
+    ],
+    "round_ids": [
+      "04_m2_fused_l5_c2",
+      "05_m2_fused_l5_c2",
+      "12_m2_fused_l5_c2",
+      "13_m2_fused_l5_c2"
+    ],
+    "quality_pass": true,
+    "AP_percent": 28.07356201378716,
+    "AP50_percent": 48.07362001311507,
+    "gpu_batch_span_ms": {
+      "count": 1600,
+      "minimum_ms": 107.81890869140625,
+      "mean_ms": 139.62710363864898,
+      "p50_ms": 139.58038330078125,
+      "p95_ms": 142.53756713867188,
+      "p99_ms": 145.40476989746094,
+      "maximum_ms": 148.40675354003906
+    },
+    "host_RAW_batch_submit_to_completion_ms": {
+      "count": 1600,
+      "minimum_ms": 107.870304,
+      "mean_ms": 139.7090966,
+      "p50_ms": 139.671008,
+      "p95_ms": 142.613664,
+      "p99_ms": 145.498688,
+      "maximum_ms": 148.479744
+    },
+    "launch_api_ms": {
+      "count": 1600,
+      "minimum_ms": 7.541856,
+      "mean_ms": 12.73071868,
+      "p50_ms": 12.784288,
+      "p95_ms": 14.190112,
+      "p99_ms": 14.867232,
+      "maximum_ms": 17.163264
+    },
+    "rss_mib": {
+      "count": 1032,
+      "minimum": 956.3671875,
+      "mean": 958.3435342478198,
+      "maximum": 964.2578125
+    },
+    "observed_process_lifetime_hwm_max_mib": 975.38671875,
+    "context_device_memory_requirement_bytes": 120217600,
+    "system_cpu_temperature_c": {
+      "count": 899,
+      "minimum": 65.968,
+      "mean": 69.90250945494995,
+      "maximum": 73.718
+    },
+    "system_gpu_temperature_c": {
+      "count": 899,
+      "minimum": 69.531,
+      "mean": 72.98549833147942,
+      "maximum": 75.875
+    },
+    "board_input_power_w": {
+      "count": 899,
+      "minimum": 22.109,
+      "mean": 22.2510255839822,
+      "maximum": 22.497
+    },
+    "active_cpu_mhz_range": [
+      363.0,
+      1728.0
+    ],
+    "gpu_mhz_range": [
+      1006.0,
+      1016.0
+    ],
+    "emc_mhz_range": [
+      3199.0,
+      3199.0
+    ],
+    "system_cpu_util_percent": {
+      "count": 899,
+      "minimum": 1.5,
+      "mean": 6.403040415276233,
+      "maximum": 32.0
+    },
+    "system_gpu_util_percent": {
+      "count": 899,
+      "minimum": 99.0,
+      "mean": 99.00444938820912,
+      "maximum": 100.0
+    },
+    "system_emc_util_percent": {
+      "count": 899,
+      "minimum": 45.0,
+      "mean": 45.985539488320356,
+      "maximum": 47.0
+    },
+    "system_ram_used_mb": {
+      "count": 899,
+      "minimum": 2549.0,
+      "mean": 2590.028921023359,
+      "maximum": 2663.0
+    },
+    "system_ram_total_mb": {
+      "count": 899,
+      "minimum": 7485.0,
+      "mean": 7485.0,
+      "maximum": 7485.0
+    },
+    "telemetry_samples": 899,
+    "formal_resource_windows_unix_ns": [
+      [
+        1793418303000000000,
+        1793418329000000000
+      ],
+      [
+        1793418336000000000,
+        1793418362000000000
+      ],
+      [
+        1793418576000000000,
+        1793418602000000000
+      ],
+      [
+        1793418610000000000,
+        1793418636000000000
+      ]
+    ],
+    "strict_RAW_physical_failures": 0,
+    "secondary_MONOTONIC_observations": 0
+  },
+  "engine_identity": {
+    "m16_linear_l5": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m16_20261030_v1/full_model/engines/m16_linear_l5/model.engine",
+      "sha256": "55ae214051793545c8a00877f93b3064b0ca1b289db7dfa37a8ccc5edcb2dd1e",
+      "onnx_sha256": "8a035384919e854d497ad96d916b8040d4222bf0c3a4cf32637806d6a2ea1328",
+      "label": "m16_linear_l5",
+      "batch": 4,
+      "builder_level": 5,
+      "tiling_level": 0,
+      "workspace_mib": 2048,
+      "max_aux_streams": 0,
+      "tactic_shared_memory_limit_bytes": null,
+      "quality_accepted": true,
+      "performance_accepted": false,
+      "runtime_extension_assets": {
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so": "6c972ecf87936aa87161053fea3d44ba13995f0de1f4e547f40b2fec52e9dd81",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so": "95d38c22897767f0d52a6d018c38cbaf66af88085977a2cf82614402897200a8",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so": "8a6e905317a1769e1a533ebc70e7f736e9dc6c6037b004077e6f42dcd559861e",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so": "d43b4a03507038fef138bad1a7ea2def2677f169da96e2ee85e7930d4cceaf76"
+      },
+      "accepted_contexts": [
+        1
+      ]
+    },
+    "m2_fused_l5": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/full_model/engines/m2_fused_l5/model.engine",
+      "sha256": "53022e908906a091a0c869ba78bedabfb2538402342f843cb6c971ec01ab49e7",
+      "onnx_sha256": "b42ca6c01206068c564e1f2ac69d0591931741e0366b4bd6e2bdc1c567876f10",
+      "label": "m2_fused_l5",
+      "batch": 4,
+      "builder_level": 5,
+      "tiling_level": 0,
+      "workspace_mib": 2048,
+      "max_aux_streams": 0,
+      "tactic_shared_memory_limit_bytes": null,
+      "quality_accepted": true,
+      "performance_accepted": false,
+      "runtime_extension_assets": {
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so": "6c972ecf87936aa87161053fea3d44ba13995f0de1f4e547f40b2fec52e9dd81",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so": "95d38c22897767f0d52a6d018c38cbaf66af88085977a2cf82614402897200a8",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so": "8a6e905317a1769e1a533ebc70e7f736e9dc6c6037b004077e6f42dcd559861e",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so": "d43b4a03507038fef138bad1a7ea2def2677f169da96e2ee85e7930d4cceaf76"
+      }
+    }
+  },
+  "runtime_extensions": {
+    "extensions": {
+      "input_pack": {
+        "scope": "Original RAW Runtime plus native input-quantize/CHW32-pack version1 Plugin; same preload on both Engines, no Runtime recompile.",
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+        "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
+        "plugin_name": "VisDroneInputQuantizePack",
+        "plugin_version": "1",
+        "plugin_namespace": "JetsonVisDrone",
+        "local_timing_review_sha256": "f5d07bd11f085ca41dea032cd7bced8044d977b1ac66649dda1854fe9e085fee",
+        "local_correctness_scope": "Generated/real quantization and full preparation+Conv neighborhood exact.",
+        "local_process_memory_available": true
+      },
+      "concat_pack": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "sha256": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+        "source_sha256": "adf3d316e7e4d734fe3a158fa6566691432139c6b5b8eaad6ec63d2195b66e4e",
+        "version": "1"
+      },
+      "concat_pack_m1": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "sha256": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+        "source_sha256": "70ad846a93d8107d10d0f7e83b4ce1c7748c2eec35646495ce2530c43f555fda",
+        "plugin_name": "VisDroneConcatQuantizePackM1",
+        "version": "1",
+        "scale": 0.085205078125
+      },
+      "p3_layout": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "sha256": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
+        "source_sha256": "6a8c072fae07e7732277925b07a9c16611f8a371a81db64a079c257fa3730501",
+        "plugin_name": "VisDroneP3Layout",
+        "version": "1",
+        "plugin_namespace": "JetsonVisDrone"
+      },
+      "fp16_layout": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "sha256": "6c972ecf87936aa87161053fea3d44ba13995f0de1f4e547f40b2fec52e9dd81",
+        "source_sha256": "8d95f916a1778c6f490b04fadfe47fb562cb428ed6d8455a64cb42004e9c3239",
+        "plugin_name": "VisDroneFP16LayoutCopy",
+        "version": "1"
+      },
+      "stem_s2d": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "sha256": "95d38c22897767f0d52a6d018c38cbaf66af88085977a2cf82614402897200a8"
+      },
+      "m4_linear96": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "sha256": "8a6e905317a1769e1a533ebc70e7f736e9dc6c6037b004077e6f42dcd559861e",
+        "name": "VisDroneM4Residual96",
+        "version": "1",
+        "namespace": "JetsonVisDrone"
+      },
+      "m2_residual_pack": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "sha256": "d43b4a03507038fef138bad1a7ea2def2677f169da96e2ee85e7930d4cceaf76",
+        "scope": "Four C48 complete postops;version1,same library on both Engines"
+      }
+    },
+    "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so"
+  },
+  "runner_sha256": "7bf4bc8e2450ffa932b8830d659c005f147ab6cd9f833efaec53f61c04e56f9f",
+  "device_properties": {
+    "name": "Orin",
+    "runtime": 13020,
+    "driver": 13020,
+    "trt_header": "10.16.2.10",
+    "major": 8,
+    "minor": 7,
+    "multiProcessorCount": 8,
+    "totalGlobalMem": 7849050112,
+    "memoryBusWidth": 128,
+    "l2CacheSize": 4194304,
+    "sharedMemPerBlock": 49152,
+    "sharedMemPerBlockOptin": 166912,
+    "sharedMemPerMultiprocessor": 167936,
+    "reservedSharedMemPerBlock": 1024,
+    "textureAlignment": 512,
+    "integrated": 1,
+    "warpSize": 32,
+    "regsPerBlock": 65536,
+    "maxThreadsPerBlock": 1024
+  },
+  "actual_measured_batches": 6400,
+  "actual_measured_images": 25600,
+  "raw_artifacts_verified": 275,
+  "formal_RAW_physical_interval_failures": 0,
+  "event_state_errors": 0,
+  "secondary_MONOTONIC_observations": 0,
+  "secondary_observation_classification": {},
+  "C1_required_throughput_multiplier_to_60": 1.054634262,
+  "C1_required_throughput_multiplier_to_72": 1.2655611144,
+  "power_mode": {
+    "name": "25W",
+    "id": 1
+  },
+  "telemetry_interval_ms": 100,
+  "telemetry_window": "Conservative formal interiors ceil(start+0.35s) to floor(end-0.35s),not all iterations.",
+  "timing_primary": "CLOCK_MONOTONIC_RAW",
+  "physical_tolerance_ms": 0.01,
+  "compatibility_warning_resolved": false,
+  "historical_85_cause_resolved": false,
+  "prior_921_cause_resolved": false,
+  "video_accepted": false,
+  "long_term_accepted": false,
+  "adopt_candidate": true,
+  "adopted_contexts": [
+    1
+  ],
+  "C2_capacity_comparison_pass": true,
+  "deployment_replaced": false,
+  "extra_zero_MACs_per_image": 206438400,
+  "useful_INT8_compute_share_unchanged": true,
+  "new_hardware_counter_collection": false,
+  "parameter_choice": {
+    "scope": "one_full_model2_C48_candidate_after_original19Conv_C1_screen",
+    "control": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m16_20261030_v1/full_model/engines/m16_linear_l5/model.engine",
+      "sha256": "55ae214051793545c8a00877f93b3064b0ca1b289db7dfa37a8ccc5edcb2dd1e",
+      "onnx_sha256": "8a035384919e854d497ad96d916b8040d4222bf0c3a4cf32637806d6a2ea1328",
+      "label": "m16_linear_l5",
+      "batch": 4,
+      "builder_level": 5,
+      "tiling_level": 0,
+      "workspace_mib": 2048,
+      "max_aux_streams": 0,
+      "tactic_shared_memory_limit_bytes": null,
+      "quality_accepted": true,
+      "performance_accepted": true,
+      "runtime_extension_assets": {
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so": "6c972ecf87936aa87161053fea3d44ba13995f0de1f4e547f40b2fec52e9dd81",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so": "95d38c22897767f0d52a6d018c38cbaf66af88085977a2cf82614402897200a8",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so": "8a6e905317a1769e1a533ebc70e7f736e9dc6c6037b004077e6f42dcd559861e"
+      },
+      "accepted_contexts": [
+        1
+      ]
+    },
+    "runtime_extensions": {
+      "input_pack": {
+        "scope": "Original RAW Runtime plus native input-quantize/CHW32-pack version1 Plugin; same preload on both Engines, no Runtime recompile.",
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+        "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
+        "plugin_name": "VisDroneInputQuantizePack",
+        "plugin_version": "1",
+        "plugin_namespace": "JetsonVisDrone",
+        "local_timing_review_sha256": "f5d07bd11f085ca41dea032cd7bced8044d977b1ac66649dda1854fe9e085fee",
+        "local_correctness_scope": "Generated/real quantization and full preparation+Conv neighborhood exact.",
+        "local_process_memory_available": true
+      },
+      "concat_pack": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "sha256": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+        "source_sha256": "adf3d316e7e4d734fe3a158fa6566691432139c6b5b8eaad6ec63d2195b66e4e",
+        "version": "1"
+      },
+      "concat_pack_m1": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "sha256": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+        "source_sha256": "70ad846a93d8107d10d0f7e83b4ce1c7748c2eec35646495ce2530c43f555fda",
+        "plugin_name": "VisDroneConcatQuantizePackM1",
+        "version": "1",
+        "scale": 0.085205078125
+      },
+      "p3_layout": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "sha256": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
+        "source_sha256": "6a8c072fae07e7732277925b07a9c16611f8a371a81db64a079c257fa3730501",
+        "plugin_name": "VisDroneP3Layout",
+        "version": "1",
+        "plugin_namespace": "JetsonVisDrone"
+      },
+      "fp16_layout": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "sha256": "6c972ecf87936aa87161053fea3d44ba13995f0de1f4e547f40b2fec52e9dd81",
+        "source_sha256": "8d95f916a1778c6f490b04fadfe47fb562cb428ed6d8455a64cb42004e9c3239",
+        "plugin_name": "VisDroneFP16LayoutCopy",
+        "version": "1"
+      },
+      "stem_s2d": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "sha256": "95d38c22897767f0d52a6d018c38cbaf66af88085977a2cf82614402897200a8"
+      },
+      "m4_linear96": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "sha256": "8a6e905317a1769e1a533ebc70e7f736e9dc6c6037b004077e6f42dcd559861e",
+        "name": "VisDroneM4Residual96",
+        "version": "1",
+        "namespace": "JetsonVisDrone"
+      },
+      "m2_residual_pack": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "sha256": "d43b4a03507038fef138bad1a7ea2def2677f169da96e2ee85e7930d4cceaf76",
+        "scope": "Four C48 complete postops;version1,same library on both Engines"
+      }
+    },
+    "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+    "build_command": [
+      "/usr/bin/trtexec",
+      "--onnx=/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/full_model/graph/model.onnx",
+      "--saveEngine=/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/full_model/engines/m2_fused_l5/model.engine",
+      "--stronglyTyped",
+      "--noTF32",
+      "--skipInference",
+      "--profilingVerbosity=detailed",
+      "--exportLayerInfo=/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/full_model/engines/m2_fused_l5/layers.json",
+      "--memPoolSize=workspace:2048M",
+      "--avgTiming=8",
+      "--builderOptimizationLevel=5",
+      "--tilingOptimizationLevel=0",
+      "--maxAuxStreams=0"
+    ],
+    "trtexec_sha256": "94a5b196c4706ad2277841573c66381431115a11bb7dbaae3242ef523ec1ecf5",
+    "local_review_sha256": "8af8095175e48e7017d1b7dfe63fc16c044390cd1cca3a372861c641cedf1fd2",
+    "full_graph_sha256": "b42ca6c01206068c564e1f2ac69d0591931741e0366b4bd6e2bdc1c567876f10",
+    "parent_graph_sha256": "8a035384919e854d497ad96d916b8040d4222bf0c3a4cf32637806d6a2ea1328",
+    "original_builder_parameters_unchanged": true,
+    "precision_gates_unchanged": true,
+    "full_model_adopted": false,
+    "control_full548_reuse_reason": "Current accepted55ae Engine and original runner/data/metric identity;freshC1/C2 smoke must preserve output with added unused Plugin registration.",
+    "diagnostic_checker": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_dw_20261030_v1/native_reference/check_p3_dw",
+      "sha256": "2d6c10772786ceaa9ad207bbbdaa501779be254945df1f0ff274ae0db938f3ef"
+    },
+    "diagnostic_fixture": "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_dw_20261030_v1/fixtures/real0",
+    "diagnostic_images_sha256": "c964b81914f4cd492d4af3d92d9b549db830b0d484f58d37bb02bdffff976814"
+  },
+  "full_implementation_change_review": {
+    "Cask_changes": 14,
+    "inside_original19Conv": 2,
+    "outside_original19Conv": 12,
+    "source_sha256": "594812ed2a9a5d1d60488ffcfe8909ab66f215c1b024fa72863a82c1d554fc5a"
+  },
+  "sources": {
+    "independent_summary_sha256": "c834175897f2cb391d893e86a4cc4d59c88f956546715c237313d33708d78bfa",
+    "wrapper_summary_sha256": "c834175897f2cb391d893e86a4cc4d59c88f956546715c237313d33708d78bfa",
+    "raw_manifest_sha256": "117bd0420181ed322f6be9b7cd588f07457162014435b8c90548fec5e3ece4c4",
+    "quality_gate_sha256": "a53da4ba3f67f7fa6443c34aacacc49483ea831b8197017a048322d5fd2578b4",
+    "analysis_caller_sha256": "140d71f528ef5f6978dc92a950f5f6e25cd3d1754e58d8d66e318b0f46bff9cb"
+  },
+  "limitations": [
+    "Fixed real residentBatch4,excludes decode/preprocessing/transfers/NMS/batch wait;not video FPS/E2E.",
+    "Four short paired rounds/config do not prove significance,long stability or no throttling.",
+    "One graph-edit factor;full Builder5 may change Cask implementations and other layouts;actual changes recorded separately;no unique whole-engine/AP attribution to four Plugins.",
+    "Independent C1 fused-layer Profile is instrumented,not primitive/kernel timing or C2 critical-path isolation.",
+    "No new NCU/fullCUDA mapping;old static and dynamic evidence retain their original scope.No high-efficiency/DRAM-saturation/maximum-performance claim.",
+    "System RAM/load/boardpower and target RSS/HWM are separate;HWM includes startup/warmup;context memory requirement is not isolated GPU allocation peak.",
+    "Original precision/RAW/resource guards retained;historical85/921/compatibility/Sanitizer limitations remain open."
+  ],
+  "clock_observation_review": {
+    "samples": 561,
+    "first_raw_ns": 438826549000576,
+    "last_raw_ns": 439413248027360,
+    "first_formal_start_raw_ns": 438832868653504,
+    "last_formal_end_raw_ns": 439373734997984,
+    "last_formal_end_minus_last_observer_sample_ns": -39513029376,
+    "normal_exit": true,
+    "ntp_calls": 226,
+    "ntp_success_count": 226,
+    "strictly_increasing_RAW": true,
+    "scope": "Original scoped observer covers formal interval;not clock adjustment or historical cause resolution."
+  }
+}

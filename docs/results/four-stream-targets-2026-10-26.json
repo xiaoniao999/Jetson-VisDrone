@@ -1,0 +1,273 @@
+{
+  "date": "2026-10-26",
+  "timezone": "Asia/Shanghai",
+  "status": "current_user_confirmed_requirements_not_video_acceptance",
+  "scope": "Requirements revision and reuse of completed native benchmark evidence; no new GPU, model, video or stability run.",
+  "user_decisions": [
+    {
+      "decision": "Four streams at 15 FPS each",
+      "authorization": "User: 标准改成15帧4路吧"
+    },
+    {
+      "decision": "Excellent full-pipeline capacity at least 72 FPS",
+      "authorization": "User reply: 改为≥72 FPS",
+      "reason": "20% capacity headroom relative to 60 FPS"
+    }
+  ],
+  "supersedes": {
+    "requirements_only": "docs/results/four-stream-capacity-plan-2026-10-25.json",
+    "previous_plan_sha256": "f9d2fc86d8438d483ffbbb6501995eaa0132d37bcd7cc68b716bfdb677e996f7",
+    "previous_fps_each": 24,
+    "previous_base_fps": 96,
+    "previous_capacity_fps": 115,
+    "preservation": "Original plans, benchmark data, JSON/SVG and frozen evidence retain their original protocol and bytes."
+  },
+  "deployment_workload": {
+    "platform": "Jetson Orin Nano 8GB",
+    "source": "Four local VID-derived H.264 video files",
+    "streams": 4,
+    "width": 1280,
+    "height": 720,
+    "codec": "H264",
+    "fps_each": 15,
+    "input_shape_per_sample": [
+      3,
+      640,
+      640
+    ],
+    "latency_origin": "Fixed scheduled frame release before decode",
+    "latency_end": "Detection results available to the consumer",
+    "pacing": "Fixed source timeline independent of consumer progress; no overload-driven slowdown, online frame skipping or reuse of old detections.",
+    "frame_interval_ms": 66.66666666666667,
+    "video_preparation": {
+      "status": "not_executed",
+      "if_original_source_is_24fps": "Deterministically select frames on the original timeline and encode 15 FPS files at 1280x720; preserve source-frame to output-frame/PTS mapping and file SHA256. Do not obtain 15 FPS by changing metadata to slow motion.",
+      "zero_drop_denominator": "All frames of the predeclared frozen 15 FPS inputs; offline preparation must be disclosed, never counted as runtime capacity improvement."
+    }
+  },
+  "targets": {
+    "basic": {
+      "aggregate_detection_fps_min": 60,
+      "detection_fps_each_min": 15,
+      "mean_e2e_ms_max": 150,
+      "p95_e2e_ms_max": 200,
+      "p99_e2e_ms_max": 300,
+      "dropped_frame_rate_max": 0,
+      "continuous_hours_min": 1
+    },
+    "excellent": {
+      "separate_full_pipeline_capacity_fps_min": 72,
+      "realtime_fps_each": 15,
+      "mean_e2e_ms_max": 100,
+      "p95_e2e_ms_max": 150,
+      "p99_e2e_ms_max": 200,
+      "dropped_frame_rate_max": 0,
+      "continuous_hours_min": 24,
+      "capacity_headroom_fraction": 0.2
+    }
+  },
+  "measurement_policy": {
+    "realtime_and_capacity_separate": true,
+    "realtime": "Four fixed 15 FPS sources; report per-stream and aggregate throughput, E2E latency and complete frame accounting. Include late results; disclose queue growth and drain time rather than hiding backlog in an overall average.",
+    "capacity": "Saturate the same four-stream pipeline using the same frozen files with the 15 FPS release cap removed or accelerated; preserve decoding, preprocessing, transfers, inference, postprocessing and result delivery. Report actual offered load, completed-frame rate and per-stream fairness. This separate result is not 15 FPS realtime latency acceptance.",
+    "e2e_report": "Per-stream and aggregate Mean/P95/P99 from scheduled release to result availability.",
+    "resources": "Record CPU/GPU temperature and board input power min/mean/max, CPU/GPU/EMC frequency ranges, mode, telemetry cadence/windows, system RAM and process RSS with scope.",
+    "pure_inference_is_not_video_e2e": true,
+    "short_tests_are_not_long_term_acceptance": true
+  },
+  "quality_policy": {
+    "existing_thresholds_unchanged": true,
+    "modelopt_candidate_loss_limits_pp": {
+      "AP": 0.5,
+      "AP50": 1.0,
+      "per_class_AP": 2.0
+    },
+    "reference_policy": "Retain each Engine quality gate and its batch1 / same-batch FP16 references; no relaxation of FP16 equivalence or numerical checks.",
+    "precision_and_performance_assessed_separately": true,
+    "track_AP_and_INT8_FP16_MAC_cost": true,
+    "new_model_requires_absolute_quality_against_current_x": true,
+    "no_video_quality_acceptance_inferred_from_DET_results": true,
+    "remaining_scope": "Original PT full quality, MATLAB parity, new batch4 test-dev and video quality have not been expanded by this requirements revision."
+  },
+  "existing_baseline_evidence": {
+    "source": "docs/results/modelopt-shmem-performance-2026-10-26.json",
+    "source_sha256": "0be32429aa01524a7bc1b8efdaa1eb6c752f00bc9088b794037f2779e44ad745",
+    "selection": "Retained default_l5_c2 in the most recent paired cap study; not a global performance optimum and not a new 15 FPS video result.",
+    "configuration": {
+      "id": "default_l5_c2",
+      "label": "default_l5",
+      "contexts": 2,
+      "batch": 4,
+      "launch": "enqueue",
+      "images": 3200,
+      "batches": 800,
+      "formal_RAW_duration_ms": 64733.784927999994,
+      "completed_images_per_second": 49.43322877781969,
+      "individual_round_fps": [
+        49.666230662389765,
+        49.20240287373837
+      ],
+      "round_ids": [
+        "03_default_l5_c2",
+        "06_default_l5_c2"
+      ],
+      "quality_pass": true,
+      "AP_percent": 28.07356201378716,
+      "AP50_percent": 48.07362001311507,
+      "gpu_batch_span_ms": {
+        "count": 800,
+        "minimum_ms": 125.64281463623047,
+        "mean_ms": 161.66851927757264,
+        "p50_ms": 161.8014678955078,
+        "p95_ms": 163.91424560546875,
+        "p99_ms": 164.8711395263672,
+        "maximum_ms": 168.25634765625
+      },
+      "host_RAW_batch_submit_to_completion_ms": {
+        "count": 800,
+        "minimum_ms": 125.746336,
+        "mean_ms": 161.75178536,
+        "p50_ms": 161.876192,
+        "p95_ms": 163.988608,
+        "p99_ms": 164.927328,
+        "maximum_ms": 168.340704
+      },
+      "launch_api_ms": {
+        "count": 800,
+        "minimum_ms": 9.397792,
+        "mean_ms": 14.23824548,
+        "p50_ms": 14.231872,
+        "p95_ms": 15.133024,
+        "p99_ms": 15.93584,
+        "maximum_ms": 18.456064
+      },
+      "rss_mib": {
+        "count": 616,
+        "minimum": 1053.109375,
+        "mean": 1055.425686130276,
+        "maximum": 1059.80859375
+      },
+      "observed_process_lifetime_hwm_max_mib": 1072.33984375,
+      "context_device_memory_requirement_bytes": 143974400,
+      "system_cpu_temperature_c": {
+        "count": 536,
+        "minimum": 63.406,
+        "mean": 66.79498134328358,
+        "maximum": 69.437
+      },
+      "system_gpu_temperature_c": {
+        "count": 536,
+        "minimum": 67.125,
+        "mean": 70.15958955223881,
+        "maximum": 72.562
+      },
+      "board_input_power_w": {
+        "count": 536,
+        "minimum": 21.835,
+        "mean": 21.97613432835821,
+        "maximum": 22.225
+      },
+      "active_cpu_mhz_range": [
+        363.0,
+        1190.0
+      ],
+      "gpu_mhz_range": [
+        1005.0,
+        1016.0
+      ],
+      "emc_mhz_range": [
+        3199.0,
+        3199.0
+      ],
+      "system_cpu_util_percent": {
+        "count": 536,
+        "minimum": 0.0,
+        "mean": 5.27860696517413,
+        "maximum": 13.166666666666666
+      },
+      "system_gpu_util_percent": {
+        "count": 536,
+        "minimum": 99.0,
+        "mean": 99.0,
+        "maximum": 99.0
+      },
+      "system_emc_util_percent": {
+        "count": 536,
+        "minimum": 47.0,
+        "mean": 47.54477611940298,
+        "maximum": 48.0
+      },
+      "system_ram_used_mb": {
+        "count": 536,
+        "minimum": 2330.0,
+        "mean": 2346.5876865671644,
+        "maximum": 2397.0
+      },
+      "system_ram_total_mb": {
+        "count": 536,
+        "minimum": 7485.0,
+        "mean": 7485.0,
+        "maximum": 7485.0
+      },
+      "telemetry_samples": 536,
+      "formal_resource_windows_unix_ns": [
+        [
+          1793018059000000000,
+          1793018090000000000
+        ],
+        [
+          1793018189000000000,
+          1793018220000000000
+        ]
+      ],
+      "strict_RAW_physical_failures": 0,
+      "secondary_MONOTONIC_observations": 0
+    },
+    "power_mode": {
+      "name": "25W",
+      "id": 1
+    },
+    "telemetry_interval_ms": 100,
+    "telemetry_window": "Conservative formal interiors: ceil(start+0.35s) to floor(end-0.35s), whole-second containment; not every formal iteration.",
+    "timing_primary": "CLOCK_MONOTONIC_RAW",
+    "scope": "Fixed real device-resident batch4; excludes video decode, preprocessing, transfers, NMS and batch wait. Normal enqueue, two contexts, no Graph/NVTX/IProfiler during formal measurement. Four CPU threads; two reverse-order rounds each at least 400 batches and 10 seconds, warmup at least 50 batches and 2000 ms.",
+    "resource_scope": "Temperatures/power/frequencies/load/RAM are system-wide; RSS is process-specific; HWM includes startup/warmup. Conservative telemetry covers subsets of formal iterations.",
+    "short_test_limitation": "Two rounds do not establish statistical significance, sustained performance or absence of throttling.",
+    "gap_to_new_targets": {
+      "pure_inference_reference_fps": 49.43322877781969,
+      "required_multiplier_to_60": 1.2137584674,
+      "required_increase_percent_to_60": 21.375846739999993,
+      "required_multiplier_to_72": 1.45651016088,
+      "required_increase_percent_to_72": 45.651016088,
+      "interpretation": "Capacity budgeting only. Video costs are excluded, so these ratios do not predict achievable video throughput or latency."
+    }
+  },
+  "route": {
+    "primary": "Self-developed C++ TensorRT Runtime",
+    "industrial_reference": "NVIDIA DeepStream using identical videos, model and measurement boundaries",
+    "retained_model": "YOLO26x ModelOpt B, default shared-memory cap, builder level5 reference; no deployment replacement.",
+    "rejected_candidate": "Global tactic shared-memory cap 64KiB: quality passed but paired capacity and tail service latency regressed.",
+    "reuse": "Existing ModelOpt quantization, sensitivity analysis, weights, scales, masks, Engines and Profile/counter evidence.",
+    "smaller_model": "Prior YOLO26l training-route proposal based on 96/115 FPS is deferred. First reassess x under 60/72 FPS; evaluate smaller models with new quality acceptance only if targeted optimization still cannot meet requirements.",
+    "proposed_next_step": {
+      "status": "proposal_only_pending_user_confirmation",
+      "action": "Reassess remaining x compute/layout bottlenecks and four-stream 15 FPS video pipeline budgets from existing evidence; propose one targeted optimization or a bounded minimal video validation.",
+      "artifacts": "Bottleneck inventory, compute/decode/preprocess/postprocess/scheduling budgets, concrete experiment plan with quality/timing/resource acceptance criteria.",
+      "correct_result": "Evidence-based choice of the next x experiment or justified smaller-model fallback; no claim of four-stream acceptance from pure inference, MAC counts or post-drain average throughput."
+    }
+  },
+  "execution_state": {
+    "new_experiment_started": false,
+    "videos_prepared": false,
+    "video_accepted": false,
+    "one_hour_video_accepted": false,
+    "twenty_four_hour_video_accepted": false,
+    "new_training_started": false,
+    "repeated_completed_studies": false
+  },
+  "historical_issues": {
+    "historical_85_and_921_uniquely_resolved": false,
+    "old_engine_compatibility_warning_resolved": false,
+    "original_failed_evidence_retained": true
+  }
+}

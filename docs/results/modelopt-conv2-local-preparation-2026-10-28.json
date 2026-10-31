@@ -1,0 +1,359 @@
+{
+  "status": "native_qualified_local_ready_waiting_interactive_sudo",
+  "date": "2026-10-28",
+  "study": "modelopt_conv2_20261028_v1",
+  "scope": "One actual supported TensorRT Tactic, fixed YOLO26x640/B4/weights/scales/Builder5; no full-model candidate yet",
+  "user_confirmed": true,
+  "parent": {
+    "scope": "Subsequent model optimization only; no deployment/video acceptance.",
+    "engine_label": "p3_l5",
+    "engine_sha256": "30b8339b6c938743ef0484b2a94a96089e47327daf3d1a1c9d6f64784d8dda3f",
+    "graph_sha256": "a96f7f400dbb68beab0a3079116d0333c53da03251c7650b01e757e238a12ba3",
+    "adopted_contexts": [
+      2
+    ],
+    "batch": 4,
+    "input_resolution": [
+      640,
+      640
+    ],
+    "runtime_sha256": "7bf4bc8e2450ffa932b8830d659c005f147ab6cd9f833efaec53f61c04e56f9f",
+    "runtime_extensions": {
+      "extensions": {
+        "input_pack": {
+          "scope": "Original RAW Runtime plus native input-quantize/CHW32-pack version1 Plugin; same preload on both Engines, no Runtime recompile.",
+          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+          "sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+          "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
+          "plugin_name": "VisDroneInputQuantizePack",
+          "plugin_version": "1",
+          "plugin_namespace": "JetsonVisDrone",
+          "local_timing_review_sha256": "f5d07bd11f085ca41dea032cd7bced8044d977b1ac66649dda1854fe9e085fee",
+          "local_correctness_scope": "Generated/real quantization and full preparation+Conv neighborhood exact.",
+          "local_process_memory_available": true
+        },
+        "concat_pack": {
+          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+          "sha256": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+          "source_sha256": "adf3d316e7e4d734fe3a158fa6566691432139c6b5b8eaad6ec63d2195b66e4e",
+          "version": "1"
+        },
+        "concat_pack_m1": {
+          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+          "sha256": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+          "source_sha256": "70ad846a93d8107d10d0f7e83b4ce1c7748c2eec35646495ce2530c43f555fda",
+          "plugin_name": "VisDroneConcatQuantizePackM1",
+          "version": "1",
+          "scale": 0.085205078125
+        },
+        "p3_layout": {
+          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+          "sha256": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
+          "source_sha256": "6a8c072fae07e7732277925b07a9c16611f8a371a81db64a079c257fa3730501",
+          "plugin_name": "VisDroneP3Layout",
+          "version": "1",
+          "plugin_namespace": "JetsonVisDrone"
+        }
+      },
+      "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so"
+    },
+    "quality_pass": true,
+    "all_original_precision_gates_unchanged": true,
+    "p3_adopted": true,
+    "source_result": "docs/results/modelopt-p3-performance-2026-10-28.json",
+    "control_reference_retained": true
+  },
+  "candidate": {
+    "status": "one_actual_supported_candidate_bound",
+    "target": "/model.2/cv2/conv/Conv",
+    "key": "0x46b9baa2f6b105ea62f9b5a1a486d1f2",
+    "reference": {
+      "kernel": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1_swish",
+      "hash": "0x65a38dbc9e991257",
+      "cost_ms": 1.51887,
+      "runner": "model.2.cv2.conv.weight + model.2.cv2.conv.weight_QuantizeLinear + /model.2/cv2/conv/Conv + PWN(/model.2/cv2/act/Sigmoid, /model.2/cv2/act/Mul) (CaskConvolution[0x80000009])"
+    },
+    "candidate": {
+      "kernel": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_simple_t1r1s1_swish",
+      "hash": "0xc1a4243b1f1cfe6d",
+      "cost_ms": 1.58134,
+      "runner": "model.2.cv2.conv.weight + model.2.cv2.conv.weight_QuantizeLinear + /model.2/cv2/conv/Conv + PWN(/model.2/cv2/act/Sigmoid, /model.2/cv2/act/Mul) (CaskConvolution[0x80000009])"
+    },
+    "valid_native_tactics": 33,
+    "baseline_restoration": [
+      {
+        "node": "/model.2/m.0/cv1/conv/Conv",
+        "key": "0x7bfa7e207ccf6b06779a0cc41fce7b89",
+        "old": "0x458f02d2b10db57c",
+        "new": "0xc1a4243b1f1cfe6d",
+        "observed_native_cost_ms": 0.272206,
+        "purpose": "Restore same original fullP3 producer Tactic for both actual long-strided and contiguous CHW32 variants; not an optimization"
+      },
+      {
+        "node": "/model.2/m.0/cv1/conv/Conv",
+        "key": "0xd2bf462cf25dd30f52e6d35f11ecda7d",
+        "old": "0x458f02d2b10db57c",
+        "new": "0xc1a4243b1f1cfe6d",
+        "observed_native_cost_ms": 0.271831,
+        "purpose": "Restore same original fullP3 producer Tactic for both actual long-strided and contiguous CHW32 variants; not an optimization"
+      }
+    ],
+    "intervention": "Same graph/scales/weights/CHW32/fusedSWISH+Q, only target cachedTactic128x128x64 2x2warps→256x64x64 4x1warps; stage4,total4warps,tilearea16384,Tensor16x8x32/simple_t1r1s1 retained.",
+    "reason": "Closest valid geometry alternative, selected after actual table, permits a bounded controlled test of reuse/mapping. Builder ranks original first; there is no established speedup expectation.",
+    "theoretical_model": {
+      "accumulator_elements_per_CTA": 16384,
+      "warps_per_CTA": 4,
+      "threads_per_CTA_if_one_warp32": 128,
+      "accumulator_elements_per_thread_if_evenly_distributed": 128,
+      "ideal_operand_stage_bytes_reference": 16384,
+      "ideal_operand_stage_bytes_candidate": 20480,
+      "ideal_fourstage_operand_bytes_reference": 65536,
+      "ideal_fourstage_operand_bytes_candidate": 81920,
+      "actual_grid_axis_orientation_unverified": true,
+      "limits": "Tile labels do not prove which axis is spatial/channels. Validate actualgrid/SASS; do not assert predicted L2 reuse or register counts without actual report."
+    },
+    "internal_cost_scope": "Builder internal profiling costs only, no formal resource monitor; not uninstrumented same-round capacity, not evidence of speedup.",
+    "original_local_gate": {
+      "minimum_complete_neighborhood_reduction_percent": 5,
+      "all_four_pairs_faster": true
+    },
+    "precision": "Require native generated and real target+complete-neighborhood byteexact before formal collection; all original fullval gates retained.",
+    "no_graph_rewrite": true,
+    "no_new_MAC_or_FP16": true,
+    "full_engine_built": false,
+    "new_NCU_collected": false
+  },
+  "identity": {
+    "libraries": {
+      "input_pack": {
+        "scope": "Original RAW Runtime plus native input-quantize/CHW32-pack version1 Plugin; same preload on both Engines, no Runtime recompile.",
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+        "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
+        "plugin_name": "VisDroneInputQuantizePack",
+        "plugin_version": "1",
+        "plugin_namespace": "JetsonVisDrone",
+        "local_timing_review_sha256": "f5d07bd11f085ca41dea032cd7bced8044d977b1ac66649dda1854fe9e085fee",
+        "local_correctness_scope": "Generated/real quantization and full preparation+Conv neighborhood exact.",
+        "local_process_memory_available": true
+      },
+      "concat_pack": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "sha256": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+        "source_sha256": "adf3d316e7e4d734fe3a158fa6566691432139c6b5b8eaad6ec63d2195b66e4e",
+        "version": "1"
+      },
+      "concat_pack_m1": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "sha256": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+        "source_sha256": "70ad846a93d8107d10d0f7e83b4ce1c7748c2eec35646495ce2530c43f555fda",
+        "plugin_name": "VisDroneConcatQuantizePackM1",
+        "version": "1",
+        "scale": 0.085205078125
+      },
+      "p3_layout": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "sha256": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
+        "source_sha256": "6a8c072fae07e7732277925b07a9c16611f8a371a81db64a079c257fa3730501",
+        "plugin_name": "VisDroneP3Layout",
+        "version": "1",
+        "plugin_namespace": "JetsonVisDrone"
+      }
+    },
+    "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+    "checker_path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv2_20261028_v1/build_diagnostic/check_cv2",
+    "checker_sha256": "7c73281027d20b24b574867a8894b4e4a9165a04ea0bea4789d065db7eb62fe9",
+    "engines": {
+      "reference": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv2_20261028_v1/baseline_locked_v2/model.engine",
+        "sha256": "5bbbf0542b96e794a4ff57f81b1b393f4c601df5e78258f51fe062eb0ee4386b",
+        "onnx_sha256": "be4dd9142a9a4e3efeb67a2a5a38300754032be65f8e89ec2b08d131078d61fd"
+      },
+      "packed": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv2_20261028_v1/candidate_tactic_v2/model.engine",
+        "sha256": "568ea41caff04d7c9a4283c0976a0bc21f170299ea68a10f5c8da92b8400157a",
+        "onnx_sha256": "be4dd9142a9a4e3efeb67a2a5a38300754032be65f8e89ec2b08d131078d61fd"
+      }
+    },
+    "properties": {
+      "name": "Orin",
+      "runtime": 13020,
+      "driver": 13020,
+      "trt_header": "10.16.2.10",
+      "major": 8,
+      "minor": 7,
+      "multiProcessorCount": 8,
+      "totalGlobalMem": 7849050112,
+      "memoryBusWidth": 128,
+      "l2CacheSize": 4194304,
+      "sharedMemPerBlock": 49152,
+      "sharedMemPerBlockOptin": 166912,
+      "sharedMemPerMultiprocessor": 167936,
+      "reservedSharedMemPerBlock": 1024,
+      "textureAlignment": 512,
+      "integrated": 1,
+      "warpSize": 32,
+      "regsPerBlock": 65536,
+      "maxThreadsPerBlock": 1024
+    },
+    "trtexec_sha256": "94a5b196c4706ad2277841573c66381431115a11bb7dbaae3242ef523ec1ecf5"
+  },
+  "native_review": {
+    "status": "pass",
+    "local_correctness_pass": true,
+    "conv_count": 17,
+    "conv_tactic_changes": 1,
+    "all_runtime_layers": 41,
+    "only_two_target_Tactic_fields_changed": true,
+    "cache_entries": 595,
+    "cache_changed_keys": [
+      "0x46b9baa2f6b105ea62f9b5a1a486d1f2"
+    ],
+    "original_reference_17_conv_verified": true,
+    "full_model_quality_pass": false,
+    "results": {
+      "generated": {
+        "bytes": 9830400,
+        "mismatches": 0,
+        "reference_sha256": "74a3bd37b5d177b6a0759f754fb7cc35173b20c17a81a51a41c3e0b0e83949d4",
+        "candidate_sha256": "74a3bd37b5d177b6a0759f754fb7cc35173b20c17a81a51a41c3e0b0e83949d4"
+      },
+      "real": {
+        "bytes": 9830400,
+        "mismatches": 0,
+        "reference_sha256": "24b7edf1b7c09295cf1eb731a4a1b75ee6644eadb32f0f3e1f0df3a02f895ca5",
+        "candidate_sha256": "24b7edf1b7c09295cf1eb731a4a1b75ee6644eadb32f0f3e1f0df3a02f895ca5"
+      },
+      "generated_conv": {
+        "bytes": 39321600,
+        "mismatches": 0,
+        "reference_sha256": "5155b05c1c18b54d63daeb47ba783dac7d2322a7b0038973e63bb26865cece2f",
+        "candidate_sha256": "5155b05c1c18b54d63daeb47ba783dac7d2322a7b0038973e63bb26865cece2f"
+      },
+      "real_conv": {
+        "bytes": 39321600,
+        "mismatches": 0,
+        "reference_sha256": "a522bf1bb73a56f1803c0b039f4b2aa5344930140d263de731ed0af9b15ede7e",
+        "candidate_sha256": "a522bf1bb73a56f1803c0b039f4b2aa5344930140d263de731ed0af9b15ede7e"
+      }
+    },
+    "runtime_changes": [
+      {
+        "layer": "model.2.cv2.conv.weight + model.2.cv2.conv.weight_QuantizeLinear + /model.2/cv2/conv/Conv + PWN(/model.2/cv2/act/Sigmoid, /model.2/cv2/act/Mul)",
+        "fields": [
+          "TacticName",
+          "TacticValue"
+        ],
+        "before": "0x65a38dbc9e991257",
+        "after": "0xc1a4243b1f1cfe6d"
+      }
+    ],
+    "all_four_engines": {
+      "baseline_locked_v2": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv2_20261028_v1/baseline_locked_v2/model.engine",
+        "sha256": "5bbbf0542b96e794a4ff57f81b1b393f4c601df5e78258f51fe062eb0ee4386b"
+      },
+      "candidate_tactic_v2": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv2_20261028_v1/candidate_tactic_v2/model.engine",
+        "sha256": "568ea41caff04d7c9a4283c0976a0bc21f170299ea68a10f5c8da92b8400157a"
+      },
+      "conv_reference_v2": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv2_20261028_v1/conv_reference_v2/model.engine",
+        "sha256": "cbb1658498ab922668155e576d4c7b92fb8c13da37c889ab0f1b1c8e41ac5e16"
+      },
+      "conv_candidate_v2": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv2_20261028_v1/conv_candidate_v2/model.engine",
+        "sha256": "2ac7d9482b67223c5b00b95a1a59498f53a0e1720b8c62b073b64d31a8fcc841"
+      }
+    },
+    "checker_interface_repaired": true,
+    "limits": [
+      "Local target/neighborhood equality does not prove complete548val or throughput.",
+      "Native fixtures reused from unchanged producer graph; not claimed original serialized Engine intermediate bitidentity."
+    ]
+  },
+  "ledger": {
+    "logical_GEMM": {
+      "M": 102400,
+      "N": 384,
+      "K": 384
+    },
+    "MACs_per_image": 3774873600,
+    "MACs_per_batch": 15099494400,
+    "integer_multiply_add_ops_per_batch": 30198988800,
+    "physical_input_bytes": 39321600,
+    "physical_output_bytes": 39321600,
+    "native_INT8_weight_bytes": 147456,
+    "ONNX_source_weight_dtype": 10,
+    "ONNX_source_weight_bytes": 294912,
+    "bias_bytes": 768,
+    "output_epilogue_elements": 39321600,
+    "input_reuse_across_output_channels": 384,
+    "weight_reuse_across_spatial_batch": 102400,
+    "lower_bound_bytes_excluding_bias_scale": 78790656,
+    "minimum_payload_arithmetic_intensity_ops_per_byte": 383.2813474734872,
+    "limits": [
+      "Compulsory input/output/weight payload assumes each loaded once, excludes bias/scales/cacheline/temporary traffic; not actual DRAM bandwidth or a verified roofline bound.",
+      "Fused layer also performs bias, scales, SiLU and requantization; Tensor instruction activity does not measure all epilogue work.",
+      "Storage format is CHW32: logical GEMM does not mean physically contiguous NHWC rows.",
+      "Cache keys and valid format/tactic choices require actual local builder; local keys cannot be assumed valid for full graph."
+    ]
+  },
+  "actual_preflight": {
+    "modelopt_conv2_local": {
+      "returncode": 0,
+      "stdout": "{\"status\": \"pass\", \"assets_verified\": 110, \"no_inference\": true, \"no_sudo\": true}\n",
+      "stderr": ""
+    },
+    "modelopt_conv2_counters": {
+      "returncode": 0,
+      "stdout": "{\"status\": \"counter_preflight_pass\", \"assets_verified\": 110, \"hardware_cases\": 4, \"metrics\": 38, \"no_inference\": true, \"no_sudo\": true}\n",
+      "stderr": ""
+    },
+    "actual_sudo_noninteractive": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "sudo: 需要密码\n"
+    },
+    "no_measurement_directories": true
+  },
+  "readiness": {
+    "board_files": 74,
+    "host_files": 84,
+    "callers": 18,
+    "tool_tests": 26,
+    "actual_assets_each": 110
+  },
+  "local_native_layer_types": {
+    "CaskConvolution": 17,
+    "Reformat": 10,
+    "NoOp": 6,
+    "kgen": 6,
+    "PluginV3": 2
+  },
+  "collection": {
+    "whole_neighborhood_rounds": 8,
+    "independent_profiles": 2,
+    "bounded_mapping_reports": 2,
+    "bounded_target_reports": 2,
+    "metrics_each_target": 38,
+    "SASS_required": true,
+    "first_actual_payload_gates_second_target": true,
+    "local_gate": {
+      "minimum_mean_reduction_percent": 5,
+      "all_four_pairs_faster": true
+    },
+    "full_model_quality_pass": false,
+    "performance_measured": false
+  },
+  "execution_entry": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_conv2_20261028_v1/run_local.sh",
+  "limits": [
+    "Builder internal costs are tactic-ranking evidence without formal resources; not a capacity measurement.",
+    "Historical14metrics/report and current native kernel name equality do not prove current efficiency.",
+    "Actual target cubin/SASS and38metric payload remain uncollected.",
+    "Logical MAC/payload and ideal stage-storage estimates are hypotheses, not measured traffic/DRAM/peak efficiency.",
+    "Local byteexact does not replace548val, class AP, fullB4C1/C2 and originalRAW/resource/tail gates.",
+    "Unchanged physical formats do not prove offsets/strides; actual runtime17Conv checked.",
+    "No deployment/video/training/model replacement/resolution change/precision-gate relaxation."
+  ]
+}

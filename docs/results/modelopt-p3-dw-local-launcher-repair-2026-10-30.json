@@ -1,0 +1,59 @@
+{
+  "status": "host_launcher_reference_fixed_no_GPU_started",
+  "date": "2026-10-30",
+  "cause": "Timing-only launcher read leftover ncu_plan.json instead of qualified measurement_identity.json;host prelude failed before SSH. Previous board110 preflight did not execute host prelude.",
+  "original": {
+    "status": "host_config_reference_failure_before_any_SSH_or_GPU",
+    "original_launcher_sha256": "04d2b4fd8edfd879549a0f92694322ca3e7cb3eca507d50029617057798d4133",
+    "missing_filename": "ncu_plan.json",
+    "correct_identity_file": "measurement_identity.json",
+    "board_confirmed_no_measurement": true,
+    "board_confirmed_no_active_GPU": true,
+    "original_launchers_and_1154_qualification_preserved": true
+  },
+  "host_preflight": {
+    "status": "host_launcher_preflight_pass",
+    "identity_source": "measurement_identity.json",
+    "no_ssh": true,
+    "no_sudo": true,
+    "no_collection": true
+  },
+  "board_preflight": {
+    "status": "unchanged_board_entry_preflight_pass",
+    "entry": {
+      "status": "pass",
+      "assets_verified": 110,
+      "no_inference": true,
+      "no_sudo": true
+    },
+    "no_measurement": true,
+    "sudo_returncode": 1,
+    "sudo_stderr": "sudo: 需要密码\n"
+  },
+  "repair_tests": 8,
+  "TTY_stub_cases": [
+    "complete launch/pull/audit",
+    "SSH failure retained/retrieve attempted",
+    "tampered host file rejected before SSH",
+    "failed transfer rejected",
+    "failed audit retains raw",
+    "unknown option rejected"
+  ],
+  "actual_network_or_GPU_run_by_stubs": false,
+  "old_qualification_files_verified": 1154,
+  "old_source_and_public_hashes_preserved": true,
+  "core": 27,
+  "entry": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_p3_dw_20261030_v1/local_fusion_v1/run_local_repaired.sh",
+  "scope": {
+    "rounds": 8,
+    "profiles": 2,
+    "contexts": 1,
+    "semantic_Conv_count": 10,
+    "new_build": 0,
+    "new_val": 0,
+    "new_NCU": 0
+  },
+  "local_measurement_not_started": true,
+  "sudo_authentication_still_required": true,
+  "no_performance_claim": true
+}

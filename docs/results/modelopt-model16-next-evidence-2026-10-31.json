@@ -1,0 +1,387 @@
+{
+  "status": "next_position_ranking_from_current_same_C1_Profile_not_new_study",
+  "engine_sha256": "55ae214051793545c8a00877f93b3064b0ca1b289db7dfa37a8ccc5edcb2dd1e",
+  "profile_manifest_sha256": "ad1288b71a715240270a910edd35bab74979d41f4f9d34e5c7b0ac6ef32ae8d6",
+  "invocations": 127,
+  "profile_sum_ms": 74.49017988976378,
+  "resources": {
+    "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+    "telemetry": {
+      "timestamp_resolution_seconds": 1,
+      "interval_ms": 100,
+      "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+      "measured_loop_start_unix_ns": 1793410194354147019,
+      "measured_loop_end_unix_ns": 1793410214088577501,
+      "selected_samples": 175,
+      "all_samples": 175,
+      "first_selected_epoch_second": 1793410194,
+      "last_selected_epoch_second": 1793410214,
+      "metrics": {
+        "gpu_mhz_min": {
+          "count": 175,
+          "minimum": 998.0,
+          "mean": 1011.1942857142857,
+          "maximum": 1018.0
+        },
+        "gpu_mhz_max": {
+          "count": 175,
+          "minimum": 998.0,
+          "mean": 1011.1942857142857,
+          "maximum": 1018.0
+        },
+        "cpu_mhz_min": {
+          "count": 175,
+          "minimum": 363.0,
+          "mean": 697.7371428571429,
+          "maximum": 1728.0
+        },
+        "cpu_mhz_max": {
+          "count": 175,
+          "minimum": 729.0,
+          "mean": 1502.6857142857143,
+          "maximum": 1728.0
+        },
+        "emc_mhz": {
+          "count": 175,
+          "minimum": 2133.0,
+          "mean": 3144.177142857143,
+          "maximum": 3199.0
+        },
+        "cpu_temperature_c": {
+          "count": 175,
+          "minimum": 71.562,
+          "mean": 72.81570857142857,
+          "maximum": 74.375
+        },
+        "gpu_temperature_c": {
+          "count": 175,
+          "minimum": 71.656,
+          "mean": 75.15228,
+          "maximum": 75.812
+        },
+        "board_power_w": {
+          "count": 175,
+          "minimum": 8.2,
+          "mean": 20.96206857142857,
+          "maximum": 22.304
+        },
+        "ram_used_mb": {
+          "count": 175,
+          "minimum": 2226.0,
+          "mean": 2538.457142857143,
+          "maximum": 2606.0
+        },
+        "ram_total_mb": {
+          "count": 175,
+          "minimum": 7485.0,
+          "mean": 7485.0,
+          "maximum": 7485.0
+        },
+        "cpu_util_percent": {
+          "count": 175,
+          "minimum": 0.0,
+          "mean": 14.951428571428572,
+          "maximum": 46.833333333333336
+        },
+        "gpu_util_percent": {
+          "count": 175,
+          "minimum": 0.0,
+          "mean": 92.8,
+          "maximum": 99.0
+        },
+        "emc_util_percent": {
+          "count": 175,
+          "minimum": 21.0,
+          "mean": 40.17142857142857,
+          "maximum": 43.0
+        },
+        "cpu_listed_cores": {
+          "count": 175,
+          "minimum": 6,
+          "mean": 6.0,
+          "maximum": 6
+        }
+      }
+    },
+    "rss_mib": {
+      "count": 195,
+      "minimum": 0.3515625,
+      "mean": 735.9564903846153,
+      "maximum": 747.9765625
+    },
+    "observed_lifetime_hwm_mib": {
+      "count": 195,
+      "minimum": 0.3515625,
+      "mean": 736.0599559294872,
+      "maximum": 747.9765625
+    }
+  },
+  "power_mode": {
+    "name": "25W",
+    "id": 1
+  },
+  "positions": [
+    {
+      "rank": 1,
+      "position": "model.19 complete graph/layout including cv1 output and all consumers",
+      "module_group": {
+        "entries": 38,
+        "average_ms": 5.671347559055118,
+        "by_type": {
+          "Reformat": {
+            "entries": 17,
+            "average_ms": 1.6353665354330706
+          },
+          "CaskConvolution": {
+            "entries": 14,
+            "average_ms": 3.385920236220473
+          },
+          "kgen": {
+            "entries": 6,
+            "average_ms": 0.5361261417322835
+          },
+          "CaskJitConv": {
+            "entries": 1,
+            "average_ms": 0.11393464566929133
+          }
+        }
+      },
+      "largest_layout_copy": {
+        "index": 309,
+        "name": "Reformatting CopyNode for Output Tensor 0 to model.19.cv1.conv.weight + model.19.cv1.conv.weight_QuantizeLinear + /model.19/cv1/conv/Conv + PWN(/model.19/cv1/act/Sigmoid, /model.19/cv1/act/Mul)",
+        "type": "Reformat",
+        "average_ms": 0.4227196850393701,
+        "inputs": [
+          {
+            "Name": "Reformatted Output Tensor 0 to model.19.cv1.conv.weight + model.19.cv1.conv.weight_QuantizeLinear + /model.19/cv1/conv/Conv + PWN(/model.19/cv1/act/Sigmoid, /model.19/cv1/act/Mul)",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              768,
+              40,
+              40
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+          }
+        ],
+        "outputs": [
+          {
+            "Name": "/model.19/cv1/act/Mul_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              768,
+              40,
+              40
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "tactic": null,
+        "tactic_value": "0x00000000000003ea",
+        "onnx_metadata": [],
+        "module_group": "model.19",
+        "module_attribution": "native name/port hint",
+        "category": "same_FP16_layout"
+      },
+      "original_Conv_nodes": [
+        "/model.19/cv1/conv/Conv",
+        "/model.19/m.0/cv1/conv/Conv",
+        "/model.19/m.0/cv2/conv/Conv",
+        "/model.19/m.0/m/m.0/cv1/conv/Conv",
+        "/model.19/m.0/m/m.0/cv2/conv/Conv",
+        "/model.19/m.0/m/m.1/cv1/conv/Conv",
+        "/model.19/m.0/m/m.1/cv2/conv/Conv",
+        "/model.19/m.0/cv3/conv/Conv",
+        "/model.19/m.1/cv1/conv/Conv",
+        "/model.19/m.1/cv2/conv/Conv",
+        "/model.19/m.1/m/m.0/cv1/conv/Conv",
+        "/model.19/m.1/m/m.0/cv2/conv/Conv",
+        "/model.19/m.1/m/m.1/cv1/conv/Conv",
+        "/model.19/m.1/m/m.1/cv2/conv/Conv",
+        "/model.19/m.1/cv3/conv/Conv",
+        "/model.19/cv2/conv/Conv"
+      ],
+      "reason": "Largest current same-FP16 Reformat;17RF and noncompute paths are substantial and this full boundary has not received the old C48/C96 experiment. First calculate complete consumer costs;do not assume removal or oldC96 transfer."
+    },
+    {
+      "rank": 2,
+      "position": "model.2 C48 residual/quantization/accepted Plugin interface",
+      "module_group": {
+        "entries": 43,
+        "average_ms": 11.920482677165355,
+        "by_type": {
+          "CaskConvolution": {
+            "entries": 15,
+            "average_ms": 6.930729133858268
+          },
+          "PluginV3": {
+            "entries": 6,
+            "average_ms": 1.6666527559055118
+          },
+          "Reformat": {
+            "entries": 6,
+            "average_ms": 1.619747244094488
+          },
+          "NoOp": {
+            "entries": 10,
+            "average_ms": 0.0
+          },
+          "kgen": {
+            "entries": 6,
+            "average_ms": 1.7033535433070865
+          }
+        }
+      },
+      "previous_negative_experiments": {
+        "modelopt_fusion_20261027_v1": {
+          "source": "outputs/modelopt_fusion_20261027_v1/analysis_review/result.json",
+          "sha256": "310d0c149d29873f68ae6f8d0ace1d6138035d477dfb0740577af560f9e0967a",
+          "adopt_candidate": false,
+          "comparisons": [
+            {
+              "factor": "one original48-channel SiLU/residualDQ/Add/Q Plugin; default native Builder5",
+              "contexts": 1,
+              "baseline": "default_l5_c1",
+              "candidate": "residual_fused_l5_c1",
+              "capacity_ratio": 0.9991954506159105,
+              "capacity_change_percent": -0.08045493840894702,
+              "paired_pass_ratios": [
+                1.0009366020367654,
+                0.9995554047735202,
+                0.9991909716540671,
+                0.997105149185649
+              ],
+              "candidate_quality_pass": true,
+              "host_batch_p95_change_ms": 0.040288000000003876,
+              "launch_api_mean_change_ms": -0.38244019999999956,
+              "AP_change_pp": 0.047316528883190045,
+              "mean_RSS_change_mib": 1.9691403076766392
+            },
+            {
+              "factor": "one original48-channel SiLU/residualDQ/Add/Q Plugin; default native Builder5",
+              "contexts": 2,
+              "baseline": "default_l5_c2",
+              "candidate": "residual_fused_l5_c2",
+              "capacity_ratio": 0.9975597094588459,
+              "capacity_change_percent": -0.2440290541154133,
+              "paired_pass_ratios": [
+                0.997437070514812,
+                0.9969564877745082,
+                0.9986457654360998,
+                0.9971992391036282
+              ],
+              "candidate_quality_pass": true,
+              "host_batch_p95_change_ms": -0.04192000000000462,
+              "launch_api_mean_change_ms": -0.00025774000000033936,
+              "AP_change_pp": 0.047316528883190045,
+              "mean_RSS_change_mib": 0.5475471175487883
+            }
+          ]
+        },
+        "modelopt_address_20261027_v1": {
+          "source": "outputs/modelopt_address_20261027_v1/analysis_review/result.json",
+          "sha256": "4141df559a755f1e96eda69760786e9bcf0efc759d75c07a0ddf44907a3dfa68",
+          "adopt_candidate": false,
+          "comparisons": [
+            {
+              "factor": "original48-channel SiLU/residualDQ/Add/Q fixed-address Plugin; default native Builder5",
+              "contexts": 1,
+              "baseline": "default_l5_c1",
+              "candidate": "address_l5_c1",
+              "capacity_ratio": 1.0003637918071402,
+              "capacity_change_percent": 0.03637918071401902,
+              "paired_pass_ratios": [
+                1.0008315959241088,
+                1.0015282063042088,
+                1.000352332976901,
+                0.9987470806330851
+              ],
+              "candidate_quality_pass": true,
+              "host_batch_p95_change_ms": -0.06294400000000167,
+              "launch_api_mean_change_ms": 0.039054679999999564,
+              "AP_change_pp": 0.04821760841083034,
+              "mean_RSS_change_mib": 0.8604391674722365
+            },
+            {
+              "factor": "original48-channel SiLU/residualDQ/Add/Q fixed-address Plugin; default native Builder5",
+              "contexts": 2,
+              "baseline": "default_l5_c2",
+              "candidate": "address_l5_c2",
+              "capacity_ratio": 0.9954935420303104,
+              "capacity_change_percent": -0.45064579696896256,
+              "paired_pass_ratios": [
+                0.9940628581054699,
+                0.9937692255892949,
+                0.99531571880319,
+                0.9988257479842464
+              ],
+              "candidate_quality_pass": true,
+              "host_batch_p95_change_ms": 0.9190719999999999,
+              "launch_api_mean_change_ms": 0.09539951999999907,
+              "AP_change_pp": 0.04821760841083034,
+              "mean_RSS_change_mib": 0.9144753819157359
+            }
+          ]
+        }
+      },
+      "reason": "Large current RF/kgen/Plugin share,but previous single-site scalar and fixed-address versions lacked whole Engine benefit. Only a genuinely different work-reduction/interface hypothesis can justify another candidate;6Plugins include accepted copies/Concat,not all removable overhead."
+    },
+    {
+      "rank": 3,
+      "position": "model.20 native fused FP16 3x3 stride2 Conv+SiLU",
+      "layer": {
+        "index": 347,
+        "name": "/model.20/conv/Conv + PWN(/model.20/act/Sigmoid, /model.20/act/Mul)",
+        "type": "CaskConvolution",
+        "average_ms": 1.819543307086614,
+        "inputs": [
+          {
+            "Name": "/model.19/cv2/act/Mul_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              768,
+              40,
+              40
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "outputs": [
+          {
+            "Name": "/model.20/act/Mul_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              768,
+              20,
+              20
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "tactic": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage3_warpsize2x2x1_g1_tensor16x8x16_t1r3s3_linkable",
+        "tactic_value": "0x10988d21fd0dee65",
+        "onnx_metadata": [
+          "/model.20/conv/Conv",
+          "/model.20/act/Sigmoid",
+          "/model.20/act/Mul"
+        ],
+        "module_group": "model.20",
+        "module_attribution": "exact ONNX metadata"
+      },
+      "reason": "Already fused,no independent RF to delete;new selected Tactic must be mapped to actual CUDA/SASS/NCU before compute/traffic/register/pipeline claims. No occupancy-only or nearby-Tactic search."
+    }
+  ],
+  "all_RF_linear_cost_fraction": 0.08932041836041218,
+  "conditional_budget_not_speedup_bound": true,
+  "grouped_module_is_not_complete_neighborhood": true,
+  "omitted_cross_module_fusions_and_consumer_costs_must_be_fixed_before_candidate": true,
+  "selected_C1_FPS": 54.550458463968575,
+  "required_capacity_multiplier_to_60": 1.0998990969,
+  "required_capacity_multiplier_to_72": 1.31987891628,
+  "next_study_created": false,
+  "next_candidate_implemented": false,
+  "next_GPU_started": false
+}

@@ -1,0 +1,306 @@
+{
+  "date": "2026-10-27",
+  "status": "completed_quality_pass_candidate_not_retained",
+  "user_authorized": true,
+  "scope": "One original-width residual Plugin fixed-address specialization; no video/model replacement/training/resolution or quality-gate change.",
+  "current_full_model_baseline": {
+    "label": "default_l5",
+    "sha256": "3554358b27cb1b7130d2a2d59cad639e17d5e5c5e77f71e611539620c20f3343"
+  },
+  "qualified_parent_graph_sha256": "bd715c4774abd0266eeb045e6662325711448af483bc94ee55c401de1521def0",
+  "candidate_graph": {
+    "parent_sha256": "bd715c4774abd0266eeb045e6662325711448af483bc94ee55c401de1521def0",
+    "candidate_sha256": "499af6a653488a0fde67e0e04289dba2fc9d5c340492b246406088c5c60e7463",
+    "sole_graph_change": "Plugin version2 ->3 selects fixed-address code; scales/weights/topology/I/O unchanged.",
+    "supported_local_shape": "N1..4,C48,H160,W160,CHW32 physicalC64",
+    "effective_MACs_unchanged": true,
+    "added_zero_MACs": 0
+  },
+  "local_identity": {
+    "scope": "Native local subgraph qualification only; full Engine not built; no performance acceptance.",
+    "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/build/libresidual_control.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/build/libresidual_fixed.so",
+    "libraries": {
+      "control": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/build/libresidual_control.so",
+        "sha256": "a36a1cf16c5199ac0ef399baf166e96e5ee47ca661ddea508252e2f7311eb538",
+        "source_sha256": "881c8e469a40d1a6d975859575622fc6d24c98b63692b744623df0efb6acc0db",
+        "version": "2"
+      },
+      "fixed": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/build/libresidual_fixed.so",
+        "sha256": "b5ea8b913bec04814012639f6af593e29f5f2e7b57f79ccd2ee3c269bbdb3d62",
+        "source_sha256": "5770151cb3d82e09e442abb7733d62f6f9d6318ed4384047cae499cee4d99ffa",
+        "version": "3"
+      }
+    },
+    "engines": {
+      "reference": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_fusion_20261027_v1/build/reference.engine",
+        "sha256": "43d6211a2571eeb3b54c44e15adebdb90f856e98d3aa74669df1dbd57cf2592e"
+      },
+      "control": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_fusion_20261027_v1/build/plugin_v2.engine",
+        "sha256": "005bc69f075579d132aaf81f25ffbb11c1999538ae4e2ef39fe3034b12e6f9b5"
+      },
+      "fixed": {
+        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/build/fixed.engine",
+        "sha256": "b0e03720396b010d007395ddbe7c7a3c6b10c4e5a6beafacd81aebdc149b4ec9"
+      }
+    },
+    "checker": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_fusion_20261027_v1/build/check_fixture",
+      "sha256": "30a2a9c734ba82d3f470c0e9f437fbf1df0874e9ebd0fe7fbbc2419fd6e5b766"
+    },
+    "properties": {
+      "name": "Orin",
+      "runtime": 13020,
+      "driver": 13020,
+      "trt_header": "10.16.2.10",
+      "major": 8,
+      "minor": 7,
+      "multiProcessorCount": 8,
+      "totalGlobalMem": 7849050112,
+      "memoryBusWidth": 128,
+      "l2CacheSize": 4194304,
+      "sharedMemPerBlock": 49152,
+      "sharedMemPerBlockOptin": 166912,
+      "sharedMemPerMultiprocessor": 167936,
+      "reservedSharedMemPerBlock": 1024,
+      "textureAlignment": 512,
+      "integrated": 1,
+      "warpSize": 32,
+      "regsPerBlock": 65536,
+      "maxThreadsPerBlock": 1024
+    },
+    "compile_common_flags": [
+      "/usr/local/cuda/bin/nvcc",
+      "-O3",
+      "--fmad=false",
+      "-std=c++17",
+      "-arch=sm_87",
+      "--shared",
+      "-Xcompiler=-fPIC",
+      "-I/usr/include/aarch64-linux-gnu",
+      "-L/usr/lib/aarch64-linux-gnu"
+    ],
+    "trtexec_sha256": "94a5b196c4706ad2277841573c66381431115a11bb7dbaae3242ef523ec1ecf5"
+  },
+  "parameters": {
+    "local_logical_shape": [
+      4,
+      48,
+      160,
+      160
+    ],
+    "physical_channels": 64,
+    "index_bits": 32,
+    "maximum_indexed_elements": 6553600,
+    "threads_per_block": 256,
+    "maximum_blocks": 4096,
+    "numerical_policy": "Unchanged FP32 SiLU, FP16 residual DQ and Add output rounding, original scales. no fast-math, fmad=false,sm87.",
+    "shape_policy": "Reject any H/W other than160; N1..4,C48. Shape restrictions enable safe constant address arithmetic.",
+    "ABI": "Version3 and separate C++ namespace prevent accidental reuse/interposition with version2.",
+    "local_screen": "At least5% lower GPU mean vs both native reference and old Plugin; all four paired rounds lower. Conservative engineering screen, not statistical significance.",
+    "local_duration": "12 rounds, each warmup2000ms,duration10s,iterations>=400; actual exported counts retained.",
+    "reason": "Keep launch, arithmetic, layouts and scales fixed; test addressing before vectorization or a full Engine build."
+  },
+  "native_synthetic_correctness": {
+    "control": {
+      "scope": "native_subgraph_correctness_only_no_performance",
+      "examples": [],
+      "logical_elements": 4915200,
+      "mismatches": 0,
+      "maximum_quantized_difference": 0,
+      "plugin_nonzero_padding": 0
+    },
+    "fixed": {
+      "scope": "native_subgraph_correctness_only_no_performance",
+      "examples": [],
+      "logical_elements": 4915200,
+      "mismatches": 0,
+      "maximum_quantized_difference": 0,
+      "plugin_nonzero_padding": 0
+    }
+  },
+  "native_captured_input_correctness": {
+    "control": {
+      "scope": "captured_real_input_local_correctness_no_timing",
+      "logical_elements": 4915200,
+      "mismatches": 0,
+      "nonzero_padding": 0
+    },
+    "fixed": {
+      "scope": "captured_real_input_local_correctness_no_timing",
+      "logical_elements": 4915200,
+      "mismatches": 0,
+      "nonzero_padding": 0
+    }
+  },
+  "local_input": {
+    "scope": "Same fixed real four-image input; host CUDA intermediate activations packed to native CHW32. Not guaranteed bitexact to whole Jetson Engine intermediates; no host timings used.",
+    "input4_sha256": "c964b81914f4cd492d4af3d92d9b549db830b0d484f58d37bb02bdffff976814",
+    "parent_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
+    "capture_graph_sha256": "de3959d05dd80250a12a1b3708e18a6973fde06ad351ba95e86dbb76135648bd",
+    "actual_CUDA_execution": {
+      "profile_sha256": "e0fadb5118c007dc29bbaa2b177fc215af6487cfc52188a1e643baf0bdaeb557",
+      "operations": [
+        {
+          "provider": "CUDAExecutionProvider",
+          "op": "Cast",
+          "events": 1
+        },
+        {
+          "provider": "CUDAExecutionProvider",
+          "op": "Conv",
+          "events": 6
+        },
+        {
+          "provider": "CUDAExecutionProvider",
+          "op": "DequantizeLinear",
+          "events": 12
+        },
+        {
+          "provider": "CUDAExecutionProvider",
+          "op": "Mul",
+          "events": 5
+        },
+        {
+          "provider": "CUDAExecutionProvider",
+          "op": "QuantizeLinear",
+          "events": 12
+        },
+        {
+          "provider": "CUDAExecutionProvider",
+          "op": "Sigmoid",
+          "events": 5
+        },
+        {
+          "provider": "CUDAExecutionProvider",
+          "op": "Split",
+          "events": 1
+        }
+      ],
+      "scope": "Execution proof, not host speed or Jetson acceptance"
+    },
+    "tensors": {
+      "x": {
+        "logical_shape": [
+          4,
+          48,
+          160,
+          160
+        ],
+        "physical_shape": [
+          4,
+          2,
+          160,
+          160,
+          32
+        ],
+        "dtype": "float16",
+        "minimum": -8.6015625,
+        "maximum": 5.46875,
+        "sha256": "cdb82e10bec1873e5adef5fdd1e6c9db4e1638aa49c0e74e99e513ef283ce233",
+        "bytes": 13107200,
+        "parent_tensor": "/model.2/m.0/m/m.0/cv2/conv/Conv_output_0"
+      },
+      "r": {
+        "logical_shape": [
+          4,
+          48,
+          160,
+          160
+        ],
+        "physical_shape": [
+          4,
+          2,
+          160,
+          160,
+          32
+        ],
+        "dtype": "int8",
+        "minimum": -7.0,
+        "maximum": 127.0,
+        "sha256": "76b3b4e233aa150ce26cf4a836b459059469ca87142efb440aab741c0e1881d9",
+        "bytes": 6553600,
+        "parent_tensor": "/model.2/m.0/cv1/act/Mul_output_0_QuantizeLinear_Output"
+      }
+    }
+  },
+  "static_binary_review": {
+    "recompiled_control_matches_previous_SASS": true,
+    "static_instruction_records": {
+      "control": 456,
+      "fixed": 216
+    },
+    "static_registers": {
+      "control": 19,
+      "fixed": 17
+    },
+    "local_shared_stack_bytes": 0,
+    "interpretation": "Fixed32-bit bounded addresses replace runtime division/modulo. Static record counts include conditional helpers and are not executed instruction counts, occupancy or measured speedup.",
+    "raw_sha256": {
+      "control_sass.log": "fc046d393fe5410e02ff87a4d98c5f0297aba8dd258f4c324f195a96133c2724",
+      "fixed_sass.log": "3e2b66a497b5f9304c73372a1bf30223aabc2a4ef2ff41477a4c9a01b1c61bbf",
+      "control_resources.log": "d6435f4e6e47221f7f0ed8550a1fdda9f35fc59af64efcddcccc093a3da038df",
+      "fixed_resources.log": "366b99030ed7f69cf869509a1e59488fee059db7bbb4891e18df2b1f8f18c88a"
+    }
+  },
+  "source_checks": {
+    "address_guards": 5,
+    "local_protocol_guards": 9,
+    "actual_board_preflight": {
+      "status": "pass",
+      "assets_verified": 80,
+      "no_inference": true,
+      "no_sudo": true
+    }
+  },
+  "dependency_closure": {
+    "callers": 15,
+    "board_files": 48,
+    "host_files": 58,
+    "names": [
+      "analyze_cuda_benchmark",
+      "analyze_fp16_project",
+      "compare_cuda_preprocess",
+      "compare_image_detection",
+      "compare_multi_image",
+      "fp16_engine_profile",
+      "modelopt_capacity",
+      "modelopt_capacity_collect",
+      "modelopt_capacity_trace",
+      "modelopt_residual_local",
+      "score_visdrone_official",
+      "trt_quality",
+      "visdrone_contract",
+      "visdrone_metrics",
+      "visdrone_official_metrics"
+    ]
+  },
+  "performance_measured": true,
+  "full_engine_built": true,
+  "full_model_quality_status": "pass",
+  "candidate_adopted": false,
+  "original_MACs_per_image": 96986419200,
+  "extra_zero_MACs": 0,
+  "limitations": [
+    "Only local arithmetic is qualified; full Engine may change other tactics and requires original fullval gates.",
+    "Host-captured real activations are a shared local benchmark input; not bitexact native whole Engine intermediate proof.",
+    "Static SASS and registers do not prove actual bottleneck, occupancy or speedup."
+  ],
+  "next_step": "Run the already prepared privileged monitor/local comparison. Continue full Builder5/fullval/C1/C2 only if the local gate passes.",
+  "performance_scope": "local_subgraph_only",
+  "full_engine_build_started": true,
+  "local_original_strict_audit_passed": false,
+  "local_process_memory_available": false,
+  "local_result": "docs/results/modelopt-address-local-performance-2026-10-27.json",
+  "full_model_AP_percent": 28.12177962219799,
+  "full_model_AP50_percent": 48.088976702710085,
+  "full_model_performance_measured": false,
+  "full_native_result": "docs/results/modelopt-address-native-quality-2026-10-27.json",
+  "performance_audited": true,
+  "deployment_replaced": false,
+  "final_result": "docs/results/modelopt-address-performance-2026-10-27.json",
+  "remaining_measurement_processes": 0
+}

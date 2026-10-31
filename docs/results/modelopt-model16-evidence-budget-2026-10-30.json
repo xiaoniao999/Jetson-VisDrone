@@ -1,0 +1,497 @@
+{
+  "date": "2026-10-30",
+  "status": "model16_full25Conv_evidence_budget_supports_one_numerical_candidate",
+  "scope": {
+    "status": "unchanged_full25Conv_scope_fixed_before_candidate",
+    "reference_engine_sha256": "1deeb7387e836238bbcb4be3083ff77cf7801e76943f630f2d8ba3fb6a668110",
+    "parent_graph_sha256": "412a534ac0a7a433b35cc72c57a4c86313e26874725f228e3d9fd1990bac2b9a",
+    "original_model16_Conv_nodes": [
+      "/model.16/cv1/conv/Conv",
+      "/model.16/m.0/cv1/conv/Conv",
+      "/model.16/m.0/cv2/conv/Conv",
+      "/model.16/m.0/m/m.0/cv1/conv/Conv",
+      "/model.16/m.0/m/m.0/cv2/conv/Conv",
+      "/model.16/m.0/m/m.1/cv1/conv/Conv",
+      "/model.16/m.0/m/m.1/cv2/conv/Conv",
+      "/model.16/m.0/cv3/conv/Conv",
+      "/model.16/m.1/cv1/conv/Conv",
+      "/model.16/m.1/cv2/conv/Conv",
+      "/model.16/m.1/m/m.0/cv1/conv/Conv",
+      "/model.16/m.1/m/m.0/cv2/conv/Conv",
+      "/model.16/m.1/m/m.1/cv1/conv/Conv",
+      "/model.16/m.1/m/m.1/cv2/conv/Conv",
+      "/model.16/m.1/cv3/conv/Conv",
+      "/model.16/cv2/conv/Conv"
+    ],
+    "neighborhood_Conv_nodes": [
+      "/model.16/cv1/conv/Conv",
+      "/model.16/m.0/cv1/conv/Conv",
+      "/model.16/m.0/cv2/conv/Conv",
+      "/model.16/m.0/m/m.0/cv1/conv/Conv",
+      "/model.16/m.0/m/m.0/cv2/conv/Conv",
+      "/model.16/m.0/m/m.1/cv1/conv/Conv",
+      "/model.16/m.0/m/m.1/cv2/conv/Conv",
+      "/model.16/m.0/cv3/conv/Conv",
+      "/model.16/m.1/cv1/conv/Conv",
+      "/model.16/m.1/cv2/conv/Conv",
+      "/model.16/m.1/m/m.0/cv1/conv/Conv",
+      "/model.16/m.1/m/m.0/cv2/conv/Conv",
+      "/model.16/m.1/m/m.1/cv1/conv/Conv",
+      "/model.16/m.1/m/m.1/cv2/conv/Conv",
+      "/model.16/m.1/cv3/conv/Conv",
+      "/model.16/cv2/conv/Conv",
+      "/model.17/conv/Conv",
+      "/model.23/cv2.0/cv2.0.0/conv/Conv",
+      "/model.23/cv3.0/cv3.0.0/cv3.0.0.0/conv/Conv",
+      "/model.23/cv2.0/cv2.0.1/conv/Conv",
+      "/model.23/cv3.0/cv3.0.0/cv3.0.0.1/conv/Conv",
+      "/model.23/cv2.0/cv2.0.2/Conv",
+      "/model.23/cv3.0/cv3.0.1/cv3.0.1.0/conv/Conv",
+      "/model.23/cv3.0/cv3.0.1/cv3.0.1.1/conv/Conv",
+      "/model.23/cv3.0/cv3.0.2/Conv"
+    ],
+    "source_inputs": [
+      {
+        "name": "/model.4/cv2/act/Mul_output_0_QuantizeLinear_Output",
+        "dtype": 3,
+        "shape": [
+          4,
+          768,
+          80,
+          80
+        ]
+      },
+      {
+        "name": "/model.13/cv2/act/Mul_output_0",
+        "dtype": 10,
+        "shape": [
+          4,
+          768,
+          40,
+          40
+        ]
+      }
+    ],
+    "source_outputs": [
+      {
+        "name": "/model.23/cv3.0/cv3.0.2/Conv_output_0",
+        "dtype": 10,
+        "shape": [
+          4,
+          11,
+          80,
+          80
+        ]
+      },
+      {
+        "name": "/model.23/cv2.0/cv2.0.2/Conv_output_0",
+        "dtype": 10,
+        "shape": [
+          4,
+          4,
+          80,
+          80
+        ]
+      },
+      {
+        "name": "/model.18/Concat_output_0_QuantizeLinear_Output",
+        "dtype": 3,
+        "shape": [
+          4,
+          1152,
+          40,
+          40
+        ]
+      }
+    ],
+    "input_formats": [
+      "chw32",
+      "chw32"
+    ],
+    "output_formats": [
+      "linear",
+      "linear",
+      "chw32"
+    ],
+    "all_original_nodes_initializers_byteexact_before_port_rename": true,
+    "no_new_QDQ": true,
+    "no_candidate": true,
+    "boundary_reason": "Input producer includes originalResize14/Concat15Q from originalm4I8 andm13Half boundary features;all16 model16Convs;all8 P3 cls/regConvs and inheritedP3layout;othermodel17 consumer through originalmodel18ConcatQ. No boundary moved after candidate. Upstreamm4/m13 terminalConv costs are outside thisfixed neighborhood and provide boundary features,not claimed included.",
+    "prefix_scope": "One current graph-derived image set supplies both input boundary features together;not an actual internal full-engine activation dump or AP test.",
+    "files_sha256": {
+      "neighborhood_reference.onnx": "b52eafd8270e9d6bf6acd59ecd931e0a3d81c90dcdf6b0e8278437162792ea81",
+      "input_prefix.onnx": "e8c73172ab8364ea6f9ded600a5aff6d6d4dc20bf97bac714d1f4f75801d9d74"
+    }
+  },
+  "budget": {
+    "scope": "One successful independent instrumented full Engine C1 Profile. Included fused-layer set in this fixed25Conv scope;not isolated neighborhood timing or strict speedup bound. Missing shared/fused attribution can change the isolated baseline.",
+    "profile_resource_context": {
+      "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+      "telemetry": {
+        "timestamp_resolution_seconds": 1,
+        "interval_ms": 100,
+        "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+        "measured_loop_start_unix_ns": 1793367573353625962,
+        "measured_loop_end_unix_ns": 1793367593461823952,
+        "selected_samples": 178,
+        "all_samples": 178,
+        "first_selected_epoch_second": 1793367573,
+        "last_selected_epoch_second": 1793367593,
+        "metrics": {
+          "gpu_mhz_min": {
+            "count": 178,
+            "minimum": 996.0,
+            "mean": 1011.0,
+            "maximum": 1018.0
+          },
+          "gpu_mhz_max": {
+            "count": 178,
+            "minimum": 996.0,
+            "mean": 1011.0,
+            "maximum": 1018.0
+          },
+          "cpu_mhz_min": {
+            "count": 178,
+            "minimum": 364.0,
+            "mean": 623.2977528089888,
+            "maximum": 729.0
+          },
+          "cpu_mhz_max": {
+            "count": 178,
+            "minimum": 519.0,
+            "mean": 1551.8314606741574,
+            "maximum": 1728.0
+          },
+          "emc_mhz": {
+            "count": 178,
+            "minimum": 2133.0,
+            "mean": 3151.0898876404494,
+            "maximum": 3199.0
+          },
+          "cpu_temperature_c": {
+            "count": 178,
+            "minimum": 71.281,
+            "mean": 72.62465168539326,
+            "maximum": 73.375
+          },
+          "gpu_temperature_c": {
+            "count": 178,
+            "minimum": 71.5,
+            "mean": 74.90956179775281,
+            "maximum": 75.812
+          },
+          "board_power_w": {
+            "count": 178,
+            "minimum": 8.12,
+            "mean": 21.0055,
+            "maximum": 22.072
+          },
+          "ram_used_mb": {
+            "count": 178,
+            "minimum": 2999.0,
+            "mean": 3300.3426966292136,
+            "maximum": 3360.0
+          },
+          "ram_total_mb": {
+            "count": 178,
+            "minimum": 7485.0,
+            "mean": 7485.0,
+            "maximum": 7485.0
+          },
+          "cpu_util_percent": {
+            "count": 178,
+            "minimum": 0.0,
+            "mean": 13.90262172284644,
+            "maximum": 24.0
+          },
+          "gpu_util_percent": {
+            "count": 178,
+            "minimum": 0.0,
+            "mean": 92.78089887640449,
+            "maximum": 99.0
+          },
+          "emc_util_percent": {
+            "count": 178,
+            "minimum": 20.0,
+            "mean": 40.825842696629216,
+            "maximum": 44.0
+          },
+          "cpu_listed_cores": {
+            "count": 178,
+            "minimum": 6,
+            "mean": 6.0,
+            "maximum": 6
+          }
+        }
+      },
+      "rss_mib": {
+        "count": 199,
+        "minimum": 0.25,
+        "mean": 765.9598382537688,
+        "maximum": 777.875
+      },
+      "observed_lifetime_hwm_mib": {
+        "count": 199,
+        "minimum": 0.25,
+        "mean": 766.062480370603,
+        "maximum": 777.875
+      }
+    },
+    "profile_invocations": 127,
+    "model16_full34_entry_sum_ms": 7.337285826771653,
+    "fixed25Conv_known_layer_set_sum_ms": 14.881981102362204,
+    "known5percent_cost_ms": 0.7440990551181103,
+    "four_C96_residual_paths_ms": 2.1201377952755904,
+    "four_Half_copy_only_ms": 0.5974102362204724,
+    "ideal_zero_four_Half_copy_reduction_percent": 4.014319277193854,
+    "ideal_zero_residual_path_reduction_percent": 14.246341133567647,
+    "prior_m4_fused_plus_extra_gathers_observed_ms": 0.6278370078740158,
+    "prior_cost_not_m16_prediction": true,
+    "conditional_same_cost_scenario_reduction_percent": 10.02756808476731,
+    "required_new_path_cost_for5percent_ms": 1.37603874015748,
+    "native_compute_MACs_unchanged": true,
+    "new_payload_model": {
+      "elements_per_site": 2457600,
+      "native_DQ_copy_math_Q_four_sites_bytes": 157286400,
+      "fused_four_sites_plus_two_C96_gathers_bytes": 49152000,
+      "reduction_percent": 68.75,
+      "not_DRAM_or_time_prediction": true
+    },
+    "decision": "Evidence supports at most one guarded originalC96 post-op graph candidate,subject to actual current machine-code/scale/numerical and complete25Conv implementation qualification. No copy-only,thread search or Tactic experiment."
+  },
+  "original_scales": [
+    {
+      "stem": "/model.16/m.0/m/m.0",
+      "skip": {
+        "node": "/model.16/m.0/cv1/act/Mul_output_0_DequantizeLinear",
+        "quantized_input": "/model.16/m.0/cv1/act/Mul_output_0_QuantizeLinear_Output",
+        "scale": 0.03546142578125,
+        "scale_bits": 10378
+      },
+      "output": {
+        "node": "/model.16/m.0/m/m.0/Add_output_0_QuantizeLinear",
+        "scale": 0.04449462890625,
+        "scale_bits": 10674
+      },
+      "finite_bound": {
+        "node": "/model.16/m.0/m/m.0/cv2/conv/Conv",
+        "K": 864,
+        "conservative_all_INT8_raw_Half_bound": 3861.3481834082036,
+        "finite_Half_proven": true
+      }
+    },
+    {
+      "stem": "/model.16/m.0/m/m.1",
+      "skip": {
+        "node": "/model.16/m.0/m/m.0/Add_output_0_DequantizeLinear",
+        "quantized_input": "/model.16/m.0/m/m.0/Add_output_0_QuantizeLinear_Output",
+        "scale": 0.04449462890625,
+        "scale_bits": 10674
+      },
+      "output": {
+        "node": "/model.16/m.0/Concat_output_0_QuantizeLinear",
+        "scale": 0.08245849609375,
+        "scale_bits": 11591
+      },
+      "finite_bound": {
+        "node": "/model.16/m.0/m/m.1/cv2/conv/Conv",
+        "K": 864,
+        "conservative_all_INT8_raw_Half_bound": 3483.4991290765383,
+        "finite_Half_proven": true
+      }
+    },
+    {
+      "stem": "/model.16/m.1/m/m.0",
+      "skip": {
+        "node": "/model.16/m.1/cv1/act/Mul_output_0_DequantizeLinear",
+        "quantized_input": "/model.16/m.1/cv1/act/Mul_output_0_QuantizeLinear_Output",
+        "scale": 0.033843994140625,
+        "scale_bits": 10325
+      },
+      "output": {
+        "node": "/model.16/m.1/m/m.0/Add_output_0_QuantizeLinear",
+        "scale": 0.043792724609375,
+        "scale_bits": 10651
+      },
+      "finite_bound": {
+        "node": "/model.16/m.1/m/m.0/cv2/conv/Conv",
+        "K": 864,
+        "conservative_all_INT8_raw_Half_bound": 4695.960777497559,
+        "finite_Half_proven": true
+      }
+    },
+    {
+      "stem": "/model.16/m.1/m/m.1",
+      "skip": {
+        "node": "/model.16/m.1/m/m.0/Add_output_0_DequantizeLinear",
+        "quantized_input": "/model.16/m.1/m/m.0/Add_output_0_QuantizeLinear_Output",
+        "scale": 0.043792724609375,
+        "scale_bits": 10651
+      },
+      "output": {
+        "node": "/model.16/m.1/Concat_output_0_QuantizeLinear",
+        "scale": 0.1827392578125,
+        "scale_bits": 12761
+      },
+      "finite_bound": {
+        "node": "/model.16/m.1/m/m.1/cv2/conv/Conv",
+        "K": 864,
+        "conservative_all_INT8_raw_Half_bound": 14581.012996171876,
+        "finite_Half_proven": true
+      }
+    }
+  ],
+  "native_text_identity": {
+    "status": "actual_current_and_original_native_embedded_C96_full_text_sections_byteexact",
+    "function": "__myl_CastCastMulTanhMulAddMulAddCast_0xb5648934cdc3e51af7e3bbe788a1057c",
+    "engines": {
+      "original_native": {
+        "engine_path": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/full_quality_qualified/engines/s2d_l5/model.engine",
+        "engine_sha256": "28c61090fec243982b9f056ad8b6ed00a5da473b9695d83d9472fd6fed5ec787",
+        "matches": [
+          {
+            "engine_offset": 1653652,
+            "cubin_bytes": 8248,
+            "cubin_sha256": "dc70daf4e80e26c6f948eb7f6eb1a9105b3e0217250161591ab006dd91040b33",
+            "text_bytes": 3840,
+            "text_sha256": "37ef124b68d908576070922dd916c455fe1ef4ffca905c4cb729db106a627e7f",
+            "registers_from_sh_info": 38,
+            "function": "__myl_CastCastMulTanhMulAddMulAddCast_0xb5648934cdc3e51af7e3bbe788a1057c"
+          },
+          {
+            "engine_offset": 1676954,
+            "cubin_bytes": 8248,
+            "cubin_sha256": "dc70daf4e80e26c6f948eb7f6eb1a9105b3e0217250161591ab006dd91040b33",
+            "text_bytes": 3840,
+            "text_sha256": "37ef124b68d908576070922dd916c455fe1ef4ffca905c4cb729db106a627e7f",
+            "registers_from_sh_info": 38,
+            "function": "__myl_CastCastMulTanhMulAddMulAddCast_0xb5648934cdc3e51af7e3bbe788a1057c"
+          },
+          {
+            "engine_offset": 1710761,
+            "cubin_bytes": 8248,
+            "cubin_sha256": "dc70daf4e80e26c6f948eb7f6eb1a9105b3e0217250161591ab006dd91040b33",
+            "text_bytes": 3840,
+            "text_sha256": "37ef124b68d908576070922dd916c455fe1ef4ffca905c4cb729db106a627e7f",
+            "registers_from_sh_info": 38,
+            "function": "__myl_CastCastMulTanhMulAddMulAddCast_0xb5648934cdc3e51af7e3bbe788a1057c"
+          },
+          {
+            "engine_offset": 1734063,
+            "cubin_bytes": 8248,
+            "cubin_sha256": "dc70daf4e80e26c6f948eb7f6eb1a9105b3e0217250161591ab006dd91040b33",
+            "text_bytes": 3840,
+            "text_sha256": "37ef124b68d908576070922dd916c455fe1ef4ffca905c4cb729db106a627e7f",
+            "registers_from_sh_info": 38,
+            "function": "__myl_CastCastMulTanhMulAddMulAddCast_0xb5648934cdc3e51af7e3bbe788a1057c"
+          },
+          {
+            "engine_offset": 2621306,
+            "cubin_bytes": 8248,
+            "cubin_sha256": "dc70daf4e80e26c6f948eb7f6eb1a9105b3e0217250161591ab006dd91040b33",
+            "text_bytes": 3840,
+            "text_sha256": "37ef124b68d908576070922dd916c455fe1ef4ffca905c4cb729db106a627e7f",
+            "registers_from_sh_info": 38,
+            "function": "__myl_CastCastMulTanhMulAddMulAddCast_0xb5648934cdc3e51af7e3bbe788a1057c"
+          },
+          {
+            "engine_offset": 2644669,
+            "cubin_bytes": 8248,
+            "cubin_sha256": "dc70daf4e80e26c6f948eb7f6eb1a9105b3e0217250161591ab006dd91040b33",
+            "text_bytes": 3840,
+            "text_sha256": "37ef124b68d908576070922dd916c455fe1ef4ffca905c4cb729db106a627e7f",
+            "registers_from_sh_info": 38,
+            "function": "__myl_CastCastMulTanhMulAddMulAddCast_0xb5648934cdc3e51af7e3bbe788a1057c"
+          },
+          {
+            "engine_offset": 2678579,
+            "cubin_bytes": 8248,
+            "cubin_sha256": "dc70daf4e80e26c6f948eb7f6eb1a9105b3e0217250161591ab006dd91040b33",
+            "text_bytes": 3840,
+            "text_sha256": "37ef124b68d908576070922dd916c455fe1ef4ffca905c4cb729db106a627e7f",
+            "registers_from_sh_info": 38,
+            "function": "__myl_CastCastMulTanhMulAddMulAddCast_0xb5648934cdc3e51af7e3bbe788a1057c"
+          },
+          {
+            "engine_offset": 2701942,
+            "cubin_bytes": 8248,
+            "cubin_sha256": "dc70daf4e80e26c6f948eb7f6eb1a9105b3e0217250161591ab006dd91040b33",
+            "text_bytes": 3840,
+            "text_sha256": "37ef124b68d908576070922dd916c455fe1ef4ffca905c4cb729db106a627e7f",
+            "registers_from_sh_info": 38,
+            "function": "__myl_CastCastMulTanhMulAddMulAddCast_0xb5648934cdc3e51af7e3bbe788a1057c"
+          }
+        ]
+      },
+      "current_m4_linear": {
+        "engine_path": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/full_pull/engines/m4_linear_l5/model.engine",
+        "engine_sha256": "1deeb7387e836238bbcb4be3083ff77cf7801e76943f630f2d8ba3fb6a668110",
+        "matches": [
+          {
+            "engine_offset": 2539549,
+            "cubin_bytes": 8248,
+            "cubin_sha256": "dc70daf4e80e26c6f948eb7f6eb1a9105b3e0217250161591ab006dd91040b33",
+            "text_bytes": 3840,
+            "text_sha256": "37ef124b68d908576070922dd916c455fe1ef4ffca905c4cb729db106a627e7f",
+            "registers_from_sh_info": 38,
+            "function": "__myl_CastCastMulTanhMulAddMulAddCast_0xb5648934cdc3e51af7e3bbe788a1057c"
+          },
+          {
+            "engine_offset": 2561773,
+            "cubin_bytes": 8248,
+            "cubin_sha256": "dc70daf4e80e26c6f948eb7f6eb1a9105b3e0217250161591ab006dd91040b33",
+            "text_bytes": 3840,
+            "text_sha256": "37ef124b68d908576070922dd916c455fe1ef4ffca905c4cb729db106a627e7f",
+            "registers_from_sh_info": 38,
+            "function": "__myl_CastCastMulTanhMulAddMulAddCast_0xb5648934cdc3e51af7e3bbe788a1057c"
+          },
+          {
+            "engine_offset": 2594544,
+            "cubin_bytes": 8248,
+            "cubin_sha256": "dc70daf4e80e26c6f948eb7f6eb1a9105b3e0217250161591ab006dd91040b33",
+            "text_bytes": 3840,
+            "text_sha256": "37ef124b68d908576070922dd916c455fe1ef4ffca905c4cb729db106a627e7f",
+            "registers_from_sh_info": 38,
+            "function": "__myl_CastCastMulTanhMulAddMulAddCast_0xb5648934cdc3e51af7e3bbe788a1057c"
+          },
+          {
+            "engine_offset": 2616768,
+            "cubin_bytes": 8248,
+            "cubin_sha256": "dc70daf4e80e26c6f948eb7f6eb1a9105b3e0217250161591ab006dd91040b33",
+            "text_bytes": 3840,
+            "text_sha256": "37ef124b68d908576070922dd916c455fe1ef4ffca905c4cb729db106a627e7f",
+            "registers_from_sh_info": 38,
+            "function": "__myl_CastCastMulTanhMulAddMulAddCast_0xb5648934cdc3e51af7e3bbe788a1057c"
+          }
+        ]
+      }
+    },
+    "scope": "Embedded CUDA ELF full text bytes equal. Runtime invocation/shape/formats/scales are separately bound by current Inspector and415kernel map. Historical NCU dynamic counters remain historical,not new model16 metrics."
+  },
+  "candidate_choice": {
+    "mechanism": "Uniform four-site completeC96 residual postop fusion via the already accepted original vector4/block256 library,using eachmodel16 original scale",
+    "library_source": "modelopt_m4_20261030_v1",
+    "same_device_code": true,
+    "no_parameter_search": true,
+    "why_vector4": "Reuse byte-identical qualified code;do not introduce a thread-layout factor",
+    "why_no_copy_only": "Conditional zero-copy budget4.0143% below5%",
+    "why_full_path": "Measured native four paths2.1201ms;new fullpath needs<=1.3760ms in the current conditional25Conv ledger,not a prediction",
+    "why_no_new_NCU": "Current embedded native text identical and actual415 map matches allfour invocations;existing fused devicebinary andshape unchanged. Old counters only static/mechanism context,not model16 runtime utilization. Recollect only if actual new neighborhood evidence requires it.",
+    "required_local_scope_Conv": 25,
+    "required_accuracy": "Original gates unchanged",
+    "candidate_adopted": false
+  },
+  "original_precision_gates_unchanged": true,
+  "candidate_adopted": false,
+  "native_numeric_started": true,
+  "new_local25Conv_Engine": false,
+  "new_fullval": false,
+  "new_performance": false,
+  "source_sha256": {
+    "OFFLINE_SCOPE.json": "6d9de4693035d963df4197720d47c437c4917a3be625cdbc35f68183b3b46952",
+    "ANALYSIS.json": "78e861e0d2e5cebf6d045f220ee798fc966841473305b540233e51d4e4ec3a1b",
+    "BUDGET.json": "f6bc306c573fce335189e0ac3ba8db65055f4ff7b3565b98d6998160357cee1c",
+    "NATIVE_TEXT_IDENTITY.json": "1370aa057817bec909bc82a88168950943d2cdfeb4835f7099c86efcce662860",
+    "NUMERIC_READY.json": "c966dac0d6824d8760ca2b30412847e449934c4b9857bb82cc0ded57ffd52639"
+  }
+}

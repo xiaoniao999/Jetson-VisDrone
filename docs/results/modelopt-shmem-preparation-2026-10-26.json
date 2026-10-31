@@ -1,0 +1,372 @@
+{
+  "date": "2026-10-26",
+  "status": "preparation_and_repair_complete_subsequent_cap_measurement_finished",
+  "approved": true,
+  "study": "outputs/modelopt_shmem_20261026_v1",
+  "single_factor": {
+    "pool": "tacticSharedMem",
+    "default_control": null,
+    "candidate_bytes": 65536,
+    "includes_driver_reserved_bytes": true
+  },
+  "fixed": {
+    "model": "ModelOpt B",
+    "batch": 4,
+    "input_hw": [
+      640,
+      640
+    ],
+    "builder_level": 5,
+    "tiling_level": 0,
+    "workspace_mib": 2048,
+    "avg_timing": 8,
+    "max_aux_streams": 0,
+    "strongly_typed": true,
+    "tf32": false
+  },
+  "verified": {
+    "prior_frozen_files": 1097,
+    "original_core_files": 27,
+    "board_properties_unchanged": true,
+    "power_mode": "25W id1",
+    "actual_build_log_cap": "64 KiB",
+    "build_guard_tests": 4,
+    "prior_tool_tests": 18,
+    "shmem_tool_tests": 8,
+    "offline_existing_raw_replays": 54,
+    "coherent_wrong_raw_reference_rejected": true
+  },
+  "engine_built": true,
+  "accuracy_accepted": true,
+  "performance_accepted": false,
+  "video_accepted": false,
+  "limitations": [
+    "First bounded cap candidate, not optimality proof.",
+    "May degrade model.5 despite higher occupancy.",
+    "Current-environment engineering comparison; compatibility warning and historical85/921 remain open."
+  ],
+  "sources": [
+    "https://github.com/NVIDIA/TensorRT/blob/release/10.16/include/NvInfer.h",
+    "https://github.com/NVIDIA/TensorRT/blob/release/10.16/samples/common/sampleOptions.cpp",
+    "https://github.com/NVIDIA/TensorRT/blob/release/10.16/samples/common/sampleEngines.cpp"
+  ],
+  "engine_identity": {
+    "default_l5": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_tactics_20261025_v1/engines/builder_l5/model.engine",
+      "sha256": "3554358b27cb1b7130d2a2d59cad639e17d5e5c5e77f71e611539620c20f3343",
+      "onnx_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
+      "label": "default_l5",
+      "batch": 4,
+      "builder_level": 5,
+      "tiling_level": 0,
+      "max_aux_streams": 0,
+      "workspace_mib": 2048,
+      "quality_accepted": false,
+      "performance_accepted": false,
+      "tactic_shared_memory_limit_bytes": null
+    },
+    "shmem64_l5": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_shmem_20261026_v1/engines/shmem64_l5/model.engine",
+      "sha256": "d1c19f1e2921bf35a02dccebc40b7dd5cb1e84d2f9aa360199a56c0cd622a73d",
+      "onnx_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
+      "label": "shmem64_l5",
+      "batch": 4,
+      "builder_level": 5,
+      "tiling_level": 0,
+      "max_aux_streams": 0,
+      "workspace_mib": 2048,
+      "quality_accepted": false,
+      "performance_accepted": false,
+      "tactic_shared_memory_limit_bytes": 65536
+    }
+  },
+  "quality": {
+    "status": "native_quality_reviewed",
+    "rows": [
+      {
+        "label": "default_l5",
+        "builder_level": 5,
+        "AP_percent": 28.07356201378716,
+        "AP50_percent": 48.07362001311507,
+        "quality_pass": true,
+        "raw548_exact": true,
+        "engine_sha256": "3554358b27cb1b7130d2a2d59cad639e17d5e5c5e77f71e611539620c20f3343"
+      },
+      {
+        "label": "shmem64_l5",
+        "builder_level": 5,
+        "AP_percent": 28.094528893560504,
+        "AP50_percent": 48.07668864417789,
+        "quality_pass": true,
+        "raw548_exact": false,
+        "engine_sha256": "d1c19f1e2921bf35a02dccebc40b7dd5cb1e84d2f9aa360199a56c0cd622a73d"
+      }
+    ],
+    "budgets": {
+      "default_l5": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      },
+      "shmem64_l5": {
+        "total_macs": 96986419200,
+        "macs_by_status": {
+          "int8_input_weight_formats": 87853824000,
+          "ambiguous_multiple_layers": 92160000,
+          "opaque_or_mixed": 184320000,
+          "fp16_input_weight_formats": 8856115200
+        },
+        "counts_by_status": {
+          "int8_input_weight_formats": 142,
+          "ambiguous_multiple_layers": 3,
+          "opaque_or_mixed": 3,
+          "fp16_input_weight_formats": 24
+        },
+        "fraction_by_status": {
+          "int8_input_weight_formats": 0.9058363503330578,
+          "ambiguous_multiple_layers": 0.0009502361336792193,
+          "opaque_or_mixed": 0.0019004722673584386,
+          "fp16_input_weight_formats": 0.09131294126590457
+        }
+      }
+    },
+    "diagnostic_only_labels": []
+  },
+  "quality_scope": "548-image val vs accepted FP16 batch1/batch4; no new test-dev/PT/MATLAB acceptance",
+  "diagnostic_entry": {
+    "status": "private_single_batch_entry_four_raw_outputs_bitexact_not_full_val_qualification",
+    "runner_path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_tactics_20261025_v1/counter_single_batch_20261026_v1/build/optimization_runner",
+    "runner_sha256": "92526377e4e5970b2feb537f49ca4377bd7fd54937194466e360074b6c317f1d",
+    "source_sha256": {
+      "source/runner.cpp": "30b825cca71a6df0f45f2aa95b9ece8e1dda277feb247924699ef9d4bcb31621",
+      "source/CMakeLists.txt": "2b4e9f1ff06df6478e5202ae829aaa753bcaaee82db0d9725686dd2b7e5eae38"
+    },
+    "original_runner_sha256": "7bf4bc8e2450ffa932b8830d659c005f147ab6cd9f833efaec53f61c04e56f9f",
+    "original_27_core_unchanged": true,
+    "engines_unchanged": true,
+    "checked_models": {
+      "default_l5": {
+        "engine_sha256": "3554358b27cb1b7130d2a2d59cad639e17d5e5c5e77f71e611539620c20f3343",
+        "four_inputs_bitexact": true,
+        "four_outputs_bitexact": true,
+        "reference_raw_sha256": "a906e13b6c6e7252ab17f497d72df8b8e5f5c641f5790dce9a28ae908d04f3df",
+        "counter_output_sha256": "a906e13b6c6e7252ab17f497d72df8b8e5f5c641f5790dce9a28ae908d04f3df",
+        "measured_batches": 1,
+        "warmup_batches": 50,
+        "warmup_ms": 4123.901312,
+        "execution": {
+          "command": [
+            "/home/zhang/Jetson-VisDrone/outputs/modelopt_tactics_20261025_v1/counter_single_batch_20261026_v1/build/optimization_runner",
+            "/home/zhang/Jetson-VisDrone/outputs/modelopt_tactics_20261025_v1/engines/builder_l5/model.engine",
+            "/home/zhang/Jetson-VisDrone/outputs/modelopt_shmem_20261026_v1/diagnostic_checks/default_l5",
+            "--mode",
+            "counter",
+            "--batch",
+            "4",
+            "--contexts",
+            "1",
+            "--launch",
+            "enqueue",
+            "--input",
+            "/home/zhang/Jetson-VisDrone/outputs/modelopt_shmem_20261026_v1/input4.bin",
+            "--warmup-ms",
+            "2000",
+            "--nvtx",
+            "detailed",
+            "--trace-range",
+            "on"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 5.367725187003089
+        }
+      },
+      "shmem64_l5": {
+        "engine_sha256": "d1c19f1e2921bf35a02dccebc40b7dd5cb1e84d2f9aa360199a56c0cd622a73d",
+        "four_inputs_bitexact": true,
+        "four_outputs_bitexact": true,
+        "reference_raw_sha256": "23bb2391de5e8aa4858d8f9260ec09d81a65c7dab8e9de1392ac18c19916fdbf",
+        "counter_output_sha256": "23bb2391de5e8aa4858d8f9260ec09d81a65c7dab8e9de1392ac18c19916fdbf",
+        "measured_batches": 1,
+        "warmup_batches": 50,
+        "warmup_ms": 4825.143424,
+        "execution": {
+          "command": [
+            "/home/zhang/Jetson-VisDrone/outputs/modelopt_tactics_20261025_v1/counter_single_batch_20261026_v1/build/optimization_runner",
+            "/home/zhang/Jetson-VisDrone/outputs/modelopt_shmem_20261026_v1/engines/shmem64_l5/model.engine",
+            "/home/zhang/Jetson-VisDrone/outputs/modelopt_shmem_20261026_v1/diagnostic_checks/shmem64_l5",
+            "--mode",
+            "counter",
+            "--batch",
+            "4",
+            "--contexts",
+            "1",
+            "--launch",
+            "enqueue",
+            "--input",
+            "/home/zhang/Jetson-VisDrone/outputs/modelopt_shmem_20261026_v1/input4.bin",
+            "--warmup-ms",
+            "2000",
+            "--nvtx",
+            "detailed",
+            "--trace-range",
+            "on"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 5.997483680999721
+        }
+      }
+    },
+    "capacity_claim_allowed": false,
+    "full_val_repeated": false,
+    "GPU_counter_support_accepted": false,
+    "binary_recompiled": false
+  },
+  "host_preflight": {
+    "status": "pass",
+    "host_files": 93,
+    "required_inputs_verified": 76,
+    "manifest_files_verified": 78,
+    "failure_snapshot_files_verified": 86,
+    "previous_frozen_files_verified": 1097,
+    "original_core_files_verified": 27,
+    "Engine_or_Runtime_rebuilt": false,
+    "full_val_rerun": false,
+    "new_GPU_work": false
+  },
+  "board_preflight": {
+    "required_inputs_verified": 76,
+    "manifest_files_verified": 78,
+    "status": "repair_full_preflight_pass",
+    "actual_entry_preflight": {
+      "status": "actual_collection_preflight_pass",
+      "asset_files_verified": 71,
+      "formal_rounds": 8,
+      "profiles": 2,
+      "counter_cases": 0,
+      "measurement_created": false,
+      "inference_started": false,
+      "sudo_requested": false
+    },
+    "failure_snapshot_files_verified": 46,
+    "control_actual_target_bindings": [
+      "default_l5_module2_cv2_conv",
+      "default_l5_module5_conv",
+      "default_l5_input_CHW4_to_CHW32"
+    ],
+    "diagnostic_binary_unchanged": true,
+    "report_api_unchanged": true,
+    "formal_measurement_exists": false,
+    "counter_measurement_exists": false,
+    "active_gpu_processes": [],
+    "sudo": {
+      "returncode": 1,
+      "stderr": "sudo: 需要密码\n"
+    }
+  },
+  "readiness": {
+    "host_files": 93,
+    "board_files": 78,
+    "required_inputs_checked": 76,
+    "actual_entry_assets_checked": 71,
+    "formal_rounds": 8,
+    "profiles": 2,
+    "new_actual_mapping_runs": 1,
+    "reused_control_mappings": 1,
+    "bounded_counter_cases": 6,
+    "first_payload_gate": true,
+    "preflight_before_sudo": true
+  },
+  "build": {
+    "execution": {
+      "returncode": 0,
+      "wall_seconds": 1072.2327203410023
+    },
+    "actual_memory_pool": "workspace2048MiB,tacticSharedMem64KiB",
+    "skipped_Myelin_tactics": 10,
+    "final_returncode": 0
+  },
+  "quality_log_review": {
+    "default_l5/smoke_context1": {
+      "compatibility_warning_lines": [
+        "TensorRT [2] Using an engine plan file across different models of devices is not supported and is likely to affect performance or even cause errors or deadlock."
+      ],
+      "error_lines": []
+    },
+    "default_l5/smoke_context2": {
+      "compatibility_warning_lines": [
+        "TensorRT [2] Using an engine plan file across different models of devices is not supported and is likely to affect performance or even cause errors or deadlock."
+      ],
+      "error_lines": []
+    },
+    "default_l5/full_context1": {
+      "compatibility_warning_lines": [
+        "TensorRT [2] Using an engine plan file across different models of devices is not supported and is likely to affect performance or even cause errors or deadlock."
+      ],
+      "error_lines": []
+    },
+    "shmem64_l5/smoke_context1": {
+      "compatibility_warning_lines": [],
+      "error_lines": []
+    },
+    "shmem64_l5/smoke_context2": {
+      "compatibility_warning_lines": [],
+      "error_lines": []
+    },
+    "shmem64_l5/full_context1": {
+      "compatibility_warning_lines": [],
+      "error_lines": []
+    }
+  },
+  "previous_incomplete_readiness": {
+    "host_files": 89,
+    "board_files": 77,
+    "formal_rounds": 8,
+    "profiles": 2,
+    "new_actual_mapping_runs": 1,
+    "reused_control_mappings": 1,
+    "bounded_counter_cases": 6,
+    "first_payload_gate": true,
+    "completeness_accepted": false,
+    "superseded_by": "missing_plan_repair_20261026_v1"
+  },
+  "startup_failure_repair": {
+    "reason": "Top-level ncu_plan.json generated on host but omitted from staging/READY; previous hash checks accepted an incomplete file set.",
+    "failed_before_measurement_or_inference": true,
+    "original_failure_log_sha256": "7bc7194169e0048a32b5042790b42648ee381198779287b323bcaa777aec69ec",
+    "old_ready_sha256": "cce3030ee139fa8436819579fc6eda149096be4b4911d52957e19d2b7ebc300f",
+    "original_model_and_runtime_unchanged": true,
+    "full_val_not_repeated": true,
+    "changes": [
+      "Include top-level plan in staging and READY",
+      "Require complete dependency set in READY and match file hashes",
+      "Validate formal/counter stage separation and all single-batch launcher arguments",
+      "Run actual collector preflight before sudo or measurement creation"
+    ],
+    "tests": {
+      "shmem_tests": 13,
+      "prior_tool_tests": 18,
+      "old_actual_stage_rejected": true,
+      "actual_board_entry_passed": true
+    },
+    "host_failure_snapshot_files_verified": 86,
+    "board_failure_snapshot_files_verified": 46,
+    "repair_directory": "outputs/modelopt_shmem_20261026_v1/missing_plan_repair_20261026_v1"
+  },
+  "subsequent_completed_result": "docs/results/modelopt-shmem-performance-2026-10-26.json"
+}

@@ -1,0 +1,2687 @@
+{
+  "date": "2026-10-27",
+  "status": "local_screen_pass_counter_exec_repair_ready_full_engine_pending",
+  "scope": "one model.2.m.0 Concat/Q boundary and hardware-efficiency evidence method",
+  "parent_graph_sha256": "c1ae43da6939c9911c7b65ba3ac97bea7a53e99e32fff53f5363aa7cda26c204",
+  "prior_reference": {
+    "scope": "Next Batch4/Context2 model-optimization reference only; no deployment/video acceptance.",
+    "adopted_contexts": [
+      2
+    ],
+    "context1_gain_established": false,
+    "label": "packed_l5",
+    "engine": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/engines/packed_l5/model.engine",
+      "sha256": "ca0d49b40c3331342fbcd06b7ba31f95d13f446be9a0d92d28c1339f26d75b9c",
+      "onnx_sha256": "c1ae43da6939c9911c7b65ba3ac97bea7a53e99e32fff53f5363aa7cda26c204",
+      "label": "packed_l5",
+      "batch": 4,
+      "builder_level": 5,
+      "tiling_level": 0,
+      "workspace_mib": 2048,
+      "max_aux_streams": 0,
+      "tactic_shared_memory_limit_bytes": null,
+      "quality_accepted": false,
+      "performance_accepted": false,
+      "runtime_extension_sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00"
+    },
+    "runtime_extension": {
+      "scope": "Original RAW Runtime plus native input-quantize/CHW32-pack version1 Plugin; same preload on both Engines, no Runtime recompile.",
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+      "sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+      "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
+      "plugin_name": "VisDroneInputQuantizePack",
+      "plugin_version": "1",
+      "plugin_namespace": "JetsonVisDrone",
+      "local_timing_review_sha256": "f5d07bd11f085ca41dea032cd7bced8044d977b1ac66649dda1854fe9e085fee",
+      "local_correctness_scope": "Generated/real quantization and full preparation+Conv neighborhood exact.",
+      "local_process_memory_available": true
+    },
+    "runner_sha256": "7bf4bc8e2450ffa932b8830d659c005f147ab6cd9f833efaec53f61c04e56f9f",
+    "quality_gate_sha256": "04460474bf2ca2ec9de271398f5bf1400b8ad45651e44042904f5286798d3f60",
+    "formal_result": "docs/results/modelopt-input-pack-performance-2026-10-27.json",
+    "decision_reason": "仅限定Batch4/Context2：同轮容量提高1.049%，四组配对均提高，RAW批P95/P99均改善；全部原质量线通过，INT8/FP16有效MAC不变。Context1平均变化很小且两组配对退化，收益未确立。短测不证明统计显著或长期稳定，板级平均输入功耗略增，完整温功频率逐项列于下表。"
+  },
+  "method": [
+    {
+      "topic": "访存合并",
+      "diagnosis": "先按每条全局内存指令的lane地址、访问宽度、活跃掩码求理论32B sector集合，再与L1TEX requests/sectors和excessive wavefronts比较；区分读/写。",
+      "invalid_inference": "sectors/request必须按32/64/128-bit及有效lane归一化；低命中率或高long scoreboard不直接证明不合并。",
+      "status": "method_defined_evidence_gap_reviewed"
+    },
+    {
+      "topic": "向量化读写",
+      "diagnosis": "检查对齐、类型别名、实际SASS LDG/STG宽度与动态指令/sector；同时统计有效字节和物理填充。",
+      "invalid_inference": "128-bit store只证明编译路径有该指令，不证明warp合并、有效带宽或更快；矢量化可能增加寄存器/指令和空通道流量。",
+      "status": "method_defined_evidence_gap_reviewed"
+    },
+    {
+      "topic": "寄存器压力与spill",
+      "diagnosis": "核对实际numRegs、block限制、每SM寄存器分配粒度、活跃/eligible/issued warps及LOCAL load/store；以改变寄存器后邻域时间检验。",
+      "invalid_inference": "低occupancy、静态LOCAL=0、寄存器较少均不足以证明资源已最优；强限寄存器可能引入spill。",
+      "status": "method_defined_evidence_gap_reviewed"
+    },
+    {
+      "topic": "线程布局与尾部",
+      "diagnosis": "把thread/block/grid映射到N、通道组、像素与16B片段，计算每warp访问、每SM波次数和尾波；检查分支/有效线程/SM不均衡。",
+      "invalid_inference": "更多线程或更高occupancy不是目标；小grid、尾波、分支和地址算术可能限制发射。",
+      "status": "method_defined_evidence_gap_reviewed"
+    },
+    {
+      "topic": "L1/L2与DRAM",
+      "diagnosis": "分别查看各层吞吐、sector读写与命中/未命中；若有可用DRAM字节/带宽计数再判断外存，结合已知逻辑账本。",
+      "invalid_inference": "当前旧报告没有直接DRAM；NCU查询本轮普通用户虽退出0但打印权限错误，视为未取得可用列表。GA10B未提供的指标记不可用，不能补零或用L2字节冒充DRAM。",
+      "status": "method_defined_evidence_gap_reviewed"
+    },
+    {
+      "topic": "共享内存与bank",
+      "diagnosis": "结合每块静态/动态/驱动保留共享内存、bank冲突、barrier stall、驻留限制和数据复用判断是否值得分块。",
+      "invalid_inference": "Orin CC8.7实际属性单独核验，不借用A100/CC8.6容量。旧64KiB实验是负结果；本轮不能直接重试同类全局限制。",
+      "status": "method_defined_evidence_gap_reviewed"
+    },
+    {
+      "topic": "Tensor Core有效工作",
+      "diagnosis": "核对实际函数、数据类型、IMMA/HMMA动态指令族、tile/grid及Tensor管线活跃，分母用有用Conv/MatMul MAC并另记零填充。",
+      "invalid_inference": "Tensor活跃率、营销TOPS和低驻留不能单独证明高/低硬件效率；非矩阵quantize/packing不应为了使用Tensor Core改成更多计算。",
+      "status": "method_defined_evidence_gap_reviewed"
+    },
+    {
+      "topic": "Kernel流水线与延迟隐藏",
+      "diagnosis": "把eligible/issued warps、long/short scoreboard、math/LSU throttle、barrier与SASS依赖/预取联系；卷积检查可见的异步copy与分块资源。",
+      "invalid_inference": "stall比例不是耗时可减比例；cp.async适合有复用的global→shared流水，不自动改善单次读写packing。不能把某stall当唯一原因。",
+      "status": "method_defined_evidence_gap_reviewed"
+    },
+    {
+      "topic": "算术与地址指令",
+      "diagnosis": "区分INT地址、转换/舍入、除法、特殊函数和FMA，查看实际执行指令与管线压力，检查常量除法和溢出边界。",
+      "invalid_inference": "静态opcode记录含条件路径；不等于动态次数，也不能未经数值验证用近似倒数或fast-math。",
+      "status": "method_defined_evidence_gap_reviewed"
+    },
+    {
+      "topic": "roofline与下界",
+      "diagnosis": "以同一输入/同一kernel的有用工作和相应存储层字节算强度，区分必要输出/填充/中间流量；只有带宽/计算上限口径匹配才画roofline。",
+      "invalid_inference": "未采到DRAM时不画伪DRAM roofline，不将逻辑字节/时间称为实测DRAM带宽；以受控相邻Kernel对照作可达性证据。",
+      "status": "method_defined_evidence_gap_reviewed"
+    },
+    {
+      "topic": "启动、并发与系统环境",
+      "diagnosis": "先看既有时间线的适用身份；保持普通enqueue/allocator/预热/频率策略，独立记录CPU提交、GPU间隙和C1/C2。",
+      "invalid_inference": "C1单kernel NCU重放不能证明C2竞争、整Engine收益或视频E2E；正式容量无插桩，诊断独立。",
+      "status": "method_defined_evidence_gap_reviewed"
+    },
+    {
+      "topic": "验证链与反证",
+      "diagnosis": "每项保留观察→竞争假设→最小补采→干预后预期→反例→结论置信度；统一绑定Engine/库/输入/函数/grid/block/工具版本。",
+      "invalid_inference": "必须通过逐值/原质量线和同轮整体计时。指标改善但完整邻域或Engine变慢不采用；不宣称已达到高硬件效率或极限。",
+      "status": "method_defined_evidence_gap_reviewed"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NVIDIA Nsight Compute Profiling Guide",
+      "url": "https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html",
+      "accessed": "2026-10-27",
+      "scope": "metric meaning, memory requests/sectors, replay and overhead"
+    },
+    {
+      "title": "NVIDIA CUDA C++ Best Practices Guide",
+      "url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
+      "accessed": "2026-10-27",
+      "scope": "coalescing, effective versus actual traffic, registers and occupancy"
+    },
+    {
+      "title": "NVIDIA Ampere Tuning Guide",
+      "url": "https://docs.nvidia.com/cuda/ampere-tuning-guide/index.html",
+      "accessed": "2026-10-27",
+      "scope": "async global-to-shared copy and pipeline; architecture limits must use actual Orin properties"
+    }
+  ],
+  "evidence_levels": [
+    "direct observed same identity",
+    "corroborated with bounded alternative explanations",
+    "hypothesis requiring counterfactual measurement",
+    "unavailable; no efficiency conclusion"
+  ],
+  "input_pack_existing_evidence": {
+    "scope": "Offline cuobjdump only, no new GPU/kernel/NCU execution.",
+    "library_sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+    "architecture": "sm87",
+    "registers_per_thread": 18,
+    "stack_bytes": 0,
+    "shared_bytes": 0,
+    "local_bytes": 0,
+    "static_vector_store_records": 2,
+    "raw_sha256": {
+      "offline_cuda/sass_command.json": "2ec24be485a2d8e0c81e0158c844573eb2826ff02c688af190f8b03105aa3ada",
+      "offline_cuda/sass_execution.json": "972ff950f868d5de8047e8d6dbdc89fe43ec29ecb07a427780baad4cacc7c4d7",
+      "offline_cuda/resources.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "offline_cuda/sass.log": "4263c3657fa4603f84341b8b1f473a0323629cd5aa9c788aaf1b791df0f68165",
+      "offline_cuda/resources.log": "ba0067a273e73608d23861f45774030b75e04e268a1bfb2109d9f49f89ff3f41",
+      "offline_cuda/resources_command.json": "6c5e2ccc34fe2e14d93fc240e1657be4505d1fa365a5c8fae68fa8d7bcab4174",
+      "offline_cuda/resources_execution.json": "2774340be8ad5323bc375bc72e741f354c834216faa84324a6a9c6b3f98a6a7b",
+      "offline_cuda/sass.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "interpretation": "Compiled kernel contains two128-bit global store instructions, consistent with complete physicalC32 output. Static resources/opcode records are not runtime traffic, bandwidth, occupancy or speedup evidence."
+  },
+  "input_pack_hardware_efficiency_proven": false,
+  "old_NCU": {
+    "summary_sha256": "0b4748a420e608bbec1b6337bcdfd6164d74cf492b5bc4c1bd3a5e99c1a3973b",
+    "audited": true,
+    "scope": "old selected kernels only; not the newly selected input-pack or future concat Plugin",
+    "selected_cases": {
+      "builder_l5_module2_cv2_conv": {
+        "kernel_name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1_swish_execute_kernel_trt",
+        "metrics": {
+          "gpu__time_duration.sum": {
+            "value": 1634688.0,
+            "unit": "ns",
+            "raw_value": "1634688.0"
+          },
+          "l1tex__throughput.avg.pct_of_peak_sustained_elapsed": {
+            "value": 48.379299705992665,
+            "unit": "%",
+            "raw_value": "48.379299705992665"
+          },
+          "lts__t_sector_hit_rate.pct": {
+            "value": 85.697564706409,
+            "unit": "%",
+            "raw_value": "85.697564706409"
+          },
+          "lts__t_sectors_op_read.sum": {
+            "value": 7416172.0,
+            "unit": "sector",
+            "raw_value": "7416172.0"
+          },
+          "lts__t_sectors_op_write.sum": {
+            "value": 1228813.0,
+            "unit": "sector",
+            "raw_value": "1228813.0"
+          },
+          "lts__throughput.avg.pct_of_peak_sustained_elapsed": {
+            "value": 34.9551927947443,
+            "unit": "%",
+            "raw_value": "34.9551927947443"
+          },
+          "sm__cycles_elapsed.avg.per_second": {
+            "value": 1011214372.4062328,
+            "unit": "hz",
+            "raw_value": "1011214372.4062328"
+          },
+          "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+            "value": 55.75250148213573,
+            "unit": "%",
+            "raw_value": "55.75250148213573"
+          },
+          "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+            "value": 55.75250148213573,
+            "unit": "%",
+            "raw_value": "55.75250148213573"
+          },
+          "sm__warps_active.avg.pct_of_peak_sustained_active": {
+            "value": 16.335361135848846,
+            "unit": "%",
+            "raw_value": "16.335361135848846"
+          },
+          "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+            "value": 11.006391928366284,
+            "unit": "%",
+            "raw_value": "11.006391928366284"
+          },
+          "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": {
+            "value": 4.444625934845958,
+            "unit": "%",
+            "raw_value": "4.444625934845958"
+          },
+          "sm__inst_executed_pipe_tensor_op_imma.sum": {
+            "value": 3686400.0,
+            "unit": "inst",
+            "raw_value": "3686400.0"
+          },
+          "sm__inst_executed_pipe_tensor_op_hmma.sum": {
+            "value": 0.0,
+            "unit": "inst",
+            "raw_value": "0.0"
+          }
+        },
+        "resources": {
+          "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+          "telemetry": {
+            "timestamp_resolution_seconds": 1,
+            "interval_ms": 100,
+            "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+            "measured_loop_start_unix_ns": 1792994905798197350,
+            "measured_loop_end_unix_ns": 1792995012702112066,
+            "selected_samples": 932,
+            "all_samples": 932,
+            "first_selected_epoch_second": 1792994905,
+            "last_selected_epoch_second": 1792995012,
+            "metrics": {
+              "gpu_mhz_min": {
+                "count": 932,
+                "minimum": 1001.0,
+                "mean": 1012.3540772532189,
+                "maximum": 1019.0
+              },
+              "gpu_mhz_max": {
+                "count": 932,
+                "minimum": 1001.0,
+                "mean": 1012.3540772532189,
+                "maximum": 1019.0
+              },
+              "cpu_mhz_min": {
+                "count": 932,
+                "minimum": 729.0,
+                "mean": 1208.9871244635194,
+                "maximum": 1728.0
+              },
+              "cpu_mhz_max": {
+                "count": 932,
+                "minimum": 729.0,
+                "mean": 1622.5396995708154,
+                "maximum": 1728.0
+              },
+              "emc_mhz": {
+                "count": 932,
+                "minimum": 2133.0,
+                "mean": 2558.4849785407723,
+                "maximum": 3199.0
+              },
+              "cpu_temperature_c": {
+                "count": 932,
+                "minimum": 51.906,
+                "mean": 54.351253218884125,
+                "maximum": 56.562
+              },
+              "gpu_temperature_c": {
+                "count": 932,
+                "minimum": 52.843,
+                "mean": 56.1713025751073,
+                "maximum": 59.437
+              },
+              "board_power_w": {
+                "count": 932,
+                "minimum": 5.938,
+                "mean": 13.03179077253219,
+                "maximum": 20.973
+              },
+              "ram_used_mb": {
+                "count": 932,
+                "minimum": 1484.0,
+                "mean": 2078.6351931330473,
+                "maximum": 2310.0
+              },
+              "ram_total_mb": {
+                "count": 932,
+                "minimum": 7485.0,
+                "mean": 7485.0,
+                "maximum": 7485.0
+              },
+              "cpu_util_percent": {
+                "count": 932,
+                "minimum": 0.0,
+                "mean": 33.32278254649499,
+                "maximum": 63.5
+              },
+              "gpu_util_percent": {
+                "count": 932,
+                "minimum": 0.0,
+                "mean": 37.662017167381975,
+                "maximum": 99.0
+              },
+              "emc_util_percent": {
+                "count": 932,
+                "minimum": 0.0,
+                "mean": 17.685622317596568,
+                "maximum": 37.0
+              },
+              "cpu_listed_cores": {
+                "count": 932,
+                "minimum": 6,
+                "mean": 6.0,
+                "maximum": 6
+              }
+            }
+          },
+          "rss_mib": {
+            "count": 1063,
+            "minimum": 0.25390625,
+            "mean": 6.092904809501411,
+            "maximum": 6.1640625
+          },
+          "observed_lifetime_hwm_mib": {
+            "count": 1063,
+            "minimum": 0.25390625,
+            "mean": 6.2368407514111,
+            "maximum": 6.25
+          }
+        },
+        "power_mode": {
+          "name": "25W",
+          "id": 1
+        },
+        "scope": "One selected kernel under application replay/C1; excludes warmup. Not whole module or formal latency. No direct DRAM counters. RSS is sudo/timeout/profiler wrapper, not target Runtime."
+      },
+      "builder_l5_module5_conv": {
+        "kernel_name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x256x64_stage4_warpsize2x4x1_g1_tensor16x8x32_t1r3s3_swish_execute_kernel_trt",
+        "metrics": {
+          "gpu__time_duration.sum": {
+            "value": 3105760.0,
+            "unit": "ns",
+            "raw_value": "3105760.0"
+          },
+          "l1tex__throughput.avg.pct_of_peak_sustained_elapsed": {
+            "value": 60.90256837635949,
+            "unit": "%",
+            "raw_value": "60.90256837635949"
+          },
+          "lts__t_sector_hit_rate.pct": {
+            "value": 67.4604513372608,
+            "unit": "%",
+            "raw_value": "67.4604513372608"
+          },
+          "lts__t_sectors_op_read.sum": {
+            "value": 10653260.0,
+            "unit": "sector",
+            "raw_value": "10653260.0"
+          },
+          "lts__t_sectors_op_write.sum": {
+            "value": 153613.0,
+            "unit": "sector",
+            "raw_value": "153613.0"
+          },
+          "lts__throughput.avg.pct_of_peak_sustained_elapsed": {
+            "value": 23.682070274488893,
+            "unit": "%",
+            "raw_value": "23.682070274488893"
+          },
+          "sm__cycles_elapsed.avg.per_second": {
+            "value": 746819458.0392561,
+            "unit": "hz",
+            "raw_value": "746819458.0392561"
+          },
+          "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+            "value": 89.40081278169491,
+            "unit": "%",
+            "raw_value": "89.40081278169491"
+          },
+          "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+            "value": 89.40081278169491,
+            "unit": "%",
+            "raw_value": "89.40081278169491"
+          },
+          "sm__warps_active.avg.pct_of_peak_sustained_active": {
+            "value": 16.613524537244597,
+            "unit": "%",
+            "raw_value": "16.613524537244597"
+          },
+          "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+            "value": 2.1647596683175294,
+            "unit": "%",
+            "raw_value": "2.1647596683175294"
+          },
+          "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": {
+            "value": 36.898488152218725,
+            "unit": "%",
+            "raw_value": "36.898488152218725"
+          },
+          "sm__inst_executed_pipe_tensor_op_imma.sum": {
+            "value": 8294400.0,
+            "unit": "inst",
+            "raw_value": "8294400.0"
+          },
+          "sm__inst_executed_pipe_tensor_op_hmma.sum": {
+            "value": 0.0,
+            "unit": "inst",
+            "raw_value": "0.0"
+          }
+        },
+        "resources": {
+          "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+          "telemetry": {
+            "timestamp_resolution_seconds": 1,
+            "interval_ms": 100,
+            "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+            "measured_loop_start_unix_ns": 1792995119587980123,
+            "measured_loop_end_unix_ns": 1792995227003886876,
+            "selected_samples": 926,
+            "all_samples": 926,
+            "first_selected_epoch_second": 1792995119,
+            "last_selected_epoch_second": 1792995227,
+            "metrics": {
+              "gpu_mhz_min": {
+                "count": 926,
+                "minimum": 1002.0,
+                "mean": 1012.3023758099353,
+                "maximum": 1019.0
+              },
+              "gpu_mhz_max": {
+                "count": 926,
+                "minimum": 1002.0,
+                "mean": 1012.3023758099353,
+                "maximum": 1019.0
+              },
+              "cpu_mhz_min": {
+                "count": 926,
+                "minimum": 729.0,
+                "mean": 1227.9935205183585,
+                "maximum": 1728.0
+              },
+              "cpu_mhz_max": {
+                "count": 926,
+                "minimum": 729.0,
+                "mean": 1627.4956803455723,
+                "maximum": 1728.0
+              },
+              "emc_mhz": {
+                "count": 926,
+                "minimum": 2133.0,
+                "mean": 2565.8466522678186,
+                "maximum": 3199.0
+              },
+              "cpu_temperature_c": {
+                "count": 926,
+                "minimum": 52.875,
+                "mean": 54.451369330453566,
+                "maximum": 56.343
+              },
+              "gpu_temperature_c": {
+                "count": 926,
+                "minimum": 53.875,
+                "mean": 56.31926781857452,
+                "maximum": 58.968
+              },
+              "board_power_w": {
+                "count": 926,
+                "minimum": 5.938,
+                "mean": 13.040299136069114,
+                "maximum": 20.934
+              },
+              "ram_used_mb": {
+                "count": 926,
+                "minimum": 1579.0,
+                "mean": 2162.085313174946,
+                "maximum": 2395.0
+              },
+              "ram_total_mb": {
+                "count": 926,
+                "minimum": 7485.0,
+                "mean": 7485.0,
+                "maximum": 7485.0
+              },
+              "cpu_util_percent": {
+                "count": 926,
+                "minimum": 0.0,
+                "mean": 33.53689704823614,
+                "maximum": 60.5
+              },
+              "gpu_util_percent": {
+                "count": 926,
+                "minimum": 0.0,
+                "mean": 38.08099352051836,
+                "maximum": 99.0
+              },
+              "emc_util_percent": {
+                "count": 926,
+                "minimum": 0.0,
+                "mean": 17.454643628509718,
+                "maximum": 36.0
+              },
+              "cpu_listed_cores": {
+                "count": 926,
+                "minimum": 6,
+                "mean": 6.0,
+                "maximum": 6
+              }
+            }
+          },
+          "rss_mib": {
+            "count": 1068,
+            "minimum": 0.390625,
+            "mean": 6.08822346090824,
+            "maximum": 6.09375
+          },
+          "observed_lifetime_hwm_mib": {
+            "count": 1068,
+            "minimum": 0.390625,
+            "mean": 6.088845242275281,
+            "maximum": 6.12109375
+          }
+        },
+        "power_mode": {
+          "name": "25W",
+          "id": 1
+        },
+        "scope": "One selected kernel under application replay/C1; excludes warmup. Not whole module or formal latency. No direct DRAM counters. RSS is sudo/timeout/profiler wrapper, not target Runtime."
+      },
+      "builder_l5_input_CHW4_to_CHW32": {
+        "kernel_name": "cuInt8::ncqhw4ToNc32hw32(const char4 *, char4 *, nvinfer1::rt::ReducedDivisorBase<int>, int, int, nvinfer1::rt::ReducedDivisorBase<int>, nvinfer1::rt::ReducedDivisorBase<int>, int, int, const float *, const float *)",
+        "metrics": {
+          "gpu__time_duration.sum": {
+            "value": 2125440.0,
+            "unit": "ns",
+            "raw_value": "2125440.0"
+          },
+          "l1tex__throughput.avg.pct_of_peak_sustained_elapsed": {
+            "value": 29.98199825649651,
+            "unit": "%",
+            "raw_value": "29.98199825649651"
+          },
+          "lts__t_sector_hit_rate.pct": {
+            "value": 94.11430891908704,
+            "unit": "%",
+            "raw_value": "94.11430891908704"
+          },
+          "lts__t_sectors_op_read.sum": {
+            "value": 204969.0,
+            "unit": "sector",
+            "raw_value": "204969.0"
+          },
+          "lts__t_sectors_op_write.sum": {
+            "value": 3276813.0,
+            "unit": "sector",
+            "raw_value": "3276813.0"
+          },
+          "lts__throughput.avg.pct_of_peak_sustained_elapsed": {
+            "value": 25.9371294119619,
+            "unit": "%",
+            "raw_value": "25.9371294119619"
+          },
+          "sm__cycles_elapsed.avg.per_second": {
+            "value": 1008713019.4218609,
+            "unit": "hz",
+            "raw_value": "1008713019.4218609"
+          },
+          "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+            "value": 1.1940526847761548,
+            "unit": "%",
+            "raw_value": "1.1940526847761548"
+          },
+          "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+            "value": 61.50656915547359,
+            "unit": "%",
+            "raw_value": "61.50656915547359"
+          },
+          "sm__warps_active.avg.pct_of_peak_sustained_active": {
+            "value": 91.56816354939895,
+            "unit": "%",
+            "raw_value": "91.56816354939895"
+          },
+          "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct": {
+            "value": 58.636980817315056,
+            "unit": "%",
+            "raw_value": "58.636980817315056"
+          },
+          "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct": {
+            "value": 3.1553159369627903,
+            "unit": "%",
+            "raw_value": "3.1553159369627903"
+          },
+          "sm__inst_executed_pipe_tensor_op_imma.sum": {
+            "value": 0.0,
+            "unit": "inst",
+            "raw_value": "0.0"
+          },
+          "sm__inst_executed_pipe_tensor_op_hmma.sum": {
+            "value": 409600.0,
+            "unit": "inst",
+            "raw_value": "409600.0"
+          }
+        },
+        "resources": {
+          "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+          "telemetry": {
+            "timestamp_resolution_seconds": 1,
+            "interval_ms": 100,
+            "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+            "measured_loop_start_unix_ns": 1792995332975039574,
+            "measured_loop_end_unix_ns": 1792995441790049325,
+            "selected_samples": 947,
+            "all_samples": 947,
+            "first_selected_epoch_second": 1792995332,
+            "last_selected_epoch_second": 1792995441,
+            "metrics": {
+              "gpu_mhz_min": {
+                "count": 947,
+                "minimum": 1003.0,
+                "mean": 1012.3717001055966,
+                "maximum": 1019.0
+              },
+              "gpu_mhz_max": {
+                "count": 947,
+                "minimum": 1003.0,
+                "mean": 1012.3717001055966,
+                "maximum": 1019.0
+              },
+              "cpu_mhz_min": {
+                "count": 947,
+                "minimum": 729.0,
+                "mean": 1233.828933474129,
+                "maximum": 1728.0
+              },
+              "cpu_mhz_max": {
+                "count": 947,
+                "minimum": 729.0,
+                "mean": 1627.4508975712777,
+                "maximum": 1728.0
+              },
+              "emc_mhz": {
+                "count": 947,
+                "minimum": 2133.0,
+                "mean": 2572.0073917634636,
+                "maximum": 3199.0
+              },
+              "cpu_temperature_c": {
+                "count": 947,
+                "minimum": 52.375,
+                "mean": 53.8595227032735,
+                "maximum": 55.656
+              },
+              "gpu_temperature_c": {
+                "count": 947,
+                "minimum": 53.343,
+                "mean": 55.65578247096093,
+                "maximum": 58.656
+              },
+              "board_power_w": {
+                "count": 947,
+                "minimum": 5.898,
+                "mean": 12.966222808870118,
+                "maximum": 20.895
+              },
+              "ram_used_mb": {
+                "count": 947,
+                "minimum": 1635.0,
+                "mean": 2240.401267159451,
+                "maximum": 2454.0
+              },
+              "ram_total_mb": {
+                "count": 947,
+                "minimum": 7485.0,
+                "mean": 7485.0,
+                "maximum": 7485.0
+              },
+              "cpu_util_percent": {
+                "count": 947,
+                "minimum": 0.0,
+                "mean": 33.528335093277015,
+                "maximum": 58.833333333333336
+              },
+              "gpu_util_percent": {
+                "count": 947,
+                "minimum": 0.0,
+                "mean": 37.14783526927138,
+                "maximum": 99.0
+              },
+              "emc_util_percent": {
+                "count": 947,
+                "minimum": 0.0,
+                "mean": 17.2259767687434,
+                "maximum": 36.0
+              },
+              "cpu_listed_cores": {
+                "count": 947,
+                "minimum": 6,
+                "mean": 6.0,
+                "maximum": 6
+              }
+            }
+          },
+          "rss_mib": {
+            "count": 1082,
+            "minimum": 0.24609375,
+            "mean": 6.061027033271719,
+            "maximum": 6.06640625
+          },
+          "observed_lifetime_hwm_mib": {
+            "count": 1082,
+            "minimum": 0.24609375,
+            "mean": 6.112959941081331,
+            "maximum": 6.125
+          }
+        },
+        "power_mode": {
+          "name": "25W",
+          "id": 1
+        },
+        "scope": "One selected kernel under application replay/C1; excludes warmup. Not whole module or formal latency. No direct DRAM counters. RSS is sudo/timeout/profiler wrapper, not target Runtime."
+      }
+    },
+    "direct_DRAM_counters": false
+  },
+  "current_concat": {
+    "scale": 0.07818603515625,
+    "sibling_scale": 0.085205078125,
+    "scales_must_not_be_merged": true,
+    "residual_shape": [
+      4,
+      48,
+      160,
+      160
+    ],
+    "conv_shape": [
+      4,
+      48,
+      160,
+      160
+    ],
+    "output_shape": [
+      4,
+      96,
+      160,
+      160
+    ],
+    "same_round_native_layers": [
+      {
+        "index": 6,
+        "name": "Reformatting CopyNode for Output Tensor 0 to model.2.m.0.cv2.conv.weight + model.2.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.0/cv2/conv/Conv + PWN(/model.2/m.0/cv2/act/Sigmoid, /model.2/m.0/cv2/act/Mul)",
+        "type": "Reformat",
+        "average_ms": 0.5072192,
+        "percentage": 0.6195608673364525,
+        "inputs": [
+          {
+            "Name": "Reformatted Output Tensor 0 to model.2.m.0.cv2.conv.weight + model.2.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.0/cv2/conv/Conv + PWN(/model.2/m.0/cv2/act/Sigmoid, /model.2/m.0/cv2/act/Mul)",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "outputs": [
+          {
+            "Name": "/model.2/m.0/Concat_output_0_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "tactic": null,
+        "onnx_metadata": [],
+        "module_group": "model.2",
+        "module_attribution": "native name/port hint",
+        "category": "same_INT8_description_copy",
+        "upstream": [
+          {
+            "index": 5,
+            "name": "model.2.m.0.cv2.conv.weight + model.2.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.0/cv2/conv/Conv + PWN(/model.2/m.0/cv2/act/Sigmoid, /model.2/m.0/cv2/act/Mul)",
+            "type": "CaskConvolution",
+            "port": {
+              "Name": "Reformatted Output Tensor 0 to model.2.m.0.cv2.conv.weight + model.2.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.0/cv2/conv/Conv + PWN(/model.2/m.0/cv2/act/Sigmoid, /model.2/m.0/cv2/act/Mul)",
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                48,
+                160,
+                160
+              ],
+              "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+            },
+            "same_shape": true
+          }
+        ],
+        "downstream": [
+          {
+            "index": 22,
+            "name": "model.2.m.0.cv3.conv.weight + model.2.m.0.cv3.conv.weight_QuantizeLinear + /model.2/m.0/cv3/conv/Conv + PWN(/model.2/m.0/cv3/act/Sigmoid, /model.2/m.0/cv3/act/Mul)",
+            "type": "CaskConvolution",
+            "port": {
+              "Name": "/model.2/m.0/Concat_output_0_QuantizeLinear_Output",
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                96,
+                160,
+                160
+              ],
+              "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+            },
+            "same_shape": false
+          }
+        ]
+      },
+      {
+        "index": 21,
+        "name": "/model.2/m.0/Concat_/model.2/m.0/m/m.1/Add_output_0_clone_0 copy",
+        "type": "Reformat",
+        "average_ms": 0.4247496,
+        "percentage": 0.5188254517510601,
+        "inputs": [
+          {
+            "Name": "/model.2/m.0/Concat_/model.2/m.0/m/m.1/Add_output_0_clone_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Row major Int8 format"
+          }
+        ],
+        "outputs": [
+          {
+            "Name": "/model.2/m.0/Concat_output_0_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "tactic": null,
+        "onnx_metadata": [
+          "/model.2/m.0/Concat"
+        ],
+        "module_group": "model.2",
+        "module_attribution": "metadata",
+        "category": "same_INT8_layout",
+        "upstream": [
+          {
+            "index": 20,
+            "name": "__myl_MulMinMaxRounCast_myl20_0",
+            "type": "kgen",
+            "port": {
+              "Name": "/model.2/m.0/Concat_/model.2/m.0/m/m.1/Add_output_0_clone_0",
+              "Dimensions": [
+                4,
+                48,
+                160,
+                160
+              ],
+              "Format/Datatype": "Int8"
+            },
+            "same_shape": true
+          }
+        ],
+        "downstream": [
+          {
+            "index": 22,
+            "name": "model.2.m.0.cv3.conv.weight + model.2.m.0.cv3.conv.weight_QuantizeLinear + /model.2/m.0/cv3/conv/Conv + PWN(/model.2/m.0/cv3/act/Sigmoid, /model.2/m.0/cv3/act/Mul)",
+            "type": "CaskConvolution",
+            "port": {
+              "Name": "/model.2/m.0/Concat_output_0_QuantizeLinear_Output",
+              "Location": "Device",
+              "Dimensions": [
+                4,
+                96,
+                160,
+                160
+              ],
+              "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+            },
+            "same_shape": false
+          }
+        ]
+      }
+    ],
+    "profile_resources": {
+      "scope": "Entire separate profile process, including engine loading, warmup, unprofiled and instrumented passes; <=1 second telemetry boundary uncertainty. Not formal baseline resources.",
+      "telemetry": {
+        "timestamp_resolution_seconds": 1,
+        "interval_ms": 100,
+        "selection": "timestamp second intersects measured loop; boundary uncertainty <= 1 second",
+        "measured_loop_start_unix_ns": 1793106922689639260,
+        "measured_loop_end_unix_ns": 1793106943921328430,
+        "selected_samples": 189,
+        "all_samples": 189,
+        "first_selected_epoch_second": 1793106922,
+        "last_selected_epoch_second": 1793106943,
+        "metrics": {
+          "gpu_mhz_min": {
+            "count": 189,
+            "minimum": 995.0,
+            "mean": 1007.952380952381,
+            "maximum": 1019.0
+          },
+          "gpu_mhz_max": {
+            "count": 189,
+            "minimum": 995.0,
+            "mean": 1007.952380952381,
+            "maximum": 1019.0
+          },
+          "cpu_mhz_min": {
+            "count": 189,
+            "minimum": 364.0,
+            "mean": 718.1375661375662,
+            "maximum": 1728.0
+          },
+          "cpu_mhz_max": {
+            "count": 189,
+            "minimum": 729.0,
+            "mean": 1650.2010582010582,
+            "maximum": 1728.0
+          },
+          "emc_mhz": {
+            "count": 189,
+            "minimum": 2133.0,
+            "mean": 3148.2380952380954,
+            "maximum": 3199.0
+          },
+          "cpu_temperature_c": {
+            "count": 189,
+            "minimum": 60.656,
+            "mean": 62.04838624338625,
+            "maximum": 62.937
+          },
+          "gpu_temperature_c": {
+            "count": 189,
+            "minimum": 62.343,
+            "mean": 65.61620105820106,
+            "maximum": 66.25
+          },
+          "board_power_w": {
+            "count": 189,
+            "minimum": 7.814,
+            "mean": 20.712751322751323,
+            "maximum": 21.799
+          },
+          "ram_used_mb": {
+            "count": 189,
+            "minimum": 2281.0,
+            "mean": 2488.0158730158732,
+            "maximum": 2543.0
+          },
+          "ram_total_mb": {
+            "count": 189,
+            "minimum": 7485.0,
+            "mean": 7485.0,
+            "maximum": 7485.0
+          },
+          "cpu_util_percent": {
+            "count": 189,
+            "minimum": 0.0,
+            "mean": 14.821869488536157,
+            "maximum": 35.0
+          },
+          "gpu_util_percent": {
+            "count": 189,
+            "minimum": 0.0,
+            "mean": 93.52380952380952,
+            "maximum": 99.0
+          },
+          "emc_util_percent": {
+            "count": 189,
+            "minimum": 21.0,
+            "mean": 41.074074074074076,
+            "maximum": 44.0
+          },
+          "cpu_listed_cores": {
+            "count": 189,
+            "minimum": 6,
+            "mean": 6.0,
+            "maximum": 6
+          }
+        }
+      },
+      "rss_mib": {
+        "count": 210,
+        "minimum": 0.25390625,
+        "mean": 767.1563802083333,
+        "maximum": 778.703125
+      },
+      "observed_lifetime_hwm_mib": {
+        "count": 210,
+        "minimum": 0.25390625,
+        "mean": 767.2526227678571,
+        "maximum": 778.703125
+      }
+    },
+    "profile_power_mode": {
+      "name": "25W",
+      "id": 1
+    },
+    "copy_alias_offsets_known": false,
+    "branch_conv_quantization_already_fused": true
+  },
+  "proposed_traffic": {
+    "scope": "logical selected Concat preparation only, excluding common producer/consumer compute; exact physical alias writes still unresolved",
+    "residual_FP16_read_bytes": 9830400,
+    "conv_INT8_useful_read_bytes": 4915200,
+    "final_INT8_C96_write_bytes": 9830400,
+    "possibly_removed_residual_INT8_intermediate_write_and_read_bytes": 9830400,
+    "not_measured_DRAM": true
+  },
+  "native_probe": {
+    "pure_graph": "commute unchanged scalar Q through the selected Concat only; stop if native execution is already equivalent",
+    "candidate": "retain Conv-side Q fusion, fuse residual FP16 quantization with mixed-input CHW32 packing; no residual arithmetic change",
+    "required_tests": "native finite FP16 oracle, actual input fixture, complete both-branch-plus-cv3 output equality, Inspector/Tactic comparison; no full build before local screen"
+  },
+  "query_evidence": {
+    "report_sha256": "e1d4edc8eb67c61d9886899668158ea7e1deb063138c42084505d3020767709e",
+    "query_exitcode": 0,
+    "query_payload_contains_counter_permission_error": true,
+    "valid_metric_inventory": false,
+    "requires_sudo": true
+  },
+  "unchanged_constraints": {
+    "model": "YOLO26x",
+    "input": [
+      640,
+      640
+    ],
+    "precision_gates": "original AP/AP50/per-class losses unchanged",
+    "training": false,
+    "video": false,
+    "zero_extra_MACs": true
+  },
+  "qualification": {
+    "local_correctness_pass": true,
+    "local_performance_pass": false,
+    "local_performance_measured": false,
+    "full_model_built": false,
+    "full_val_pass": false,
+    "adopted": false
+  },
+  "updated_date": "2026-10-28",
+  "native_analysis_review": {
+    "status": "native_local_correctness_pass_full_model_unqualified",
+    "local_correctness_pass": true,
+    "full_model_quality_pass": false,
+    "local_performance_measured": false,
+    "conv_tactic_changes": 0,
+    "conv_quantization_fusion_retained": true,
+    "source_files_sha256": {
+      "tools/modelopt_concat.py": "f56eb86c6920f5d7485bcf7be3652da2373f2bf5ff8feefd17e4251d39fa171e",
+      "tools/concat_pack/concat_quantize_pack.cu": "adf3d316e7e4d734fe3a158fa6566691432139c6b5b8eaad6ec63d2195b66e4e",
+      "tools/concat_pack/check_concat.cpp": "7d3e05fd720f86d226ad6233159fa5f252bb864a362ba5c664b0c2d18d7a0772"
+    },
+    "candidate_comparison": {
+      "oracle": {
+        "elements": 9830400,
+        "mismatches": 0,
+        "reference_sha256": "39ad0b2ec3a2287744b1b506fd10a9f030cd11fb522b0d4767d42344c5727aa1",
+        "candidate_sha256": "39ad0b2ec3a2287744b1b506fd10a9f030cd11fb522b0d4767d42344c5727aa1"
+      },
+      "generated": {
+        "elements": 9830400,
+        "mismatches": 0,
+        "reference_sha256": "9ad39ad3b397b59592211543ce02336cb4b619e9ebd00fff9496d13b37a004fb",
+        "candidate_sha256": "9ad39ad3b397b59592211543ce02336cb4b619e9ebd00fff9496d13b37a004fb"
+      },
+      "real": {
+        "elements": 9830400,
+        "mismatches": 0,
+        "reference_sha256": "ac05a8271e29d24d34e70e74c718b4374752f1c790bd68659d0f82dc4132bb30",
+        "candidate_sha256": "ac05a8271e29d24d34e70e74c718b4374752f1c790bd68659d0f82dc4132bb30"
+      }
+    },
+    "reference_commuted_comparison": {
+      "generated": {
+        "input_sha256": "57f734d389d94aa828125fda5b4ba685f929163152de90ad0168ea368491c121",
+        "reference_sha256": "9ad39ad3b397b59592211543ce02336cb4b619e9ebd00fff9496d13b37a004fb",
+        "commuted_sha256": "9ad39ad3b397b59592211543ce02336cb4b619e9ebd00fff9496d13b37a004fb",
+        "byte_identical": true
+      },
+      "real": {
+        "input_sha256": "79d2c5f9a70f366e169579674626e2b7af4810f7dfa8ab3404f615fd4937b905",
+        "reference_sha256": "ac05a8271e29d24d34e70e74c718b4374752f1c790bd68659d0f82dc4132bb30",
+        "commuted_sha256": "ac05a8271e29d24d34e70e74c718b4374752f1c790bd68659d0f82dc4132bb30",
+        "byte_identical": true
+      }
+    },
+    "boundary_native_formula": {
+      "a": {
+        "FP32_divide": 11767,
+        "FP32_reciprocal": 11767,
+        "FP16_reciprocal_FP16_multiply": 0,
+        "unique_finite_FP16_patterns": 63488
+      },
+      "b": {
+        "FP32_divide": 0,
+        "FP32_reciprocal": 0,
+        "FP16_reciprocal_FP16_multiply": 11770,
+        "unique_finite_FP16_patterns": 63488
+      }
+    },
+    "original_scale": 0.07818603515625,
+    "effective_residual_inverse_FP16": 12.7890625,
+    "formula_scope": "Current native oracle, all63488 finite FP16 bit patterns per branch; not universal ONNX/TensorRT equivalence. Full generated/real neighborhood equality separately required and passed.",
+    "native_entry_counts": {
+      "reference": {
+        "NoOp": 3,
+        "CaskConvolution": 7,
+        "Reformat": 7,
+        "kgen": 3
+      },
+      "commuted": {
+        "NoOp": 1,
+        "CaskConvolution": 7,
+        "Reformat": 7,
+        "kgen": 3
+      },
+      "packed": {
+        "NoOp": 1,
+        "CaskConvolution": 7,
+        "Reformat": 5,
+        "kgen": 2,
+        "PluginV3": 1
+      }
+    },
+    "conv_tactics_changed": {
+      "commuted": [],
+      "packed": []
+    },
+    "packed_native_layers": [
+      {
+        "Name": "Reformatting CopyNode for Network Input images",
+        "LayerType": "NoOp",
+        "Inputs": [
+          {
+            "Name": "images",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "Reformatted images",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "TacticValue": "0x0000000000000000",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "model.2.m.0.cv1.conv.weight + model.2.m.0.cv1.conv.weight_QuantizeLinear + /model.2/m.0/cv1/conv/Conv + PWN(/model.2/m.0/cv1/act/Sigmoid, /model.2/m.0/cv1/act/Mul)",
+        "LayerType": "CaskConvolution",
+        "Inputs": [
+          {
+            "Name": "Reformatted images",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.2/m.0/cv1/act/Mul_output_0_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "ParameterType": "Convolution",
+        "Kernel": [
+          1,
+          1
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          0,
+          0
+        ],
+        "PostPadding": [
+          0,
+          0
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 48,
+        "Groups": 1,
+        "Weights": {
+          "Type": "Int8",
+          "Count": 4608
+        },
+        "Bias": {
+          "Type": "Float",
+          "Count": 48
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "SWISH",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_simple_t1r1s1_swish",
+        "TacticValue": "0xc1a4243b1f1cfe6d",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: model.2.m.0.cv1.conv.weight_QuantizeLinear]\u001e[ONNX Layer: /model.2/m.0/cv1/conv/Conv]\u001e[ONNX Layer: /model.2/m.0/cv1/act/Sigmoid]\u001e[ONNX Layer: /model.2/m.0/cv1/act/Mul]\u001e[ONNX Layer: /model.2/m.0/cv1/act/Mul_output_0_QuantizeLinear]\u001e[ONNX Layer: /model.2/Split_output_1_DequantizeLinear]\u001e[ONNX Layer: model.2.m.0.cv1.conv.weight_DequantizeLinear]"
+      },
+      {
+        "Name": "model.2.m.0.cv2.conv.weight + model.2.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.0/cv2/conv/Conv + PWN(/model.2/m.0/cv2/act/Sigmoid, /model.2/m.0/cv2/act/Mul)",
+        "LayerType": "CaskConvolution",
+        "Inputs": [
+          {
+            "Name": "Reformatted images",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.2/m.0/concat_branch_conv_q",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "ParameterType": "Convolution",
+        "Kernel": [
+          1,
+          1
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          0,
+          0
+        ],
+        "PostPadding": [
+          0,
+          0
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 48,
+        "Groups": 1,
+        "Weights": {
+          "Type": "Int8",
+          "Count": 4608
+        },
+        "Bias": {
+          "Type": "Float",
+          "Count": 48
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "SWISH",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_simple_t1r1s1_swish",
+        "TacticValue": "0xc1a4243b1f1cfe6d",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: model.2.m.0.cv2.conv.weight_QuantizeLinear]\u001e[ONNX Layer: /model.2/m.0/cv2/conv/Conv]\u001e[ONNX Layer: /model.2/m.0/cv2/act/Sigmoid]\u001e[ONNX Layer: /model.2/m.0/cv2/act/Mul]\u001e[ONNX Layer: /model.2/m.0/concat_branch_conv_QuantizeLinear]\u001e[ONNX Layer: /model.2/Split_output_1_DequantizeLinear]\u001e[ONNX Layer: model.2.m.0.cv2.conv.weight_DequantizeLinear]"
+      },
+      {
+        "Name": "/model.2/m.0/cv1/act/Mul_output_0_DequantizeLinear_clone_1",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.2/m.0/cv1/act/Mul_output_0_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.2/m.0/cv1/act/Mul_output_0_DequantizeLinear_Output_clone_1",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "QDQ",
+        "TacticValue": "0x0000000000000000",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: /model.2/m.0/cv1/act/Mul_output_0_DequantizeLinear]"
+      },
+      {
+        "Name": "model.2.m.0.m.0.cv1.conv.weight + model.2.m.0.m.0.cv1.conv.weight_QuantizeLinear + /model.2/m.0/m/m.0/cv1/conv/Conv + PWN(/model.2/m.0/m/m.0/cv1/act/Sigmoid, /model.2/m.0/m/m.0/cv1/act/Mul)",
+        "LayerType": "CaskConvolution",
+        "Inputs": [
+          {
+            "Name": "/model.2/m.0/cv1/act/Mul_output_0_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.2/m.0/m/m.0/cv1/act/Mul_output_0_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "ParameterType": "Convolution",
+        "Kernel": [
+          3,
+          3
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          1,
+          1
+        ],
+        "PostPadding": [
+          1,
+          1
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 48,
+        "Groups": 1,
+        "Weights": {
+          "Type": "Int8",
+          "Count": 20736
+        },
+        "Bias": {
+          "Type": "Float",
+          "Count": 48
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "SWISH",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_t1r3s3_swish",
+        "TacticValue": "0x3ac8602b2543f50d",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: model.2.m.0.m.0.cv1.conv.weight_QuantizeLinear]\u001e[ONNX Layer: /model.2/m.0/m/m.0/cv1/conv/Conv]\u001e[ONNX Layer: /model.2/m.0/m/m.0/cv1/act/Sigmoid]\u001e[ONNX Layer: /model.2/m.0/m/m.0/cv1/act/Mul]\u001e[ONNX Layer: /model.2/m.0/m/m.0/cv1/act/Mul_output_0_QuantizeLinear]\u001e[ONNX Layer: /model.2/m.0/cv1/act/Mul_output_0_DequantizeLinear]\u001e[ONNX Layer: model.2.m.0.m.0.cv1.conv.weight_DequantizeLinear]"
+      },
+      {
+        "Name": "model.2.m.0.m.0.cv2.conv.weight + model.2.m.0.m.0.cv2.conv.weight_QuantizeLinear + /model.2/m.0/m/m.0/cv2/conv/Conv",
+        "LayerType": "CaskConvolution",
+        "Inputs": [
+          {
+            "Name": "/model.2/m.0/m/m.0/cv1/act/Mul_output_0_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.2/m.0/m/m.0/cv2/conv/Conv_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+          }
+        ],
+        "ParameterType": "Convolution",
+        "Kernel": [
+          3,
+          3
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          1,
+          1
+        ],
+        "PostPadding": [
+          1,
+          1
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 48,
+        "Groups": 1,
+        "Weights": {
+          "Type": "Int8",
+          "Count": 20736
+        },
+        "Bias": {
+          "Type": "Float",
+          "Count": 48
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "NONE",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f16_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_t1r3s3",
+        "TacticValue": "0xe2bc5a4963d23ad0",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: model.2.m.0.m.0.cv2.conv.weight_QuantizeLinear]\u001e[ONNX Layer: /model.2/m.0/m/m.0/cv2/conv/Conv]\u001e[ONNX Layer: /model.2/m.0/m/m.0/cv1/act/Mul_output_0_DequantizeLinear]\u001e[ONNX Layer: model.2.m.0.m.0.cv2.conv.weight_DequantizeLinear]"
+      },
+      {
+        "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/model.2/m.0/m/m.0/cv2/act/Sigmoid, /model.2/m.0/m/m.0/cv2/act/Mul), /model.2/m.0/m/m.0/Add)",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.2/m.0/m/m.0/cv2/conv/Conv_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "Reformatted Input Tensor 0 to PWN(PWN(/model.2/m.0/m/m.0/cv2/act/Sigmoid, /model.2/m.0/m/m.0/cv2/act/Mul), /model.2/m.0/m/m.0/Add)",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "REFORMAT",
+        "TacticValue": "0x00000000000003ea",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_CastCastMulTanhMulAddMulAddCast_myl7_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "Reformatted Input Tensor 0 to PWN(PWN(/model.2/m.0/m/m.0/cv2/act/Sigmoid, /model.2/m.0/m/m.0/cv2/act/Mul), /model.2/m.0/m/m.0/Add)",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Half"
+          },
+          {
+            "Name": "/model.2/m.0/cv1/act/Mul_output_0_DequantizeLinear_Output_clone_1",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.2/m.0/m/m.0/Add_output_0",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_CastCastMulTanhMulAddMulAddCast_0xd4874cf64288954dc1750a46b8a66b8f",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: /model.2/m.0/m/m.0/cv2/act/Sigmoid]\u001e[ONNX Layer: /model.2/m.0/m/m.0/cv2/act/Mul]\u001e[ONNX Layer: /model.2/m.0/m/m.0/Add]"
+      },
+      {
+        "Name": "/model.2/m.0/m/m.0/Add_output_0_QuantizeLinear",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.2/m.0/m/m.0/Add_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.2/m.0/m/m.0/Add_output_0_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "QDQ",
+        "TacticValue": "0x00000000000003ea",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: /model.2/m.0/m/m.0/Add_output_0_QuantizeLinear]"
+      },
+      {
+        "Name": "/model.2/m.0/m/m.0/Add_output_0_DequantizeLinear_clone_1",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.2/m.0/m/m.0/Add_output_0_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.2/m.0/m/m.0/Add_output_0_DequantizeLinear_Output_clone_1",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "QDQ",
+        "TacticValue": "0x0000000000000000",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: /model.2/m.0/m/m.0/Add_output_0_DequantizeLinear]"
+      },
+      {
+        "Name": "model.2.m.0.m.1.cv1.conv.weight + model.2.m.0.m.1.cv1.conv.weight_QuantizeLinear + /model.2/m.0/m/m.1/cv1/conv/Conv + PWN(/model.2/m.0/m/m.1/cv1/act/Sigmoid, /model.2/m.0/m/m.1/cv1/act/Mul)",
+        "LayerType": "CaskConvolution",
+        "Inputs": [
+          {
+            "Name": "/model.2/m.0/m/m.0/Add_output_0_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.2/m.0/m/m.1/cv1/act/Mul_output_0_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "ParameterType": "Convolution",
+        "Kernel": [
+          3,
+          3
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          1,
+          1
+        ],
+        "PostPadding": [
+          1,
+          1
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 48,
+        "Groups": 1,
+        "Weights": {
+          "Type": "Int8",
+          "Count": 20736
+        },
+        "Bias": {
+          "Type": "Float",
+          "Count": 48
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "SWISH",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_t1r3s3_swish",
+        "TacticValue": "0x3ac8602b2543f50d",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: model.2.m.0.m.1.cv1.conv.weight_QuantizeLinear]\u001e[ONNX Layer: /model.2/m.0/m/m.1/cv1/conv/Conv]\u001e[ONNX Layer: /model.2/m.0/m/m.1/cv1/act/Sigmoid]\u001e[ONNX Layer: /model.2/m.0/m/m.1/cv1/act/Mul]\u001e[ONNX Layer: /model.2/m.0/m/m.1/cv1/act/Mul_output_0_QuantizeLinear]\u001e[ONNX Layer: /model.2/m.0/m/m.0/Add_output_0_DequantizeLinear]\u001e[ONNX Layer: model.2.m.0.m.1.cv1.conv.weight_DequantizeLinear]"
+      },
+      {
+        "Name": "model.2.m.0.m.1.cv2.conv.weight + model.2.m.0.m.1.cv2.conv.weight_QuantizeLinear + /model.2/m.0/m/m.1/cv2/conv/Conv",
+        "LayerType": "CaskConvolution",
+        "Inputs": [
+          {
+            "Name": "/model.2/m.0/m/m.1/cv1/act/Mul_output_0_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.2/m.0/m/m.1/cv2/conv/Conv_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+          }
+        ],
+        "ParameterType": "Convolution",
+        "Kernel": [
+          3,
+          3
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          1,
+          1
+        ],
+        "PostPadding": [
+          1,
+          1
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 48,
+        "Groups": 1,
+        "Weights": {
+          "Type": "Int8",
+          "Count": 20736
+        },
+        "Bias": {
+          "Type": "Float",
+          "Count": 48
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "NONE",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f16_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_t1r3s3",
+        "TacticValue": "0xe2bc5a4963d23ad0",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: model.2.m.0.m.1.cv2.conv.weight_QuantizeLinear]\u001e[ONNX Layer: /model.2/m.0/m/m.1/cv2/conv/Conv]\u001e[ONNX Layer: /model.2/m.0/m/m.1/cv1/act/Mul_output_0_DequantizeLinear]\u001e[ONNX Layer: model.2.m.0.m.1.cv2.conv.weight_DequantizeLinear]"
+      },
+      {
+        "Name": "Reformatting CopyNode for Input Tensor 0 to PWN(PWN(/model.2/m.0/m/m.1/cv2/act/Sigmoid, /model.2/m.0/m/m.1/cv2/act/Mul), /model.2/m.0/m/m.1/Add)",
+        "LayerType": "Reformat",
+        "Inputs": [
+          {
+            "Name": "/model.2/m.0/m/m.1/cv2/conv/Conv_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major FP16 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "Reformatted Input Tensor 0 to PWN(PWN(/model.2/m.0/m/m.1/cv2/act/Sigmoid, /model.2/m.0/m/m.1/cv2/act/Mul), /model.2/m.0/m/m.1/Add)",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          }
+        ],
+        "ParameterType": "Reformat",
+        "Origin": "REFORMAT",
+        "TacticValue": "0x00000000000003ea",
+        "StreamId": 0,
+        "Metadata": ""
+      },
+      {
+        "Name": "__myl_CastCastMulTanhMulAddMulAddCast_myl13_0",
+        "LayerType": "kgen",
+        "Inputs": [
+          {
+            "Name": "Reformatted Input Tensor 0 to PWN(PWN(/model.2/m.0/m/m.1/cv2/act/Sigmoid, /model.2/m.0/m/m.1/cv2/act/Mul), /model.2/m.0/m/m.1/Add)",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Half"
+          },
+          {
+            "Name": "/model.2/m.0/m/m.0/Add_output_0_DequantizeLinear_Output_clone_1",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.2/m.0/m/m.1/Add_output_0",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Half"
+          }
+        ],
+        "TacticName": "__myl_CastCastMulTanhMulAddMulAddCast_0xd4874cf64288954dc1750a46b8a66b8f",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: /model.2/m.0/m/m.1/cv2/act/Sigmoid]\u001e[ONNX Layer: /model.2/m.0/m/m.1/cv2/act/Mul]\u001e[ONNX Layer: /model.2/m.0/m/m.1/Add]"
+      },
+      {
+        "Name": "/model.2/m.0/ConcatQuantizePackPlugin",
+        "LayerType": "PluginV3",
+        "Inputs": [
+          {
+            "Name": "/model.2/m.0/m/m.1/Add_output_0",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+          },
+          {
+            "Name": "/model.2/m.0/concat_branch_conv_q",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              48,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "/model.2/m.0/Concat_output_0_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "PluginType": "VisDroneConcatQuantizePack",
+        "PluginVersion": "1",
+        "PluginMetadata": "[Metadata not provided by plugin]",
+        "TacticValue": "0x0000000000000000",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: /model.2/m.0/ConcatQuantizePackPlugin]"
+      },
+      {
+        "Name": "model.2.m.0.cv3.conv.weight + model.2.m.0.cv3.conv.weight_QuantizeLinear + /model.2/m.0/cv3/conv/Conv + PWN(/model.2/m.0/cv3/act/Sigmoid, /model.2/m.0/cv3/act/Mul)",
+        "LayerType": "CaskConvolution",
+        "Inputs": [
+          {
+            "Name": "/model.2/m.0/Concat_output_0_QuantizeLinear_Output",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "Outputs": [
+          {
+            "Name": "out",
+            "Location": "Device",
+            "Dimensions": [
+              4,
+              96,
+              160,
+              160
+            ],
+            "Format/Datatype": "Thirty-two wide channel vectorized row major Int8 format"
+          }
+        ],
+        "ParameterType": "Convolution",
+        "Kernel": [
+          1,
+          1
+        ],
+        "PaddingMode": "kEXPLICIT_ROUND_DOWN",
+        "PrePadding": [
+          0,
+          0
+        ],
+        "PostPadding": [
+          0,
+          0
+        ],
+        "Stride": [
+          1,
+          1
+        ],
+        "Dilation": [
+          1,
+          1
+        ],
+        "OutMaps": 96,
+        "Groups": 1,
+        "Weights": {
+          "Type": "Int8",
+          "Count": 9216
+        },
+        "Bias": {
+          "Type": "Float",
+          "Count": 96
+        },
+        "HasBias": 1,
+        "HasReLU": 0,
+        "HasSparseWeights": 0,
+        "HasDynamicFilter": 0,
+        "HasDynamicBias": 0,
+        "HasResidual": 0,
+        "ConvXAsActInputIdx": -1,
+        "BiasAsActInputIdx": -1,
+        "ResAsActInputIdx": -1,
+        "Activation": "SWISH",
+        "TacticName": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1_swish",
+        "TacticValue": "0x65a38dbc9e991257",
+        "StreamId": 0,
+        "Metadata": "[ONNX Layer: model.2.m.0.cv3.conv.weight_QuantizeLinear]\u001e[ONNX Layer: /model.2/m.0/cv3/conv/Conv]\u001e[ONNX Layer: /model.2/m.0/cv3/act/Sigmoid]\u001e[ONNX Layer: /model.2/m.0/cv3/act/Mul]\u001e[ONNX Layer: /model.2/m.0/cv3/act/Mul_output_0_QuantizeLinear]\u001e[ONNX Layer: /model.2/m.0/Concat_output_0_DequantizeLinear]\u001e[ONNX Layer: model.2.m.0.cv3.conv.weight_DequantizeLinear]"
+      }
+    ],
+    "pure_commutation_decision": "No separate performance run: same7 Convs/Tactics,7 Reformat and3 kgen remain; two NoOps disappear but no useful work elimination established. Not a proof of identical launch-level implementation.",
+    "diagnostic_qualification": {
+      "input_pack": {
+        "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/quant_packed.engine",
+        "input_directory": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/real_prefix",
+        "output_sha256": "8f8e2c8245e5df3ba6a112ed0cb86d1c5597e804f1f384cd94097b16f95cfd98",
+        "reference_sha256": "8f8e2c8245e5df3ba6a112ed0cb86d1c5597e804f1f384cd94097b16f95cfd98",
+        "meta": {
+          "scope": "native_fixture_execution_no_performance",
+          "io": [
+            {
+              "name": "images",
+              "input": true,
+              "dtype": 0,
+              "format": 0,
+              "physical_bytes": 19660800,
+              "logical_shape": [
+                4,
+                3,
+                640,
+                640
+              ],
+              "strides": [
+                1228800,
+                409600,
+                640,
+                1
+              ]
+            },
+            {
+              "name": "out",
+              "input": false,
+              "dtype": 2,
+              "format": 5,
+              "physical_bytes": 52428800,
+              "logical_shape": [
+                4,
+                3,
+                640,
+                640
+              ],
+              "strides": [
+                409600,
+                409600,
+                640,
+                1
+              ]
+            }
+          ],
+          "diagnostic": true,
+          "warm_batches": 2149,
+          "warm_RAW_seconds": 2.0007,
+          "formal_batches": 1,
+          "output_bytes": 52428800
+        }
+      },
+      "reference": {
+        "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_probe/neighborhood_reference.engine",
+        "input_directory": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/real_neighborhood",
+        "output_sha256": "ac05a8271e29d24d34e70e74c718b4374752f1c790bd68659d0f82dc4132bb30",
+        "reference_sha256": "ac05a8271e29d24d34e70e74c718b4374752f1c790bd68659d0f82dc4132bb30",
+        "meta": {
+          "scope": "native_fixture_execution_no_performance",
+          "io": [
+            {
+              "name": "images",
+              "input": true,
+              "dtype": 2,
+              "format": 5,
+              "physical_bytes": 9830400,
+              "logical_shape": [
+                4,
+                96,
+                160,
+                160
+              ],
+              "strides": [
+                76800,
+                25600,
+                160,
+                1
+              ]
+            },
+            {
+              "name": "out",
+              "input": false,
+              "dtype": 2,
+              "format": 5,
+              "physical_bytes": 9830400,
+              "logical_shape": [
+                4,
+                96,
+                160,
+                160
+              ],
+              "strides": [
+                76800,
+                25600,
+                160,
+                1
+              ]
+            }
+          ],
+          "diagnostic": true,
+          "warm_batches": 332,
+          "warm_RAW_seconds": 2.00029,
+          "formal_batches": 1,
+          "output_bytes": 9830400
+        }
+      },
+      "packed": {
+        "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/neighborhood_packed.engine",
+        "input_directory": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/real_neighborhood",
+        "output_sha256": "ac05a8271e29d24d34e70e74c718b4374752f1c790bd68659d0f82dc4132bb30",
+        "reference_sha256": "ac05a8271e29d24d34e70e74c718b4374752f1c790bd68659d0f82dc4132bb30",
+        "meta": {
+          "scope": "native_fixture_execution_no_performance",
+          "io": [
+            {
+              "name": "images",
+              "input": true,
+              "dtype": 2,
+              "format": 5,
+              "physical_bytes": 9830400,
+              "logical_shape": [
+                4,
+                96,
+                160,
+                160
+              ],
+              "strides": [
+                76800,
+                25600,
+                160,
+                1
+              ]
+            },
+            {
+              "name": "out",
+              "input": false,
+              "dtype": 2,
+              "format": 5,
+              "physical_bytes": 9830400,
+              "logical_shape": [
+                4,
+                96,
+                160,
+                160
+              ],
+              "strides": [
+                76800,
+                25600,
+                160,
+                1
+              ]
+            }
+          ],
+          "diagnostic": true,
+          "warm_batches": 384,
+          "warm_RAW_seconds": 2.004,
+          "formal_batches": 1,
+          "output_bytes": 9830400
+        }
+      }
+    },
+    "library_identity": {
+      "scope": "Local complete two-branch Concat plus original consuming cv3 Conv, not full model",
+      "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+      "libraries": {
+        "input_pack": {
+          "scope": "Original RAW Runtime plus native input-quantize/CHW32-pack version1 Plugin; same preload on both Engines, no Runtime recompile.",
+          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+          "sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+          "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
+          "plugin_name": "VisDroneInputQuantizePack",
+          "plugin_version": "1",
+          "plugin_namespace": "JetsonVisDrone",
+          "local_timing_review_sha256": "f5d07bd11f085ca41dea032cd7bced8044d977b1ac66649dda1854fe9e085fee",
+          "local_correctness_scope": "Generated/real quantization and full preparation+Conv neighborhood exact.",
+          "local_process_memory_available": true
+        },
+        "concat_pack": {
+          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+          "sha256": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+          "source_sha256": "adf3d316e7e4d734fe3a158fa6566691432139c6b5b8eaad6ec63d2195b66e4e",
+          "version": "1"
+        }
+      },
+      "engines": {
+        "reference": {
+          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_probe/neighborhood_reference.engine",
+          "sha256": "8555363d636ad258b0dc29e197aa914acd59070ca937ed731ac3d1712a1e73e0"
+        },
+        "packed": {
+          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/neighborhood_packed.engine",
+          "sha256": "3eff5c0b2c13347cefbe93e1a5dc33d082662a83859c06209670ce412780fc30"
+        }
+      },
+      "properties": {
+        "name": "Orin",
+        "runtime": 13020,
+        "driver": 13020,
+        "trt_header": "10.16.2.10",
+        "major": 8,
+        "minor": 7,
+        "multiProcessorCount": 8,
+        "totalGlobalMem": 7849050112,
+        "memoryBusWidth": 128,
+        "l2CacheSize": 4194304,
+        "sharedMemPerBlock": 49152,
+        "sharedMemPerBlockOptin": 166912,
+        "sharedMemPerMultiprocessor": 167936,
+        "reservedSharedMemPerBlock": 1024,
+        "textureAlignment": 512,
+        "integrated": 1,
+        "warpSize": 32,
+        "regsPerBlock": 65536,
+        "maxThreadsPerBlock": 1024
+      },
+      "checker_sha256": "859eee052aaefd642767d41fb719b1bae1b029813d0949b76a3883652da84ffb",
+      "trtexec_sha256": "94a5b196c4706ad2277841573c66381431115a11bb7dbaae3242ef523ec1ecf5"
+    },
+    "static_resources": {
+      "registers_per_thread": 10,
+      "stack_bytes": 0,
+      "shared_bytes": 0,
+      "local_bytes": 0,
+      "scope": "cuobjdump offline only; not occupancy or high hardware-efficiency proof"
+    },
+    "original_core_files_verified": 27,
+    "failures_retained": [
+      "failures/io_scalar_metadata_attempt1/FROZEN.json",
+      "logs/native_reference_resume_worker.stderr"
+    ],
+    "no_full_engine_build_before_screen": true
+  },
+  "static_access_predictions": {
+    "scope": "Analytic warp address sets from bound source and actual static SASS widths, assuming aligned allocation/full indicated warp masks. Not runtime request counts, cache traffic, DRAM bytes, bandwidth, or efficiency acceptance.",
+    "input_pack": {
+      "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
+      "first_128bit_store": {
+        "active_lanes": 32,
+        "bytes_per_lane": 16,
+        "useful_bytes": 512,
+        "distinct_32B_sectors": 32,
+        "sector_covered_bytes": 1024,
+        "useful_over_sector_covered": 0.5
+      },
+      "second_128bit_store": {
+        "active_lanes": 32,
+        "bytes_per_lane": 16,
+        "useful_bytes": 512,
+        "distinct_32B_sectors": 32,
+        "sector_covered_bytes": 1024,
+        "useful_over_sector_covered": 0.5
+      },
+      "combined_union_sectors": 32,
+      "combined_useful_bytes": 1024,
+      "note": "Each instruction touches half of each sector; two instructions together cover all output bytes. Hardware cache/write combining may avoid any implied DRAM doubling. Actual counters required."
+    },
+    "concat_pack": {
+      "source_sha256": "adf3d316e7e4d734fe3a158fa6566691432139c6b5b8eaad6ec63d2195b66e4e",
+      "32bit_output_store": {
+        "active_lanes": 32,
+        "bytes_per_lane": 4,
+        "useful_bytes": 128,
+        "distinct_32B_sectors": 4,
+        "sector_covered_bytes": 128,
+        "useful_over_sector_covered": 1.0
+      },
+      "group0_residual_64bit_load": {
+        "active_lanes": 32,
+        "bytes_per_lane": 8,
+        "useful_bytes": 256,
+        "distinct_32B_sectors": 8,
+        "sector_covered_bytes": 256,
+        "useful_over_sector_covered": 1.0
+      },
+      "group1_residual_64bit_load": {
+        "active_lanes": 16,
+        "bytes_per_lane": 8,
+        "useful_bytes": 128,
+        "distinct_32B_sectors": 4,
+        "sector_covered_bytes": 128,
+        "useful_over_sector_covered": 1.0
+      },
+      "group1_conv_32bit_load": {
+        "active_lanes": 16,
+        "bytes_per_lane": 4,
+        "useful_bytes": 64,
+        "distinct_32B_sectors": 4,
+        "sector_covered_bytes": 128,
+        "useful_over_sector_covered": 0.5
+      },
+      "group2_conv_32bit_load": {
+        "active_lanes": 32,
+        "bytes_per_lane": 4,
+        "useful_bytes": 128,
+        "distinct_32B_sectors": 8,
+        "sector_covered_bytes": 256,
+        "useful_over_sector_covered": 0.5
+      },
+      "note": "C48/C32 branch boundary changes lane masks and addresses. Vector width alone is not the objective; native hardware counters must be normalized by these access widths and active masks."
+    }
+  },
+  "ncu_plan": {
+    "scope": "single_batch_concat_input_pack_hardware_evidence_not_capacity",
+    "binary": "/opt/nvidia/nsight-compute/2026.1.1/ncu",
+    "runner": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_probe/check_concat_attempt2",
+    "assets_sha256": {
+      "/opt/nvidia/nsight-compute/2026.1.1/ncu": "a44ff2c735c4dcf66c78f3f430155805d6a0b1f74f26331f98ecec03bfbf3f1a",
+      "/opt/nvidia/nsight-compute/2026.1.1/extras/python/ncu_report.py": "a947964192700a249e3d5f45c69dbdf0934f85561a2c044efb91a050472d21fd",
+      "/opt/nvidia/nsight-compute/2026.1.1/extras/python/_ncu_report.so": "411b2b0d4dafb3c51a1463fbdf80816f85aab075e6f3443d0b2f8662ba26a480",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_probe/check_concat_attempt2": "859eee052aaefd642767d41fb719b1bae1b029813d0949b76a3883652da84ffb",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/quant_packed.engine": "09d339371a2dcb44b0cc1acf44d62fb9c42a8158f9b298271b8c5150b64c56b2",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/real_prefix/images.bin": "c964b81914f4cd492d4af3d92d9b549db830b0d484f58d37bb02bdffff976814",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_probe/neighborhood_reference.engine": "8555363d636ad258b0dc29e197aa914acd59070ca937ed731ac3d1712a1e73e0",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/real_neighborhood/images.bin": "79d2c5f9a70f366e169579674626e2b7af4810f7dfa8ab3404f615fd4937b905",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/neighborhood_packed.engine": "3eff5c0b2c13347cefbe93e1a5dc33d082662a83859c06209670ce412780fc30",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/ncu_launchers/input_pack_memory_schedule.sh": "0fb801c5d64c3915b269ab1316508b97a04dc66b8a892a5107b0b4c3d05c3bd4",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/ncu_launchers/map_input_pack.sh": "72acc2e35d8df8bf086888edc7f2b61be244be413ae37449a85a50f4f91d6f9e",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/ncu_launchers/map_reference.sh": "03be59d0826321e54346b9b0876df67ebc150217009668c5030e1da343001bf4",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/ncu_launchers/concat_pack_memory_schedule.sh": "37e568a5ba6750f1f888dfaa9e0b9e4142939c8149ad58f471db3b7036b9d08e",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/ncu_launchers/map_packed.sh": "7a806d40687d8d4af01dc3bc1703ce62a3d472f02221a007c30811275f5a086b",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/trt_quality.py": "2fe0c3a081de06c135dff08d1df3dd56110e3d5aa39becfa1d8bae10e5e83b58",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/compare_multi_image.py": "2acc32b93088aade8f5d798a7dffffd8abfc67afa7b6c58dba30134ee7e2c62a",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/export_ncu_report.py": "eca46eb35ec2ab559a1f881130c970ea3a2e448e5a655eb316bf6d27cb829dc5",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/modelopt_capacity_collect.py": "bd63081a009dd5dd446c2942bcc907543bc8b73f089ea5be802caab659fb7904",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/modelopt_concat_counters.py": "23cddc11e91b4ffa21b24e9873758689fce33f99a0e12fa650e5f2880102da43",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/compare_image_detection.py": "90b73aee301a1394e4be46dfc2e904c9f945b5b93b0a2ece5e5ed5b66dd856a1",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/modelopt_capacity_trace.py": "7c8d01d070d609ade6de09c8ba55925ebe55a3fdee1dc4c4b9d4b1a82da2294e",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/visdrone_metrics.py": "5125f696e188778287ced8b76d62d6bee7cd6610f981b120e7b1549134daed34",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/fp16_engine_profile.py": "afde8b137b07292f654ffa5453dfd5363d547cca7519d6d9811ec4314fcfac57",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/score_visdrone_official.py": "44b714901c7ceef6af1e549e22c33a28768c8be83ba1ea07eb170e03d1493aa2",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/modelopt_capacity.py": "77a7271590eb730d9d90545fa18add6272fbb51bb7893212087bb6488bfc8f44",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/compare_cuda_preprocess.py": "d18d2bf507e40131f262da54bb8d4839d9e387b191917a325aa3676c1f8682c4",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/analyze_cuda_benchmark.py": "a3a7202ca2c7f6821c40c7e40f102b46d58be15ff92dd280612ec97b8d09c605",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/visdrone_contract.py": "39eeb3eaf73facbdcc21b9d20cd48119e1131808d53528315f0be060bfd3fd7e",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/modelopt_concat_local.py": "e6f7a41baef6d411f7f584131ab895e4d81b46deb7e427c6b5c46c9ceb5a67ba",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/modelopt_input_pack_local.py": "16404dad7b25b57f0d529ff2be5b0dfa918d0e4353140461afb8b82db8ecdac1",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/visdrone_official_metrics.py": "e168e545f13ed88c97b115b15a52b16838cc8153ee229ccb47f8c211cfbe8d21",
+      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/analyze_fp16_project.py": "6fb7c25b39002b8628692ff63005e37f779d6c0fccd6d8b8fb17218bad8f23da"
+    },
+    "diagnostic_cases": {
+      "input_pack": {
+        "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/quant_packed.engine",
+        "input_directory": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/real_prefix",
+        "output_sha256": "8f8e2c8245e5df3ba6a112ed0cb86d1c5597e804f1f384cd94097b16f95cfd98",
+        "reference_sha256": "8f8e2c8245e5df3ba6a112ed0cb86d1c5597e804f1f384cd94097b16f95cfd98",
+        "meta": {
+          "scope": "native_fixture_execution_no_performance",
+          "io": [
+            {
+              "name": "images",
+              "input": true,
+              "dtype": 0,
+              "format": 0,
+              "physical_bytes": 19660800,
+              "logical_shape": [
+                4,
+                3,
+                640,
+                640
+              ],
+              "strides": [
+                1228800,
+                409600,
+                640,
+                1
+              ]
+            },
+            {
+              "name": "out",
+              "input": false,
+              "dtype": 2,
+              "format": 5,
+              "physical_bytes": 52428800,
+              "logical_shape": [
+                4,
+                3,
+                640,
+                640
+              ],
+              "strides": [
+                409600,
+                409600,
+                640,
+                1
+              ]
+            }
+          ],
+          "diagnostic": true,
+          "warm_batches": 2149,
+          "warm_RAW_seconds": 2.0007,
+          "formal_batches": 1,
+          "output_bytes": 52428800
+        }
+      },
+      "reference": {
+        "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_probe/neighborhood_reference.engine",
+        "input_directory": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/real_neighborhood",
+        "output_sha256": "ac05a8271e29d24d34e70e74c718b4374752f1c790bd68659d0f82dc4132bb30",
+        "reference_sha256": "ac05a8271e29d24d34e70e74c718b4374752f1c790bd68659d0f82dc4132bb30",
+        "meta": {
+          "scope": "native_fixture_execution_no_performance",
+          "io": [
+            {
+              "name": "images",
+              "input": true,
+              "dtype": 2,
+              "format": 5,
+              "physical_bytes": 9830400,
+              "logical_shape": [
+                4,
+                96,
+                160,
+                160
+              ],
+              "strides": [
+                76800,
+                25600,
+                160,
+                1
+              ]
+            },
+            {
+              "name": "out",
+              "input": false,
+              "dtype": 2,
+              "format": 5,
+              "physical_bytes": 9830400,
+              "logical_shape": [
+                4,
+                96,
+                160,
+                160
+              ],
+              "strides": [
+                76800,
+                25600,
+                160,
+                1
+              ]
+            }
+          ],
+          "diagnostic": true,
+          "warm_batches": 332,
+          "warm_RAW_seconds": 2.00029,
+          "formal_batches": 1,
+          "output_bytes": 9830400
+        }
+      },
+      "packed": {
+        "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/neighborhood_packed.engine",
+        "input_directory": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/real_neighborhood",
+        "output_sha256": "ac05a8271e29d24d34e70e74c718b4374752f1c790bd68659d0f82dc4132bb30",
+        "reference_sha256": "ac05a8271e29d24d34e70e74c718b4374752f1c790bd68659d0f82dc4132bb30",
+        "meta": {
+          "scope": "native_fixture_execution_no_performance",
+          "io": [
+            {
+              "name": "images",
+              "input": true,
+              "dtype": 2,
+              "format": 5,
+              "physical_bytes": 9830400,
+              "logical_shape": [
+                4,
+                96,
+                160,
+                160
+              ],
+              "strides": [
+                76800,
+                25600,
+                160,
+                1
+              ]
+            },
+            {
+              "name": "out",
+              "input": false,
+              "dtype": 2,
+              "format": 5,
+              "physical_bytes": 9830400,
+              "logical_shape": [
+                4,
+                96,
+                160,
+                160
+              ],
+              "strides": [
+                76800,
+                25600,
+                160,
+                1
+              ]
+            }
+          ],
+          "diagnostic": true,
+          "warm_batches": 384,
+          "warm_RAW_seconds": 2.004,
+          "formal_batches": 1,
+          "output_bytes": 9830400
+        }
+      }
+    },
+    "metrics": [
+      "gpu__time_duration.sum",
+      "l1tex__t_requests_pipe_lsu_mem_global_op_ld.sum",
+      "l1tex__t_requests_pipe_lsu_mem_global_op_st.sum",
+      "l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum",
+      "l1tex__t_sectors_pipe_lsu_mem_global_op_st.sum",
+      "l1tex__throughput.avg.pct_of_peak_sustained_elapsed",
+      "lts__t_sector_hit_rate.pct",
+      "lts__t_sectors_op_read.sum",
+      "lts__t_sectors_op_write.sum",
+      "lts__throughput.avg.pct_of_peak_sustained_elapsed",
+      "sm__cycles_elapsed.avg.per_second",
+      "sm__warps_active.avg.pct_of_peak_sustained_active",
+      "smsp__warps_eligible.avg.per_cycle_active",
+      "smsp__inst_issued.avg.per_cycle_active",
+      "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct",
+      "smsp__warp_issue_stalled_lg_throttle_per_warp_active.pct",
+      "smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct",
+      "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum",
+      "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum",
+      "sm__throughput.avg.pct_of_peak_sustained_elapsed"
+    ],
+    "targets": [
+      {
+        "id": "input_pack_memory_schedule",
+        "label": "input_pack",
+        "selector": {
+          "kernel_contains": "visdrone_input_pack::inputQuantizePack"
+        },
+        "hypothesis": "Two16B stores touch half of each32B sector per instruction; measure normalized memory requests/sectors, cache and scheduler before any efficiency claim."
+      },
+      {
+        "id": "concat_pack_memory_schedule",
+        "label": "packed",
+        "selector": {
+          "kernel_contains": "visdrone_concat_pack::concatQuantizePack"
+        },
+        "hypothesis": "New4-value mapping gives full32-bit output-store sector coverage, while INT8 C48/C32 input branch can have partial sectors; test actual memory/scheduler balance, not vector width alone."
+      }
+    ],
+    "available_catalog_count": 124180,
+    "catalog_sha256": "3b708a2ef4795e96058aabeb33d470ed033d6266aa3aefebdebec5fe6e926a10",
+    "catalog_scope": "GA10B static tool database only; actual privileged device query and report must pass before counter support acceptance.",
+    "unavailable_direct_DRAM": [
+      "dram__bytes_read.sum",
+      "dram__bytes_write.sum",
+      "dram__throughput.avg.pct_of_peak_sustained_elapsed"
+    ],
+    "protocol": {
+      "replay": "application/strict/grid",
+      "warmup": "at least50 completed batches and2s RAW",
+      "formal_batches_per_replay": 1,
+      "profile_from_start": "on with sole ConcatDiagnostic push/pop NVTX filter",
+      "mapping_limit": 64,
+      "target_launch_limit": 1,
+      "timeout_seconds": 240,
+      "export_timeout_seconds": 90,
+      "clock_control": "none",
+      "pipeline_boost_state": "dynamic",
+      "cache_control": "none",
+      "config_file": "off",
+      "import_sass": "off",
+      "raw_output_required": "Every replay SHA equals independent qualified output",
+      "first_payload_gate": "Input-pack mapping and all20 requested metrics/identity/resources/raw must pass before other mappings or target",
+      "capacity_claim_allowed": false
+    },
+    "parameter_reasons": {
+      "twenty_metrics": "Only current load/store sectors/requests, L1/L2, spill and eligible/issued-instruction/stall evidence; avoid full set/SASS instrumentation. Existing Conv Tensor Core reports reused with identity limits.",
+      "three_mappings_two_counter_targets": "Current custom Kernels need new dynamic evidence. Reference neighborhood mapping checks actual functions/resources but is not a new Conv hardware-efficiency claim.",
+      "clock_none_pipeline_dynamic": "Actual2026.1.1 help confirms defaults boost/stable; explicitly retain dynamic operating behavior and do not lock frequencies. Formal timing is separate and precedes all NCU.",
+      "cache_none_application_replay": "Retain prior application warmup instead of forcing cold isolated caches. Cross-pass cache variation remains a limitation.",
+      "start_on_with_NVTX": "Checker opens one named push/pop range only after warmup; all earlier kernels are excluded. First actual mapping must prove this, exit0 is insufficient.",
+      "exact_function_unique": "Only a function occurring once in its actual mapping may qualify this filter; ambiguous functions reject, never infer logical layer from kernel name alone.",
+      "no_DRAM_roofline": "Current GA10B catalog has no requested DRAM metrics; do not turn L2 sectors into DRAM bytes/bandwidth or claim a high-efficiency percentage."
+    }
+  },
+  "tool_checks": {
+    "graph_guards": 12,
+    "protocol_guards": 13,
+    "total": 25,
+    "host_bound_files": 77,
+    "staged_inputs": 68,
+    "actual_board_assets": 103
+  },
+  "CPU_report_API_test": {
+    "status": "pass",
+    "source": "existing immutable NCU report; no new GPU run",
+    "actual_actions": 1,
+    "numeric_fields": 207,
+    "non_numeric_metadata_preserved": true,
+    "first_failure_retained": "failures/offline_metadata_export_attempt1/FROZEN.json"
+  },
+  "sampling_qualification": "Reuse only exact existing PPid/argv sampler module SHA. Formal actual trtexec RSS/HWM still mandatory in new data.",
+  "interactive_entry": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/run_counter_execfix.sh",
+  "interactive_entry_status": "Only remaining counter diagnostics; original local/first repair entries ended; no repeat.",
+  "original_core_unchanged": true,
+  "compatibility_warning_resolved": false,
+  "historical_85_cause_resolved": false,
+  "prior_921_cause_resolved": false,
+  "failures_retained": [
+    "failures/io_scalar_metadata_attempt1/FROZEN.json",
+    "logs/native_reference_resume_worker.stderr",
+    "failures/offline_metadata_export_attempt1/FROZEN.json"
+  ],
+  "local_result": "docs/results/modelopt-concat-local-2026-10-28.json",
+  "counter_followup": {
+    "status": "counter_launch_permission_repaired_awaiting_sudo",
+    "cause": "Host staging used shutil.copyfile and lost executable mode; preflight checked content only.",
+    "original_failed_process_returncode": 126,
+    "original_failed_raw_files": 23,
+    "original_failure": "failures/counter_executable_mode_attempt1/FROZEN.json",
+    "old_counter_root_preserved": true,
+    "new_counter_root": "counter_measurement_execfix_v1",
+    "checker_mode_changed": "0664 to0755",
+    "checker_bytes_changed": false,
+    "native_no_argument_startup_pass": true,
+    "no_engine_load_or_inference_in_startup_probe": true,
+    "repair_regressions": 7,
+    "board_preflight": {
+      "status": "pass",
+      "mode": "0755",
+      "checker_sha256": "859eee052aaefd642767d41fb719b1bae1b029813d0949b76a3883652da84ffb",
+      "startup_returncode": 1,
+      "startup_scope": "argc guard before model open/Runtime creation/CUDA calls; no inference",
+      "assets_verified": 115
+    },
+    "actual_privileged_metric_inventory_pass": true,
+    "actual_metric_inventory_reused": true,
+    "actual_kernel_reports_collected": false,
+    "hardware_efficiency_proven": false,
+    "interactive_entry": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/run_counter_execfix.sh"
+  }
+}
