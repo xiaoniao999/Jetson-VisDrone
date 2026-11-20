@@ -1,0 +1,588 @@
+{
+  "schema_version": 1,
+  "description": "Portable CUDA/TensorRT plugin source snapshot. Paths under sources are relative to this manifest. Historical provenance paths are labels, not build dependencies.",
+  "snapshot_date": "2026-11-13",
+  "source_count": 22,
+  "library_count": 15,
+  "original_target": {
+    "cpu_architecture": "aarch64",
+    "cuda_architecture": "sm_87"
+  },
+  "source_files": [
+    {
+      "path": "attention_transpose/attention_transpose.cu",
+      "sha256": "0be48890cd594148b69c1dff5a551b024f6edc2f87ce3d0cbced0da1fa36c0a2",
+      "provenance": "outputs/modelopt_attention_transpose_20261106_v1/candidate_bundle/attention_transpose.cu"
+    },
+    {
+      "path": "concat_pack/concat_quantize_pack.cu",
+      "sha256": "adf3d316e7e4d734fe3a158fa6566691432139c6b5b8eaad6ec63d2195b66e4e",
+      "provenance": "outputs/modelopt_next60_cuda_sources_20261101_v1/concat_pack/concat_quantize_pack.cu"
+    },
+    {
+      "path": "concat_pack_m1/concat_quantize_pack_m1.cu",
+      "sha256": "70ad846a93d8107d10d0f7e83b4ce1c7748c2eec35646495ce2530c43f555fda",
+      "provenance": "outputs/modelopt_next60_cuda_sources_20261101_v1/concat_pack_m1/concat_quantize_pack_m1.cu"
+    },
+    {
+      "path": "fp16_layout/fp16_chw32_to_hwc8.cu",
+      "sha256": "8d95f916a1778c6f490b04fadfe47fb562cb428ed6d8455a64cb42004e9c3239",
+      "provenance": "outputs/modelopt_next60_cuda_sources_20261101_v1/fp16_layout/fp16_chw32_to_hwc8.cu"
+    },
+    {
+      "path": "input_pack/input_quantize_pack.cu",
+      "sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
+      "provenance": "outputs/modelopt_next60_cuda_sources_20261101_v1/input_pack/input_quantize_pack.cu"
+    },
+    {
+      "path": "m13_residual_pack/native_gate.cuh",
+      "sha256": "afa428a982c68839555ef1a66510b5fe9c12b7ee36486cb385a3d88265651e1c",
+      "provenance": "outputs/modelopt_next60_cuda_sources_20261101_v1/m13_residual_pack/native_gate.cuh"
+    },
+    {
+      "path": "m13_residual_pack/residual_pack.cu",
+      "sha256": "67e57c4730621562d12979571954fa15fed2bbf9bb6054d49f36a2682c5fb871",
+      "provenance": "outputs/modelopt_next60_cuda_sources_20261101_v1/m13_residual_pack/residual_pack.cu"
+    },
+    {
+      "path": "m14_resize_concat/resize_concat.cu",
+      "sha256": "e0379b797532de0be11c0479b6b2fda01b88f399131da9e27d05f1f93ea5eef9",
+      "provenance": "outputs/modelopt_m14_20261106_v1/candidate_bundle/resize_concat.cu"
+    },
+    {
+      "path": "m19_residual_pack/native_gate.cuh",
+      "sha256": "afa428a982c68839555ef1a66510b5fe9c12b7ee36486cb385a3d88265651e1c",
+      "provenance": "outputs/modelopt_next60_cuda_sources_20261101_v1/m19_residual_pack/native_gate.cuh"
+    },
+    {
+      "path": "m19_residual_pack/residual_pack.cu",
+      "sha256": "f6f41dadab48516affae40cc74fb5c0871b2724966d81d358c0a54c5b92dd649",
+      "provenance": "outputs/modelopt_next60_cuda_sources_20261101_v1/m19_residual_pack/residual_pack.cu"
+    },
+    {
+      "path": "m2_compact/native_gate.cuh",
+      "sha256": "3afa74bd090a21a98bb48bc71c1ce0928ca78ad21757091e534a08783e349584",
+      "provenance": "outputs/modelopt_next60_cuda_sources_20261101_v1/m2_compact/native_gate.cuh"
+    },
+    {
+      "path": "m2_compact/residual_pack.cu",
+      "sha256": "d5ca104e8850541911e92b489cea40a130bb93c5203a3ac64651a5b98b79e882",
+      "provenance": "outputs/modelopt_next60_cuda_sources_20261101_v1/m2_compact/residual_pack.cu"
+    },
+    {
+      "path": "m2_residual_pack/native_gate.cuh",
+      "sha256": "3afa74bd090a21a98bb48bc71c1ce0928ca78ad21757091e534a08783e349584",
+      "provenance": "outputs/modelopt_next60_cuda_sources_20261101_v1/m2_residual_pack/native_gate.cuh"
+    },
+    {
+      "path": "m2_residual_pack/residual_pack.cu",
+      "sha256": "ceb2a91dd0b7ce60322a0a85e8dc86668918b73593062b064da219c96a251824",
+      "provenance": "outputs/modelopt_next60_cuda_sources_20261101_v1/m2_residual_pack/residual_pack.cu"
+    },
+    {
+      "path": "m4_linear96/plugin_v3.cpp",
+      "sha256": "96022ebf57b3e78fe75128e16fbc847f5389fbeedf6cfd7a305353d513390b9c",
+      "provenance": "outputs/modelopt_next60_cuda_sources_20261101_v1/m4_linear96/plugin_v3.cpp"
+    },
+    {
+      "path": "m4_linear96/residual96.cu",
+      "sha256": "83e442fdb607994dccd6341fd148f0d00783f688e1731a99827506d880b9d566",
+      "provenance": "outputs/modelopt_next60_cuda_sources_20261101_v1/m4_linear96/residual96.cu"
+    },
+    {
+      "path": "m6_residual_pack/native_gate.cuh",
+      "sha256": "afa428a982c68839555ef1a66510b5fe9c12b7ee36486cb385a3d88265651e1c",
+      "provenance": "outputs/modelopt_next60_cuda_sources_20261101_v1/m6_residual_pack/native_gate.cuh"
+    },
+    {
+      "path": "m6_residual_pack/residual_pack.cu",
+      "sha256": "ade5db10fcd93ccfa8f70bf754d65dd382201770c91277c7ae6bf681b5894ffb",
+      "provenance": "outputs/modelopt_next60_cuda_sources_20261101_v1/m6_residual_pack/residual_pack.cu"
+    },
+    {
+      "path": "m8_residual_pack/native_gate.cuh",
+      "sha256": "afa428a982c68839555ef1a66510b5fe9c12b7ee36486cb385a3d88265651e1c",
+      "provenance": "outputs/modelopt_next60_cuda_sources_20261101_v1/m8_residual_pack/native_gate.cuh"
+    },
+    {
+      "path": "m8_residual_pack/residual_pack.cu",
+      "sha256": "157275fd5b5c81c5c6a54aef4c9a7a0a3491b80fd61f4e3b51ddcc3a0be2d524",
+      "provenance": "outputs/modelopt_next60_cuda_sources_20261101_v1/m8_residual_pack/residual_pack.cu"
+    },
+    {
+      "path": "p3_layout/p3_chw32_to_hwc16.cu",
+      "sha256": "6a8c072fae07e7732277925b07a9c16611f8a371a81db64a079c257fa3730501",
+      "provenance": "outputs/modelopt_next60_cuda_sources_20261101_v1/p3_layout/p3_chw32_to_hwc16.cu"
+    },
+    {
+      "path": "stem_s2d/stem_s2d.cu",
+      "sha256": "d29ef2f8b13f02f909d15105ca44b3c0d79c14a8768cec37eda32b47ce3e1eb5",
+      "provenance": "outputs/modelopt_next60_cuda_sources_20261101_v1/stem_s2d/stem_s2d.cu"
+    }
+  ],
+  "libraries": [
+    {
+      "name": "libinput_pack.so",
+      "original_binary_sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+      "plugin_type": "VisDroneInputQuantizePack",
+      "sources": [
+        "input_pack/input_quantize_pack.cu"
+      ],
+      "directly_referenced_by_selected_engine": false,
+      "build_recipe": {
+        "mode": "single",
+        "flags": [
+          "-O3",
+          "--fmad=false"
+        ],
+        "evidence": [
+          {
+            "historical_path": "outputs/modelopt_stem_20261027_v1/local_prepare_pull/logs/plugin_compile_command.json",
+            "sha256": "2603d92b96a22152aaebad259b603722d87f48cd832ffa0d47bae17cd4ca6934"
+          }
+        ]
+      }
+    },
+    {
+      "name": "libconcat_pack.so",
+      "original_binary_sha256": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+      "plugin_type": "VisDroneConcatQuantizePack",
+      "sources": [
+        "concat_pack/concat_quantize_pack.cu"
+      ],
+      "directly_referenced_by_selected_engine": false,
+      "build_recipe": {
+        "mode": "single",
+        "flags": [
+          "-O3",
+          "--fmad=false"
+        ],
+        "evidence": [
+          {
+            "historical_path": "outputs/modelopt_concat_20261027_v1/native_qualified_pull/logs/plugin_compile_command.json",
+            "sha256": "5fb7096f5aa574e456e6641317cc1e1409d4b46f3316eee63f34e2f1c4a81123"
+          }
+        ]
+      }
+    },
+    {
+      "name": "libconcat_pack_m1.so",
+      "original_binary_sha256": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
+      "plugin_type": "VisDroneConcatQuantizePackM1",
+      "sources": [
+        "concat_pack_m1/concat_quantize_pack_m1.cu"
+      ],
+      "directly_referenced_by_selected_engine": false,
+      "build_recipe": {
+        "mode": "single",
+        "flags": [
+          "-O3",
+          "--fmad=false"
+        ],
+        "evidence": [
+          {
+            "historical_path": "outputs/modelopt_concat_m1_20261028_v1/native_qualified_pull/logs/plugin_compile_command.json",
+            "sha256": "b1825ca012ecaf2a563bd1691c9f145c1bee9fbdb43430830c3a019aa0501b12"
+          }
+        ]
+      }
+    },
+    {
+      "name": "libp3_layout.so",
+      "original_binary_sha256": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
+      "plugin_type": "VisDroneP3Layout",
+      "sources": [
+        "p3_layout/p3_chw32_to_hwc16.cu"
+      ],
+      "directly_referenced_by_selected_engine": true,
+      "build_recipe": {
+        "mode": "single",
+        "flags": [
+          "-O3",
+          "--fmad=false"
+        ],
+        "evidence": [
+          {
+            "historical_path": "outputs/modelopt_p3_20261028_v1/candidate_native_pull/logs/compile_layout_plugin_command.json",
+            "sha256": "1e9512f1db363a5a2c2ce28221ad0b0d0eb53a91dd3091c6b62d3e0539b4159d"
+          }
+        ]
+      }
+    },
+    {
+      "name": "libfp16_layout.so",
+      "original_binary_sha256": "6c972ecf87936aa87161053fea3d44ba13995f0de1f4e547f40b2fec52e9dd81",
+      "plugin_type": "VisDroneFP16LayoutCopy",
+      "sources": [
+        "fp16_layout/fp16_chw32_to_hwc8.cu"
+      ],
+      "directly_referenced_by_selected_engine": false,
+      "build_recipe": {
+        "mode": "single",
+        "flags": [
+          "-O3",
+          "--fmad=false"
+        ],
+        "evidence": [
+          {
+            "historical_path": "outputs/modelopt_fp16_layout_20261029_v1/native_qualified_pull/logs/compile_candidate_command.json",
+            "sha256": "207180dd5f7d2940c48f44d3006adf09774b012ce87a9cce68a2cb409de017d6"
+          }
+        ]
+      }
+    },
+    {
+      "name": "libstem_s2d.so",
+      "original_binary_sha256": "95d38c22897767f0d52a6d018c38cbaf66af88085977a2cf82614402897200a8",
+      "plugin_type": "VisDroneStemSpaceToDepthPack",
+      "sources": [
+        "stem_s2d/stem_s2d.cu"
+      ],
+      "directly_referenced_by_selected_engine": true,
+      "build_recipe": {
+        "mode": "single",
+        "flags": [
+          "-O3",
+          "--fmad=false"
+        ],
+        "evidence": [
+          {
+            "historical_path": "outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/native_pull/logs/compile_command.json",
+            "sha256": "8b55abcd0cfaa14b088790cc0e9401933f62ac65ac2af4b87317155bec48fec2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "libm4_linear96.so",
+      "original_binary_sha256": "8a6e905317a1769e1a533ebc70e7f736e9dc6c6037b004077e6f42dcd559861e",
+      "plugin_type": "VisDroneM4Residual96",
+      "sources": [
+        "m4_linear96/residual96.cu",
+        "m4_linear96/plugin_v3.cpp"
+      ],
+      "directly_referenced_by_selected_engine": true,
+      "build_recipe": {
+        "mode": "m4_two_stage",
+        "device_flags": [
+          "-O3",
+          "-lineinfo",
+          "-Xptxas=-v"
+        ],
+        "wrapper_flags": [
+          "-O2"
+        ],
+        "evidence": [
+          {
+            "historical_path": "tools/m4_linear/numeric_run.py",
+            "sha256": "8490ce0e1051566cea7dbc161bd975f1442c951eee6472b7a47b937ea4772218"
+          },
+          {
+            "historical_path": "tools/m4_linear/build_neighborhood.py",
+            "sha256": "a87c4c8bb7c09ccec71118abf90aefc60fb2dd22e0aec2f54df77b3ee909de11"
+          }
+        ]
+      }
+    },
+    {
+      "name": "libm2_residual_pack.so",
+      "original_binary_sha256": "d43b4a03507038fef138bad1a7ea2def2677f169da96e2ee85e7930d4cceaf76",
+      "plugin_type": "VisDroneM2ResidualPack",
+      "sources": [
+        "m2_residual_pack/residual_pack.cu",
+        "m2_residual_pack/native_gate.cuh"
+      ],
+      "directly_referenced_by_selected_engine": true,
+      "build_recipe": {
+        "mode": "single",
+        "flags": [
+          "-O3",
+          "-lineinfo",
+          "-Xptxas=-v"
+        ],
+        "evidence": [
+          {
+            "historical_path": "tools/m2_fusion/native_run.py",
+            "sha256": "ec5e01e73c0d990f8bb0ea07b1fdee41075af1aef429aaf47b125ff1525873e0"
+          }
+        ]
+      }
+    },
+    {
+      "name": "libm6_residual_pack.so",
+      "original_binary_sha256": "b9234b26dd568ece683fc92773f379c50548ad11f1a7b67a6f40f6ea1750f5df",
+      "plugin_type": "VisDroneM6ResidualPack",
+      "sources": [
+        "m6_residual_pack/residual_pack.cu",
+        "m6_residual_pack/native_gate.cuh"
+      ],
+      "directly_referenced_by_selected_engine": true,
+      "build_recipe": {
+        "mode": "single",
+        "flags": [
+          "-O3",
+          "-lineinfo",
+          "-Xptxas=-v"
+        ],
+        "evidence": [
+          {
+            "historical_path": "tools/m6_fusion/native_v2.py",
+            "sha256": "74022f064a72da06c669d1a381d34bd327ede9bb82476191a221caf86a03009b"
+          }
+        ]
+      }
+    },
+    {
+      "name": "libm13_residual_pack.so",
+      "original_binary_sha256": "5347bee9f2c41e60ac836c49be783d580474abcb6595900b671c3c73867255e4",
+      "plugin_type": "VisDroneM13ResidualPack",
+      "sources": [
+        "m13_residual_pack/residual_pack.cu",
+        "m13_residual_pack/native_gate.cuh"
+      ],
+      "directly_referenced_by_selected_engine": true,
+      "build_recipe": {
+        "mode": "single",
+        "flags": [
+          "-O3",
+          "-lineinfo",
+          "-Xptxas=-v"
+        ],
+        "evidence": [
+          {
+            "historical_path": "tools/m13_fusion/native.py",
+            "sha256": "79e39132b9f7e33d97c03dcf35d7f4fe5d2c4f09d14cf9de5eed8645a9ecb347"
+          }
+        ]
+      }
+    },
+    {
+      "name": "libm19_residual_pack.so",
+      "original_binary_sha256": "8650c8148e43a993a95b470376fef6d9dbd498efba578bddb60b97af026a4012",
+      "plugin_type": "VisDroneM19ResidualPack",
+      "sources": [
+        "m19_residual_pack/residual_pack.cu",
+        "m19_residual_pack/native_gate.cuh"
+      ],
+      "directly_referenced_by_selected_engine": true,
+      "build_recipe": {
+        "mode": "single",
+        "flags": [
+          "-O3",
+          "-lineinfo",
+          "-Xptxas=-v"
+        ],
+        "evidence": [
+          {
+            "historical_path": "tools/m19_fusion/native.py",
+            "sha256": "64e3c486b94d203d2515a1b81b9b943eb991eeeaed5b56ff95e5e448b4bae9ef"
+          }
+        ]
+      }
+    },
+    {
+      "name": "libm8_residual_pack.so",
+      "original_binary_sha256": "978d9b06c158ecfc491800a1aab10b15d848393a783195315fc17e209a25ad51",
+      "plugin_type": "VisDroneM8ResidualPack",
+      "sources": [
+        "m8_residual_pack/residual_pack.cu",
+        "m8_residual_pack/native_gate.cuh"
+      ],
+      "directly_referenced_by_selected_engine": true,
+      "build_recipe": {
+        "mode": "single",
+        "flags": [
+          "-O3",
+          "-lineinfo",
+          "-Xptxas=-v"
+        ],
+        "evidence": [
+          {
+            "historical_path": "tools/m8_fusion/native.py",
+            "sha256": "a7413d3b16bbfe366de1736d8977779919b399672745fb9233872ab101b2882a"
+          }
+        ]
+      }
+    },
+    {
+      "name": "libm2_compact.so",
+      "original_binary_sha256": "1f954ab143ba779d478eb639b4359c47b4e644056f242ffa7ab3859b328ff06e",
+      "plugin_type": "VisDroneM2CompactResidualPack",
+      "sources": [
+        "m2_compact/residual_pack.cu",
+        "m2_compact/native_gate.cuh"
+      ],
+      "directly_referenced_by_selected_engine": true,
+      "build_recipe": {
+        "mode": "single",
+        "flags": [
+          "-O3",
+          "-lineinfo",
+          "-Xptxas=-v"
+        ],
+        "evidence": [
+          {
+            "historical_path": "tools/m2_compact/native.py",
+            "sha256": "be9f155d13586610acd65a86827051fdc7a99067cce70c8054ec673f41a78a55"
+          }
+        ]
+      }
+    },
+    {
+      "name": "libm14_resize_concat.so",
+      "original_binary_sha256": "fc9040e4e76c2e6526ebebddcbaee4c5895e12e54fcc203ac1aaff9385406b87",
+      "plugin_type": "VisDroneM14ResizeConcat",
+      "sources": [
+        "m14_resize_concat/resize_concat.cu"
+      ],
+      "directly_referenced_by_selected_engine": false,
+      "build_recipe": {
+        "mode": "single",
+        "flags": [
+          "-O3",
+          "-lineinfo",
+          "-Xptxas=-v"
+        ],
+        "evidence": [
+          {
+            "historical_path": "tools/m14_fusion/native.py",
+            "sha256": "4a5164badc2e5accdd125aa9ccb548670e9042a2848102e64c99ae20906f947c"
+          }
+        ]
+      }
+    },
+    {
+      "name": "libattention_transpose.so",
+      "original_binary_sha256": "494e08b9bbe37471f2283cfe69ae8cd761357f0753e7a1073b10dc21fe49ea7f",
+      "plugin_type": "VisDroneAttentionTransposeQDQ",
+      "sources": [
+        "attention_transpose/attention_transpose.cu"
+      ],
+      "directly_referenced_by_selected_engine": false,
+      "build_recipe": {
+        "mode": "single",
+        "flags": [
+          "-O3",
+          "-lineinfo",
+          "-Xptxas=-v"
+        ],
+        "evidence": [
+          {
+            "historical_path": "tools/attention_transpose/fix_v2/half_driver.py",
+            "sha256": "702efbf566e1dab9abb9e89e753afea367d96b771567c587db6b8c3a47b176f3"
+          }
+        ]
+      }
+    }
+  ],
+  "model_variants": [
+    {
+      "id": "selected",
+      "label": "m8_m2unary_l5",
+      "selected": true,
+      "parent": null,
+      "engine_sha256": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3",
+      "onnx_sha256": "d3df7ca85574b78f71f5fab32ba749e567ffb468c749d73bc6621a40d044f11e",
+      "library_count": 13,
+      "runtime_plugin_load_order": [
+        "libinput_pack.so",
+        "libconcat_pack.so",
+        "libconcat_pack_m1.so",
+        "libp3_layout.so",
+        "libfp16_layout.so",
+        "libstem_s2d.so",
+        "libm4_linear96.so",
+        "libm2_residual_pack.so",
+        "libm6_residual_pack.so",
+        "libm13_residual_pack.so",
+        "libm19_residual_pack.so",
+        "libm8_residual_pack.so",
+        "libm2_compact.so"
+      ],
+      "batch": 4,
+      "contexts": 1,
+      "launch": "graph",
+      "recorded_model_capacity_FPS": 60.0195695517081,
+      "recorded_status": "user_selected_current_model",
+      "source_record": "outputs/modelopt_next60_adopt_20261031_v1/SELECTED_RESEARCH_REFERENCE.json",
+      "source_record_sha256": "2faff821df28dc034e802e5e73f2cf20f917c2251b060363b89ab88815a2e4b5"
+    },
+    {
+      "id": "m14",
+      "label": "model.14 resize/concat candidate",
+      "selected": false,
+      "parent": "selected",
+      "engine_sha256": "e8d355f89a38949c42ef45424df4fed926d50f0760214403c264f1bf37a48985",
+      "onnx_sha256": "f6ed69a2fc092f483dadb4922370ece3b5382d31819444799276b92273f7ae1f",
+      "library_count": 14,
+      "runtime_plugin_load_order": [
+        "libinput_pack.so",
+        "libconcat_pack.so",
+        "libconcat_pack_m1.so",
+        "libp3_layout.so",
+        "libfp16_layout.so",
+        "libstem_s2d.so",
+        "libm4_linear96.so",
+        "libm2_residual_pack.so",
+        "libm6_residual_pack.so",
+        "libm13_residual_pack.so",
+        "libm19_residual_pack.so",
+        "libm8_residual_pack.so",
+        "libm2_compact.so",
+        "libm14_resize_concat.so"
+      ],
+      "batch": 4,
+      "contexts": 1,
+      "launch": "graph",
+      "recorded_model_capacity_FPS": 60.35980973914355,
+      "recorded_status": "qualified_candidate_not_activated",
+      "source_record": "outputs/modelopt_m14_20261106_v1/candidate_bundle/MANIFEST.json",
+      "source_record_sha256": "6af6e6737b07e5a5508fd2460dc6ff04ae40d2b40739d949dbce1f031a9204c1"
+    },
+    {
+      "id": "attention",
+      "label": "attention transpose/QDQ candidate",
+      "selected": false,
+      "parent": "m14",
+      "engine_sha256": "007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41",
+      "onnx_sha256": "ce8ae14efcd46ec3c85ae87c6d93609e61badb3aa5cebe4728537f554809e814",
+      "library_count": 15,
+      "runtime_plugin_load_order": [
+        "libinput_pack.so",
+        "libconcat_pack.so",
+        "libconcat_pack_m1.so",
+        "libp3_layout.so",
+        "libfp16_layout.so",
+        "libstem_s2d.so",
+        "libm4_linear96.so",
+        "libm2_residual_pack.so",
+        "libm6_residual_pack.so",
+        "libm13_residual_pack.so",
+        "libm19_residual_pack.so",
+        "libm8_residual_pack.so",
+        "libm2_compact.so",
+        "libm14_resize_concat.so",
+        "libattention_transpose.so"
+      ],
+      "batch": 4,
+      "contexts": 1,
+      "launch": "graph",
+      "recorded_model_capacity_FPS": 61.09543050556484,
+      "recorded_status": "quality_and_formal_performance_pass_not_selected",
+      "source_record": "outputs/modelopt_attention_transpose_20261106_v1/candidate_bundle/MANIFEST.json",
+      "source_record_sha256": "51263882ad337f228c553be943efe68bb9a69f31673d5f97d5bf3b15c1f676a8"
+    }
+  ],
+  "validation": {
+    "sources_copied_byte_for_byte": true,
+    "original_model_and_library_hashes_verified": true,
+    "rebuilt_libraries": false,
+    "gpu_or_remote_jobs_started": false
+  },
+  "limitations": [
+    "Binary hashes identify the original qualified bundles, not newly compiled output.",
+    "The source snapshot builds plugin libraries only; model weights, ONNX graph transformations and qualified TensorRT engines are separate artifacts.",
+    "Model capacity FPS values come from different recorded experiments and are not a same-round speed comparison.",
+    "The selected index remains m8_m2unary_l5; preserving candidate sources does not change model selection."
+  ]
+}

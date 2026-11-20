@@ -19,57 +19,64 @@ std::size_t byteCount(std::size_t count) {
 // Allocate after construction so partial failures still run this destructor.
 struct Slot {
     Slot() = default;
-    Slot(const Slot&) = delete;
-    Slot& operator=(const Slot&) = delete;
+    Slot(const Slot &) = delete;
+    Slot &operator=(const Slot &) = delete;
 
     std::vector<float> pageable_input;
     std::vector<float> pageable_output;
-    void* pinned_input = nullptr;
-    void* pinned_output = nullptr;
-    void* device_input = nullptr;
-    void* device_output = nullptr;
+    void *pinned_input = nullptr;
+    void *pinned_output = nullptr;
+    void *device_input = nullptr;
+    void *device_output = nullptr;
     bool leased = false;
 
     ~Slot() {
-        if (device_output) cudaFree(device_output);
-        if (device_input) cudaFree(device_input);
-        if (pinned_output) cudaFreeHost(pinned_output);
-        if (pinned_input) cudaFreeHost(pinned_input);
+        if (device_output)
+            cudaFree(device_output);
+        if (device_input)
+            cudaFree(device_input);
+        if (pinned_output)
+            cudaFreeHost(pinned_output);
+        if (pinned_input)
+            cudaFreeHost(pinned_input);
     }
 
-    void allocate(std::size_t input_count, std::size_t output_count,
-                  HostMemoryMode mode) {
+    void allocate(std::size_t input_count, std::size_t output_count, HostMemoryMode mode,
+                  bool allocate_host_input) {
         const auto input_bytes = byteCount(input_count);
         const auto output_bytes = byteCount(output_count);
         if (mode == HostMemoryMode::Pinned) {
-            detail::checkCuda(cudaMallocHost(&pinned_input, input_bytes),
-                              "cudaMallocHost input");
+            if (allocate_host_input)
+                detail::checkCuda(cudaMallocHost(&pinned_input, input_bytes),
+                                  "cudaMallocHost input");
             detail::checkCuda(cudaMallocHost(&pinned_output, output_bytes),
                               "cudaMallocHost output");
         } else {
-            pageable_input.resize(input_count);
+            if (allocate_host_input)
+                pageable_input.resize(input_count);
             pageable_output.resize(output_count);
         }
         detail::checkCuda(cudaMalloc(&device_input, input_bytes), "cudaMalloc input");
         detail::checkCuda(cudaMalloc(&device_output, output_bytes), "cudaMalloc output");
     }
 
-    float* hostInput() {
-        return pinned_input ? static_cast<float*>(pinned_input) : pageable_input.data();
+    float *hostInput() {
+        return pinned_input ? static_cast<float *>(pinned_input)
+                            : (pageable_input.empty() ? nullptr : pageable_input.data());
     }
-    float* hostOutput() {
-        return pinned_output ? static_cast<float*>(pinned_output) : pageable_output.data();
+    float *hostOutput() {
+        return pinned_output ? static_cast<float *>(pinned_output) : pageable_output.data();
     }
 };
 
-}  // namespace
+} // namespace
 
 struct BufferPool::State {
     std::vector<std::unique_ptr<Slot>> slots;
 };
 
-BufferPool::BufferPool(std::size_t input_count, std::size_t output_count,
-                       HostMemoryMode mode, std::size_t capacity)
+BufferPool::BufferPool(std::size_t input_count, std::size_t output_count, HostMemoryMode mode,
+                       std::size_t capacity, bool allocate_host_input)
     : state_(std::make_shared<State>()) {
     byteCount(input_count);
     byteCount(output_count);
@@ -82,7 +89,7 @@ BufferPool::BufferPool(std::size_t input_count, std::size_t output_count,
     state_->slots.reserve(capacity);
     for (std::size_t i = 0; i < capacity; ++i) {
         auto slot = std::make_unique<Slot>();
-        slot->allocate(input_count, output_count, mode);
+        slot->allocate(input_count, output_count, mode, allocate_host_input);
         state_->slots.push_back(std::move(slot));
     }
 }
@@ -99,12 +106,15 @@ BufferPool::Lease BufferPool::acquire() {
     throw std::runtime_error("Buffer pool exhausted");
 }
 
-std::size_t BufferPool::capacity() const noexcept { return state_->slots.size(); }
+std::size_t BufferPool::capacity() const noexcept {
+    return state_->slots.size();
+}
 
 std::size_t BufferPool::available() const noexcept {
     std::size_t count = 0;
-    for (const auto& slot : state_->slots) {
-        if (!slot->leased) ++count;
+    for (const auto &slot : state_->slots) {
+        if (!slot->leased)
+            ++count;
     }
     return count;
 }
@@ -112,12 +122,14 @@ std::size_t BufferPool::available() const noexcept {
 BufferPool::Lease::Lease(std::shared_ptr<State> state, std::size_t index) noexcept
     : state_(std::move(state)), index_(index) {}
 
-BufferPool::Lease::~Lease() { release(); }
+BufferPool::Lease::~Lease() {
+    release();
+}
 
-BufferPool::Lease::Lease(Lease&& other) noexcept
+BufferPool::Lease::Lease(Lease &&other) noexcept
     : state_(std::move(other.state_)), index_(other.index_) {}
 
-BufferPool::Lease& BufferPool::Lease::operator=(Lease&& other) noexcept {
+BufferPool::Lease &BufferPool::Lease::operator=(Lease &&other) noexcept {
     if (this != &other) {
         release();
         state_ = std::move(other.state_);
@@ -134,27 +146,28 @@ void BufferPool::Lease::release() noexcept {
 }
 
 void BufferPool::Lease::requireValid() const {
-    if (!state_) throw std::logic_error("Buffer lease is empty or moved from");
+    if (!state_)
+        throw std::logic_error("Buffer lease is empty or moved from");
 }
 
-float* BufferPool::Lease::hostInput() const {
+float *BufferPool::Lease::hostInput() const {
     requireValid();
     return state_->slots[index_]->hostInput();
 }
 
-float* BufferPool::Lease::hostOutput() const {
+float *BufferPool::Lease::hostOutput() const {
     requireValid();
     return state_->slots[index_]->hostOutput();
 }
 
-void* BufferPool::Lease::deviceInput() const {
+void *BufferPool::Lease::deviceInput() const {
     requireValid();
     return state_->slots[index_]->device_input;
 }
 
-void* BufferPool::Lease::deviceOutput() const {
+void *BufferPool::Lease::deviceOutput() const {
     requireValid();
     return state_->slots[index_]->device_output;
 }
 
-}  // namespace jetson_visdrone
+} // namespace jetson_visdrone

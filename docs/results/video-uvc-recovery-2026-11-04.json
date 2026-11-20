@@ -1,0 +1,709 @@
+{
+  "date": "2026-11-04",
+  "experiment": "V008",
+  "model_changed": false,
+  "model_accuracy_retested": false,
+  "engine_sha256_reference": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3",
+  "scenario": {
+    "seconds": 12,
+    "source_fps": 24,
+    "detection_fps": 12,
+    "pause_seconds": 5,
+    "pause_start_seconds": [
+      2,
+      2.5,
+      3,
+      3.5
+    ],
+    "resume_seconds": [
+      7,
+      7.5,
+      8,
+      8.5
+    ],
+    "device_handles": "remain open; producer writes are paused",
+    "capture_starved_timeout_ms": 250,
+    "poll_ms": 50,
+    "attempts": 1
+  },
+  "review": {
+    "status": "four_stream_supply_pause_recovery_short_test_reconciled",
+    "seconds": 12.0,
+    "stall_ms": 0,
+    "model_changed": false,
+    "format": [
+      {
+        "stream_id": "0",
+        "requested_fps": "24",
+        "interval_numerator": "1",
+        "interval_denominator": "24",
+        "interval_known": "1",
+        "width": "1280",
+        "height": "720",
+        "size_image": "3686400",
+        "buffers": "4"
+      },
+      {
+        "stream_id": "1",
+        "requested_fps": "24",
+        "interval_numerator": "1",
+        "interval_denominator": "24",
+        "interval_known": "1",
+        "width": "1280",
+        "height": "720",
+        "size_image": "3686400",
+        "buffers": "4"
+      },
+      {
+        "stream_id": "2",
+        "requested_fps": "24",
+        "interval_numerator": "1",
+        "interval_denominator": "24",
+        "interval_known": "1",
+        "width": "1280",
+        "height": "720",
+        "size_image": "3686400",
+        "buffers": "4"
+      },
+      {
+        "stream_id": "3",
+        "requested_fps": "24",
+        "interval_numerator": "1",
+        "interval_denominator": "24",
+        "interval_known": "1",
+        "width": "1280",
+        "height": "720",
+        "size_image": "3686400",
+        "buffers": "4"
+      }
+    ],
+    "source_frames": 1152,
+    "unique_frames_published": 672,
+    "delivered": 332,
+    "terminal_counts": {
+      "planned_skip": 340,
+      "fresh_result": 332
+    },
+    "selected": 332,
+    "fresh_fps_within_window": 27.333333333333332,
+    "all_completed_source_age_ms": {
+      "count": 332,
+      "mean": 130.45791287951806,
+      "p95": 136.0418672,
+      "p99": 145.10647871999998,
+      "maximum": 150.372736
+    },
+    "all_completed_receive_age_ms": {
+      "count": 332,
+      "mean": 130.13650554216866,
+      "p95": 135.8432256,
+      "p99": 144.62928383999997,
+      "maximum": 150.12
+    },
+    "sampling_missed_ticks": 0,
+    "empty_sampling_slots": 244,
+    "submitted_masks": {
+      "15": 65,
+      "14": 6,
+      "12": 6,
+      "8": 6,
+      "1": 6,
+      "3": 6,
+      "7": 6
+    },
+    "per_stream": [
+      {
+        "stream_id": 0,
+        "planned_source_frames": 288,
+        "sender_status": {
+          "written": 168,
+          "supply_paused": 120
+        },
+        "capture_buffers": 169,
+        "capture_status": {
+          "startup_primer": 1,
+          "published": 168
+        },
+        "unique_source_frames_published": 168,
+        "written_source_ids_not_published": [],
+        "terminal_counts": {
+          "planned_skip": 85,
+          "fresh_result": 83
+        },
+        "selected": 83,
+        "delivered": 83,
+        "fresh_within_window": 82,
+        "fresh_fps_within_window": 6.833333333333333,
+        "all_completed_source_age_ms": {
+          "count": 83,
+          "mean": 129.02634006024095,
+          "p95": 132.893542,
+          "p99": 138.55939269999993,
+          "maximum": 147.333856
+        },
+        "all_completed_receive_age_ms": {
+          "count": 83,
+          "mean": 128.733154313253,
+          "p95": 132.6807776,
+          "p99": 138.1142175999999,
+          "maximum": 146.758592
+        },
+        "fresh_interval_ms": {
+          "count": 82,
+          "mean": 144.26687882926828,
+          "p95": 88.091568,
+          "p99": 1050.3807846399886,
+          "maximum": 5085.038944
+        },
+        "first_fresh_from_t0_ms": 173.184768,
+        "max_silence_including_window_boundaries_ms": 5085.038944,
+        "sender_lateness_ms": {
+          "count": 288,
+          "mean": 0.08162966666666666,
+          "p95": 0.14881399999999953,
+          "p99": 0.32263453,
+          "maximum": 0.413803
+        },
+        "source_to_receive_ms": {
+          "count": 168,
+          "mean": 0.2912677619047619,
+          "p95": 0.48821645,
+          "p99": 0.627127790000002,
+          "maximum": 0.877558
+        },
+        "jpeg_decode_ms": {
+          "count": 168,
+          "mean": 18.986206857142857,
+          "p95": 21.1208272,
+          "p99": 22.65428032,
+          "maximum": 23.667072
+        },
+        "driver_timestamp_flags": [
+          8192
+        ]
+      },
+      {
+        "stream_id": 1,
+        "planned_source_frames": 288,
+        "sender_status": {
+          "written": 168,
+          "supply_paused": 120
+        },
+        "capture_buffers": 169,
+        "capture_status": {
+          "startup_primer": 1,
+          "published": 168
+        },
+        "unique_source_frames_published": 168,
+        "written_source_ids_not_published": [],
+        "terminal_counts": {
+          "planned_skip": 85,
+          "fresh_result": 83
+        },
+        "selected": 83,
+        "delivered": 83,
+        "fresh_within_window": 82,
+        "fresh_fps_within_window": 6.833333333333333,
+        "all_completed_source_age_ms": {
+          "count": 83,
+          "mean": 130.20571085542167,
+          "p95": 134.5005078,
+          "p99": 139.40568837999993,
+          "maximum": 148.481728
+        },
+        "all_completed_receive_age_ms": {
+          "count": 83,
+          "mean": 129.84186024096385,
+          "p95": 134.09109759999998,
+          "p99": 139.08804863999993,
+          "maximum": 148.041504
+        },
+        "fresh_interval_ms": {
+          "count": 82,
+          "mean": 144.27405892682927,
+          "p95": 89.1484352,
+          "p99": 1050.8209900799886,
+          "maximum": 5084.72016
+        },
+        "first_fresh_from_t0_ms": 173.53456,
+        "max_silence_including_window_boundaries_ms": 5084.72016,
+        "sender_lateness_ms": {
+          "count": 288,
+          "mean": 0.08374622222222222,
+          "p95": 0.2052174999999996,
+          "p99": 0.34080605999999997,
+          "maximum": 0.380886
+        },
+        "source_to_receive_ms": {
+          "count": 168,
+          "mean": 0.36063195238095236,
+          "p95": 0.5801478500000001,
+          "p99": 0.906092700000005,
+          "maximum": 1.279008
+        },
+        "jpeg_decode_ms": {
+          "count": 168,
+          "mean": 18.06082380952381,
+          "p95": 20.2574496,
+          "p99": 20.636924160000003,
+          "maximum": 21.518304
+        },
+        "driver_timestamp_flags": [
+          8192
+        ]
+      },
+      {
+        "stream_id": 2,
+        "planned_source_frames": 288,
+        "sender_status": {
+          "written": 168,
+          "supply_paused": 120
+        },
+        "capture_buffers": 169,
+        "capture_status": {
+          "startup_primer": 1,
+          "published": 168
+        },
+        "unique_source_frames_published": 168,
+        "written_source_ids_not_published": [],
+        "terminal_counts": {
+          "planned_skip": 85,
+          "fresh_result": 83
+        },
+        "selected": 83,
+        "delivered": 83,
+        "fresh_within_window": 82,
+        "fresh_fps_within_window": 6.833333333333333,
+        "all_completed_source_age_ms": {
+          "count": 83,
+          "mean": 131.06680155421688,
+          "p95": 136.76627309999998,
+          "p99": 140.41603397999992,
+          "maximum": 149.359168
+        },
+        "all_completed_receive_age_ms": {
+          "count": 83,
+          "mean": 130.73564375903615,
+          "p95": 136.4785632,
+          "p99": 140.15294591999992,
+          "maximum": 148.806688
+        },
+        "fresh_interval_ms": {
+          "count": 82,
+          "mean": 144.28565775609755,
+          "p95": 89.5760848,
+          "p99": 1052.1116441599888,
+          "maximum": 5090.176832
+        },
+        "first_fresh_from_t0_ms": 173.934848,
+        "max_silence_including_window_boundaries_ms": 5090.176832,
+        "sender_lateness_ms": {
+          "count": 288,
+          "mean": 0.07876188888888888,
+          "p95": 0.11356065,
+          "p99": 0.30099546,
+          "maximum": 0.399371
+        },
+        "source_to_receive_ms": {
+          "count": 168,
+          "mean": 0.3443138571428571,
+          "p95": 0.54147265,
+          "p99": 0.6796133400000041,
+          "maximum": 2.127531
+        },
+        "jpeg_decode_ms": {
+          "count": 168,
+          "mean": 19.40622895238095,
+          "p95": 22.671705600000003,
+          "p99": 23.567638720000005,
+          "maximum": 24.181888
+        },
+        "driver_timestamp_flags": [
+          8192
+        ]
+      },
+      {
+        "stream_id": 3,
+        "planned_source_frames": 288,
+        "sender_status": {
+          "written": 168,
+          "supply_paused": 120
+        },
+        "capture_buffers": 169,
+        "capture_status": {
+          "startup_primer": 1,
+          "published": 168
+        },
+        "unique_source_frames_published": 168,
+        "written_source_ids_not_published": [],
+        "terminal_counts": {
+          "planned_skip": 85,
+          "fresh_result": 83
+        },
+        "selected": 83,
+        "delivered": 83,
+        "fresh_within_window": 82,
+        "fresh_fps_within_window": 6.833333333333333,
+        "all_completed_source_age_ms": {
+          "count": 83,
+          "mean": 131.53279904819277,
+          "p95": 136.4550464,
+          "p99": 141.9890822399999,
+          "maximum": 150.372736
+        },
+        "all_completed_receive_age_ms": {
+          "count": 83,
+          "mean": 131.2353638554217,
+          "p95": 136.2191968,
+          "p99": 141.73128191999993,
+          "maximum": 150.12
+        },
+        "fresh_interval_ms": {
+          "count": 82,
+          "mean": 144.2927672195122,
+          "p95": 90.1355408,
+          "p99": 1052.4072060799888,
+          "maximum": 5090.27408
+        },
+        "first_fresh_from_t0_ms": 174.549312,
+        "max_silence_including_window_boundaries_ms": 5090.27408,
+        "sender_lateness_ms": {
+          "count": 288,
+          "mean": 0.09800377777777777,
+          "p95": 0.2981933999999999,
+          "p99": 0.42730571999999994,
+          "maximum": 0.468267
+        },
+        "source_to_receive_ms": {
+          "count": 168,
+          "mean": 0.32908033333333336,
+          "p95": 0.5595927500000001,
+          "p99": 0.8425086000000027,
+          "maximum": 2.407083
+        },
+        "jpeg_decode_ms": {
+          "count": 168,
+          "mean": 15.42472742857143,
+          "p95": 17.949492799999998,
+          "p99": 18.624645440000002,
+          "maximum": 18.955712
+        },
+        "driver_timestamp_flags": [
+          8192
+        ]
+      }
+    ],
+    "limitations": [
+      "Source write pause with device handles open; not USB unplug/replug or handle reopen",
+      "Per-stream recovered observation windows are 3.5..5 seconds; not long-run acceptance",
+      "Same-host reconstructed source clock; not sensor exposure or physical USB transport latency"
+    ],
+    "recovery": [
+      {
+        "stream_id": 0,
+        "pause_start_seconds": 2.0,
+        "resume_seconds": 7.0,
+        "planned_unavailable_frames": 120,
+        "starvation_detection_from_pause_ms": 227.301984,
+        "resume_to_first_capture_ms": 0.204096,
+        "resume_to_usable_frame_ms": 24.21568,
+        "resume_to_first_fresh_result_ms": 170.067776,
+        "actual_resume_event_to_first_fresh_ms": 170.007392,
+        "actual_first_write_to_first_fresh_ms": 170.007392,
+        "first_fresh_source_frame_id": 169,
+        "first_fresh_source_age_ms": 128.40111,
+        "full_fresh_result_gap_across_pause_ms": 5085.038944,
+        "post_resume_frames_written": 120,
+        "post_resume_frames_published": 120,
+        "post_resume_written_not_published": [],
+        "post_resume_terminal_counts": {
+          "planned_skip": 61,
+          "fresh_result": 59
+        },
+        "post_resume_selected": 59,
+        "post_resume_candidate_loss_or_late": 0,
+        "post_resume_candidate_loss_or_late_percent": 0.0,
+        "post_resume_source_age_ms": {
+          "count": 59,
+          "mean": 128.86483432203391,
+          "p95": 132.88087000000002,
+          "p99": 135.04594622000002,
+          "maximum": 136.04096
+        },
+        "post_resume_fresh_interval_ms": {
+          "count": 58,
+          "mean": 83.32760441379311,
+          "p95": 86.5378144,
+          "p99": 88.8271536,
+          "maximum": 90.583392
+        },
+        "post_resume_window_seconds": 5.0,
+        "post_resume_fresh_within_window": 58,
+        "post_resume_fresh_fps_within_window": 11.6,
+        "post_resume_fresh_including_drain": 59,
+        "false_fresh_during_deep_pause": 0,
+        "state_transitions": [
+          {
+            "stream_id": "0",
+            "event_raw_ns": "812213801331328",
+            "from_state": "waiting",
+            "to_state": "streaming",
+            "recovery_epoch": "0",
+            "capture_id": "1",
+            "source_frame_id": "0"
+          },
+          {
+            "stream_id": "0",
+            "event_raw_ns": "812216002468768",
+            "from_state": "streaming",
+            "to_state": "starved",
+            "recovery_epoch": "0",
+            "capture_id": "-1",
+            "source_frame_id": "-1"
+          },
+          {
+            "stream_id": "0",
+            "event_raw_ns": "812220799382464",
+            "from_state": "starved",
+            "to_state": "streaming",
+            "recovery_epoch": "1",
+            "capture_id": "49",
+            "source_frame_id": "168"
+          }
+        ]
+      },
+      {
+        "stream_id": 1,
+        "pause_start_seconds": 2.5,
+        "resume_seconds": 7.5,
+        "planned_unavailable_frames": 120,
+        "starvation_detection_from_pause_ms": 229.728256,
+        "resume_to_first_capture_ms": 0.263104,
+        "resume_to_usable_frame_ms": 18.99936,
+        "resume_to_first_fresh_result_ms": 175.378304,
+        "actual_resume_event_to_first_fresh_ms": 175.310688,
+        "actual_first_write_to_first_fresh_ms": 175.310688,
+        "first_fresh_source_frame_id": 181,
+        "first_fresh_source_age_ms": 133.711638,
+        "full_fresh_result_gap_across_pause_ms": 5084.72016,
+        "post_resume_frames_written": 108,
+        "post_resume_frames_published": 108,
+        "post_resume_written_not_published": [],
+        "post_resume_terminal_counts": {
+          "planned_skip": 55,
+          "fresh_result": 53
+        },
+        "post_resume_selected": 53,
+        "post_resume_candidate_loss_or_late": 0,
+        "post_resume_candidate_loss_or_late_percent": 0.0,
+        "post_resume_source_age_ms": {
+          "count": 53,
+          "mean": 129.93726443396227,
+          "p95": 133.791126,
+          "p99": 137.17498,
+          "maximum": 137.413387
+        },
+        "post_resume_fresh_interval_ms": {
+          "count": 52,
+          "mean": 83.24286707692308,
+          "p95": 86.4468016,
+          "p99": 89.80436992,
+          "maximum": 90.466048
+        },
+        "post_resume_window_seconds": 4.5,
+        "post_resume_fresh_within_window": 52,
+        "post_resume_fresh_fps_within_window": 11.555555555555555,
+        "post_resume_fresh_including_drain": 53,
+        "false_fresh_during_deep_pause": 0,
+        "state_transitions": [
+          {
+            "stream_id": "1",
+            "event_raw_ns": "812213800563008",
+            "from_state": "waiting",
+            "to_state": "streaming",
+            "recovery_epoch": "0",
+            "capture_id": "1",
+            "source_frame_id": "0"
+          },
+          {
+            "stream_id": "1",
+            "event_raw_ns": "812216504895040",
+            "from_state": "streaming",
+            "to_state": "starved",
+            "recovery_epoch": "0",
+            "capture_id": "-1",
+            "source_frame_id": "-1"
+          },
+          {
+            "stream_id": "1",
+            "event_raw_ns": "812221294166144",
+            "from_state": "starved",
+            "to_state": "streaming",
+            "recovery_epoch": "1",
+            "capture_id": "61",
+            "source_frame_id": "180"
+          }
+        ]
+      },
+      {
+        "stream_id": 2,
+        "pause_start_seconds": 3.0,
+        "resume_seconds": 8.0,
+        "planned_unavailable_frames": 120,
+        "starvation_detection_from_pause_ms": 232.243104,
+        "resume_to_first_capture_ms": 0.542656,
+        "resume_to_usable_frame_ms": 21.283968,
+        "resume_to_first_fresh_result_ms": 176.510784,
+        "actual_resume_event_to_first_fresh_ms": 176.442528,
+        "actual_first_write_to_first_fresh_ms": 176.442528,
+        "first_fresh_source_frame_id": 193,
+        "first_fresh_source_age_ms": 134.844118,
+        "full_fresh_result_gap_across_pause_ms": 5090.176832,
+        "post_resume_frames_written": 96,
+        "post_resume_frames_published": 96,
+        "post_resume_written_not_published": [],
+        "post_resume_terminal_counts": {
+          "planned_skip": 49,
+          "fresh_result": 47
+        },
+        "post_resume_selected": 47,
+        "post_resume_candidate_loss_or_late": 0,
+        "post_resume_candidate_loss_or_late_percent": 0.0,
+        "post_resume_source_age_ms": {
+          "count": 47,
+          "mean": 131.21445185106384,
+          "p95": 136.5043873,
+          "p99": 138.23327954,
+          "maximum": 138.452907
+        },
+        "post_resume_fresh_interval_ms": {
+          "count": 46,
+          "mean": 83.23582608695652,
+          "p95": 87.55826400000001,
+          "p99": 89.776704,
+          "maximum": 90.221088
+        },
+        "post_resume_window_seconds": 4.0,
+        "post_resume_fresh_within_window": 46,
+        "post_resume_fresh_fps_within_window": 11.5,
+        "post_resume_fresh_including_drain": 47,
+        "false_fresh_during_deep_pause": 0,
+        "state_transitions": [
+          {
+            "stream_id": "2",
+            "event_raw_ns": "812213803051264",
+            "from_state": "waiting",
+            "to_state": "streaming",
+            "recovery_epoch": "0",
+            "capture_id": "1",
+            "source_frame_id": "0"
+          },
+          {
+            "stream_id": "2",
+            "event_raw_ns": "812217007409888",
+            "from_state": "streaming",
+            "to_state": "starved",
+            "recovery_epoch": "0",
+            "capture_id": "-1",
+            "source_frame_id": "-1"
+          },
+          {
+            "stream_id": "2",
+            "event_raw_ns": "812221796450752",
+            "from_state": "starved",
+            "to_state": "streaming",
+            "recovery_epoch": "1",
+            "capture_id": "73",
+            "source_frame_id": "192"
+          }
+        ]
+      },
+      {
+        "stream_id": 3,
+        "pause_start_seconds": 3.5,
+        "resume_seconds": 8.5,
+        "planned_unavailable_frames": 120,
+        "starvation_detection_from_pause_ms": 225.614592,
+        "resume_to_first_capture_ms": 0.683584,
+        "resume_to_usable_frame_ms": 19.253152,
+        "resume_to_first_fresh_result_ms": 172.946848,
+        "actual_resume_event_to_first_fresh_ms": 172.60432,
+        "actual_first_write_to_first_fresh_ms": 172.60432,
+        "first_fresh_source_frame_id": 205,
+        "first_fresh_source_age_ms": 131.280182,
+        "full_fresh_result_gap_across_pause_ms": 5090.27408,
+        "post_resume_frames_written": 84,
+        "post_resume_frames_published": 84,
+        "post_resume_written_not_published": [],
+        "post_resume_terminal_counts": {
+          "planned_skip": 43,
+          "fresh_result": 41
+        },
+        "post_resume_selected": 41,
+        "post_resume_candidate_loss_or_late": 0,
+        "post_resume_candidate_loss_or_late_percent": 0.0,
+        "post_resume_source_age_ms": {
+          "count": 41,
+          "mean": 132.22142446341462,
+          "p95": 136.500832,
+          "p99": 138.8110828,
+          "maximum": 140.148768
+        },
+        "post_resume_fresh_interval_ms": {
+          "count": 40,
+          "mean": 83.3402344,
+          "p95": 89.050968,
+          "p99": 90.71645056,
+          "maximum": 91.076224
+        },
+        "post_resume_window_seconds": 3.5,
+        "post_resume_fresh_within_window": 40,
+        "post_resume_fresh_fps_within_window": 11.428571428571429,
+        "post_resume_fresh_including_drain": 41,
+        "false_fresh_during_deep_pause": 0,
+        "state_transitions": [
+          {
+            "stream_id": "3",
+            "event_raw_ns": "812213797900448",
+            "from_state": "waiting",
+            "to_state": "streaming",
+            "recovery_epoch": "0",
+            "capture_id": "1",
+            "source_frame_id": "0"
+          },
+          {
+            "stream_id": "3",
+            "event_raw_ns": "812217500781376",
+            "from_state": "streaming",
+            "to_state": "starved",
+            "recovery_epoch": "0",
+            "capture_id": "-1",
+            "source_frame_id": "-1"
+          },
+          {
+            "stream_id": "3",
+            "event_raw_ns": "812222294419936",
+            "from_state": "starved",
+            "to_state": "streaming",
+            "recovery_epoch": "1",
+            "capture_id": "85",
+            "source_frame_id": "204"
+          }
+        ]
+      }
+    ],
+    "planned_unavailable_source_frames": 480,
+    "post_resume_candidate_loss_or_late": 0
+  },
+  "checks": [
+    "new capture-health transition CPU test passed",
+    "Jetson build passed",
+    "one 12-second staggered four-source pause/recovery run and ledger reconciliation passed"
+  ],
+  "evidence": {
+    "run": "outputs/video_uvc_recovery_20261104_v1/board/staggered_pause_12s",
+    "inputs": "outputs/video_mjpeg_inputs12s_20261104_v1/manifest.json",
+    "source_archive": "outputs/video_uvc_recovery_20261104_v1/source.tar.gz"
+  },
+  "next_action": "continuous replay with global source identities and bounded metadata/logging, then a longer stability run"
+}

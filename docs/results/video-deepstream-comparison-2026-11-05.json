@@ -1,0 +1,344 @@
+{
+  "rows": [
+    {
+      "run": "/home/zhang/deep/outputs/comparison/self12",
+      "framework": "self",
+      "detection_hz": 12,
+      "seconds": 120,
+      "fps": 47.93333333333333,
+      "fresh_input_window": 5752,
+      "age_ms": {
+        "mean": 130.3572931181376,
+        "p50": 129.844054,
+        "p95": 135.906166,
+        "p99": 139.471787,
+        "maximum": 152.870283
+      },
+      "candidate_loss": 0,
+      "candidate_loss_percent": 0.0,
+      "counters": {
+        "decoded": 11520,
+        "selected": 5756,
+        "planned_skip": 5764,
+        "overload": 0,
+        "expired_prepare": 0,
+        "expired_inference": 0,
+        "fresh": 5756,
+        "late": 0
+      },
+      "detections_per_result_mean": 62.05993745656706,
+      "zero_detection_results": 0,
+      "source_written": 11520,
+      "captured": 11520,
+      "source_unobserved": 0,
+      "resources": {
+        "detector": {
+          "cpu_equivalent_cores": 2.175972762371443,
+          "rss_median_mib": 931.9375,
+          "rss_min_mib": 921.31640625,
+          "rss_max_mib": 937.625,
+          "rss_first10_median_mib": 930.3671875,
+          "rss_last10_median_mib": 932.15234375
+        },
+        "sender": {
+          "cpu_equivalent_cores": 0.025626598252954956,
+          "rss_median_mib": 271.8125,
+          "rss_min_mib": 267.140625,
+          "rss_max_mib": 312.65234375,
+          "rss_first10_median_mib": 267.140625,
+          "rss_last10_median_mib": 305.40625
+        }
+      },
+      "input_power_mean_w": 19.539256880733944,
+      "input_power_max_w": 19.955,
+      "gpu_temperature_c": {
+        "min": 59.062,
+        "median": 66.406,
+        "max": 69.375
+      },
+      "gpu_clock_hz": [
+        1020000000
+      ],
+      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_next60_20261031_v1/full_model/engines/m8_m2unary_l5/model.engine",
+      "engine_sha256_reference": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3",
+      "libraries": [
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so"
+      ]
+    },
+    {
+      "run": "/home/zhang/deep/outputs/comparison/deep12",
+      "framework": "deepstream",
+      "detection_hz": 12,
+      "seconds": 120,
+      "fps": 47.96666666666667,
+      "fresh_input_window": 5756,
+      "age_ms": {
+        "mean": 115.91042504308548,
+        "p50": 115.84512,
+        "p95": 117.512,
+        "p99": 118.249334,
+        "maximum": 137.161888
+      },
+      "candidate_loss": 0,
+      "candidate_loss_percent": 0.0,
+      "counters": {
+        "decoded": 11520,
+        "selected": 5756,
+        "planned_skip": 5764,
+        "overload": 0,
+        "expired_prepare": 0,
+        "expired_inference": 0,
+        "fresh": 5756,
+        "late": 0
+      },
+      "detections_per_result_mean": 61.394544822793605,
+      "zero_detection_results": 0,
+      "source_written": 11520,
+      "captured": 11520,
+      "source_unobserved": 0,
+      "resources": {
+        "detector": {
+          "cpu_equivalent_cores": 0.5178272777903701,
+          "rss_median_mib": 2275.53515625,
+          "rss_min_mib": 2275.51953125,
+          "rss_max_mib": 2275.6171875,
+          "rss_first10_median_mib": 2275.52734375,
+          "rss_last10_median_mib": 2275.6171875
+        },
+        "sender": {
+          "cpu_equivalent_cores": 0.019863623701698835,
+          "rss_median_mib": 278.51953125,
+          "rss_min_mib": 269.85546875,
+          "rss_max_mib": 278.51953125,
+          "rss_first10_median_mib": 275.69921875,
+          "rss_last10_median_mib": 278.51953125
+        }
+      },
+      "input_power_mean_w": 19.403518181818182,
+      "input_power_max_w": 19.682,
+      "gpu_temperature_c": {
+        "min": 68.75,
+        "median": 70.031,
+        "max": 71.0
+      },
+      "gpu_clock_hz": [
+        1020000000
+      ],
+      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_next60_20261031_v1/full_model/engines/m8_m2unary_l5/model.engine",
+      "engine_sha256_reference": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3",
+      "libraries": [
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so"
+      ]
+    },
+    {
+      "run": "/home/zhang/deep/outputs/comparison/deep15",
+      "framework": "deepstream",
+      "detection_hz": 15,
+      "seconds": 120,
+      "fps": 57.733333333333334,
+      "fresh_input_window": 6928,
+      "age_ms": {
+        "mean": 201.55756077595154,
+        "p50": 201.905334,
+        "p95": 238.32496,
+        "p99": 249.49807,
+        "maximum": 255.153046
+      },
+      "candidate_loss": 256,
+      "candidate_loss_percent": 3.5595105672969964,
+      "counters": {
+        "decoded": 11520,
+        "selected": 7192,
+        "planned_skip": 4328,
+        "overload": 256,
+        "expired_prepare": 0,
+        "expired_inference": 0,
+        "fresh": 6936,
+        "late": 0
+      },
+      "detections_per_result_mean": 61.46078431372549,
+      "zero_detection_results": 0,
+      "source_written": 11520,
+      "captured": 11520,
+      "source_unobserved": 0,
+      "resources": {
+        "detector": {
+          "cpu_equivalent_cores": 0.7154699657385848,
+          "rss_median_mib": 2275.73046875,
+          "rss_min_mib": 2275.63671875,
+          "rss_max_mib": 2275.73046875,
+          "rss_first10_median_mib": 2275.64453125,
+          "rss_last10_median_mib": 2275.73046875
+        },
+        "sender": {
+          "cpu_equivalent_cores": 0.02215247335065731,
+          "rss_median_mib": 275.22265625,
+          "rss_min_mib": 267.15234375,
+          "rss_max_mib": 276.0390625,
+          "rss_first10_median_mib": 267.15234375,
+          "rss_last10_median_mib": 276.0390625
+        }
+      },
+      "input_power_mean_w": 21.883454545454544,
+      "input_power_max_w": 22.109,
+      "gpu_temperature_c": {
+        "min": 70.75,
+        "median": 72.5775,
+        "max": 73.593
+      },
+      "gpu_clock_hz": [
+        1020000000
+      ],
+      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_next60_20261031_v1/full_model/engines/m8_m2unary_l5/model.engine",
+      "engine_sha256_reference": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3",
+      "libraries": [
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so"
+      ]
+    },
+    {
+      "run": "/home/zhang/deep/outputs/comparison/self15",
+      "framework": "self",
+      "detection_hz": 15,
+      "seconds": 120,
+      "fps": 56.6,
+      "fresh_input_window": 6792,
+      "age_ms": {
+        "mean": 213.7738278014706,
+        "p50": 213.652214,
+        "p95": 250.93023,
+        "p99": 260.03216,
+        "maximum": 272.1464
+      },
+      "candidate_loss": 396,
+      "candidate_loss_percent": 5.503057254030017,
+      "counters": {
+        "decoded": 11520,
+        "selected": 7196,
+        "planned_skip": 4324,
+        "overload": 396,
+        "expired_prepare": 0,
+        "expired_inference": 0,
+        "fresh": 6800,
+        "late": 0
+      },
+      "detections_per_result_mean": 61.72926470588235,
+      "zero_detection_results": 0,
+      "source_written": 11520,
+      "captured": 11520,
+      "source_unobserved": 0,
+      "resources": {
+        "detector": {
+          "cpu_equivalent_cores": 2.453870347724231,
+          "rss_median_mib": 935.9296875,
+          "rss_min_mib": 924.19140625,
+          "rss_max_mib": 946.79296875,
+          "rss_first10_median_mib": 932.875,
+          "rss_last10_median_mib": 941.203125
+        },
+        "sender": {
+          "cpu_equivalent_cores": 0.025992062462840575,
+          "rss_median_mib": 267.765625,
+          "rss_min_mib": 267.4453125,
+          "rss_max_mib": 267.765625,
+          "rss_first10_median_mib": 267.4453125,
+          "rss_last10_median_mib": 267.765625
+        }
+      },
+      "input_power_mean_w": 22.13967889908257,
+      "input_power_max_w": 22.264,
+      "gpu_temperature_c": {
+        "min": 72.906,
+        "median": 74.781,
+        "max": 75.656
+      },
+      "gpu_clock_hz": [
+        1020000000
+      ],
+      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_next60_20261031_v1/full_model/engines/m8_m2unary_l5/model.engine",
+      "engine_sha256_reference": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3",
+      "libraries": [
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "hz": 12,
+      "deepstream_fps_delta": 0.033333333333338544,
+      "deepstream_fps_change_percent": 0.06954102920724292,
+      "deepstream_p99_delta_ms": -21.222453,
+      "deepstream_loss_delta": 0
+    },
+    {
+      "hz": 15,
+      "deepstream_fps_delta": 1.1333333333333329,
+      "deepstream_fps_change_percent": 2.0023557126030544,
+      "deepstream_p99_delta_ms": -10.534089999999964,
+      "deepstream_loss_delta": -140
+    }
+  ],
+  "model_changed": false,
+  "model_accuracy_retested": false,
+  "limitations": [
+    "One successful 120-second run per framework/rate; thermal/order effects not eliminated",
+    "Native decoder/resize pixels are numerically different; input differences documented by contract",
+    "DeepStream permits two bounded submitted groups; self has one inference and one prepared batch",
+    "200ms TTL is evaluated at each inference-entry boundary, not measured GPU kernel start",
+    "Input rail power includes the entire board and the shared MJPEG sender",
+    "Virtual V4L2 is not physical USB, long-run stability or general framework supremacy"
+  ],
+  "experiment": "D001",
+  "date": "2026-11-05",
+  "report": "/home/zls/workspace/deep/docs/comparison-results.md",
+  "local_evidence": "/home/zls/workspace/deep/outputs/board",
+  "scope": "first full-pipeline short comparison, not physical USB or accuracy equivalence",
+  "memory_interpretation_correction": "D001 rss_median_mib is VmRSS fast counter, not proven physical-memory savings. See D002 for page-table RSS/PSS and board RAM; raw D001 numbers retained."
+}

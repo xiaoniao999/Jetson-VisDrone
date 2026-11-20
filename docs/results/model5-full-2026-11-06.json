@@ -1,0 +1,684 @@
+{
+  "date": "2026-11-06",
+  "target": "historical native model.5 INT8 convolution",
+  "kernel": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x256x64_stage4_warpsize2x4x1_g1_tensor16x8x32_t1r3s3_swish_execute_kernel_trt",
+  "action_count": 1,
+  "metric_count": 1618,
+  "collection": {
+    "state": "complete",
+    "completed_unix_ns": 1793942766234792320,
+    "replay_outputs_equal": true,
+    "passes": 35,
+    "model_changed": false
+  },
+  "target_identity": {
+    "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv35_pack_20261031_v1/build/conv5_reference/model.engine": "a897e6e7689ca434c8e090219fec5e58ab71d95901c030dc078602f423eb9883",
+    "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/bin/check_native": "814e71576d8065346444a3f9a1ac97a854c012a26a1058e4bd829fadb178d9f9"
+  },
+  "metrics": {
+    "gpu__time_duration.sum": {
+      "available": true,
+      "value": 2812032.0,
+      "unit": "ns"
+    },
+    "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+      "available": true,
+      "value": 89.10711116516057,
+      "unit": "%"
+    },
+    "l1tex__throughput.avg.pct_of_peak_sustained_elapsed": {
+      "available": true,
+      "value": 60.75281564462352,
+      "unit": "%"
+    },
+    "lts__throughput.avg.pct_of_peak_sustained_elapsed": {
+      "available": true,
+      "value": 26.059977161276926,
+      "unit": "%"
+    },
+    "lts__t_sector_hit_rate.pct": {
+      "available": true,
+      "value": 67.44537147177013,
+      "unit": "%"
+    },
+    "l1tex__t_requests_pipe_lsu_mem_global_op_ld.sum": {
+      "available": true,
+      "value": 785472.0,
+      "unit": ""
+    },
+    "l1tex__t_requests_pipe_lsu_mem_global_op_st.sum": {
+      "available": true,
+      "value": 19200.0,
+      "unit": ""
+    },
+    "l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum": {
+      "available": true,
+      "value": 12411168.0,
+      "unit": "sector"
+    },
+    "l1tex__t_sectors_pipe_lsu_mem_global_op_st.sum": {
+      "available": true,
+      "value": 153600.0,
+      "unit": "sector"
+    },
+    "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum": {
+      "available": true,
+      "value": 0.0,
+      "unit": ""
+    },
+    "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum": {
+      "available": true,
+      "value": 370215.0,
+      "unit": ""
+    },
+    "memory_l2_theoretical_sectors_global": {
+      "available": true,
+      "value": 12555776,
+      "unit": "sectors"
+    },
+    "memory_l2_theoretical_sectors_global_ideal": {
+      "available": true,
+      "value": 12555776,
+      "unit": "sectors"
+    },
+    "derived__memory_l2_theoretical_sectors_global_excessive": {
+      "available": true,
+      "value": 0,
+      "unit": "sector"
+    },
+    "memory_l1_wavefronts_shared": {
+      "available": true,
+      "value": 12567360,
+      "unit": "sectors"
+    },
+    "memory_l1_wavefronts_shared_ideal": {
+      "available": true,
+      "value": 11539200,
+      "unit": "sectors"
+    },
+    "l1tex__cycles_active.sum": {
+      "available": true,
+      "value": 18277913.0,
+      "unit": "cycle"
+    },
+    "l1tex__cycles_elapsed.sum": {
+      "available": true,
+      "value": 18616696.0,
+      "unit": "cycle"
+    },
+    "lts__cycles_active.sum": {
+      "available": true,
+      "value": 21805684.0,
+      "unit": "cycle"
+    },
+    "lts__cycles_elapsed.sum": {
+      "available": true,
+      "value": 22733320.0,
+      "unit": "cycle"
+    },
+    "dram__bytes.sum.per_second": {
+      "available": false,
+      "value": null,
+      "unit": null
+    },
+    "smsp__sass_average_data_bytes_per_sector_mem_global_op_ld.ratio": {
+      "available": true,
+      "value": 16.0,
+      "unit": "byte/sector"
+    },
+    "smsp__sass_average_data_bytes_per_sector_mem_global_op_ld.max_rate": {
+      "available": true,
+      "value": 32.0,
+      "unit": "byte/sector"
+    },
+    "smsp__sass_average_data_bytes_per_sector_mem_global_op_st.ratio": {
+      "available": true,
+      "value": 32.0,
+      "unit": "byte/sector"
+    },
+    "smsp__sass_average_data_bytes_per_sector_mem_global_op_st.max_rate": {
+      "available": true,
+      "value": 32.0,
+      "unit": "byte/sector"
+    },
+    "smsp__sass_average_data_bytes_per_sector_mem_local_op_ld.ratio": {
+      "available": true,
+      "value": 0.0,
+      "unit": "byte/sector"
+    },
+    "smsp__sass_average_data_bytes_per_sector_mem_local_op_ld.max_rate": {
+      "available": true,
+      "value": 32.0,
+      "unit": "byte/sector"
+    },
+    "smsp__sass_average_data_bytes_per_sector_mem_local_op_st.ratio": {
+      "available": true,
+      "value": 0.0,
+      "unit": "byte/sector"
+    },
+    "smsp__sass_average_data_bytes_per_sector_mem_local_op_st.max_rate": {
+      "available": true,
+      "value": 32.0,
+      "unit": "byte/sector"
+    }
+  },
+  "rule_results": [
+    {
+      "rule_identifier": "SOLBottleneck",
+      "name": "Bottleneck",
+      "section_identifier": "SpeedOfLight",
+      "rule_message": {
+        "title": "High Throughput",
+        "message": "This workload is utilizing greater than 80.0% of the available compute or memory performance of this device. To further improve performance, work will likely need to be shifted from the most utilized to another unit. Start by analyzing workloads in the @section:ComputeWorkloadAnalysis:Compute Workload Analysis@ section.",
+        "type": 1
+      }
+    },
+    {
+      "rule_identifier": "IssueSlotUtilization",
+      "name": "Issue Slot Utilization",
+      "section_identifier": "SchedulerStats",
+      "rule_message": {
+        "title": "",
+        "message": "Every scheduler is capable of issuing one instruction per cycle, but for this workload each scheduler only issues an instruction every 3.5 cycles. This might leave hardware resources underutilized and may lead to less optimal performance. Out of the maximum of 12 warps per scheduler, this workload allocates an average of 2.01 active warps per scheduler, but only an average of 0.41 warps were eligible per cycle. Eligible warps are the subset of active warps that are ready to issue their next instruction. Every cycle with no eligible warp results in no instruction being issued and the issue slot remains unused. To increase the number of eligible warps, avoid possible load imbalances due to highly different execution durations per warp. Reducing stalls indicated on the @section:WarpStateStats:Warp State Statistics@ and @section:SourceCounters:Source Counters@ sections can help, too.",
+        "type": 2
+      },
+      "focus_metrics": [
+        {
+          "name": "smsp__issue_active.avg.per_cycle_active",
+          "value": 0.28518921725579055,
+          "severity": 0,
+          "info": "Increase the average number of instructions issued per cycle"
+        }
+      ],
+      "speedup_estimation": {
+        "type": 1,
+        "speedup": 10.89288883483942
+      }
+    },
+    {
+      "rule_identifier": "CPIStall",
+      "name": "Warp Stall",
+      "section_identifier": "WarpStateStats",
+      "rule_message": {
+        "title": "Math Pipe Throttle Stalls",
+        "message": "On average, each warp of this workload spends 2.6 cycles being stalled waiting for the execution pipe to be available. This stall occurs when all active warps execute their next instruction on a specific, oversubscribed math pipeline. Try to increase the number of active warps to hide the existent latency or try changing the instruction mix to utilize all available pipelines in a more balanced way. This stall type represents about 36.9% of the total average of 7.0 cycles between issuing two instructions.",
+        "type": 2
+      },
+      "focus_metrics": [
+        {
+          "name": "smsp__issue_active.avg.per_cycle_active",
+          "value": 0.28518921725579055,
+          "severity": 2,
+          "info": "Increase the average number of instructions issued per cycle"
+        },
+        {
+          "name": "smsp_average_math_pipe_throttle",
+          "value": 2.60051451174474,
+          "severity": 1,
+          "info": "Decrease the number of cycles spent in math pipe throttle stalls"
+        }
+      ],
+      "speedup_estimation": {
+        "type": 2,
+        "speedup": 10.89288883483942
+      }
+    },
+    {
+      "rule_identifier": "CPIStall",
+      "name": "Warp Stall",
+      "section_identifier": "WarpStateStats",
+      "rule_message": {
+        "title": "Wait Stalls",
+        "message": "On average, each warp of this workload spends 2.3 cycles being stalled waiting on a fixed latency execution dependency. Typically, this stall reason should be very low and only shows up as a top contributor in already highly optimized kernels. Try to hide the corresponding instruction latencies by increasing the number of active warps, restructuring the code or unrolling loops. Furthermore, consider switching to lower-latency instructions, e.g. by making use of fast math compiler options. This stall type represents about 33.2% of the total average of 7.0 cycles between issuing two instructions.",
+        "type": 2
+      },
+      "focus_metrics": [
+        {
+          "name": "smsp__issue_active.avg.per_cycle_active",
+          "value": 0.28518921725579055,
+          "severity": 2,
+          "info": "Increase the average number of instructions issued per cycle"
+        },
+        {
+          "name": "smsp_average_wait",
+          "value": 2.338162889852332,
+          "severity": 1,
+          "info": "Decrease the number of cycles spent in wait stalls"
+        }
+      ],
+      "speedup_estimation": {
+        "type": 2,
+        "speedup": 10.89288883483942
+      }
+    },
+    {
+      "rule_identifier": "CPIStall",
+      "name": "Warp Stall",
+      "section_identifier": "WarpStateStats",
+      "rule_message": {
+        "title": "",
+        "message": "Check the @section:SourceCounters:Warp Stall Sampling (All Samples)@ table for the top stall locations in your source based on sampling data. The @url:Profiling Guide:https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#metrics-reference@ provides more details on each stall reason.",
+        "type": 1
+      }
+    },
+    {
+      "rule_identifier": "HighPipeUtilization",
+      "name": "High Pipe Utilization",
+      "section_identifier": "ComputeWorkloadAnalysis",
+      "rule_message": {
+        "title": "Very High Utilization",
+        "message": "Tensor is the highest-utilized pipeline (89.1%) based on elapsed cycles in the workload, taking into account the rates of its different instructions. It is the logical aggregation of individual tensor pipelines. It's dominated by its Tensor (INT) sub-pipeline. The pipeline is over-utilized and likely a performance bottleneck. Based on the number of executed instructions, the highest utilized pipeline (44.6%) is Tensor (INT). It executes 4/8-bit integer tensor operations. See the @url:Profiling Guide:https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#metrics-decoder@ or hover over the pipeline name to understand the workloads handled by each pipeline. The @section:InstructionStats:Instruction Statistics@ section shows the mix of executed instructions for this workload. Check the @section:WarpStateStats:Warp State Statistics@ section for which reasons cause warps to stall.",
+        "type": 2
+      },
+      "focus_metrics": [
+        {
+          "name": "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed",
+          "value": 89.10711116516057,
+          "severity": 0,
+          "info": "Try to decrease the utilization of the busiest pipeline (currently: Tensor)"
+        }
+      ]
+    },
+    {
+      "rule_identifier": "FPInstructions",
+      "name": "FP32/64 Instructions",
+      "section_identifier": "InstructionStats",
+      "rule_message": {
+        "title": "FP32 Non-Fused Instructions",
+        "message": "This workload executes 307200 fused and 460800 non-fused FP32 instructions. By converting pairs of non-fused instructions to their @url:fused:https://docs.nvidia.com/cuda/floating-point/#cuda-and-floating-point@, higher-throughput equivalent, the achieved FP32 performance could be increased by up to 30% (relative to its current performance).",
+        "type": 2
+      },
+      "focus_metrics": [
+        {
+          "name": "sass__inst_executed_per_opcode",
+          "value": 460800.0,
+          "severity": 2,
+          "info": "Decrease the number of non-fused floating-point instructions (FADD, FMUL, DADD, DMUL)"
+        },
+        {
+          "name": "sm__pipe_fma_cycles_active.avg.pct_of_peak_sustained_active",
+          "value": 2.191581148448683,
+          "severity": 1,
+          "info": "The higher the utilization of the pipeline the more severe the issue becomes"
+        }
+      ],
+      "speedup_estimation": {
+        "type": 2,
+        "speedup": 0.6574743445346048
+      }
+    },
+    {
+      "rule_identifier": "MemoryCacheAccessPattern",
+      "name": "Memory Cache Access Pattern",
+      "section_identifier": "MemoryWorkloadAnalysis_Tables",
+      "rule_message": {
+        "title": "L1TEX Global Load Access Pattern",
+        "message": "The memory access pattern for global loads from L1TEX might not be optimal. On average, only 16.0 of the 32 bytes transmitted per sector are utilized by each thread. This could possibly be caused by a stride between threads. Check the @section:SourceCounters:Source Counters@ section for uncoalesced global loads.",
+        "type": 2
+      },
+      "focus_metrics": [
+        {
+          "name": "smsp__sass_average_data_bytes_per_sector_mem_global_op_ld.ratio",
+          "value": 16.0,
+          "severity": 2,
+          "info": "Increase the average number of bytes utilized per sector towards 32 bytes"
+        },
+        {
+          "name": "l1tex__throughput.avg.pct_of_peak_sustained_elapsed",
+          "value": 60.75281564462352,
+          "severity": 1,
+          "info": "The higher the L1TEX throughput the more severe the issue becomes"
+        }
+      ],
+      "speedup_estimation": {
+        "type": 2,
+        "speedup": 30.37640782231176
+      }
+    },
+    {
+      "rule_identifier": "MemoryL2Compression",
+      "name": "Memory L2 Compression",
+      "section_identifier": "MemoryWorkloadAnalysis_Chart",
+      "rule_message": {
+        "title": "",
+        "message": "The optional metric dram__bytes_read.sum.pct_of_peak_sustained_elapsed could not be found. Collecting it as an additional metric could enable the rule to provide more guidance.",
+        "type": 3
+      }
+    },
+    {
+      "rule_identifier": "SOLFPRoofline",
+      "name": "Roofline Analysis",
+      "section_identifier": "SpeedOfLight_RooflineChart",
+      "rule_message": {
+        "title": "Roofline Analysis",
+        "message": "The ratio of peak float (FP32) to double (FP64) performance on this device is 64:1. The workload achieved  close to 1% of this device's FP32 peak performance and 0% of its FP64 peak performance. See the @url:Profiling Guide:https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#roofline@ for more details on roofline analysis.",
+        "type": 1
+      }
+    },
+    {
+      "rule_identifier": "TheoreticalOccupancy",
+      "name": "Theoretical Occupancy",
+      "section_identifier": "Occupancy",
+      "rule_message": {
+        "title": "",
+        "message": "The 2.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the hardware maximum of 12. This kernel's theoretical occupancy (16.7%) is limited by the number of required registers, and the required amount of shared memory.",
+        "type": 2
+      },
+      "focus_metrics": [
+        {
+          "name": "smsp__maximum_warps_avg_per_active_cycle",
+          "value": 2.0,
+          "severity": 2,
+          "info": "Increase the theoretical number of warps per scheduler that can be issued"
+        }
+      ],
+      "speedup_estimation": {
+        "type": 2,
+        "speedup": 10.89288883483942
+      }
+    },
+    {
+      "rule_identifier": "UncoalescedSharedAccess",
+      "name": "Uncoalesced Shared Accesses",
+      "section_identifier": "SourceCounters",
+      "rule_message": {
+        "title": "",
+        "message": "This workload has uncoalesced shared accesses resulting in a total of 1028160 excessive wavefronts (8% of the total 12567360 wavefronts). Check the L1 Wavefronts Shared Excessive table for the primary source locations. The @url:CUDA Best Practices Guide:https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#shared-memory-in-matrix-multiplication-c-ab@ has an example on optimizing shared memory accesses.",
+        "type": 2
+      },
+      "focus_metrics": [
+        {
+          "name": "derived__memory_l1_wavefronts_shared_excessive",
+          "value": 1028160.0,
+          "severity": 0,
+          "info": "Reduce the number of excessive wavefronts in L1TEX"
+        }
+      ],
+      "speedup_estimation": {
+        "type": 2,
+        "speedup": 8.032313429450454
+      }
+    },
+    {
+      "rule_identifier": "UncoalescedSharedAccess",
+      "name": "Uncoalesced Shared Accesses",
+      "section_identifier": "SourceCounters",
+      "rule_message": {
+        "title": "",
+        "message": "",
+        "type": 0
+      }
+    }
+  ],
+  "shared_excess_locations": [
+    {
+      "address": "0x101b249c0",
+      "sass": "      LDGSTS.E.LTC128B.128 [R224][R228.64], P0",
+      "actual_wavefronts": 1013460,
+      "ideal_wavefronts": 518400,
+      "excess_wavefronts": 495060,
+      "source": null
+    },
+    {
+      "address": "0x101b24a10",
+      "sass": "      LDGSTS.E.LTC128B.128 [R224+0x800][R226.64], P1",
+      "actual_wavefronts": 1013460,
+      "ideal_wavefronts": 518400,
+      "excess_wavefronts": 495060,
+      "source": null
+    },
+    {
+      "address": "0x101b23960",
+      "sass": "      LDGSTS.E.LTC128B.128 [R24][R30.64], P0",
+      "actual_wavefronts": 28620,
+      "ideal_wavefronts": 14400,
+      "excess_wavefronts": 14220,
+      "source": null
+    },
+    {
+      "address": "0x101b23990",
+      "sass": "      LDGSTS.E.LTC128B.128 [R24+0x800][R28.64], P1",
+      "actual_wavefronts": 28620,
+      "ideal_wavefronts": 14400,
+      "excess_wavefronts": 14220,
+      "source": null
+    },
+    {
+      "address": "0x101b240d0",
+      "sass": "      LDGSTS.E.LTC128B.128 [R9][R12.64], P0",
+      "actual_wavefronts": 9600,
+      "ideal_wavefronts": 4800,
+      "excess_wavefronts": 4800,
+      "source": null
+    },
+    {
+      "address": "0x101b24110",
+      "sass": "      LDGSTS.E.LTC128B.128 [R9+0x800][R10.64], P1",
+      "actual_wavefronts": 9600,
+      "ideal_wavefronts": 4800,
+      "excess_wavefronts": 4800,
+      "source": null
+    }
+  ],
+  "source_markers": [
+    {
+      "rule_identifier": "CPIStall",
+      "section_identifier": "WarpStateStats",
+      "kind": 0,
+      "message_type": 4,
+      "message": "This line is responsible for 19.3% of all warp stalls. 67.9% of the stalls for this line are of type math_pipe_throttle.",
+      "source_address": 4323427024
+    },
+    {
+      "rule_identifier": "CPIStall",
+      "section_identifier": "WarpStateStats",
+      "kind": 0,
+      "message_type": 4,
+      "message": "This line is responsible for 19.5% of all warp stalls. 69.4% of the stalls for this line are of type math_pipe_throttle.",
+      "source_address": 4323428544
+    },
+    {
+      "rule_identifier": "UncoalescedSharedAccess",
+      "section_identifier": "SourceCounters",
+      "kind": 0,
+      "message_type": 4,
+      "message": "49.69% of this line's shared wavefronts are excessive.",
+      "source_address": 4323424608
+    },
+    {
+      "rule_identifier": "UncoalescedSharedAccess",
+      "section_identifier": "SourceCounters",
+      "kind": 0,
+      "message_type": 4,
+      "message": "49.69% of this line's shared wavefronts are excessive.",
+      "source_address": 4323424656
+    },
+    {
+      "rule_identifier": "UncoalescedSharedAccess",
+      "section_identifier": "SourceCounters",
+      "kind": 0,
+      "message_type": 4,
+      "message": "50.00% of this line's shared wavefronts are excessive.",
+      "source_address": 4323426512
+    },
+    {
+      "rule_identifier": "UncoalescedSharedAccess",
+      "section_identifier": "SourceCounters",
+      "kind": 0,
+      "message_type": 4,
+      "message": "50.00% of this line's shared wavefronts are excessive.",
+      "source_address": 4323426576
+    },
+    {
+      "rule_identifier": "UncoalescedSharedAccess",
+      "section_identifier": "SourceCounters",
+      "kind": 0,
+      "message_type": 4,
+      "message": "48.85% of this line's shared wavefronts are excessive.",
+      "source_address": 4323428800
+    },
+    {
+      "rule_identifier": "UncoalescedSharedAccess",
+      "section_identifier": "SourceCounters",
+      "kind": 0,
+      "message_type": 4,
+      "message": "48.85% of this line's shared wavefronts are excessive.",
+      "source_address": 4323428880
+    }
+  ],
+  "limitations": [
+    "Rule speedup estimates are not measured improvements and cannot be added",
+    "Application replay and SASS instrumentation affect profiling time",
+    "One historical convolution does not represent whole-model or video performance"
+  ],
+  "section_set": "full",
+  "sections": [
+    "ComputeWorkloadAnalysis",
+    "InstructionStats",
+    "LaunchStats",
+    "MemoryWorkloadAnalysis",
+    "MemoryWorkloadAnalysis_Chart",
+    "MemoryWorkloadAnalysis_Tables",
+    "NumaAffinity",
+    "Nvlink_Tables",
+    "Nvlink_Topology",
+    "Occupancy",
+    "PmSampling",
+    "SchedulerStats",
+    "SourceCounters",
+    "SpeedOfLight",
+    "SpeedOfLight_HierarchicalDoubleRooflineChart",
+    "SpeedOfLight_HierarchicalHalfRooflineChart",
+    "SpeedOfLight_HierarchicalSingleRooflineChart",
+    "SpeedOfLight_HierarchicalTensorRooflineChart",
+    "SpeedOfLight_RooflineChart",
+    "Tile",
+    "WarpStateStats",
+    "WorkloadDistribution",
+    "section0"
+  ],
+  "resources": {
+    "sampling_interval_seconds": 1,
+    "sample_count": 213,
+    "baseline": {
+      "unix_ns": 1793942540375448755,
+      "MemTotal_kib": 7665088,
+      "MemAvailable_kib": 4782236,
+      "SwapTotal_kib": 0,
+      "SwapFree_kib": 0,
+      "processes": [],
+      "process_group_rss_sum_kib": 0
+    },
+    "minimum_system_available_kib": 4149976,
+    "peak_process_group_rss_sum_kib": 928188,
+    "rss_sum_is_unique_memory": false,
+    "scope": "profiler process group during collection; excludes later archive and GUI"
+  },
+  "system_available_drop_kib": 632260,
+  "system_available_drop_is_exclusive_profiler_allocation": false,
+  "report_bytes": 4608806,
+  "capture_logical_bytes": 176795795,
+  "warp_state_cycles_per_issued_instruction": {
+    "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": {
+      "value": 0.19575698053093282,
+      "unit": "inst",
+      "num_instances": 0
+    },
+    "smsp__average_warps_issue_stalled_branch_resolving_per_issue_active.ratio": {
+      "value": 0.023545522725405277,
+      "unit": "inst",
+      "num_instances": 0
+    },
+    "smsp__average_warps_issue_stalled_dispatch_stall_per_issue_active.ratio": {
+      "value": 0.04512017031741991,
+      "unit": "inst",
+      "num_instances": 0
+    },
+    "smsp__average_warps_issue_stalled_drain_per_issue_active.ratio": {
+      "value": 0.0009912483827562448,
+      "unit": "inst",
+      "num_instances": 0
+    },
+    "smsp__average_warps_issue_stalled_imc_miss_per_issue_active.ratio": {
+      "value": 0.015135975256872887,
+      "unit": "inst",
+      "num_instances": 0
+    },
+    "smsp__average_warps_issue_stalled_lg_throttle_per_issue_active.ratio": {
+      "value": 0.0023102556053124688,
+      "unit": "inst",
+      "num_instances": 0
+    },
+    "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": {
+      "value": 0.11748317516628179,
+      "unit": "inst",
+      "num_instances": 0
+    },
+    "smsp__average_warps_issue_stalled_math_pipe_throttle_per_issue_active.ratio": {
+      "value": 2.60051451174474,
+      "unit": "inst",
+      "num_instances": 0
+    },
+    "smsp__average_warps_issue_stalled_membar_per_issue_active.ratio": {
+      "value": 0.0,
+      "unit": "inst",
+      "num_instances": 0
+    },
+    "smsp__average_warps_issue_stalled_mio_throttle_per_issue_active.ratio": {
+      "value": 0.11144693786081386,
+      "unit": "inst",
+      "num_instances": 0
+    },
+    "smsp__average_warps_issue_stalled_misc_per_issue_active.ratio": {
+      "value": 0.00013412900213352995,
+      "unit": "inst",
+      "num_instances": 0
+    },
+    "smsp__average_warps_issue_stalled_no_instruction_per_issue_active.ratio": {
+      "value": 0.08583286066426656,
+      "unit": "inst",
+      "num_instances": 0
+    },
+    "smsp__average_warps_issue_stalled_not_selected_per_issue_active.ratio": {
+      "value": 0.4239162239761282,
+      "unit": "inst",
+      "num_instances": 0
+    },
+    "smsp__average_warps_issue_stalled_selected_per_issue_active.ratio": {
+      "value": 0.999998127092344,
+      "unit": "inst",
+      "num_instances": 0
+    },
+    "smsp__average_warps_issue_stalled_short_scoreboard_per_issue_active.ratio": {
+      "value": 0.05738046394996128,
+      "unit": "inst",
+      "num_instances": 0
+    },
+    "smsp__average_warps_issue_stalled_sleeping_per_issue_active.ratio": {
+      "value": 0.0,
+      "unit": "inst",
+      "num_instances": 0
+    },
+    "smsp__average_warps_issue_stalled_tex_throttle_per_issue_active.ratio": {
+      "value": 0.0,
+      "unit": "inst",
+      "num_instances": 0
+    },
+    "smsp__average_warps_issue_stalled_wait_per_issue_active.ratio": {
+      "value": 2.338162889852332,
+      "unit": "inst",
+      "num_instances": 0
+    }
+  },
+  "scalar_metrics_export": "all_metrics.json",
+  "per_instruction_data": "Retained in ncu-rep; scalar export does not replace correlated instances",
+  "capture_attempts": 1,
+  "gpu_job_active": false,
+  "gui_open_requested": true,
+  "gui_existing_process_verified": true,
+  "actual_visible_tab_verified": false,
+  "report": "outputs/model5_full_20261106_v1/model5_full_20261106.ncu-rep",
+  "collection_elapsed_seconds": 225.859925208,
+  "evidence_archive_bytes": 78074379,
+  "optimization_message_count": 8
+}

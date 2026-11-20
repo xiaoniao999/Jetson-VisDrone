@@ -7,7 +7,7 @@ usage() {
 Usage: tools/sync_jetson.sh push|pull USER@JETSON_HOST [--dry-run]
 
 Environment:
-  JETSON_PROJECT_DIR  Remote project directory (default: /home/zhang/Jetson-VisDrone)
+  JETSON_PROJECT_DIR  Remote project directory (default: Jetson-VisDrone in the remote login directory)
 
 push  Copy project sources, ONNX and VisDrone validation bundle to Jetson.
 pull  Copy files in the remote outputs/ directory to local outputs/jetson/.
@@ -24,7 +24,7 @@ fi
 action=$1
 remote=$2
 dry_run=${3:-}
-remote_dir=${JETSON_PROJECT_DIR:-/home/zhang/Jetson-VisDrone}
+remote_dir=${JETSON_PROJECT_DIR:-Jetson-VisDrone}
 project_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 
 if [[ "$action" != push && "$action" != pull ]]; then
@@ -35,12 +35,12 @@ if [[ -n "$dry_run" && "$dry_run" != --dry-run ]]; then
     usage >&2
     exit 2
 fi
-if [[ ! "$remote" =~ ^[A-Za-z0-9_.-]+(@[A-Za-z0-9_.-]+)?$ ]]; then
+if [[ ! "$remote" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]*(@[A-Za-z0-9_][A-Za-z0-9_.-]*)?$ ]]; then
     echo "Invalid Jetson host: $remote" >&2
     exit 2
 fi
-if [[ "$remote_dir" != /* || "$remote_dir" =~ [^A-Za-z0-9_./-] ]]; then
-    echo "JETSON_PROJECT_DIR must be a simple absolute path" >&2
+if [[ ( "$remote_dir" != /* && "$remote_dir" != Jetson-VisDrone ) || "$remote_dir" =~ [^A-Za-z0-9_./-] ]]; then
+    echo "JETSON_PROJECT_DIR must be Jetson-VisDrone or a simple absolute path" >&2
     exit 2
 fi
 

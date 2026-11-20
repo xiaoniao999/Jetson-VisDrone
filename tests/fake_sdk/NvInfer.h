@@ -45,7 +45,7 @@ public:
         if (fake_sdk::state.fail_enqueue || !input_ || !output_) return false;
         const auto* input = input_;
         auto* output = output_;
-        stream->pending.push_back([input, output] {
+        fake_sdk::enqueue(stream, [input, output] {
             for (int i = 0; i < 3; ++i) output[i] = input[i] * 2.0f + 1.0f;
             fake_sdk::state.clock_ms += 1.0f;
         });

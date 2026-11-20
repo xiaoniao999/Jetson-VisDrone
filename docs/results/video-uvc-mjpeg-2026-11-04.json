@@ -1,0 +1,785 @@
+{
+  "date": "2026-11-04",
+  "experiment": "V007",
+  "route": "D003 USB UVC / V4L2 MJPEG; four virtual devices tested",
+  "model_changed": false,
+  "model_accuracy_retested": false,
+  "model_engine_sha256_reference": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3",
+  "module": {
+    "version": "0.15.4",
+    "commit": "0f9ee86760b7f2bea174b7e3e7a1d38845da0ab4",
+    "kernel": "6.8.12-1021-tegra",
+    "devices": [
+      "/dev/video10",
+      "/dev/video11",
+      "/dev/video12",
+      "/dev/video13"
+    ],
+    "exclusive_caps": true,
+    "buffers": 4,
+    "installation": "temporary insmod by user; no boot configuration"
+  },
+  "inputs": {
+    "path": "outputs/video_mjpeg_inputs_20261104_v1/manifest.json",
+    "frames_per_stream": 144,
+    "source_fps": 24,
+    "width": 1280,
+    "height": 720,
+    "format": "MJPG",
+    "jpeg_quality": 90,
+    "preparation": "offline original JPG -> 720p JPEG; user-confirmed 24 FPS; reconstructed clock; not original capture PTS"
+  },
+  "normal": {
+    "status": "finite_short_test_reconciled",
+    "seconds": 6.0,
+    "stall_ms": 0,
+    "model_changed": false,
+    "format": [
+      {
+        "stream_id": "0",
+        "requested_fps": "24",
+        "interval_numerator": "1",
+        "interval_denominator": "24",
+        "interval_known": "1",
+        "width": "1280",
+        "height": "720",
+        "size_image": "3686400",
+        "buffers": "4"
+      },
+      {
+        "stream_id": "1",
+        "requested_fps": "24",
+        "interval_numerator": "1",
+        "interval_denominator": "24",
+        "interval_known": "1",
+        "width": "1280",
+        "height": "720",
+        "size_image": "3686400",
+        "buffers": "4"
+      },
+      {
+        "stream_id": "2",
+        "requested_fps": "24",
+        "interval_numerator": "1",
+        "interval_denominator": "24",
+        "interval_known": "1",
+        "width": "1280",
+        "height": "720",
+        "size_image": "3686400",
+        "buffers": "4"
+      },
+      {
+        "stream_id": "3",
+        "requested_fps": "24",
+        "interval_numerator": "1",
+        "interval_denominator": "24",
+        "interval_known": "1",
+        "width": "1280",
+        "height": "720",
+        "size_image": "3686400",
+        "buffers": "4"
+      }
+    ],
+    "source_frames": 576,
+    "unique_frames_published": 576,
+    "delivered": 284,
+    "terminal_counts": {
+      "planned_skip": 292,
+      "fresh_result": 284
+    },
+    "selected": 284,
+    "fresh_fps_within_window": 46.666666666666664,
+    "all_completed_source_age_ms": {
+      "count": 284,
+      "mean": 129.1468156197183,
+      "p95": 134.19706245,
+      "p99": 136.00122946000002,
+      "maximum": 137.627744
+    },
+    "all_completed_receive_age_ms": {
+      "count": 284,
+      "mean": 128.79985498591552,
+      "p95": 133.89975199999998,
+      "p99": 135.78293568,
+      "maximum": 137.396192
+    },
+    "sampling_missed_ticks": 0,
+    "empty_sampling_slots": 4,
+    "submitted_masks": {
+      "15": 71
+    },
+    "per_stream": [
+      {
+        "stream_id": 0,
+        "planned_source_frames": 144,
+        "sender_status": {
+          "written": 144
+        },
+        "capture_buffers": 145,
+        "capture_status": {
+          "startup_primer": 1,
+          "published": 144
+        },
+        "unique_source_frames_published": 144,
+        "written_source_ids_not_published": [],
+        "terminal_counts": {
+          "planned_skip": 73,
+          "fresh_result": 71
+        },
+        "selected": 71,
+        "delivered": 71,
+        "fresh_within_window": 70,
+        "fresh_fps_within_window": 11.666666666666666,
+        "all_completed_source_age_ms": {
+          "count": 71,
+          "mean": 127.73912671830986,
+          "p95": 131.8764325,
+          "p99": 134.1502701,
+          "maximum": 134.209824
+        },
+        "all_completed_receive_age_ms": {
+          "count": 71,
+          "mean": 127.40390084507044,
+          "p95": 131.5704,
+          "p99": 133.75835519999998,
+          "maximum": 133.903328
+        },
+        "fresh_interval_ms": {
+          "count": 70,
+          "mean": 83.27646765714286,
+          "p95": 88.0745552,
+          "p99": 91.06548384,
+          "maximum": 91.686528
+        },
+        "first_fresh_from_t0_ms": 173.305728,
+        "max_silence_including_window_boundaries_ms": 173.305728,
+        "sender_lateness_ms": {
+          "count": 144,
+          "mean": 0.08741122222222222,
+          "p95": 0.1499920499999999,
+          "p99": 0.33200223,
+          "maximum": 0.402144
+        },
+        "source_to_receive_ms": {
+          "count": 144,
+          "mean": 0.34823099999999996,
+          "p95": 0.5595565499999999,
+          "p99": 1.0576272599999983,
+          "maximum": 1.26144
+        },
+        "jpeg_decode_ms": {
+          "count": 144,
+          "mean": 17.828066222222223,
+          "p95": 20.772662399999998,
+          "p99": 22.077614079999996,
+          "maximum": 22.936064
+        },
+        "driver_timestamp_flags": [
+          8192
+        ]
+      },
+      {
+        "stream_id": 1,
+        "planned_source_frames": 144,
+        "sender_status": {
+          "written": 144
+        },
+        "capture_buffers": 145,
+        "capture_status": {
+          "startup_primer": 1,
+          "published": 144
+        },
+        "unique_source_frames_published": 144,
+        "written_source_ids_not_published": [],
+        "terminal_counts": {
+          "planned_skip": 73,
+          "fresh_result": 71
+        },
+        "selected": 71,
+        "delivered": 71,
+        "fresh_within_window": 70,
+        "fresh_fps_within_window": 11.666666666666666,
+        "all_completed_source_age_ms": {
+          "count": 71,
+          "mean": 128.4782257605634,
+          "p95": 132.4083895,
+          "p99": 134.7294317,
+          "maximum": 134.982432
+        },
+        "all_completed_receive_age_ms": {
+          "count": 71,
+          "mean": 128.14412169014085,
+          "p95": 131.966992,
+          "p99": 134.26504640000002,
+          "maximum": 134.625664
+        },
+        "fresh_interval_ms": {
+          "count": 70,
+          "mean": 83.28350308571429,
+          "p95": 87.9610304,
+          "p99": 91.04920128,
+          "maximum": 91.732224
+        },
+        "first_fresh_from_t0_ms": 173.696736,
+        "max_silence_including_window_boundaries_ms": 173.696736,
+        "sender_lateness_ms": {
+          "count": 144,
+          "mean": 0.08756522222222222,
+          "p95": 0.1986330999999997,
+          "p99": 0.36177746999999943,
+          "maximum": 0.442582
+        },
+        "source_to_receive_ms": {
+          "count": 144,
+          "mean": 0.3502721111111111,
+          "p95": 0.50986215,
+          "p99": 1.0214938099999995,
+          "maximum": 1.167158
+        },
+        "jpeg_decode_ms": {
+          "count": 144,
+          "mean": 17.522410222222224,
+          "p95": 20.1726288,
+          "p99": 22.11173568,
+          "maximum": 22.265696
+        },
+        "driver_timestamp_flags": [
+          8192
+        ]
+      },
+      {
+        "stream_id": 2,
+        "planned_source_frames": 144,
+        "sender_status": {
+          "written": 144
+        },
+        "capture_buffers": 145,
+        "capture_status": {
+          "startup_primer": 1,
+          "published": 144
+        },
+        "unique_source_frames_published": 144,
+        "written_source_ids_not_published": [],
+        "terminal_counts": {
+          "planned_skip": 73,
+          "fresh_result": 71
+        },
+        "selected": 71,
+        "delivered": 71,
+        "fresh_within_window": 70,
+        "fresh_fps_within_window": 11.666666666666666,
+        "all_completed_source_age_ms": {
+          "count": 71,
+          "mean": 129.51252300000002,
+          "p95": 133.296267,
+          "p99": 135.6378253,
+          "maximum": 136.605408
+        },
+        "all_completed_receive_age_ms": {
+          "count": 71,
+          "mean": 129.09210501408452,
+          "p95": 132.90835199999998,
+          "p99": 135.20311679999998,
+          "maximum": 136.203904
+        },
+        "fresh_interval_ms": {
+          "count": 70,
+          "mean": 83.29144502857143,
+          "p95": 88.42068319999998,
+          "p99": 91.51735872,
+          "maximum": 91.819104
+        },
+        "first_fresh_from_t0_ms": 174.19216,
+        "max_silence_including_window_boundaries_ms": 174.19216,
+        "sender_lateness_ms": {
+          "count": 144,
+          "mean": 0.084851,
+          "p95": 0.14476004999999992,
+          "p99": 0.3207666399999999,
+          "maximum": 0.400299
+        },
+        "source_to_receive_ms": {
+          "count": 144,
+          "mean": 0.4097632222222222,
+          "p95": 0.7870157499999999,
+          "p99": 2.3290085599999975,
+          "maximum": 3.132992
+        },
+        "jpeg_decode_ms": {
+          "count": 144,
+          "mean": 18.94069488888889,
+          "p95": 22.7288624,
+          "p99": 24.12932255999999,
+          "maximum": 25.054592
+        },
+        "driver_timestamp_flags": [
+          8192
+        ]
+      },
+      {
+        "stream_id": 3,
+        "planned_source_frames": 144,
+        "sender_status": {
+          "written": 144
+        },
+        "capture_buffers": 145,
+        "capture_status": {
+          "startup_primer": 1,
+          "published": 144
+        },
+        "unique_source_frames_published": 144,
+        "written_source_ids_not_published": [],
+        "terminal_counts": {
+          "planned_skip": 73,
+          "fresh_result": 71
+        },
+        "selected": 71,
+        "delivered": 71,
+        "fresh_within_window": 70,
+        "fresh_fps_within_window": 11.666666666666666,
+        "all_completed_source_age_ms": {
+          "count": 71,
+          "mean": 130.857387,
+          "p95": 135.8538405,
+          "p99": 136.6696064,
+          "maximum": 137.627744
+        },
+        "all_completed_receive_age_ms": {
+          "count": 71,
+          "mean": 130.5592923943662,
+          "p95": 135.59248,
+          "p99": 136.4402272,
+          "maximum": 137.396192
+        },
+        "fresh_interval_ms": {
+          "count": 70,
+          "mean": 83.29842331428571,
+          "p95": 89.18879679999999,
+          "p99": 91.5071552,
+          "maximum": 91.90592
+        },
+        "first_fresh_from_t0_ms": 174.886208,
+        "max_silence_including_window_boundaries_ms": 174.886208,
+        "sender_lateness_ms": {
+          "count": 144,
+          "mean": 0.10662566666666667,
+          "p95": 0.30484169999999994,
+          "p99": 0.41108153,
+          "maximum": 0.41584
+        },
+        "source_to_receive_ms": {
+          "count": 144,
+          "mean": 0.34113344444444443,
+          "p95": 0.5641472499999999,
+          "p99": 1.1620072199999973,
+          "maximum": 2.810091
+        },
+        "jpeg_decode_ms": {
+          "count": 144,
+          "mean": 14.857657111111113,
+          "p95": 17.727537599999998,
+          "p99": 18.348878399999997,
+          "maximum": 20.713152
+        },
+        "driver_timestamp_flags": [
+          8192
+        ]
+      }
+    ],
+    "limitations": [
+      "virtual devices do not measure USB transport, ISP or physical UVC timing",
+      "short test only; not long-run, disconnect/recovery or sampling accuracy acceptance"
+    ]
+  },
+  "stall": {
+    "status": "finite_short_test_reconciled",
+    "seconds": 6.0,
+    "stall_ms": 240,
+    "model_changed": false,
+    "format": [
+      {
+        "stream_id": "0",
+        "requested_fps": "24",
+        "interval_numerator": "1",
+        "interval_denominator": "24",
+        "interval_known": "1",
+        "width": "1280",
+        "height": "720",
+        "size_image": "3686400",
+        "buffers": "4"
+      },
+      {
+        "stream_id": "1",
+        "requested_fps": "24",
+        "interval_numerator": "1",
+        "interval_denominator": "24",
+        "interval_known": "1",
+        "width": "1280",
+        "height": "720",
+        "size_image": "3686400",
+        "buffers": "4"
+      },
+      {
+        "stream_id": "2",
+        "requested_fps": "24",
+        "interval_numerator": "1",
+        "interval_denominator": "24",
+        "interval_known": "1",
+        "width": "1280",
+        "height": "720",
+        "size_image": "3686400",
+        "buffers": "4"
+      },
+      {
+        "stream_id": "3",
+        "requested_fps": "24",
+        "interval_numerator": "1",
+        "interval_denominator": "24",
+        "interval_known": "1",
+        "width": "1280",
+        "height": "720",
+        "size_image": "3686400",
+        "buffers": "4"
+      }
+    ],
+    "source_frames": 576,
+    "unique_frames_published": 576,
+    "delivered": 272,
+    "terminal_counts": {
+      "planned_skip": 292,
+      "fresh_result": 272,
+      "expired_before_inference": 8,
+      "overload_drop": 4
+    },
+    "selected": 284,
+    "fresh_fps_within_window": 44.83333333333333,
+    "all_completed_source_age_ms": {
+      "count": 272,
+      "mean": 128.3173378235294,
+      "p95": 132.89519389999998,
+      "p99": 136.05624222,
+      "maximum": 138.720736
+    },
+    "all_completed_receive_age_ms": {
+      "count": 272,
+      "mean": 127.97983811764706,
+      "p95": 132.6256816,
+      "p99": 135.76508,
+      "maximum": 138.405792
+    },
+    "sampling_missed_ticks": 0,
+    "empty_sampling_slots": 4,
+    "submitted_masks": {
+      "15": 68,
+      "0": 2
+    },
+    "per_stream": [
+      {
+        "stream_id": 0,
+        "planned_source_frames": 144,
+        "sender_status": {
+          "written": 144
+        },
+        "capture_buffers": 145,
+        "capture_status": {
+          "startup_primer": 1,
+          "published": 144
+        },
+        "unique_source_frames_published": 144,
+        "written_source_ids_not_published": [],
+        "terminal_counts": {
+          "planned_skip": 73,
+          "fresh_result": 68,
+          "expired_before_inference": 2,
+          "overload_drop": 1
+        },
+        "selected": 71,
+        "delivered": 68,
+        "fresh_within_window": 68,
+        "fresh_fps_within_window": 11.333333333333334,
+        "all_completed_source_age_ms": {
+          "count": 68,
+          "mean": 126.8559978235294,
+          "p95": 130.17974925000001,
+          "p99": 133.09883862,
+          "maximum": 134.682326
+        },
+        "all_completed_receive_age_ms": {
+          "count": 68,
+          "mean": 126.49106352941178,
+          "p95": 129.8965936,
+          "p99": 132.74216704,
+          "maximum": 134.446304
+        },
+        "fresh_interval_ms": {
+          "count": 67,
+          "mean": 87.0151751641791,
+          "p95": 87.3642976,
+          "p99": 175.55023808000084,
+          "maximum": 340.53632
+        },
+        "first_fresh_from_t0_ms": 169.749568,
+        "max_silence_including_window_boundaries_ms": 340.53632,
+        "sender_lateness_ms": {
+          "count": 144,
+          "mean": 0.09315322222222222,
+          "p95": 0.27251479999999995,
+          "p99": 0.3302155399999998,
+          "maximum": 0.366219
+        },
+        "source_to_receive_ms": {
+          "count": 144,
+          "mean": 0.34515166666666663,
+          "p95": 0.5463918,
+          "p99": 1.1278865199999981,
+          "maximum": 1.307456
+        },
+        "jpeg_decode_ms": {
+          "count": 144,
+          "mean": 19.473115333333332,
+          "p95": 20.760512,
+          "p99": 21.29588352,
+          "maximum": 21.67296
+        },
+        "driver_timestamp_flags": [
+          8192
+        ]
+      },
+      {
+        "stream_id": 1,
+        "planned_source_frames": 144,
+        "sender_status": {
+          "written": 144
+        },
+        "capture_buffers": 145,
+        "capture_status": {
+          "startup_primer": 1,
+          "published": 144
+        },
+        "unique_source_frames_published": 144,
+        "written_source_ids_not_published": [],
+        "terminal_counts": {
+          "planned_skip": 73,
+          "fresh_result": 68,
+          "expired_before_inference": 2,
+          "overload_drop": 1
+        },
+        "selected": 71,
+        "delivered": 68,
+        "fresh_within_window": 67,
+        "fresh_fps_within_window": 11.166666666666666,
+        "all_completed_source_age_ms": {
+          "count": 68,
+          "mean": 127.6955535882353,
+          "p95": 131.05837035,
+          "p99": 134.93167286,
+          "maximum": 135.144694
+        },
+        "all_completed_receive_age_ms": {
+          "count": 68,
+          "mean": 127.38628752941176,
+          "p95": 130.7302608,
+          "p99": 134.6318816,
+          "maximum": 134.842208
+        },
+        "fresh_interval_ms": {
+          "count": 67,
+          "mean": 87.02271379104478,
+          "p95": 88.60580159999999,
+          "p99": 176.43897792000084,
+          "maximum": 340.40112
+        },
+        "first_fresh_from_t0_ms": 170.12064,
+        "max_silence_including_window_boundaries_ms": 340.40112,
+        "sender_lateness_ms": {
+          "count": 144,
+          "mean": 0.09365477777777778,
+          "p95": 0.2470016,
+          "p99": 0.34779493999999966,
+          "maximum": 0.446784
+        },
+        "source_to_receive_ms": {
+          "count": 144,
+          "mean": 0.3264694444444445,
+          "p95": 0.5401438499999999,
+          "p99": 1.104999929999996,
+          "maximum": 1.96543
+        },
+        "jpeg_decode_ms": {
+          "count": 144,
+          "mean": 17.544881333333333,
+          "p95": 20.0622528,
+          "p99": 20.36087264,
+          "maximum": 20.498272
+        },
+        "driver_timestamp_flags": [
+          8192
+        ]
+      },
+      {
+        "stream_id": 2,
+        "planned_source_frames": 144,
+        "sender_status": {
+          "written": 144
+        },
+        "capture_buffers": 145,
+        "capture_status": {
+          "startup_primer": 1,
+          "published": 144
+        },
+        "unique_source_frames_published": 144,
+        "written_source_ids_not_published": [],
+        "terminal_counts": {
+          "planned_skip": 73,
+          "fresh_result": 68,
+          "expired_before_inference": 2,
+          "overload_drop": 1
+        },
+        "selected": 71,
+        "delivered": 68,
+        "fresh_within_window": 67,
+        "fresh_fps_within_window": 11.166666666666666,
+        "all_completed_source_age_ms": {
+          "count": 68,
+          "mean": 128.72273288235294,
+          "p95": 132.18797325,
+          "p99": 136.09458293999998,
+          "maximum": 136.73679
+        },
+        "all_completed_receive_age_ms": {
+          "count": 68,
+          "mean": 128.36374870588236,
+          "p95": 131.8918512,
+          "p99": 135.793592,
+          "maximum": 136.271168
+        },
+        "fresh_interval_ms": {
+          "count": 67,
+          "mean": 87.03208262686567,
+          "p95": 89.4584288,
+          "p99": 176.81110208000086,
+          "maximum": 341.121344
+        },
+        "first_fresh_from_t0_ms": 170.555712,
+        "max_silence_including_window_boundaries_ms": 341.121344,
+        "sender_lateness_ms": {
+          "count": 144,
+          "mean": 0.10141966666666667,
+          "p95": 0.25807184999999994,
+          "p99": 0.3725270299999998,
+          "maximum": 1.734326
+        },
+        "source_to_receive_ms": {
+          "count": 144,
+          "mean": 0.4128185555555556,
+          "p95": 0.6559018999999996,
+          "p99": 2.1111658099999993,
+          "maximum": 2.187083
+        },
+        "jpeg_decode_ms": {
+          "count": 144,
+          "mean": 20.499276,
+          "p95": 23.1088416,
+          "p99": 24.28988992,
+          "maximum": 24.478016
+        },
+        "driver_timestamp_flags": [
+          8192
+        ]
+      },
+      {
+        "stream_id": 3,
+        "planned_source_frames": 144,
+        "sender_status": {
+          "written": 144
+        },
+        "capture_buffers": 145,
+        "capture_status": {
+          "startup_primer": 1,
+          "published": 144
+        },
+        "unique_source_frames_published": 144,
+        "written_source_ids_not_published": [],
+        "terminal_counts": {
+          "planned_skip": 73,
+          "fresh_result": 68,
+          "expired_before_inference": 2,
+          "overload_drop": 1
+        },
+        "selected": 71,
+        "delivered": 68,
+        "fresh_within_window": 67,
+        "fresh_fps_within_window": 11.166666666666666,
+        "all_completed_source_age_ms": {
+          "count": 68,
+          "mean": 129.995067,
+          "p95": 133.21624685,
+          "p99": 137.67743746,
+          "maximum": 138.720736
+        },
+        "all_completed_receive_age_ms": {
+          "count": 68,
+          "mean": 129.67825270588236,
+          "p95": 132.99656000000002,
+          "p99": 137.34650592,
+          "maximum": 138.405792
+        },
+        "fresh_interval_ms": {
+          "count": 67,
+          "mean": 87.0401647761194,
+          "p95": 90.4540768,
+          "p99": 176.43635968000083,
+          "maximum": 338.998816
+        },
+        "first_fresh_from_t0_ms": 171.199744,
+        "max_silence_including_window_boundaries_ms": 338.998816,
+        "sender_lateness_ms": {
+          "count": 144,
+          "mean": 0.1345581111111111,
+          "p95": 0.36839819999999995,
+          "p99": 0.4581361899999999,
+          "maximum": 1.90095
+        },
+        "source_to_receive_ms": {
+          "count": 144,
+          "mean": 0.35312255555555555,
+          "p95": 0.5579004,
+          "p99": 0.7878184299999997,
+          "maximum": 2.009686
+        },
+        "jpeg_decode_ms": {
+          "count": 144,
+          "mean": 14.70380488888889,
+          "p95": 17.6438016,
+          "p99": 18.458880639999997,
+          "maximum": 19.239328
+        },
+        "driver_timestamp_flags": [
+          8192
+        ]
+      }
+    ],
+    "limitations": [
+      "virtual devices do not measure USB transport, ISP or physical UVC timing",
+      "short test only; not long-run, disconnect/recovery or sampling accuracy acceptance"
+    ]
+  },
+  "checks": [
+    "new JPEG tag/color/stride/owned-memory test passed on Jetson",
+    "existing latest-candidate policy CPU test passed after formatting",
+    "new path normal 6s and 240ms-stall 6s ledger reconciliation passed"
+  ],
+  "issues_and_repairs": [
+    "GitHub latest release endpoint returned 404; pinned official v0.15.4 tag instead",
+    "initial launcher delivery path absent; copied existing delivery manifest, no model execution in that attempt",
+    "first model-warmed attempt failed capture negotiation: exclusive_caps requires first OUTPUT write; added explicit startup primer excluded from source and detection counts",
+    "GCC vector-growth diagnostic removed by reserving JPEG marker output capacity; subsequent builds clean"
+  ],
+  "limits": [
+    "physical USB/UVC sensor, ISP and transport not measured",
+    "30 FPS real-device negotiation path implemented but not physically tested",
+    "finite metadata window up to 60 seconds; no continuous loop/long-run proof",
+    "no disconnect/recovery, business temporal sampling coverage or late-result branch trigger in this round"
+  ],
+  "next_action": "controlled four-source supply pause/resume with explicit capture state and bounded continuous logging; keep model fixed"
+}

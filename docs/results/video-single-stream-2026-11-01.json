@@ -1,0 +1,341 @@
+{
+  "date": "2026-11-01",
+  "status": "fixed_release_and_single_stream_detection_integrated",
+  "model_label": "m8_m2unary_l5",
+  "model_engine_sha256": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3",
+  "model_changed": false,
+  "model_accuracy_retested": false,
+  "identity_check_scope": "First new application integration: only actual Engine + 13 loaded libraries; subsequent full run reuses same identity record",
+  "verified_artifacts": 14,
+  "launch_record": "/home/zls/workspace/Jetson-VisDrone/outputs/video_single_20261101_v1/board/diagnostic/launch.json",
+  "input_manifest": "/home/zls/workspace/Jetson-VisDrone/outputs/video_inputs_20261101_v1/video_manifest.json",
+  "release_contract": {
+    "clock": "CLOCK_MONOTONIC_RAW",
+    "formula": "t0 + floor(frame_id * 1e9 / 15)",
+    "gate": "GStreamer decoder sink AU data probe before decoder chain",
+    "late_arrivals": "retain original planned timestamp",
+    "prefetch": "compressed read/demux allowed; decoded frames gated",
+    "prefix_behavior": "explicit EOS after declared prefix; codec buffered frames drained",
+    "shutdown": "cancel timed wait before pipeline NULL"
+  },
+  "single_stream_contract": {
+    "batch": 4,
+    "valid_mask": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "filler": "114/255 constant",
+    "contexts": 1,
+    "launch": "enqueue",
+    "graph": false,
+    "preprocess": "existing CPU OpenCV letterbox/RGB/NCHW",
+    "host_memory": "Pinned",
+    "warmup_batches": 5,
+    "release_start_delay_ms": 200,
+    "result_delivery": "complete JSONL line flushed to local file, no fsync durability claim"
+  },
+  "diagnostic": {
+    "status": "single_stream_fixed_release_and_delivery_verified",
+    "scope": "single_stream_integration_observation_not_formal_performance",
+    "model_changed": false,
+    "model_accuracy_retested": false,
+    "stream_id": 1,
+    "input_scope": "declared_prefix",
+    "planned_frames": 3,
+    "delivered_real_frames": 3,
+    "filler_slots_counted": 0,
+    "missing_frames": 0,
+    "duplicates": 0,
+    "early_decode_frames": 0,
+    "shifted_release_frames": 0,
+    "fps_offered": 15,
+    "batch": 4,
+    "contexts": 1,
+    "launch": "enqueue",
+    "input_window_seconds": 0.2,
+    "delivered_by_input_window_end": 0,
+    "backlog_at_input_window_end": 3,
+    "completed_fps_within_input_window": 0.0,
+    "completion_fps_including_drain": 4.672748832847026,
+    "drain_after_input_window_ms": 442.020384,
+    "peak_due_minus_delivered_including_inflight": 3,
+    "stage_ms": {
+      "e2e": {
+        "mean": 448.471563,
+        "p95": 508.687051,
+        "p99": 508.687051,
+        "max": 508.687051
+      },
+      "gate_lateness": {
+        "mean": 72.079115,
+        "p95": 107.110784,
+        "p99": 107.110784,
+        "max": 107.110784
+      },
+      "decoder_submit_to_output": {
+        "mean": 83.318528,
+        "p95": 98.561312,
+        "p99": 98.561312,
+        "max": 98.561312
+      },
+      "decoded_output_to_owned_frame": {
+        "mean": 211.56386133333334,
+        "p95": 311.335776,
+        "p99": 311.335776,
+        "max": 311.335776
+      },
+      "preprocess": {
+        "mean": 6.213994666666667,
+        "p95": 13.777376,
+        "p99": 13.777376,
+        "max": 13.777376
+      },
+      "batch_prepare": {
+        "mean": 3.4964693333333337,
+        "p95": 3.881792,
+        "p99": 3.881792,
+        "max": 3.881792
+      },
+      "inference_host_with_transfers": {
+        "mean": 70.98540799999999,
+        "p95": 71.274656,
+        "p99": 71.274656,
+        "max": 71.274656
+      },
+      "postprocess": {
+        "mean": 0.4340906666666666,
+        "p95": 0.748672,
+        "p99": 0.748672,
+        "max": 0.748672
+      },
+      "delivery": {
+        "mean": 0.323712,
+        "p95": 0.4232,
+        "p99": 0.4232,
+        "max": 0.4232
+      }
+    },
+    "cuda_event_ms": {
+      "h2d_ms": {
+        "mean": 0.8938773274421692,
+        "p95": 0.9275839924812317,
+        "p99": 0.9275839924812317,
+        "max": 0.9275839924812317
+      },
+      "gpu_inference_ms": {
+        "mean": 69.78140767415364,
+        "p95": 69.9533462524414,
+        "p99": 69.9533462524414,
+        "max": 69.9533462524414
+      },
+      "d2h_ms": {
+        "mean": 0.07618133227030437,
+        "p95": 0.07740800082683563,
+        "p99": 0.07740800082683563,
+        "max": 0.07740800082683563
+      }
+    },
+    "e2e_over_300ms_frames": 3,
+    "diagnostic_first": true,
+    "latency_first_last_ms": [
+      339.422688,
+      508.687051
+    ],
+    "delivery_boundary": "complete JSONL line flushed to local file; no fsync durability claim",
+    "limitations": [
+      "integration observation, not controlled formal performance",
+      "one real sample per static B4; padded slots excluded",
+      "CPU preprocessing, ordinary enqueue, no Graph",
+      "compressed input may prefetch; no decoded frame before planned release",
+      "decode interval includes codec buffering, not exclusive hardware service"
+    ],
+    "diagnostic_parity": {
+      "scope": "one_saved_frame_only_no_AP_no_model_rerun",
+      "valid_slot_input_bitexact_to_existing_preprocess": true,
+      "three_filler_slots_constant_114_over_255": true,
+      "raw_head_finite": true,
+      "reference_detection_count": 43,
+      "detected_classes": [
+        0,
+        1,
+        2,
+        9
+      ],
+      "slot0_nms_and_coordinates_match": true,
+      "max_box_abs_delta_pixels": 0.0,
+      "reference_truncated": false
+    }
+  },
+  "full_file_observation": {
+    "status": "single_stream_fixed_release_and_delivery_verified",
+    "scope": "single_stream_integration_observation_not_formal_performance",
+    "model_changed": false,
+    "model_accuracy_retested": false,
+    "stream_id": 1,
+    "input_scope": "whole_file",
+    "planned_frames": 290,
+    "delivered_real_frames": 290,
+    "filler_slots_counted": 0,
+    "missing_frames": 0,
+    "duplicates": 0,
+    "early_decode_frames": 0,
+    "shifted_release_frames": 0,
+    "fps_offered": 15,
+    "batch": 4,
+    "contexts": 1,
+    "launch": "enqueue",
+    "input_window_seconds": 19.333333333,
+    "delivered_by_input_window_end": 251,
+    "backlog_at_input_window_end": 39,
+    "completed_fps_within_input_window": 12.982758620913497,
+    "completion_fps_including_drain": 13.03432295867674,
+    "drain_after_input_window_ms": 2915.616683,
+    "peak_due_minus_delivered_including_inflight": 40,
+    "stage_ms": {
+      "e2e": {
+        "mean": 1642.3207329862068,
+        "p95": 2847.908107,
+        "p99": 2962.727531,
+        "max": 2982.28335
+      },
+      "gate_lateness": {
+        "mean": 317.2327094827586,
+        "p95": 1175.476779,
+        "p99": 1289.961707,
+        "max": 1308.724022
+      },
+      "decoder_submit_to_output": {
+        "mean": 1023.2345480827587,
+        "p95": 1368.471136,
+        "p99": 1369.676,
+        "max": 1370.264544
+      },
+      "decoded_output_to_owned_frame": {
+        "mean": 226.56388700689652,
+        "p95": 230.267008,
+        "p99": 238.7528,
+        "max": 240.952256
+      },
+      "preprocess": {
+        "mean": 3.890920275862069,
+        "p95": 4.0336,
+        "p99": 4.366464,
+        "max": 7.067456
+      },
+      "batch_prepare": {
+        "mean": 3.372306096551724,
+        "p95": 3.463424,
+        "p99": 3.996416,
+        "max": 4.123296
+      },
+      "inference_host_with_transfers": {
+        "mean": 67.00662466206896,
+        "p95": 68.04544,
+        "p99": 70.721376,
+        "max": 72.111264
+      },
+      "postprocess": {
+        "mean": 0.49501417931034486,
+        "p95": 0.540832,
+        "p99": 0.570752,
+        "max": 0.59024
+      },
+      "delivery": {
+        "mean": 0.5148133517241379,
+        "p95": 0.580192,
+        "p99": 0.613984,
+        "max": 9.3624
+      }
+    },
+    "cuda_event_ms": {
+      "h2d_ms": {
+        "mean": 0.7646637248581853,
+        "p95": 0.7838079929351807,
+        "p99": 0.9058240056037903,
+        "max": 0.9461759924888611
+      },
+      "gpu_inference_ms": {
+        "mean": 65.9050726791908,
+        "p95": 67.0703353881836,
+        "p99": 69.61577606201172,
+        "max": 70.92124938964844
+      },
+      "d2h_ms": {
+        "mean": 0.07757517268945431,
+        "p95": 0.08140800148248672,
+        "p99": 0.08182399719953537,
+        "max": 0.08195199817419052
+      }
+    },
+    "e2e_over_300ms_frames": 290,
+    "diagnostic_first": false,
+    "latency_first_last_ms": [
+      337.570432,
+      2982.28335
+    ],
+    "delivery_boundary": "complete JSONL line flushed to local file; no fsync durability claim",
+    "limitations": [
+      "integration observation, not controlled formal performance",
+      "one real sample per static B4; padded slots excluded",
+      "CPU preprocessing, ordinary enqueue, no Graph",
+      "compressed input may prefetch; no decoded frame before planned release",
+      "decode interval includes codec buffering, not exclusive hardware service"
+    ]
+  },
+  "tests": {
+    "schedule_math": "PASS: rational grid boundaries, late processing and finite input",
+    "software_scheduled_decode": "PASS: no early decode, deliberately slow consumer, late start unchanged t0, prefix EOS drain",
+    "first_saved_frame_parity": {
+      "scope": "one_saved_frame_only_no_AP_no_model_rerun",
+      "valid_slot_input_bitexact_to_existing_preprocess": true,
+      "three_filler_slots_constant_114_over_255": true,
+      "raw_head_finite": true,
+      "reference_detection_count": 43,
+      "detected_classes": [
+        0,
+        1,
+        2,
+        9
+      ],
+      "slot0_nms_and_coordinates_match": true,
+      "max_box_abs_delta_pixels": 0.0,
+      "reference_truncated": false
+    }
+  },
+  "known_incident": {
+    "initial_prefix_test": "Timed out because holding the first outside-prefix AU prevented decoder-internal delayed frames from flushing",
+    "fix": "Send serialized EOS at prefix boundary, before discarding outside-scope AUs; not overload frame skipping",
+    "retest": "software integration passed then Jetson 3-frame diagnostic passed"
+  },
+  "interpretation": {
+    "functional_complete": true,
+    "sustained_15fps_pass": false,
+    "zero_missing_after_drain": true,
+    "four_stream_capacity_claim": false,
+    "formal_performance_claim": false,
+    "latency_note": "Decoder-submit-to-output includes internal buffering/backpressure; not isolated NVDEC service time",
+    "next_step": "Two/four-stream valid batching and measured pipeline optimization; do not infer multi-stream FPS by multiplying this single valid-slot run"
+  },
+  "source_sha256": {
+    "CMakeLists.txt": "09959fa7bc30d060b976798163ee833703189f765572ee034bc116091e7f8192",
+    "include/jetson_visdrone/video_schedule.hpp": "4deceeee789711367b8086e713e6dc1ddf459e83a409a7fc6f7c1578797ea0a5",
+    "include/jetson_visdrone/video_decoder.hpp": "90d2ffd6504a269c442ba899fa52f4ccd35cd756f0841245f09d323558352567",
+    "runtime/video_decoder.cpp": "16f8a4c7ba6f37d601ecdd101c4de929e63c9fe769ce4b7a105dd1fe7be581a8",
+    "src/detect_video.cpp": "ea9478cfe9f7acc86fd5e94a569ea781467e953665527f54eca504df87ff4009",
+    "tools/run_video_single.py": "1a2896fe27225da0eb2802b29891cbf341ca56eb871e9c95da953704cb7b2b60",
+    "tools/review_video_single.py": "e23e8824fdd93414546531a17d58a9607061283a736d6279a53a624cae9aadfc",
+    "tests/video_schedule_test.cpp": "df09464fdb2fb2cdc9950b824af5e37c40daebc099f574ec70e7bb100ac817e7",
+    "tests/video_release_test.cpp": "3627a8337f44308c4684c186188230e88d14bcd7868b7f0bda594918c15740ed"
+  },
+  "evidence": {
+    "diagnostic": "/home/zls/workspace/Jetson-VisDrone/outputs/video_single_20261101_v1/board/diagnostic",
+    "full_run": "/home/zls/workspace/Jetson-VisDrone/outputs/video_single_20261101_v1/board/single_stream1",
+    "review": "/home/zls/workspace/Jetson-VisDrone/outputs/video_single_20261101_v1/single_stream1_review.json",
+    "preview": "/home/zls/workspace/Jetson-VisDrone/outputs/video_single_20261101_v1/board/diagnostic/result/first_detection.jpg"
+  },
+  "references": [
+    "https://gstreamer.freedesktop.org/documentation/additional/design/probes.html"
+  ]
+}

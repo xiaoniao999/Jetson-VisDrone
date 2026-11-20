@@ -1,0 +1,330 @@
+{
+  "experiment": "D006",
+  "date": "2026-11-15",
+  "status": "complete",
+  "authoritative_report": "../../../deep/docs/nvmm-native-comparison-2026-11-15.md",
+  "source_analysis": "../../../deep/outputs/nvmm_native_20261115/analysis.json",
+  "model": {
+    "name": "2026-11-06 attention fusion",
+    "engine_sha256": "007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41",
+    "plugin_library_count": 15,
+    "engine_rebuilt": false,
+    "AP_retested": false,
+    "global_selected_model_changed": false
+  },
+  "controls": {
+    "self_baseline": "V021 binary, V020 NVMM, sample-aware; sample-ready not adopted",
+    "streams": 4,
+    "source_resolution": [
+      1280,
+      720
+    ],
+    "source_hz": 24,
+    "sampling_hz_per_stream": 15,
+    "batch": 4,
+    "contexts": 1,
+    "preparation_groups": 2,
+    "TTL_ms": {
+      "prepare": 150,
+      "inference": 200,
+      "result": 300
+    },
+    "admission_margin_ms": 6,
+    "EWMA_previous_weight": "7/8",
+    "seconds_per_run": 120,
+    "runs_per_group": 2,
+    "run_order": [
+      "self_graph_a",
+      "self_enqueue_a",
+      "deep_a",
+      "deep_b",
+      "self_enqueue_b",
+      "self_graph_b"
+    ],
+    "formal_profiler_enabled": false
+  },
+  "contract": {
+    "same_frame_count": 4,
+    "tensor_shape": [
+      4,
+      3,
+      640,
+      640
+    ],
+    "tensor_values": 4915200,
+    "tensor_bitwise_equal": true,
+    "content_byte_MAE": 0,
+    "raw_values": 504000,
+    "raw_bitwise_equal": true,
+    "boxes_compared": 234,
+    "max_box_coordinate_error": 0.0,
+    "scope": "One captured B4 group; no new dataset AP claim"
+  },
+  "groups": {
+    "self_graph": {
+      "runs": [
+        "self_graph_a",
+        "self_graph_b"
+      ],
+      "input_window_fresh_fps": 59.40416666666667,
+      "pooled_result_age_mean_ms": 132.96659599074852,
+      "pooled_result_age_p99_ms": 188.650699,
+      "delivered_frames_including_drain": 14268,
+      "candidate_loss_percent": 0.8615897720956087,
+      "detector_cpu_equivalent_cores": 0.37831697739763953,
+      "detector_pss_mib_mean_of_run_medians": 877.642578125
+    },
+    "self_enqueue": {
+      "runs": [
+        "self_enqueue_a",
+        "self_enqueue_b"
+      ],
+      "input_window_fresh_fps": 57.900000000000006,
+      "pooled_result_age_mean_ms": 144.64320559893585,
+      "pooled_result_age_p99_ms": 191.538475,
+      "delivered_frames_including_drain": 13908,
+      "candidate_loss_percent": 3.3629794330183436,
+      "detector_cpu_equivalent_cores": 0.526395342395958,
+      "detector_pss_mib_mean_of_run_medians": 873.88134765625
+    },
+    "deepstream": {
+      "runs": [
+        "deep_a",
+        "deep_b"
+      ],
+      "input_window_fresh_fps": 58.233333333333334,
+      "pooled_result_age_mean_ms": 150.92316676794394,
+      "pooled_result_age_p99_ms": 196.258358,
+      "delivered_frames_including_drain": 13988,
+      "candidate_loss_percent": 2.8071150639244022,
+      "detector_cpu_equivalent_cores": 0.5752841396077575,
+      "detector_pss_mib_mean_of_run_medians": 890.71484375
+    }
+  },
+  "rounds": {
+    "self_graph_a": {
+      "fresh_fps": 59.875,
+      "p99_ms": 180.872416,
+      "candidate_loss_percent": 0.055586436909394105,
+      "candidate_loss_count": 4,
+      "source_written": 11520,
+      "source_written_minus_decoded": 0,
+      "expired_prepare": 0,
+      "expired_inference": 0,
+      "late": 0
+    },
+    "self_enqueue_a": {
+      "fresh_fps": 58.1,
+      "p99_ms": 190.472971,
+      "candidate_loss_percent": 3.001667593107282,
+      "candidate_loss_count": 216,
+      "source_written": 11520,
+      "source_written_minus_decoded": 0,
+      "expired_prepare": 0,
+      "expired_inference": 0,
+      "late": 0
+    },
+    "deep_a": {
+      "fresh_fps": 58.266666666666666,
+      "p99_ms": 195.633867,
+      "candidate_loss_percent": 2.7237354085603114,
+      "candidate_loss_count": 196,
+      "source_written": 11520,
+      "source_written_minus_decoded": 0,
+      "expired_prepare": 0,
+      "expired_inference": 0,
+      "late": 0
+    },
+    "deep_b": {
+      "fresh_fps": 58.2,
+      "p99_ms": 197.283488,
+      "candidate_loss_percent": 2.8904947192884936,
+      "candidate_loss_count": 208,
+      "source_written": 11520,
+      "source_written_minus_decoded": 0,
+      "expired_prepare": 0,
+      "expired_inference": 0,
+      "late": 0
+    },
+    "self_enqueue_b": {
+      "fresh_fps": 57.7,
+      "p99_ms": 192.410795,
+      "candidate_loss_percent": 3.7242912729294053,
+      "candidate_loss_count": 268,
+      "source_written": 11520,
+      "source_written_minus_decoded": 0,
+      "expired_prepare": 0,
+      "expired_inference": 0,
+      "late": 0
+    },
+    "self_graph_b": {
+      "fresh_fps": 58.93333333333333,
+      "p99_ms": 191.36368,
+      "candidate_loss_percent": 1.6675931072818233,
+      "candidate_loss_count": 120,
+      "source_written": 11520,
+      "source_written_minus_decoded": 0,
+      "expired_prepare": 0,
+      "expired_inference": 0,
+      "late": 0
+    }
+  },
+  "metrics": {
+    "fps": "Fresh real frames completed within the 120-second input window / 120",
+    "P99": "Pooled delivered frames from both runs, including tail drain; not mean of run P99s",
+    "candidate_loss": "Overload + preparation expiry + inference expiry + late, divided by selected candidates; planned skips excluded",
+    "memory": "Detector PSS; mean of each run steady-state median; not total board or device memory"
+  },
+  "residual_structural_differences": [
+    "Latest self uses CUDA Graph; native nvinfer uses enqueue; separate self enqueue control retained",
+    "Native nvdspreprocess retains same-size nearest RGBA VIC transform into SDK pool; self copies 18.75 MiB D2D to fixed inference input",
+    "Native actual carrier is 640x360; SDK clips in carrier coordinates and output adapter multiplies coordinates by 2",
+    "Native GStreamer/DeepStream data plane plus application appsink/appsrc sampling and SDK model adapters; no self capture or executor in production",
+    "Native capture, threads, buffer depths and pool ownership are not identical to self"
+  ],
+  "conclusions": {
+    "latest_graph_vs_native": "Graph has higher measured fresh FPS and lower pooled P99, detector CPU and PSS in this comparison",
+    "native_vs_self_enqueue_fps_delta": 0.3333333333333286,
+    "enqueue_caution": "Difference is smaller than the 0.4 FPS variation between self enqueue rounds; two rounds do not establish stable framework throughput superiority",
+    "causal_attribution": "Native input preparation adds 5.261ms versus self enqueue and explains most mean-age difference; preparation is overlapped. Enqueue model execution is similar; native avoids self input D2D. Graph reduces launch count and observed internal gaps. Thermal/phase and profiler effects limit magnitude attribution."
+  },
+  "limitations": [
+    "Symmetric order does not eliminate thermal, load or phase drift",
+    "Same-board virtual V4L2 source; not physical USB/exposure latency or long-term unattended acceptance",
+    "All six source-written-minus-decoded counts and expiry/late counts are zero; these are ledger boundaries, not physical USB loss measurements",
+    "Graph software node tracing adds submission overhead; trace FPS is not formal performance",
+    "GPU frequency samples were 1.02GHz; temperature rose and CPU DVFS was not fixed",
+    "Native trace excludes one missing-application-boundary batch and retains end-of-capture incomplete event warnings"
+  ],
+  "own_gpu_jobs_finished": true,
+  "traces": {
+    "self_graph": {
+      "complete_batches": 44,
+      "model_kernels_per_batch": 337,
+      "launch_calls_per_batch": 1,
+      "model_span_ms": 66.02170545454545,
+      "model_union_ms": 65.87433452272727,
+      "internal_gaps_ms": 0.1473709318181818,
+      "inter_model_gap_ms": 2.5172323720930234,
+      "next_preparation_overlap": {
+        "pairs": 43,
+        "ready_before_previous_model_end": 43,
+        "overlap_ms": {
+          "count": 43,
+          "mean": 12.518114976744187,
+          "p50": 12.690304,
+          "p99": 13.569952,
+          "maximum": 13.569952
+        }
+      },
+      "additional_metrics": {},
+      "excluded": {}
+    },
+    "self_enqueue": {
+      "complete_batches": 44,
+      "model_kernels_per_batch": 337,
+      "launch_calls_per_batch": 337,
+      "model_span_ms": 67.86882618181818,
+      "model_union_ms": 67.2443869090909,
+      "internal_gaps_ms": 0.6244392727272727,
+      "inter_model_gap_ms": 1.1334176744186046,
+      "next_preparation_overlap": {
+        "pairs": 43,
+        "ready_before_previous_model_end": 43,
+        "overlap_ms": {
+          "count": 43,
+          "mean": 12.130233302325582,
+          "p50": 12.236096,
+          "p99": 13.810208,
+          "maximum": 13.810208
+        }
+      },
+      "additional_metrics": {},
+      "excluded": {}
+    },
+    "deepstream": {
+      "complete_batches": 42,
+      "model_kernels_per_batch": 337,
+      "launch_calls_per_batch": 337,
+      "model_span_ms": 67.9918300952381,
+      "model_union_ms": 67.3570300952381,
+      "internal_gaps_ms": 0.6348,
+      "inter_model_gap_ms": 0.6270111219512196,
+      "next_preparation_overlap": {
+        "pairs": 41,
+        "ready_before_previous_model_end": 41,
+        "overlap_ms": {
+          "count": 41,
+          "mean": 17.61267512195122,
+          "p50": 17.663936,
+          "p99": 18.586208,
+          "maximum": 18.586208
+        }
+      },
+      "additional_metrics": {
+        "claim_to_last_mux_input_ms": {
+          "count": 42,
+          "mean": 10.020039619047619,
+          "p50": 9.995024,
+          "p99": 10.633376,
+          "maximum": 10.633376
+        },
+        "last_input_to_mux_output_ms": {
+          "count": 42,
+          "mean": 0.11994666666666666,
+          "p50": 0.1016,
+          "p99": 0.423104,
+          "maximum": 0.423104
+        },
+        "last_kernel_to_output_ready_ms": {
+          "count": 42,
+          "mean": 0.23320457142857143,
+          "p50": 0.23014400000000002,
+          "p99": 0.418624,
+          "maximum": 0.418624
+        },
+        "next_entry_after_previous_output_ready_ms": {
+          "count": 41,
+          "mean": 0.04930341463414634,
+          "p50": 0.0424,
+          "p99": 0.231168,
+          "maximum": 0.231168
+        },
+        "mux_output_to_prepared_ms": {
+          "count": 42,
+          "mean": 7.486135619047619,
+          "p50": 7.516096,
+          "p99": 8.340448,
+          "maximum": 8.340448
+        }
+      },
+      "excluded": {
+        "missing_application_boundary": 1
+      }
+    }
+  },
+  "fairness_review": {
+    "date": "2026-11-15",
+    "scope": "Read-only source/configuration/existing trace audit; no new performance run",
+    "existing_scores_changed": false,
+    "claim": "Current custom NVMM Graph outperformed this matched native nvinfer implementation; best achievable DeepStream performance remains unestablished",
+    "stock_nvinfer_graph": "No exposed switch or implementation found in bundled 9.2 nvinfer/nvdsinfer; GPU backend uses enqueueV3",
+    "graph_routes_not_yet_measured": [
+      "Official nvinferserver plus Triton TensorRT CUDA Graph",
+      "Explicitly labeled nvinfer backend Graph extension, retaining SDK ownership and no self executor substitution"
+    ],
+    "unproven_optimality": [
+      "Additional same-size RGBA transform/copy",
+      "Inherited sample-aware admission and two preparation slots",
+      "Legacy mux selection and fixed timeout/pools",
+      "No common thermal steady state; CPU DVFS varies"
+    ],
+    "not_proven": "The extra copy alone costs 5.261ms, removal necessarily improves FPS, or stock DeepStream cannot support Graph through any backend",
+    "data_sources": [
+      "nvmm-native-comparison-2026-11-15.md",
+      "outputs/nvmm_native_20261115/analysis.json",
+      "bundled DeepStream 9.2 sources",
+      "official nvinferserver and Triton sources"
+    ]
+  }
+}

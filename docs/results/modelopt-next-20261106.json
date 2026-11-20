@@ -1,0 +1,104 @@
+{
+  "status": "completed_two_candidates_no_new_formal_qualification",
+  "selected_model_unchanged": true,
+  "m14_quant": {
+    "status": "full548_exact_small_mean_gain_screen_gate_failed",
+    "completed_unix_ns": 1793980619823766858,
+    "candidate": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m14_quant_20261106_v1/full/engine/model.engine",
+      "sha256": "f8b26ed2ebe4260643db0988d58cb8423f1c70481825aa86d826fad2f9253a13"
+    },
+    "research_baseline": {
+      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
+      "sha256": "007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41"
+    },
+    "research_baseline_formal_FPS": 61.09543050556484,
+    "mechanism": "Fuse actual native Half multiplication/clamp/RNE quantization into model14 nearest2x/concat, preserve model18 branch and all original graph constants.",
+    "validation": {
+      "images": 548,
+      "all_raw_bytes_equal_to_fresh_and_sealed_reference": true,
+      "same_engine_enqueue_Graph_byteexact": true,
+      "AP_percent": 28.12087854267035,
+      "AP50_percent": 48.08978127131221,
+      "AP_delta_pp": 0.0,
+      "AP50_delta_pp": 0.0,
+      "original_FP16_overall_perclass_gates_pass": true,
+      "useful_INT8_MAC_fraction": 0.9058363503330578,
+      "compute_operators": 172,
+      "finite_native_Half_patterns": 63488
+    },
+    "screen": {
+      "fps": {
+        "reference": 61.259656701974265,
+        "candidate": 61.31940214402137
+      },
+      "improvement_percent": 0.09752820251305305,
+      "pair_ratios": [
+        0.9993803406013526,
+        1.0008796721617743,
+        1.0009704328069686,
+        1.0026719179874979
+      ],
+      "all_pairs_faster": false,
+      "rounds": 8,
+      "measured_batches": 1600,
+      "measured_images": 6400,
+      "formal_performance": false
+    },
+    "local_boundary": {
+      "reference_ms": 0.8197758287191375,
+      "candidate_ms": 0.71312730163335,
+      "reduction_percent": 13.009474462356485,
+      "full_model": false
+    },
+    "neighborhood": {
+      "strict_scope_pass": false,
+      "only_drift": "candidate model17 generic to t1r3s3 tactic",
+      "numeric_or_timing_executed": false
+    },
+    "full_rebuild": {
+      "count": 1,
+      "seconds": 785.526725354,
+      "Conv_strategy_changes": 11,
+      "MatMul_strategy_changes": 3,
+      "graph_retained_nodes": 1124,
+      "weights_and_scales_unchanged": true
+    },
+    "diagnostic_profile": {
+      "target_saving_ms": 0.14511769230769234,
+      "neighbors_saving_ms": 0.09284307692307792,
+      "total_profile_saving_ms": -0.033131430769230974,
+      "other_layers_saving_ms": -0.2710922000000012
+    },
+    "decision": {
+      "formal_eligible": false,
+      "formal_input_prepared": false,
+      "formal_started": false,
+      "adopted": false,
+      "selected_model_unchanged": true,
+      "all_GPU_jobs_finished": true,
+      "latest_qualified_research_candidate": "attention007c",
+      "reason": "Mean gain0.097528% with one of4 paired regressions. Preserve exact candidate and all raw evidence; do not repeat the same screen to seek a pass."
+    },
+    "next_research": [
+      "Preserve non-target tactics when investigating gains of only tenths of a millisecond; verify any reference-cache reuse by actual context Inspector, not by assumed cache hits.",
+      "Attention QKV multi-output layout/quantization fusion is the larger next new mechanism; prove native math, all consumers and formats before GPU timing."
+    ],
+    "evidence_sha256": {
+      "FULL_REVIEW.json": "0b8477ee4907bec04edb6f67082d2c2027076ef76d62fdb2ceb5cb3f282642c1",
+      "INDEPENDENT_FULL_REVIEW.json": "b06f36d67056f699ff725f713cd4765af6f3919b9ee70cf4bc1545aa6e6a7336",
+      "DIAGNOSTIC_PROFILE_REVIEW.json": "b000fcafb4d7b9fecee6ffb120a0dfa97edd304031ddb66ba73079446b587787",
+      "BOUNDARY_INDEPENDENT_REVIEW.json": "b8c35cbb813562515093f648dc9f291c36b7b8398f520cba8737db0ead1517b5",
+      "NATIVE_INDEPENDENT_REVIEW.json": "55f580c91e891f5c1f97ff4694ca9d68945f3effea677a93c6166a6debb8ec79",
+      "QUALIFICATION_DECISION.json": "4ebdaa59e555349b8ec8737e13a2c80c30971f913e50c69490dc8ad53d084afd",
+      "full_draft_v2/PROTOCOL_REVISION.json": "6baccfef58312d868cac56d3be63a10aa5e58f2719797af725a832ddefc1be1e"
+    },
+    "limits": [
+      "Equality is measured on548 validation images and finite native Half tests, not all possible model inputs.",
+      "FPS is resident B4/C1/Graph short-screen throughput, not monitored formal/video/long-term performance.",
+      "Separate instrumented Profile supports local cost reduction but cannot identify all causes of whole-model variation; no new NCU/NSYS or temperature/power/frequency data in this diagnostic."
+    ]
+  },
+  "m2_lookup_result": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_m2_gate_lut_20261106_v1/RESULT_OVERVIEW.json",
+  "investigation_log": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_next_20261106_v1/INVESTIGATION_LOG.json"
+}

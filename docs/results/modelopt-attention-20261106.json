@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-06",
+  "status": "formal_pass_candidate_ready_not_selected",
+  "change": "Three attention transpose plus original INT8 Q/DQ fusions",
+  "reference_engine": {
+    "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m14_20261106_v1/full/engine/model.engine",
+    "sha256": "e8d355f89a38949c42ef45424df4fed926d50f0760214403c264f1bf37a48985"
+  },
+  "candidate_engine": {
+    "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
+    "sha256": "007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41"
+  },
+  "exploratory_FPS": {
+    "reference": 60.582597773710816,
+    "candidate": 61.28806851224514
+  },
+  "exploratory_gain_percent": 1.1644775306093758,
+  "all_four_pairs_faster": true,
+  "AP_percent": 28.12087854267035,
+  "AP50_percent": 48.08978127131221,
+  "AP_delta_model14_pp": -0.009068214027818655,
+  "quality_pass": true,
+  "int8_MAC_coverage_preserved": true,
+  "full_fresh_images_per_model": 548,
+  "raw_equal_images": 0,
+  "same_engine_Graph_byteexact": true,
+  "Cask_changes": 12,
+  "MatMul_changes": 0,
+  "formal_performance": true,
+  "board_assets_verified": 98,
+  "actual_clock_probe_pass": true,
+  "formal_entry": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/run_final.sh",
+  "selected_model_unchanged": true,
+  "video_or_long_term_accepted": false,
+  "report": "/home/zls/workspace/Jetson-VisDrone/docs/reports/cuda-kernel-performance-analysis.md",
+  "candidate_bundle": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/candidate_bundle",
+  "formal_completed": true,
+  "formal_FPS": {
+    "reference": 60.4804933516739,
+    "candidate": 61.09543050556484
+  },
+  "formal_gain_percent": 1.0167528732202724,
+  "formal_comparison": {
+    "capacity_gain_percent": 1.0167528732202724,
+    "paired_ratios": [
+      1.005470004285766,
+      1.0148065140393017,
+      1.011325977222355,
+      1.00907554780055
+    ],
+    "paired_round_ids": [
+      {
+        "reference": "01_reference_graph_c1",
+        "candidate": "02_candidate_graph_c1"
+      },
+      {
+        "reference": "04_reference_graph_c1",
+        "candidate": "03_candidate_graph_c1"
+      },
+      {
+        "reference": "05_reference_graph_c1",
+        "candidate": "06_candidate_graph_c1"
+      },
+      {
+        "reference": "08_reference_graph_c1",
+        "candidate": "07_candidate_graph_c1"
+      }
+    ],
+    "all_pairs_faster": true,
+    "latency_delta_ms": {
+      "gpu_batch_span_ms_mean": -0.662953214645384,
+      "gpu_batch_span_ms_p95": -0.8627853393554688,
+      "gpu_batch_span_ms_p99": -1.2784347534179688,
+      "host_submit_to_completion_ms_mean": -0.6650537199999889,
+      "host_submit_to_completion_ms_p95": -0.8731839999999949,
+      "host_submit_to_completion_ms_p99": -1.2735040000000026
+    },
+    "tail_nonregression": true,
+    "strict_performance_pass": true
+  },
+  "formal_qualified": true,
+  "formal_measured_batches": 3200,
+  "formal_measured_images": 12800,
+  "formal_result": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/FORMAL_RESULT.json",
+  "formal_result_sha256": "208a72772ea4467fad0bd0d1aa4f6e56296ad95b162972e9280d388f4033111f",
+  "independent_formal_review": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/INDEPENDENT_FORMAL_REVIEW.json",
+  "profile_time_ledger": {
+    "target_saving_ms": 0.6461235420393561,
+    "neighbor_saving_ms": 0.007445778175312778,
+    "total_profile_saving_ms": 1.1742296987477658,
+    "other_layers_saving_ms": 0.520660378533097
+  },
+  "active_GPU_job": false,
+  "pending_authentication": false,
+  "deployment_changed": false
+}

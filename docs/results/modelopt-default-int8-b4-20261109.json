@@ -1,0 +1,23 @@
+{
+  "status": "complete_A_only_B4_C1_Graph_speed",
+  "date": "2026-11-09",
+  "study": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_default_int8_b4_20261109_v1",
+  "result": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_default_int8_b4_20261109_v1/SPEED_RESULT.json",
+  "result_sha256": "a845edf6bfc2ea7fffe97bc3fca0c6ddd9c05d7099d9153ebb2f43aa59bb22a7",
+  "independent_review": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_default_int8_b4_20261109_v1/INDEPENDENT_SPEED_REVIEW.json",
+  "A_FPS": 57.61322879377633,
+  "A_round_FPS": [
+    57.81085610133544,
+    57.66952357257347,
+    57.538553325024054,
+    57.43536046770524
+  ],
+  "B_previous_FPS": 32.24100096636758,
+  "B_change_relative_to_A_percent": -44.03889238394774,
+  "A_over_B_speed_ratio": 1.7869553384485786,
+  "A_engine_sha256": "0beea288003a546e7de82fb6e02f14343c0d0348e0d45c3c8516b0a4f235759f",
+  "B_previous_engine_sha256": "e96b2f122f2793cd3e829443d3212bfa872547fde98b993d72c93c0ef5976b67",
+  "A_quality_retested": false,
+  "comparison_same_session": false,
+  "deployment_changed": false
+}

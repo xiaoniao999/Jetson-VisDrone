@@ -5,12 +5,19 @@ if [[ ${1:-} == --help ]]; then
     echo 'Usage: bash tools/run_opencv_candidate.sh [BATCH]'
     echo 'Default: opencv_candidate_20261019_v1; staged pixel check and GPU four-image smoke only.'
     echo 'The installed Jetson Python environment is not changed.'
+    echo 'Set JETSON_HOST to a board SSH destination. Optional: JETSON_PROJECT_DIR and JETSON_PYTHON.'
     exit 0
 fi
 [[ $# -le 1 ]] || exit 2
 batch=${1:-opencv_candidate_20261019_v1}
 [[ "$batch" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]*$ && "$batch" != . && "$batch" != .. ]] || exit 2
 [[ -t 0 ]] || { echo 'Run the candidate trial in an interactive terminal for SSH password input.' >&2; exit 2; }
+remote=${JETSON_HOST:?Set JETSON_HOST to the board SSH destination.}
+board=${JETSON_PROJECT_DIR:-Jetson-VisDrone}
+board_python=${JETSON_PYTHON:-}
+[[ "$remote" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]*(@[A-Za-z0-9_][A-Za-z0-9_.-]*)?$ ]] || exit 2
+[[ ( "$board" == /* || "$board" == Jetson-VisDrone ) && ! "$board" =~ [^A-Za-z0-9_./-] ]] || exit 2
+[[ -z "$board_python" || ( "$board_python" == /* && ! "$board_python" =~ [^A-Za-z0-9_./-] ) ]] || exit 2
 project=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 cd -- "$project"
 [[ ! -e "outputs/$batch" ]] || { echo 'Local batch exists; preserve evidence and choose a new batch.' >&2; exit 2; }
@@ -25,8 +32,6 @@ from trt_quality import read_json
 wheel_check(Path(sys.argv[1]),read_json(Path('tools/opencv_resize_candidate.json')))
 print('PASS: candidate wheel matches official PyPI SHA256')
 PY
-remote=zhang@192.168.50.2
-board=/home/zhang/Jetson-VisDrone
 echo '[1/3] Sync verified wheel and candidate validation callers'
 rsync -av tools/validate_opencv_candidate.py tools/opencv_resize_candidate.json \
     tools/benchmark_python.py tools/compare_image_detection.py "$remote:$board/tools/"
@@ -35,9 +40,10 @@ echo '[2/3] Test candidate pixels and four GPU images without pip installation'
 candidate_status=0
 ssh -t "$remote" "set -eu
 cd '$board'
+board_python='$board_python'
 unset PYTHONPATH PYTHONHOME
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENCV_FOR_THREADS_NUM=4
-'/home/zhang/.venvs/jetson-visdrone-gpu/bin/python' tools/validate_opencv_candidate.py stage \
+\"\${board_python:-\$HOME/.venvs/jetson-visdrone-gpu/bin/python}\" tools/validate_opencv_candidate.py stage \
     --wheel 'outputs/pipeline_assets/$wheel_name' --bundle outputs/image_inputs \
     --weights outputs/pipeline_assets/best.pt --upstream-source outputs/pipeline_assets/inference.py \
     --output 'outputs/$batch'

@@ -1,0 +1,480 @@
+{
+  "date": "2026-11-02",
+  "status": "independent_local_realtime_mode_and_24_12_short_tests_completed",
+  "model_label": "m8_m2unary_l5",
+  "model_engine_sha256": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3",
+  "model_changed": false,
+  "model_accuracy_retested": false,
+  "model_artifacts_rehashed": false,
+  "identity_reference": "outputs/video_single_20261101_v1/board/diagnostic/launch.json",
+  "source_provenance": {
+    "user_confirmation": "2026-11-02: existing host JPEG original sequence is 24 FPS",
+    "encoded_original_found": false,
+    "material_kind": "new H264 reconstruction of consecutive original JPEGs",
+    "pts_kind": "generated MP4 timestamps, not independently recovered original encoded PTS",
+    "no_duplicate_frames": true,
+    "no_15fps_respeeding": true,
+    "source_extent": "first 336 original frames each",
+    "manifest": "outputs/video_inputs24_20261102_v1/video_manifest.json"
+  },
+  "configuration": {
+    "status": "implemented_short_tested_not_v01_accepted",
+    "entrypoint": "detect_video_realtime",
+    "source_fps": 24,
+    "detection_fps": 12,
+    "dimensions": [
+      1280,
+      720
+    ],
+    "source_frames_per_stream": 336,
+    "sampling_clock": "CLOCK_MONOTONIC_RAW fixed independent 12Hz thread",
+    "latest_decoded_frames_per_stream": 1,
+    "selected_candidates_per_stream": 1,
+    "batch_wait_ms": 10,
+    "prepare_ttl_ms": 150,
+    "inference_ttl_ms": 200,
+    "late_ms": 300,
+    "batch": 4,
+    "contexts": 1,
+    "launch": "enqueue",
+    "input": "direct pinned",
+    "result_processing": "overlap with next inference",
+    "decode": "nvv4l2decoder disable-dpb=true; only verified no-B-frame inputs",
+    "baseline": "detect_video_multi remains 15FPS no-drop baseline",
+    "input_manifest": "outputs/video_inputs24_20261102_v1/video_manifest.json",
+    "looping": false,
+    "rtsp": false
+  },
+  "validation_scope": "new source PTS/count, fixed sampling/latest uniqueness, mutually exclusive candidate accounting, TTL/masks/in-flight ownership, one controlled GPU-side stall; reuse old model/pre/postprocessing evidence",
+  "normal": {
+    "status": "short_realtime_accounting_and_timing_verified",
+    "scope": "finite short integration, not RTSP or 30-minute acceptance",
+    "source_fps": 24,
+    "detection_fps": 12,
+    "model_changed": false,
+    "model_accuracy_retested": false,
+    "source_timebase_status": "user_confirmed_24fps_jpeg_reconstruction_no_original_pts",
+    "source_frames": 1344,
+    "decoded_frames": 1344,
+    "selected_candidates": 664,
+    "outcomes": {
+      "planned_skip": 680,
+      "fresh_result": 663,
+      "expired_before_prepare": 1
+    },
+    "missing_source_frames": 0,
+    "candidate_inflight_at_end": 0,
+    "duplicate_deliveries": 0,
+    "early_decode_frames": 0,
+    "shifted_source_schedule_frames": 0,
+    "input_window_seconds": 14.0,
+    "fresh_fps_including_drain": 47.33829193777966,
+    "fresh_fps_within_input_window": 47.07142857142857,
+    "all_completed_age_ms": {
+      "mean": 128.72586958974358,
+      "p95": 131.22368,
+      "p99": 133.394283,
+      "max": 171.428491
+    },
+    "per_stream": [
+      {
+        "stream_id": 0,
+        "source_frames": 336,
+        "selected": 166,
+        "outcomes": {
+          "planned_skip": 170,
+          "fresh_result": 166
+        },
+        "missing_selection_ticks": 2,
+        "fresh_fps_within_input_window": 11.785714285714286,
+        "fresh_total": 166,
+        "completed_total": 166,
+        "nonplanned_loss_fraction": 0.0,
+        "all_completed_age_ms": {
+          "mean": 127.3421783253012,
+          "p95": 128.949494,
+          "p99": 132.351766,
+          "max": 169.203051
+        },
+        "fresh_inter_delivery_ms": {
+          "mean": 83.33297221818181,
+          "p95": 85.165952,
+          "p99": 86.04416,
+          "max": 86.475616
+        },
+        "max_window_silence_ms": 252.536384,
+        "full_60_second_windows_fresh_fps": []
+      },
+      {
+        "stream_id": 1,
+        "source_frames": 336,
+        "selected": 166,
+        "outcomes": {
+          "expired_before_prepare": 1,
+          "planned_skip": 170,
+          "fresh_result": 165
+        },
+        "missing_selection_ticks": 2,
+        "fresh_fps_within_input_window": 11.714285714285714,
+        "fresh_total": 165,
+        "completed_total": 165,
+        "nonplanned_loss_fraction": 0.006024096385542169,
+        "all_completed_age_ms": {
+          "mean": 127.97709938787878,
+          "p95": 129.639584,
+          "p99": 132.700598,
+          "max": 133.110614
+        },
+        "fresh_inter_delivery_ms": {
+          "mean": 83.31784956097562,
+          "p95": 85.136896,
+          "p99": 85.866496,
+          "max": 86.248768
+        },
+        "max_window_silence_ms": 339.362848,
+        "full_60_second_windows_fresh_fps": []
+      },
+      {
+        "stream_id": 2,
+        "source_frames": 336,
+        "selected": 166,
+        "outcomes": {
+          "planned_skip": 170,
+          "fresh_result": 166
+        },
+        "missing_selection_ticks": 2,
+        "fresh_fps_within_input_window": 11.785714285714286,
+        "fresh_total": 166,
+        "completed_total": 166,
+        "nonplanned_loss_fraction": 0.0,
+        "all_completed_age_ms": {
+          "mean": 129.09578789759036,
+          "p95": 130.901174,
+          "p99": 133.59199,
+          "max": 133.95423
+        },
+        "fresh_inter_delivery_ms": {
+          "mean": 83.33871864242424,
+          "p95": 85.251104,
+          "p99": 85.825472,
+          "max": 86.895904
+        },
+        "max_window_silence_ms": 253.368704,
+        "full_60_second_windows_fresh_fps": []
+      },
+      {
+        "stream_id": 3,
+        "source_frames": 336,
+        "selected": 166,
+        "outcomes": {
+          "planned_skip": 170,
+          "fresh_result": 166
+        },
+        "missing_selection_ticks": 2,
+        "fresh_fps_within_input_window": 11.785714285714286,
+        "fresh_total": 166,
+        "completed_total": 166,
+        "nonplanned_loss_fraction": 0.0,
+        "all_completed_age_ms": {
+          "mean": 130.48390208433733,
+          "p95": 132.286656,
+          "p99": 134.92111,
+          "max": 171.428491
+        },
+        "fresh_inter_delivery_ms": {
+          "mean": 83.33826191515152,
+          "p95": 85.256672,
+          "p99": 85.84128,
+          "max": 86.837984
+        },
+        "max_window_silence_ms": 254.761824,
+        "full_60_second_windows_fresh_fps": []
+      }
+    ],
+    "decoder_submit_lateness_ms": {
+      "mean": 0.17290333333333333,
+      "p95": 0.105867,
+      "p99": 0.323968,
+      "max": 20.5512
+    },
+    "decoded_frame_age_ms": {
+      "mean": 27.45861926190476,
+      "p95": 39.170294,
+      "p99": 51.275584,
+      "max": 159.249888
+    },
+    "sampling_lateness_ms": {
+      "mean": 0.12477157142857143,
+      "p95": 0.246976,
+      "p99": 0.36975,
+      "max": 0.504694
+    },
+    "missed_sampling_ticks": 0,
+    "source_backpressure_contract": "Decode publishers and fixed sampler never wait for inference; GPU stress test and source lateness are reported separately",
+    "inferred_batches": 166,
+    "empty_batches": 0,
+    "submitted_mask_counts": {
+      "13": 1,
+      "15": 165
+    },
+    "stall_ms": 0,
+    "normal_short_test": true,
+    "thirty_minute_acceptance": "not_run",
+    "sixty_second_window_acceptance": "not_available_for_this_short_run",
+    "sampling_business_loss_validation": "not_run; no claim that 12FPS preserves small-target coverage",
+    "rtsp": "not_implemented_in_this_step",
+    "limitations": [
+      "14/4 second bounded local reconstruction, not original encoded PTS or wireless latency",
+      "first sample at t0 can have no decoded frame; missing tick slots disclosed",
+      "metadata ledger stored for declared finite extent; image/candidate/batch buffers bounded",
+      "all completed results including late remain in age statistics; no mAP evaluation"
+    ]
+  },
+  "controlled_stall": {
+    "status": "short_realtime_accounting_and_timing_verified",
+    "scope": "finite short integration, not RTSP or 30-minute acceptance",
+    "source_fps": 24,
+    "detection_fps": 12,
+    "model_changed": false,
+    "model_accuracy_retested": false,
+    "source_timebase_status": "user_confirmed_24fps_jpeg_reconstruction_no_original_pts",
+    "source_frames": 384,
+    "decoded_frames": 384,
+    "selected_candidates": 180,
+    "outcomes": {
+      "planned_skip": 204,
+      "expired_before_prepare": 4,
+      "fresh_result": 164,
+      "expired_before_inference": 8,
+      "overload_drop": 4
+    },
+    "missing_source_frames": 0,
+    "candidate_inflight_at_end": 0,
+    "duplicate_deliveries": 0,
+    "early_decode_frames": 0,
+    "shifted_source_schedule_frames": 0,
+    "input_window_seconds": 4.0,
+    "fresh_fps_including_drain": 40.96132529972381,
+    "fresh_fps_within_input_window": 40.0,
+    "all_completed_age_ms": {
+      "mean": 130.21288963414634,
+      "p95": 142.484555,
+      "p99": 154.140342,
+      "max": 155.47391
+    },
+    "per_stream": [
+      {
+        "stream_id": 0,
+        "source_frames": 96,
+        "selected": 45,
+        "outcomes": {
+          "planned_skip": 51,
+          "expired_before_prepare": 1,
+          "fresh_result": 41,
+          "expired_before_inference": 2,
+          "overload_drop": 1
+        },
+        "missing_selection_ticks": 3,
+        "fresh_fps_within_input_window": 10.0,
+        "fresh_total": 41,
+        "completed_total": 41,
+        "nonplanned_loss_fraction": 0.08888888888888889,
+        "all_completed_age_ms": {
+          "mean": 128.77207968292683,
+          "p95": 139.879211,
+          "p99": 152.256086,
+          "max": 152.256086
+        },
+        "fresh_inter_delivery_ms": {
+          "mean": 88.92610959999999,
+          "p95": 84.573568,
+          "p99": 330.946112,
+          "max": 330.946112
+        },
+        "max_window_silence_ms": 443.922752,
+        "full_60_second_windows_fresh_fps": []
+      },
+      {
+        "stream_id": 1,
+        "source_frames": 96,
+        "selected": 45,
+        "outcomes": {
+          "planned_skip": 51,
+          "expired_before_prepare": 1,
+          "fresh_result": 41,
+          "expired_before_inference": 2,
+          "overload_drop": 1
+        },
+        "missing_selection_ticks": 3,
+        "fresh_fps_within_input_window": 10.0,
+        "fresh_total": 41,
+        "completed_total": 41,
+        "nonplanned_loss_fraction": 0.08888888888888889,
+        "all_completed_age_ms": {
+          "mean": 129.55854524390244,
+          "p95": 140.656395,
+          "p99": 153.080566,
+          "max": 153.080566
+        },
+        "fresh_inter_delivery_ms": {
+          "mean": 88.9257728,
+          "p95": 84.532736,
+          "p99": 330.947456,
+          "max": 330.947456
+        },
+        "max_window_silence_ms": 444.747232,
+        "full_60_second_windows_fresh_fps": []
+      },
+      {
+        "stream_id": 2,
+        "source_frames": 96,
+        "selected": 45,
+        "outcomes": {
+          "planned_skip": 51,
+          "expired_before_prepare": 1,
+          "fresh_result": 41,
+          "expired_before_inference": 2,
+          "overload_drop": 1
+        },
+        "missing_selection_ticks": 3,
+        "fresh_fps_within_input_window": 10.0,
+        "fresh_total": 41,
+        "completed_total": 41,
+        "nonplanned_loss_fraction": 0.08888888888888889,
+        "all_completed_age_ms": {
+          "mean": 130.48690348780488,
+          "p95": 141.525707,
+          "p99": 154.140342,
+          "max": 154.140342
+        },
+        "fresh_inter_delivery_ms": {
+          "mean": 88.9231936,
+          "p95": 84.656608,
+          "p99": 330.876576,
+          "max": 330.876576
+        },
+        "max_window_silence_ms": 445.807008,
+        "full_60_second_windows_fresh_fps": []
+      },
+      {
+        "stream_id": 3,
+        "source_frames": 96,
+        "selected": 45,
+        "outcomes": {
+          "planned_skip": 51,
+          "expired_before_prepare": 1,
+          "fresh_result": 41,
+          "expired_before_inference": 2,
+          "overload_drop": 1
+        },
+        "missing_selection_ticks": 3,
+        "fresh_fps_within_input_window": 10.0,
+        "fresh_total": 41,
+        "completed_total": 41,
+        "nonplanned_loss_fraction": 0.08888888888888889,
+        "all_completed_age_ms": {
+          "mean": 132.03403012195122,
+          "p95": 145.246048,
+          "p99": 155.47391,
+          "max": 155.47391
+        },
+        "fresh_inter_delivery_ms": {
+          "mean": 88.9159032,
+          "p95": 85.209312,
+          "p99": 330.57184,
+          "max": 330.57184
+        },
+        "max_window_silence_ms": 447.140576,
+        "full_60_second_windows_fresh_fps": []
+      }
+    ],
+    "decoder_submit_lateness_ms": {
+      "mean": 2.0648115,
+      "p95": 0.377739,
+      "p99": 85.068534,
+      "max": 88.369718
+    },
+    "decoded_frame_age_ms": {
+      "mean": 33.909965666666665,
+      "p95": 92.294006,
+      "p99": 235.690592,
+      "max": 238.062432
+    },
+    "sampling_lateness_ms": {
+      "mean": 0.15615833333333332,
+      "p95": 0.306816,
+      "p99": 0.438272,
+      "max": 0.438272
+    },
+    "missed_sampling_ticks": 0,
+    "source_backpressure_contract": "Decode publishers and fixed sampler never wait for inference; GPU stress test and source lateness are reported separately",
+    "inferred_batches": 41,
+    "empty_batches": 3,
+    "submitted_mask_counts": {
+      "0": 3,
+      "15": 41
+    },
+    "stall_ms": 240,
+    "normal_short_test": false,
+    "thirty_minute_acceptance": "not_run",
+    "sixty_second_window_acceptance": "not_available_for_this_short_run",
+    "sampling_business_loss_validation": "not_run; no claim that 12FPS preserves small-target coverage",
+    "rtsp": "not_implemented_in_this_step",
+    "limitations": [
+      "14/4 second bounded local reconstruction, not original encoded PTS or wireless latency",
+      "first sample at t0 can have no decoded frame; missing tick slots disclosed",
+      "metadata ledger stored for declared finite extent; image/candidate/batch buffers bounded",
+      "all completed results including late remain in age statistics; no mAP evaluation"
+    ]
+  },
+  "stall_source_observation": {
+    "scope": "last configured 240ms preceding post-stall expiry check; inferred interval, no separate stall-start timestamp",
+    "planned_source_frames_in_interval": 24,
+    "source_frames_submitted": 24,
+    "max_decoder_submit_lateness_ms": 0.084246,
+    "max_decoded_age_ms": 38.883808,
+    "source_per_stream": {
+      "0": 6,
+      "1": 6,
+      "2": 6,
+      "3": 6
+    },
+    "source_plan_shifted": false
+  },
+  "resources": {
+    "normal_24_12": {
+      "elapsed_seconds": 15.674956446979195,
+      "user_cpu_seconds": 14.349819,
+      "system_cpu_seconds": 4.287770999999999,
+      "max_rss_kib": 1082156,
+      "scope": "whole process including load/warmup/drain"
+    },
+    "stall_240ms": {
+      "elapsed_seconds": 5.638338557095267,
+      "user_cpu_seconds": 4.49292,
+      "system_cpu_seconds": 1.708815,
+      "max_rss_kib": 1097868,
+      "scope": "whole process including load/warmup/drain"
+    }
+  },
+  "normal_nonplanned_loss_fraction": 0.0015060240963855422,
+  "conclusion": "1344 source frames decoded; 664 selected, 663 fresh and 1 prepare-expired, 680 planned skips. Normal age P95/P99 131.224/133.394ms. Startup silence and missing initial slots remain visible; not 30-minute acceptance or proof of 12FPS business coverage.",
+  "limitations": [
+    "source is in-process independent decoding/sampling threads on fixed timeline, not external RTSP or wireless",
+    "normal stream1 initial fresh-result silence 339.363ms; subsequent max interval 86.896ms across streams",
+    "stall window metrics inferred from expiry-check minus configured 240ms, not separate injection start timestamp",
+    "late-result branch implemented but neither board run produced late results",
+    "finite prefix metadata retained in memory; continuous logging, looping, RTSP reconnect not implemented"
+  ],
+  "next_action": "Address/define startup coverage, then small representative 24-vs-12 sampling-loss comparison; RTSP/looping and longer validation follow without relaxing targets",
+  "not_completed": [
+    "sampling business loss comparison",
+    "RTSP",
+    "looping",
+    "30 minutes normal",
+    "2 minutes sustained overload",
+    "5-second disconnect/recovery",
+    "CUDA Graph",
+    "DeepStream comparison"
+  ]
+}

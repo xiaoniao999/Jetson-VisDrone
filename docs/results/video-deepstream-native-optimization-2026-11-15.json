@@ -1,0 +1,1375 @@
+{
+  "experiment": "D007",
+  "date": "2026-11-15",
+  "status": "completed",
+  "selected": "DeepStream 9.2 SDK Graph extension, original RGBA copy and sample-aware admission",
+  "engine_sha256": "007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41",
+  "model_modified": false,
+  "AP_retested": false,
+  "sdk_modified": true,
+  "production_uses_self_executor": false,
+  "comparison_phase": "steady",
+  "seconds_per_run": 60,
+  "runs_per_variant": 2,
+  "groups": {
+    "graph_copy": {
+      "runs": [
+        "steady_graph_a",
+        "steady_graph_b"
+      ],
+      "fps": 58.8,
+      "age_ms": {
+        "count": 7072,
+        "mean": 149.90043688914028,
+        "p50": 150.10861899999998,
+        "p99": 195.959883,
+        "maximum": 200.349568
+      },
+      "loss_percent": 1.668520578420467,
+      "cpu_cores": 0.4419662548755891,
+      "pss_mib": 948.423828125,
+      "stages_ms": {
+        "source_to_decoded": 4.837629613122171,
+        "decoded_to_sampled": 20.230651366515836,
+        "sampled_to_claim": 30.168155475113124,
+        "claim_to_prepared": 17.21913628959276,
+        "prepared_to_entry": 5.870907040723981,
+        "entry_to_result": 71.5739571040724
+      }
+    },
+    "self_graph": {
+      "runs": [
+        "steady_self_a",
+        "steady_self_b"
+      ],
+      "fps": 58.36666666666667,
+      "age_ms": {
+        "count": 7012,
+        "mean": 144.44878676098116,
+        "p50": 144.81901399999998,
+        "p99": 191.149355,
+        "maximum": 209.595126
+      },
+      "loss_percent": 2.5027808676307006,
+      "cpu_cores": 0.38835734083575413,
+      "pss_mib": 861.0712890625,
+      "stages_ms": {
+        "source_to_decoded": 4.948668614065676,
+        "decoded_to_sampled": 20.106851964391613,
+        "sampled_to_claim": 30.233373368488742,
+        "claim_to_prepared": 12.495270705706245,
+        "prepared_to_entry": 6.185258675455518,
+        "entry_to_result": 70.48019870335284
+      }
+    },
+    "stock": {
+      "runs": [
+        "steady_stock_a",
+        "steady_stock_b"
+      ],
+      "fps": 57.666666666666664,
+      "age_ms": {
+        "count": 6928,
+        "mean": 151.71373130600463,
+        "p50": 152.5144325,
+        "p99": 196.106678,
+        "maximum": 202.404619
+      },
+      "loss_percent": 3.6707452725250276,
+      "cpu_cores": 0.5915105006259309,
+      "pss_mib": 873.3251953125,
+      "stages_ms": {
+        "source_to_decoded": 4.856157471192823,
+        "decoded_to_sampled": 20.13439666681601,
+        "sampled_to_claim": 30.35060432377539,
+        "claim_to_prepared": 17.325467488479262,
+        "prepared_to_entry": 5.8564613515958355,
+        "entry_to_result": 73.19077379339478
+      }
+    }
+  },
+  "per_run": {
+    "steady_self_a": {
+      "run": "/home/zhang/deep/outputs/native_optimization_20261115/steady_self_a",
+      "framework": "self",
+      "detection_hz": 15,
+      "seconds": 60,
+      "fps": 58.2,
+      "fresh_input_window": 3492,
+      "age_ms": {
+        "mean": 144.74246786155607,
+        "p50": 145.14768,
+        "p95": 181.588544,
+        "p99": 191.793899,
+        "maximum": 196.19631
+      },
+      "candidate_loss": 100,
+      "candidate_loss_percent": 2.7808676307007785,
+      "counters": {
+        "decoded": 5760,
+        "selected": 3596,
+        "planned_skip": 2164,
+        "overload": 100,
+        "expired_prepare": 0,
+        "expired_inference": 0,
+        "fresh": 3496,
+        "late": 0
+      },
+      "detections_per_result_mean": 61.577231121281464,
+      "zero_detection_results": 0,
+      "source_written": 5760,
+      "resources": {
+        "detector": {
+          "cpu_equivalent_cores": 0.3901397791113509,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 5,
+          "smaps_rss_median_mib": 877.26171875,
+          "smaps_pss_median_mib": 860.6357421875,
+          "smaps_read_mean_ms": 18.8800576,
+          "rss_median_mib": 1875.53125,
+          "rss_min_mib": 1875.28125,
+          "rss_max_mib": 1875.53125,
+          "rss_first10_median_mib": 1875.53125,
+          "rss_last10_median_mib": 1875.53125
+        },
+        "sender": {
+          "cpu_equivalent_cores": 0.023116390238406444,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 5,
+          "smaps_rss_median_mib": 265.05078125,
+          "smaps_pss_median_mib": 260.2138671875,
+          "smaps_read_mean_ms": 9.5847936,
+          "rss_median_mib": 265.05078125,
+          "rss_min_mib": 265.05078125,
+          "rss_max_mib": 265.05078125,
+          "rss_first10_median_mib": 265.05078125,
+          "rss_last10_median_mib": 265.05078125
+        }
+      },
+      "board_ram_used_mb_median": 3911.0,
+      "input_power_mean_w": 22.19744,
+      "input_power_max_w": 22.267,
+      "gpu_temperature_c": {
+        "min": 81.156,
+        "median": 81.5155,
+        "max": 81.875
+      },
+      "gpu_clock_hz": [
+        1020000000
+      ],
+      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
+      "engine_sha256_reference": "007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41",
+      "libraries": [
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m14_20261106_v1/build/libm14_resize_concat.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/fix_v2/build/libattention_transpose.so"
+      ],
+      "stages": {
+        "source_to_decoded": {
+          "count": 3496,
+          "mean": 4.952062305491991,
+          "p50": 5.136523,
+          "p99": 6.659904,
+          "maximum": 14.478742
+        },
+        "decoded_to_sampled": {
+          "count": 3496,
+          "mean": 20.13437308009153,
+          "p50": 19.903152,
+          "p99": 38.214944,
+          "maximum": 38.586336
+        },
+        "sampled_to_claim": {
+          "count": 3496,
+          "mean": 30.253551560640734,
+          "p50": 29.933680000000003,
+          "p99": 62.822176,
+          "maximum": 63.597696
+        },
+        "claim_to_prepared": {
+          "count": 3496,
+          "mean": 12.55757052631579,
+          "p50": 12.575536,
+          "p99": 13.819776,
+          "maximum": 14.09936
+        },
+        "prepared_to_entry": {
+          "count": 3496,
+          "mean": 6.182447890160183,
+          "p50": 5.9875039999999995,
+          "p99": 8.376512,
+          "maximum": 15.23136
+        },
+        "entry_to_result": {
+          "count": 3496,
+          "mean": 70.66246249885583,
+          "p50": 70.499328,
+          "p99": 74.130944,
+          "maximum": 94.214816
+        }
+      },
+      "effective_batch_histogram": {
+        "4": 874
+      },
+      "complete_valid_b4_batches": 874,
+      "minute_fps": [
+        58.2
+      ],
+      "self_batch_cuda_events_ms": {
+        "h2d_ms": {
+          "count": 874,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p99": 0.0,
+          "maximum": 0.0
+        },
+        "device_input_ms": {
+          "count": 874,
+          "mean": 0.47909118528360634,
+          "p50": 0.47363200783729553,
+          "p99": 0.6000319719314575,
+          "maximum": 0.7252159714698792
+        },
+        "gpu_inference_ms": {
+          "count": 874,
+          "mean": 67.60433772281324,
+          "p50": 67.4859848022461,
+          "p99": 69.10505676269531,
+          "maximum": 70.27766418457031
+        },
+        "d2h_ms": {
+          "count": 874,
+          "mean": 0.07932635236454774,
+          "p50": 0.07955200225114822,
+          "p99": 0.08259200304746628,
+          "maximum": 0.08428800106048584
+        }
+      },
+      "self_call_ms": {
+        "count": 874,
+        "mean": 68.30347679633867,
+        "p50": 68.179328,
+        "p99": 69.940064,
+        "maximum": 71.228096
+      },
+      "self_inter_call_gap_ms": {
+        "count": 873,
+        "mean": 0.3173812416953036,
+        "p50": 0.311616,
+        "p99": 0.367392,
+        "maximum": 1.834464
+      },
+      "sample_alignment_attempts": 35,
+      "sample_alignment_observed": 35,
+      "framework_specific_observation": {
+        "captured": 5760,
+        "source_unobserved": 0,
+        "captured_boundary": "Decoded source published after capture and post-decode TTL gates",
+        "source_unobserved_definition": "Written minus this framework-specific captured counter",
+        "directly_comparable_between_frameworks": false
+      },
+      "decoded_admitted": 5760,
+      "source_written_minus_decoded": 0,
+      "source_written_minus_decoded_definition": "Written sources absent from the decoded-frame ledger; includes upstream capture/decode/admission losses and is not a physical USB loss measurement",
+      "self_capture_statuses": {
+        "total": {
+          "published": 5760,
+          "stale_source_at_capture": 0,
+          "stale_source_after_decode": 0
+        },
+        "per_stream": [
+          {
+            "stream_id": 0,
+            "status_counts": {
+              "published": 1440
+            }
+          },
+          {
+            "stream_id": 1,
+            "status_counts": {
+              "published": 1440
+            }
+          },
+          {
+            "stream_id": 2,
+            "status_counts": {
+              "published": 1440
+            }
+          },
+          {
+            "stream_id": 3,
+            "status_counts": {
+              "published": 1440
+            }
+          }
+        ]
+      },
+      "self_batches_accounting": {
+        "logged": 874,
+        "submitted": 874,
+        "empty_skipped": 0
+      },
+      "self_device_input_transfer": "device_input_ms measures D2D into the fixed inference input; h2d_ms=0 does not mean zero input-copy cost",
+      "variant": "self_graph"
+    },
+    "steady_stock_a": {
+      "run": "/home/zhang/deep/outputs/native_optimization_20261115/steady_stock_a",
+      "framework": "deepstream",
+      "detection_hz": 15,
+      "seconds": 60,
+      "fps": 57.53333333333333,
+      "fresh_input_window": 3452,
+      "age_ms": {
+        "mean": 151.77005984027778,
+        "p50": 152.967211,
+        "p95": 190.735744,
+        "p99": 196.39567,
+        "maximum": 202.404619
+      },
+      "candidate_loss": 140,
+      "candidate_loss_percent": 3.8932146829810903,
+      "counters": {
+        "decoded": 5760,
+        "selected": 3596,
+        "planned_skip": 2164,
+        "overload": 140,
+        "expired_prepare": 0,
+        "expired_inference": 0,
+        "fresh": 3456,
+        "late": 0
+      },
+      "detections_per_result_mean": 61.51128472222222,
+      "zero_detection_results": 0,
+      "source_written": 5760,
+      "resources": {
+        "detector": {
+          "cpu_equivalent_cores": 0.5946467425595737,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 5,
+          "smaps_rss_median_mib": 890.8125,
+          "smaps_pss_median_mib": 872.1640625,
+          "smaps_read_mean_ms": 19.8369472,
+          "rss_median_mib": 1915.73828125,
+          "rss_min_mib": 1915.7109375,
+          "rss_max_mib": 1915.7421875,
+          "rss_first10_median_mib": 1915.73046875,
+          "rss_last10_median_mib": 1915.7421875
+        },
+        "sender": {
+          "cpu_equivalent_cores": 0.022512206147378134,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 5,
+          "smaps_rss_median_mib": 265.05078125,
+          "smaps_pss_median_mib": 260.97265625,
+          "smaps_read_mean_ms": 7.784723199999999,
+          "rss_median_mib": 265.05078125,
+          "rss_min_mib": 265.05078125,
+          "rss_max_mib": 265.0546875,
+          "rss_first10_median_mib": 265.05078125,
+          "rss_last10_median_mib": 265.0546875
+        }
+      },
+      "board_ram_used_mb_median": 3950.0,
+      "input_power_mean_w": 22.14086,
+      "input_power_max_w": 22.227,
+      "gpu_temperature_c": {
+        "min": 80.718,
+        "median": 81.10900000000001,
+        "max": 81.562
+      },
+      "gpu_clock_hz": [
+        1020000000
+      ],
+      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
+      "engine_sha256_reference": "007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41",
+      "libraries": [
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m14_20261106_v1/build/libm14_resize_concat.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/fix_v2/build/libattention_transpose.so"
+      ],
+      "stages": {
+        "source_to_decoded": {
+          "count": 3456,
+          "mean": 4.882790997685185,
+          "p50": 4.992523,
+          "p99": 6.741792,
+          "maximum": 12.84719
+        },
+        "decoded_to_sampled": {
+          "count": 3456,
+          "mean": 20.17224539814815,
+          "p50": 19.937808,
+          "p99": 38.380352,
+          "maximum": 38.920128
+        },
+        "sampled_to_claim": {
+          "count": 3456,
+          "mean": 30.12277251851852,
+          "p50": 29.971328,
+          "p99": 62.917312,
+          "maximum": 63.573056
+        },
+        "claim_to_prepared": {
+          "count": 3456,
+          "mean": 17.358994,
+          "p50": 17.507776,
+          "p99": 18.419264,
+          "maximum": 18.751808
+        },
+        "prepared_to_entry": {
+          "count": 3456,
+          "mean": 5.838738592592593,
+          "p50": 5.696512,
+          "p99": 9.896608,
+          "maximum": 11.130816
+        },
+        "entry_to_result": {
+          "count": 3456,
+          "mean": 73.39451833333334,
+          "p50": 73.289248,
+          "p99": 76.050432,
+          "maximum": 98.229376
+        }
+      },
+      "effective_batch_histogram": {
+        "4": 864
+      },
+      "complete_valid_b4_batches": 864,
+      "minute_fps": [
+        57.53333333333333
+      ],
+      "framework_specific_observation": {
+        "captured": 5760,
+        "source_unobserved": 0,
+        "captured_boundary": "Encoded source packet accepted before native decode",
+        "source_unobserved_definition": "Written minus this framework-specific captured counter",
+        "directly_comparable_between_frameworks": false
+      },
+      "decoded_admitted": 5760,
+      "source_written_minus_decoded": 0,
+      "source_written_minus_decoded_definition": "Written sources absent from the decoded-frame ledger; includes upstream capture/decode/admission losses and is not a physical USB loss measurement",
+      "variant": "stock"
+    },
+    "steady_graph_a": {
+      "run": "/home/zhang/deep/outputs/native_optimization_20261115/steady_graph_a",
+      "framework": "deepstream",
+      "detection_hz": 15,
+      "seconds": 60,
+      "fps": 58.8,
+      "fresh_input_window": 3528,
+      "age_ms": {
+        "mean": 150.12466585746606,
+        "p50": 150.562646,
+        "p95": 187.108982,
+        "p99": 196.402582,
+        "maximum": 200.349568
+      },
+      "candidate_loss": 60,
+      "candidate_loss_percent": 1.668520578420467,
+      "counters": {
+        "decoded": 5760,
+        "selected": 3596,
+        "planned_skip": 2164,
+        "overload": 60,
+        "expired_prepare": 0,
+        "expired_inference": 0,
+        "fresh": 3536,
+        "late": 0
+      },
+      "detections_per_result_mean": 61.56306561085973,
+      "zero_detection_results": 0,
+      "source_written": 5760,
+      "resources": {
+        "detector": {
+          "cpu_equivalent_cores": 0.4422882286042737,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 5,
+          "smaps_rss_median_mib": 968.28125,
+          "smaps_pss_median_mib": 949.185546875,
+          "smaps_read_mean_ms": 21.4125376,
+          "rss_median_mib": 1997.22265625,
+          "rss_min_mib": 1997.19921875,
+          "rss_max_mib": 1997.22265625,
+          "rss_first10_median_mib": 1997.20703125,
+          "rss_last10_median_mib": 1997.22265625
+        },
+        "sender": {
+          "cpu_equivalent_cores": 0.022994844672165986,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 5,
+          "smaps_rss_median_mib": 265.05859375,
+          "smaps_pss_median_mib": 260.98046875,
+          "smaps_read_mean_ms": 7.7795328,
+          "rss_median_mib": 265.05859375,
+          "rss_min_mib": 265.0546875,
+          "rss_max_mib": 265.05859375,
+          "rss_first10_median_mib": 265.0546875,
+          "rss_last10_median_mib": 265.05859375
+        }
+      },
+      "board_ram_used_mb_median": 4059,
+      "input_power_mean_w": 22.248102040816327,
+      "input_power_max_w": 22.306,
+      "gpu_temperature_c": {
+        "min": 79.937,
+        "median": 80.218,
+        "max": 80.656
+      },
+      "gpu_clock_hz": [
+        1020000000
+      ],
+      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
+      "engine_sha256_reference": "007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41",
+      "libraries": [
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m14_20261106_v1/build/libm14_resize_concat.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/fix_v2/build/libattention_transpose.so"
+      ],
+      "stages": {
+        "source_to_decoded": {
+          "count": 3536,
+          "mean": 4.847447730769231,
+          "p50": 4.993227,
+          "p99": 6.623211,
+          "maximum": 12.882646
+        },
+        "decoded_to_sampled": {
+          "count": 3536,
+          "mean": 20.24148296832579,
+          "p50": 20.002544,
+          "p99": 38.35776,
+          "maximum": 38.811968
+        },
+        "sampled_to_claim": {
+          "count": 3536,
+          "mean": 30.393401773755656,
+          "p50": 29.977311999999998,
+          "p99": 63.090272,
+          "maximum": 63.547936
+        },
+        "claim_to_prepared": {
+          "count": 3536,
+          "mean": 17.20164224434389,
+          "p50": 17.458448,
+          "p99": 18.467456,
+          "maximum": 18.770624
+        },
+        "prepared_to_entry": {
+          "count": 3536,
+          "mean": 5.868668199095023,
+          "p50": 5.462656,
+          "p99": 10.1056,
+          "maximum": 10.662464
+        },
+        "entry_to_result": {
+          "count": 3536,
+          "mean": 71.57202294117647,
+          "p50": 71.45361600000001,
+          "p99": 74.26448,
+          "maximum": 93.894272
+        }
+      },
+      "effective_batch_histogram": {
+        "4": 884
+      },
+      "complete_valid_b4_batches": 884,
+      "minute_fps": [
+        58.8
+      ],
+      "framework_specific_observation": {
+        "captured": 5760,
+        "source_unobserved": 0,
+        "captured_boundary": "Encoded source packet accepted before native decode",
+        "source_unobserved_definition": "Written minus this framework-specific captured counter",
+        "directly_comparable_between_frameworks": false
+      },
+      "decoded_admitted": 5760,
+      "source_written_minus_decoded": 0,
+      "source_written_minus_decoded_definition": "Written sources absent from the decoded-frame ledger; includes upstream capture/decode/admission losses and is not a physical USB loss measurement",
+      "variant": "graph_copy",
+      "graph_cache": {
+        "captured_address_combinations": 2,
+        "launches": 891
+      }
+    },
+    "steady_graph_b": {
+      "run": "/home/zhang/deep/outputs/native_optimization_20261115/steady_graph_b",
+      "framework": "deepstream",
+      "detection_hz": 15,
+      "seconds": 60,
+      "fps": 58.8,
+      "fresh_input_window": 3528,
+      "age_ms": {
+        "mean": 149.67620792081448,
+        "p50": 149.781675,
+        "p95": 186.170144,
+        "p99": 195.553174,
+        "maximum": 199.560694
+      },
+      "candidate_loss": 60,
+      "candidate_loss_percent": 1.668520578420467,
+      "counters": {
+        "decoded": 5760,
+        "selected": 3596,
+        "planned_skip": 2164,
+        "overload": 60,
+        "expired_prepare": 0,
+        "expired_inference": 0,
+        "fresh": 3536,
+        "late": 0
+      },
+      "detections_per_result_mean": 61.54807692307692,
+      "zero_detection_results": 0,
+      "source_written": 5760,
+      "resources": {
+        "detector": {
+          "cpu_equivalent_cores": 0.4416442811469045,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 5,
+          "smaps_rss_median_mib": 966.765625,
+          "smaps_pss_median_mib": 947.662109375,
+          "smaps_read_mean_ms": 20.4955968,
+          "rss_median_mib": 1995.69140625,
+          "rss_min_mib": 1995.671875,
+          "rss_max_mib": 1995.69140625,
+          "rss_first10_median_mib": 1995.67578125,
+          "rss_last10_median_mib": 1995.69140625
+        },
+        "sender": {
+          "cpu_equivalent_cores": 0.022325767888860065,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 5,
+          "smaps_rss_median_mib": 265.05859375,
+          "smaps_pss_median_mib": 260.98046875,
+          "smaps_read_mean_ms": 7.86176,
+          "rss_median_mib": 265.0546875,
+          "rss_min_mib": 265.0546875,
+          "rss_max_mib": 265.05859375,
+          "rss_first10_median_mib": 265.0546875,
+          "rss_last10_median_mib": 265.05859375
+        }
+      },
+      "board_ram_used_mb_median": 4049.0,
+      "input_power_mean_w": 22.22754,
+      "input_power_max_w": 22.306,
+      "gpu_temperature_c": {
+        "min": 79.062,
+        "median": 79.468,
+        "max": 79.843
+      },
+      "gpu_clock_hz": [
+        1020000000
+      ],
+      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
+      "engine_sha256_reference": "007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41",
+      "libraries": [
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m14_20261106_v1/build/libm14_resize_concat.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/fix_v2/build/libattention_transpose.so"
+      ],
+      "stages": {
+        "source_to_decoded": {
+          "count": 3536,
+          "mean": 4.827811495475113,
+          "p50": 4.9613445,
+          "p99": 6.544598,
+          "maximum": 10.075926
+        },
+        "decoded_to_sampled": {
+          "count": 3536,
+          "mean": 20.219819764705882,
+          "p50": 20.032448,
+          "p99": 38.3328,
+          "maximum": 38.69216
+        },
+        "sampled_to_claim": {
+          "count": 3536,
+          "mean": 29.94290917647059,
+          "p50": 29.857792,
+          "p99": 63.066848,
+          "maximum": 63.631904
+        },
+        "claim_to_prepared": {
+          "count": 3536,
+          "mean": 17.236630334841628,
+          "p50": 17.488048,
+          "p99": 18.438688,
+          "maximum": 18.652064
+        },
+        "prepared_to_entry": {
+          "count": 3536,
+          "mean": 5.873145882352941,
+          "p50": 5.500032,
+          "p99": 9.997952,
+          "maximum": 10.959776
+        },
+        "entry_to_result": {
+          "count": 3536,
+          "mean": 71.57589126696833,
+          "p50": 71.47883200000001,
+          "p99": 74.327104,
+          "maximum": 92.564672
+        }
+      },
+      "effective_batch_histogram": {
+        "4": 884
+      },
+      "complete_valid_b4_batches": 884,
+      "minute_fps": [
+        58.8
+      ],
+      "framework_specific_observation": {
+        "captured": 5760,
+        "source_unobserved": 0,
+        "captured_boundary": "Encoded source packet accepted before native decode",
+        "source_unobserved_definition": "Written minus this framework-specific captured counter",
+        "directly_comparable_between_frameworks": false
+      },
+      "decoded_admitted": 5760,
+      "source_written_minus_decoded": 0,
+      "source_written_minus_decoded_definition": "Written sources absent from the decoded-frame ledger; includes upstream capture/decode/admission losses and is not a physical USB loss measurement",
+      "variant": "graph_copy",
+      "graph_cache": {
+        "captured_address_combinations": 2,
+        "launches": 891
+      }
+    },
+    "steady_stock_b": {
+      "run": "/home/zhang/deep/outputs/native_optimization_20261115/steady_stock_b",
+      "framework": "deepstream",
+      "detection_hz": 15,
+      "seconds": 60,
+      "fps": 57.8,
+      "fresh_input_window": 3468,
+      "age_ms": {
+        "mean": 151.65766235023042,
+        "p50": 151.798987,
+        "p95": 189.998987,
+        "p99": 195.828651,
+        "maximum": 202.229483
+      },
+      "candidate_loss": 124,
+      "candidate_loss_percent": 3.4482758620689653,
+      "counters": {
+        "decoded": 5760,
+        "selected": 3596,
+        "planned_skip": 2164,
+        "overload": 124,
+        "expired_prepare": 0,
+        "expired_inference": 0,
+        "fresh": 3472,
+        "late": 0
+      },
+      "detections_per_result_mean": 61.53081797235023,
+      "zero_detection_results": 0,
+      "source_written": 5760,
+      "resources": {
+        "detector": {
+          "cpu_equivalent_cores": 0.588374258692288,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 5,
+          "smaps_rss_median_mib": 893.1328125,
+          "smaps_pss_median_mib": 874.486328125,
+          "smaps_read_mean_ms": 19.9209152,
+          "rss_median_mib": 1918.0625,
+          "rss_min_mib": 1918.046875,
+          "rss_max_mib": 1918.07421875,
+          "rss_first10_median_mib": 1918.0546875,
+          "rss_last10_median_mib": 1918.07421875
+        },
+        "sender": {
+          "cpu_equivalent_cores": 0.02294212947971999,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 5,
+          "smaps_rss_median_mib": 265.0546875,
+          "smaps_pss_median_mib": 260.97265625,
+          "smaps_read_mean_ms": 7.8755904,
+          "rss_median_mib": 265.0546875,
+          "rss_min_mib": 265.05078125,
+          "rss_max_mib": 265.0546875,
+          "rss_first10_median_mib": 265.05078125,
+          "rss_last10_median_mib": 265.0546875
+        }
+      },
+      "board_ram_used_mb_median": 3974.5,
+      "input_power_mean_w": 22.0697,
+      "input_power_max_w": 22.149,
+      "gpu_temperature_c": {
+        "min": 78.343,
+        "median": 78.843,
+        "max": 79.406
+      },
+      "gpu_clock_hz": [
+        1020000000
+      ],
+      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
+      "engine_sha256_reference": "007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41",
+      "libraries": [
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m14_20261106_v1/build/libm14_resize_concat.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/fix_v2/build/libattention_transpose.so"
+      ],
+      "stages": {
+        "source_to_decoded": {
+          "count": 3472,
+          "mean": 4.829523944700461,
+          "p50": 4.9780165,
+          "p99": 6.720864,
+          "maximum": 12.020438
+        },
+        "decoded_to_sampled": {
+          "count": 3472,
+          "mean": 20.09654793548387,
+          "p50": 19.934832,
+          "p99": 38.421952,
+          "maximum": 39.261216
+        },
+        "sampled_to_claim": {
+          "count": 3472,
+          "mean": 30.57843612903226,
+          "p50": 30.512864,
+          "p99": 63.193664,
+          "maximum": 63.582528
+        },
+        "claim_to_prepared": {
+          "count": 3472,
+          "mean": 17.291940976958525,
+          "p50": 17.448496,
+          "p99": 18.445088,
+          "maximum": 18.795008
+        },
+        "prepared_to_entry": {
+          "count": 3472,
+          "mean": 5.874184110599078,
+          "p50": 5.684544,
+          "p99": 9.83328,
+          "maximum": 11.08064
+        },
+        "entry_to_result": {
+          "count": 3472,
+          "mean": 72.98702925345623,
+          "p50": 72.929216,
+          "p99": 75.552448,
+          "maximum": 94.7152
+        }
+      },
+      "effective_batch_histogram": {
+        "4": 868
+      },
+      "complete_valid_b4_batches": 868,
+      "minute_fps": [
+        57.8
+      ],
+      "framework_specific_observation": {
+        "captured": 5760,
+        "source_unobserved": 0,
+        "captured_boundary": "Encoded source packet accepted before native decode",
+        "source_unobserved_definition": "Written minus this framework-specific captured counter",
+        "directly_comparable_between_frameworks": false
+      },
+      "decoded_admitted": 5760,
+      "source_written_minus_decoded": 0,
+      "source_written_minus_decoded_definition": "Written sources absent from the decoded-frame ledger; includes upstream capture/decode/admission losses and is not a physical USB loss measurement",
+      "variant": "stock"
+    },
+    "steady_self_b": {
+      "run": "/home/zhang/deep/outputs/native_optimization_20261115/steady_self_b",
+      "framework": "self",
+      "detection_hz": 15,
+      "seconds": 60,
+      "fps": 58.53333333333333,
+      "fresh_input_window": 3512,
+      "age_ms": {
+        "mean": 144.15677620136518,
+        "p50": 144.236288,
+        "p95": 181.3072,
+        "p99": 190.717856,
+        "maximum": 209.595126
+      },
+      "candidate_loss": 80,
+      "candidate_loss_percent": 2.2246941045606228,
+      "counters": {
+        "decoded": 5760,
+        "selected": 3596,
+        "planned_skip": 2164,
+        "overload": 80,
+        "expired_prepare": 0,
+        "expired_inference": 0,
+        "fresh": 3516,
+        "late": 0
+      },
+      "detections_per_result_mean": 61.535551763367465,
+      "zero_detection_results": 0,
+      "source_written": 5760,
+      "resources": {
+        "detector": {
+          "cpu_equivalent_cores": 0.3865749025601574,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 5,
+          "smaps_rss_median_mib": 878.078125,
+          "smaps_pss_median_mib": 861.5068359375,
+          "smaps_read_mean_ms": 18.6634816,
+          "rss_median_mib": 1876.49609375,
+          "rss_min_mib": 1876.24609375,
+          "rss_max_mib": 1876.49609375,
+          "rss_first10_median_mib": 1876.49609375,
+          "rss_last10_median_mib": 1876.49609375
+        },
+        "sender": {
+          "cpu_equivalent_cores": 0.023145766224715307,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 5,
+          "smaps_rss_median_mib": 265.05078125,
+          "smaps_pss_median_mib": 260.2177734375,
+          "smaps_read_mean_ms": 7.8772608,
+          "rss_median_mib": 265.05078125,
+          "rss_min_mib": 265.046875,
+          "rss_max_mib": 265.05078125,
+          "rss_first10_median_mib": 265.046875,
+          "rss_last10_median_mib": 265.05078125
+        }
+      },
+      "board_ram_used_mb_median": 3965.0,
+      "input_power_mean_w": 22.15124,
+      "input_power_max_w": 22.267,
+      "gpu_temperature_c": {
+        "min": 78.062,
+        "median": 78.60900000000001,
+        "max": 79.031
+      },
+      "gpu_clock_hz": [
+        1020000000
+      ],
+      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
+      "engine_sha256_reference": "007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41",
+      "libraries": [
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m14_20261106_v1/build/libm14_resize_concat.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/fix_v2/build/libattention_transpose.so"
+      ],
+      "stages": {
+        "source_to_decoded": {
+          "count": 3516,
+          "mean": 4.945274922639363,
+          "p50": 5.09327,
+          "p99": 6.708704,
+          "maximum": 13.236406
+        },
+        "decoded_to_sampled": {
+          "count": 3516,
+          "mean": 20.079330848691693,
+          "p50": 19.876303999999998,
+          "p99": 38.180512,
+          "maximum": 38.560992
+        },
+        "sampled_to_claim": {
+          "count": 3516,
+          "mean": 30.213195176336747,
+          "p50": 30.182048,
+          "p99": 63.190816,
+          "maximum": 63.634592
+        },
+        "claim_to_prepared": {
+          "count": 3516,
+          "mean": 12.432970885096701,
+          "p50": 12.44256,
+          "p99": 13.760352,
+          "maximum": 14.032416
+        },
+        "prepared_to_entry": {
+          "count": 3516,
+          "mean": 6.188069460750853,
+          "p50": 5.987712,
+          "p99": 8.590592,
+          "maximum": 12.663104
+        },
+        "entry_to_result": {
+          "count": 3516,
+          "mean": 70.29793490784984,
+          "p50": 70.113744,
+          "p99": 73.888192,
+          "maximum": 91.867776
+        }
+      },
+      "effective_batch_histogram": {
+        "4": 879
+      },
+      "complete_valid_b4_batches": 879,
+      "minute_fps": [
+        58.53333333333333
+      ],
+      "self_batch_cuda_events_ms": {
+        "h2d_ms": {
+          "count": 879,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p99": 0.0,
+          "maximum": 0.0
+        },
+        "device_input_ms": {
+          "count": 879,
+          "mean": 0.47910389066827447,
+          "p50": 0.47363200783729553,
+          "p99": 0.678816020488739,
+          "maximum": 0.7448639869689941
+        },
+        "gpu_inference_ms": {
+          "count": 879,
+          "mean": 67.21560258398826,
+          "p50": 67.27900695800781,
+          "p99": 68.89212799072266,
+          "maximum": 70.14419555664062
+        },
+        "d2h_ms": {
+          "count": 879,
+          "mean": 0.0788762501702645,
+          "p50": 0.07865600287914276,
+          "p99": 0.08339200168848038,
+          "maximum": 0.08473599702119827
+        }
+      },
+      "self_call_ms": {
+        "count": 879,
+        "mean": 67.9174649374289,
+        "p50": 67.98048,
+        "p99": 69.787872,
+        "maximum": 71.055456
+      },
+      "self_inter_call_gap_ms": {
+        "count": 878,
+        "mean": 0.3158977312072893,
+        "p50": 0.310688,
+        "p99": 0.372928,
+        "maximum": 1.858016
+      },
+      "sample_alignment_attempts": 31,
+      "sample_alignment_observed": 31,
+      "framework_specific_observation": {
+        "captured": 5760,
+        "source_unobserved": 0,
+        "captured_boundary": "Decoded source published after capture and post-decode TTL gates",
+        "source_unobserved_definition": "Written minus this framework-specific captured counter",
+        "directly_comparable_between_frameworks": false
+      },
+      "decoded_admitted": 5760,
+      "source_written_minus_decoded": 0,
+      "source_written_minus_decoded_definition": "Written sources absent from the decoded-frame ledger; includes upstream capture/decode/admission losses and is not a physical USB loss measurement",
+      "self_capture_statuses": {
+        "total": {
+          "published": 5760,
+          "stale_source_at_capture": 0,
+          "stale_source_after_decode": 0
+        },
+        "per_stream": [
+          {
+            "stream_id": 0,
+            "status_counts": {
+              "published": 1440
+            }
+          },
+          {
+            "stream_id": 1,
+            "status_counts": {
+              "published": 1440
+            }
+          },
+          {
+            "stream_id": 2,
+            "status_counts": {
+              "published": 1440
+            }
+          },
+          {
+            "stream_id": 3,
+            "status_counts": {
+              "published": 1440
+            }
+          }
+        ]
+      },
+      "self_batches_accounting": {
+        "logged": 879,
+        "submitted": 879,
+        "empty_skipped": 0
+      },
+      "self_device_input_transfer": "device_input_ms measures D2D into the fixed inference input; h2d_ms=0 does not mean zero input-copy cost",
+      "variant": "self_graph"
+    }
+  },
+  "graph_vs_stock": {
+    "fps": 1.1333333333333329,
+    "fps_percent": 1.965317919075149,
+    "p99_ms": -0.14679499999999734,
+    "loss_percentage_points": -2.0022246941045605,
+    "cpu_reduction_percent": 25.281756721494464,
+    "pss_mib": 75.0986328125
+  },
+  "thermal_protocol": {
+    "status": "measured",
+    "minimum_seconds": 300,
+    "maximum_seconds": 900,
+    "criterion": "Two consecutive checks30s apart: absolute difference between successive60sample GPU temperature medians <=0.25C",
+    "sequence": [
+      [
+        "steady_self_a",
+        "self_graph"
+      ],
+      [
+        "steady_stock_a",
+        "stock"
+      ],
+      [
+        "steady_graph_a",
+        "graph_copy"
+      ],
+      [
+        "steady_graph_b",
+        "graph_copy"
+      ],
+      [
+        "steady_stock_b",
+        "stock"
+      ],
+      [
+        "steady_self_b",
+        "self_graph"
+      ]
+    ],
+    "seconds_each": 60,
+    "reason": "Previous confirmation cooled during offline trace review; keep conditioning and comparisons in one controller with no analysis gap",
+    "observations": [
+      {
+        "elapsed_seconds": 300.0,
+        "previous60_median_c": 74.937,
+        "last60_median_c": 75.6405,
+        "consecutive_passes": 0
+      },
+      {
+        "elapsed_seconds": 330.0,
+        "previous60_median_c": 75.312,
+        "last60_median_c": 76.031,
+        "consecutive_passes": 0
+      },
+      {
+        "elapsed_seconds": 360.0,
+        "previous60_median_c": 75.6405,
+        "last60_median_c": 76.781,
+        "consecutive_passes": 0
+      },
+      {
+        "elapsed_seconds": 390.0,
+        "previous60_median_c": 76.031,
+        "last60_median_c": 77.5155,
+        "consecutive_passes": 0
+      },
+      {
+        "elapsed_seconds": 420.1,
+        "previous60_median_c": 76.781,
+        "last60_median_c": 78.17150000000001,
+        "consecutive_passes": 0
+      },
+      {
+        "elapsed_seconds": 450.1,
+        "previous60_median_c": 77.48400000000001,
+        "last60_median_c": 78.562,
+        "consecutive_passes": 0
+      },
+      {
+        "elapsed_seconds": 480.1,
+        "previous60_median_c": 78.1405,
+        "last60_median_c": 79.062,
+        "consecutive_passes": 0
+      },
+      {
+        "elapsed_seconds": 510.1,
+        "previous60_median_c": 78.562,
+        "last60_median_c": 79.42150000000001,
+        "consecutive_passes": 0
+      },
+      {
+        "elapsed_seconds": 540.1,
+        "previous60_median_c": 79.062,
+        "last60_median_c": 79.812,
+        "consecutive_passes": 0
+      },
+      {
+        "elapsed_seconds": 570.1,
+        "previous60_median_c": 79.42150000000001,
+        "last60_median_c": 80.125,
+        "consecutive_passes": 0
+      },
+      {
+        "elapsed_seconds": 600.1,
+        "previous60_median_c": 79.812,
+        "last60_median_c": 80.3905,
+        "consecutive_passes": 0
+      },
+      {
+        "elapsed_seconds": 630.1,
+        "previous60_median_c": 80.125,
+        "last60_median_c": 80.687,
+        "consecutive_passes": 0
+      },
+      {
+        "elapsed_seconds": 660.1,
+        "previous60_median_c": 80.3905,
+        "last60_median_c": 80.906,
+        "consecutive_passes": 0
+      },
+      {
+        "elapsed_seconds": 690.2,
+        "previous60_median_c": 80.687,
+        "last60_median_c": 81.0775,
+        "consecutive_passes": 0
+      },
+      {
+        "elapsed_seconds": 720.2,
+        "previous60_median_c": 80.906,
+        "last60_median_c": 81.218,
+        "consecutive_passes": 0
+      },
+      {
+        "elapsed_seconds": 750.2,
+        "previous60_median_c": 81.0775,
+        "last60_median_c": 81.312,
+        "consecutive_passes": 1
+      },
+      {
+        "elapsed_seconds": 780.2,
+        "previous60_median_c": 81.218,
+        "last60_median_c": 81.468,
+        "consecutive_passes": 2
+      }
+    ],
+    "conditioning_passed": true,
+    "conditioning_temperature_c": 81.468,
+    "conditioning_exit_code": -2,
+    "active_case": null,
+    "own_gpu_jobs_finished": true
+  },
+  "output_correspondence": {
+    "steady_graph_a": {
+      "common_content_frames": 706,
+      "exact_detection_lists": 706,
+      "equivalent_detection_lists": 706,
+      "same_count_frames": 706,
+      "maximum_box_error": 0.0,
+      "maximum_confidence_error": 0.0,
+      "source_identity": "(stream, source release time converted to clip index); capture counters differ across frameworks",
+      "scope": "Retained same-content output correspondence; not AP or a replacement for the Tensor/RAW contract"
+    },
+    "steady_graph_b": {
+      "common_content_frames": 710,
+      "exact_detection_lists": 710,
+      "equivalent_detection_lists": 710,
+      "same_count_frames": 710,
+      "maximum_box_error": 0.0,
+      "maximum_confidence_error": 0.0,
+      "source_identity": "(stream, source release time converted to clip index); capture counters differ across frameworks",
+      "scope": "Retained same-content output correspondence; not AP or a replacement for the Tensor/RAW contract"
+    },
+    "steady_self_a": {
+      "common_content_frames": 706,
+      "exact_detection_lists": 4,
+      "equivalent_detection_lists": 706,
+      "same_count_frames": 706,
+      "maximum_box_error": 0.0,
+      "maximum_confidence_error": 0.0,
+      "source_identity": "(stream, source release time converted to clip index); capture counters differ across frameworks",
+      "scope": "Retained same-content output correspondence; not AP or a replacement for the Tensor/RAW contract"
+    },
+    "steady_self_b": {
+      "common_content_frames": 706,
+      "exact_detection_lists": 4,
+      "equivalent_detection_lists": 706,
+      "same_count_frames": 706,
+      "maximum_box_error": 0.0,
+      "maximum_confidence_error": 0.0,
+      "source_identity": "(stream, source release time converted to clip index); capture counters differ across frameworks",
+      "scope": "Retained same-content output correspondence; not AP or a replacement for the Tensor/RAW contract"
+    }
+  },
+  "own_gpu_jobs_finished": true,
+  "authoritative_report": "../../../deep/docs/native-optimization-2026-11-15.md",
+  "analysis": "../../../deep/outputs/native_optimization_20261115/analysis.json",
+  "limitations": [
+    "Two 60-second runs per variant; not long-term validation",
+    "CPU schedutil, not fully locked CPU clocks",
+    "Temperature gate passed before measurement; run medians still cooled by about2.91C, symmetric group means close but not isothermal",
+    "V4L2 loopback; not physical four-USB validation",
+    "Retained RGBA copy; tuning and Triton paths not exhausted",
+    "PSS is process page-table proportional residency, not total device memory"
+  ]
+}

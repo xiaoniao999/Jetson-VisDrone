@@ -7,11 +7,11 @@ usage() {
 Usage: bash tools/run_trt_quality_full.sh [--resume] [USER@HOST] [BATCH]
 
 Defaults:
-  USER@HOST  zhang@192.168.50.2
+  USER@HOST  Set JETSON_HOST when omitting this argument.
   BATCH      trt_quality_20261019_v2
 
 Environment:
-  JETSON_PROJECT_DIR  Remote project (default: /home/zhang/Jetson-VisDrone)
+  JETSON_PROJECT_DIR  Remote project (default: Jetson-VisDrone in the remote login directory)
   PYTHON              Host Python (default: PROJECT/.venv/bin/python)
   JETSON_QUALITY_IMAGES_BATCH  Reuse images from another batch (default: BATCH)
 
@@ -31,17 +31,17 @@ fi
 if [[ $# -gt 2 ]]; then usage >&2; exit 2; fi
 project_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 cd -- "$project_dir"
-quality_remote=${1:-zhang@192.168.50.2}
+quality_remote=${1:-${JETSON_HOST:?Pass USER@HOST or set JETSON_HOST.}}
 quality_batch=${2:-trt_quality_20261019_v2}
 quality_images_batch=${JETSON_QUALITY_IMAGES_BATCH:-$quality_batch}
-quality_board=${JETSON_PROJECT_DIR:-/home/zhang/Jetson-VisDrone}
+quality_board=${JETSON_PROJECT_DIR:-Jetson-VisDrone}
 quality_python=${PYTHON:-$project_dir/.venv/bin/python}
 if [[ ! "$quality_remote" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]*(@[A-Za-z0-9_][A-Za-z0-9_.-]*)?$ ||
       ! "$quality_batch" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]*$ ||
       ! "$quality_images_batch" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]*$ ||
       "$quality_images_batch" == . || "$quality_images_batch" == .. ||
       "$quality_batch" == . || "$quality_batch" == .. ||
-      "$quality_board" != /* || "$quality_board" =~ [^A-Za-z0-9_./-] ]]; then
+      ( "$quality_board" != /* && "$quality_board" != Jetson-VisDrone ) || "$quality_board" =~ [^A-Za-z0-9_./-] ]]; then
     echo 'Invalid host, batch name or remote project directory.' >&2
     exit 2
 fi

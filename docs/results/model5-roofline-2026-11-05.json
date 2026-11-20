@@ -1,0 +1,115 @@
+{
+  "date": "2026-11-05",
+  "target": "historical native model.5 INT8 convolution",
+  "kernel": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x256x64_stage4_warpsize2x4x1_g1_tensor16x8x32_t1r3s3_swish_execute_kernel_trt",
+  "action_count": 1,
+  "metric_count": 780,
+  "report_sha256": "9d9f82f5b651e682aa302fa6b1e6ce0f15e0c1b7a1d93d44346549b4a4a3d6c6",
+  "collection": {
+    "state": "complete",
+    "completed_unix_ns": 1793867310039715495,
+    "replay_outputs_equal": true,
+    "passes": 15,
+    "model_changed": false
+  },
+  "target_identity": {
+    "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv35_pack_20261031_v1/build/conv5_reference/model.engine": "a897e6e7689ca434c8e090219fec5e58ab71d95901c030dc078602f423eb9883",
+    "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/bin/check_native": "814e71576d8065346444a3f9a1ac97a854c012a26a1058e4bd829fadb178d9f9"
+  },
+  "sm_frequency_hz": 780489800.2607169,
+  "int8_operations": 67947724800.0,
+  "profiled_kernel_duration_ns": 2970272.0,
+  "ops_per_second": 22875926783809.7,
+  "compute_peak_ops_per_second": 25575089774943.17,
+  "fraction_of_compute_peak": 0.8944612505807139,
+  "caches": [
+    {
+      "level": "L2",
+      "available": true,
+      "traffic_metric": "derived__lts__lts2xbar_bytes.sum",
+      "bytes_per_second": 127340450975.53355,
+      "peak_bytes_per_second": 517484965686.64417,
+      "arithmetic_intensity_op_per_byte": 179.64383358595884,
+      "ridge_op_per_byte": 49.42189912900738,
+      "roof_ops_per_second_at_point": 25575089774943.17,
+      "fraction_of_roof_at_point": 0.8944612505807139,
+      "reference_limiter_at_point": "compute"
+    },
+    {
+      "level": "L1/TEX",
+      "available": true,
+      "traffic_metric": "derived__l1tex__lsu_writeback_bytes_mem_lg.sum",
+      "bytes_per_second": 1741890304.9956367,
+      "peak_bytes_per_second": 799221555466.9741,
+      "arithmetic_intensity_op_per_byte": 13132.817100022266,
+      "ridge_op_per_byte": 32.0,
+      "roof_ops_per_second_at_point": 25575089774943.17,
+      "fraction_of_roof_at_point": 0.8944612505807139,
+      "reference_limiter_at_point": "compute"
+    }
+  ],
+  "dram_standard_metric_available": false,
+  "metrics_used": {
+    "sm__cycles_elapsed.avg.per_second": {
+      "value": 780489800.2607169,
+      "unit": "hz"
+    },
+    "sm__ops_path_tensor_src_int8_sparsity_off.sum.per_cycle_elapsed": {
+      "value": 29309.706259028833,
+      "unit": ""
+    },
+    "sm__ops_path_tensor_src_int8_sparsity_off.sum.peak_sustained": {
+      "value": 32768.0,
+      "unit": ""
+    },
+    "gpu__time_duration.sum": {
+      "value": 2970272.0,
+      "unit": "ns"
+    },
+    "sm__ops_path_tensor_src_int8_sparsity_off.sum": {
+      "value": 67947724800.0,
+      "unit": ""
+    },
+    "derived__lts__lts2xbar_bytes.sum.per_second": {
+      "value": 127340450975.53355,
+      "unit": "byte"
+    },
+    "derived__lts__lts2xbar_bytes.sum.peak_sustained": {
+      "value": 512.0,
+      "unit": "byte"
+    },
+    "lts__cycles_elapsed.avg.per_second": {
+      "value": 1010712823.6067269,
+      "unit": "hz"
+    },
+    "derived__l1tex__lsu_writeback_bytes_mem_lg.sum.per_second": {
+      "value": 1741890304.9956367,
+      "unit": ""
+    },
+    "derived__l1tex__lsu_writeback_bytes_mem_lg.sum.peak_sustained": {
+      "value": 1024.0,
+      "unit": ""
+    },
+    "l1tex__cycles_elapsed.avg.per_second": {
+      "value": 780489800.2607169,
+      "unit": "hz"
+    }
+  },
+  "formula_source": "Board NVIDIA SpeedOfLight_HierarchicalTensorRooflineChart.section; dense INT8 branch",
+  "limitations": [
+    "Cache-level traffic and rooflines; not a measured DRAM roofline",
+    "Clocks/caches not controlled; point is diagnostic, not a fixed-frequency performance qualification",
+    "Profiled kernel performance is not whole-model or video throughput",
+    "OPS counts hardware tensor operations, with multiply/add counted separately"
+  ],
+  "capture_tool_version": "2026.1.1.0",
+  "viewer_version": "2026.4.0.0",
+  "report_file": "outputs/model5_roofline_20261105_v1/model5_roofline_20261105.ncu-rep",
+  "collection_sections": [
+    "LaunchStats",
+    "SpeedOfLight",
+    "SpeedOfLight_HierarchicalTensorRooflineChart"
+  ],
+  "transfer_incident": "First download began before tar compression completed; incomplete local copy retained as evidence.partial.tar.gz. Waited for tar success and downloaded again; no profiling retry.",
+  "current_selected_full_model_changed": false
+}

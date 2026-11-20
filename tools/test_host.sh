@@ -25,7 +25,6 @@ bash tools/test_raw_quality_host.sh
 "$PYTHON" tests/python_pipeline_diagnosis_test.py
 "$PYTHON" tests/opencv_candidate_test.py
 "$PYTHON" tests/jetson_gpu_python_test.py
-"$PYTHON" tests/github_reset_test.py
 for suite in multi_image_workflow cuda_preprocess_workflow cuda_benchmark_analysis cuda_benchmark_workflow; do
     "$PYTHON" "tests/${suite}_test.py"
 done

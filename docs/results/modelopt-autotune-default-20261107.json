@@ -1,0 +1,74 @@
+{
+  "status": "complete_no_qualifying_replacement",
+  "study": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_autotune_default_20261107_v1",
+  "state_file": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_autotune_default_20261107_v1/WORK_STATE.json",
+  "progress_file": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_autotune_default_20261107_v1/CURRENT_TRIAL.json",
+  "protocol_file": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_autotune_default_20261107_v1/SEARCH_PROTOCOL.json",
+  "configuration": {
+    "parameters": {
+      "quantize_mode": "int8",
+      "trt_plugins": null,
+      "high_precision_dtype": "fp16",
+      "direct_io_types": false,
+      "opset": 19,
+      "mha_accumulation_dtype": "fp16",
+      "output_dir": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_autotune_default_20261107_v1/autotune",
+      "num_schemes_per_region": 50,
+      "pattern_cache_file": null,
+      "state_file": null,
+      "qdq_baseline_model": null,
+      "node_filter_list": null,
+      "warmup_runs": 50,
+      "timing_runs": 100
+    },
+    "preset": "default",
+    "all_discovered_regions": true,
+    "restricted_seed_or_old_search_reused": false,
+    "official_algorithm_unmodified": true,
+    "benchmark_adapter": "native Orin RAW C1 Graph median",
+    "source_QDQ_placement_not_hand_edited": true
+  },
+  "current_engine_sha256": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3",
+  "regions": 215,
+  "unique_patterns": 55,
+  "host_CUDA_preflight_pass": true,
+  "Orin_backend_preflight_pass": true,
+  "results_pending": false,
+  "expected_result_path": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_autotune_default_20261107_v1/COMPARISON_RESULT.json",
+  "expected_table_path": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_autotune_default_20261107_v1/COMPARISON_TABLE.md",
+  "selected_model_unchanged": true,
+  "completed_at": "2026-11-09T03:03:10.511278+08:00",
+  "candidate_scheme_measurements": 1210,
+  "total_board_measurements": 1215,
+  "all_regions_completed": true,
+  "official_final_selection": "no_qdq_high_precision_fallback",
+  "comparison_result": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_autotune_default_20261107_v1/COMPARISON_RESULT.json",
+  "comparison_result_sha256": "893383fe4e89ec59a9845d53c4223c6c029495fef472ada8289b44a71c3c10f2",
+  "comparison_table": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_autotune_default_20261107_v1/COMPARISON_TABLE.md",
+  "summary": {
+    "current": {
+      "FPS": 59.256755832511516,
+      "AP_percent": 28.12087854267035,
+      "AP50_percent": 48.08978127131221,
+      "INT8_MAC_percent": 90.58363503330578,
+      "FP16_MAC_percent": 9.131294126590458,
+      "other_or_unresolved_MAC_percent": 0.2850708401037669
+    },
+    "official": {
+      "FPS": 36.36433073061412,
+      "AP_percent": 28.365172791643445,
+      "AP50_percent": 48.3447702125305,
+      "INT8_MAC_percent": 0,
+      "FP16_MAC_percent": 99.71492915989624,
+      "other_or_unresolved_MAC_percent": 0.2850708401037627
+    },
+    "qdq_candidate": {
+      "FPS": 32.24100096636758,
+      "AP_percent": 6.208203943507682,
+      "AP50_percent": 18.94500125298155,
+      "INT8_MAC_percent": 23.008542622841777,
+      "FP16_MAC_percent": 76.70638653705446,
+      "other_or_unresolved_MAC_percent": 0.2850708401037627
+    }
+  }
+}

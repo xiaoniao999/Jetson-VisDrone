@@ -10,7 +10,7 @@ while [[ ${1:-} == --* ]]; do
         --with-fp16) with_fp16=1 ;;
         --help)
             echo 'Usage: bash tools/run_pipeline_benchmark.sh [--check|--run] [--with-fp16] [USER@HOST] [BATCH]'
-            echo 'Defaults: --check zhang@192.168.50.2 pipeline_20261019_abc'
+            echo 'Default mode: --check. Pass USER@HOST or set JETSON_HOST.'
             echo 'Environment: JETSON_PYTHON, JETSON_PROJECT_DIR, VISDRONE_ASSETS, PIPELINE_FP16_BATCH, PYTHON'
             exit 0 ;;
         *) echo "Unknown option: $1" >&2; exit 2 ;;
@@ -24,9 +24,9 @@ if [[ "$mode" == run && ! -t 0 ]]; then
 fi
 project=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 cd -- "$project"
-remote=${1:-zhang@192.168.50.2}
+remote=${1:-${JETSON_HOST:?Pass USER@HOST or set JETSON_HOST.}}
 batch=${2:-pipeline_20261019_abc}
-board=${JETSON_PROJECT_DIR:-/home/zhang/Jetson-VisDrone}
+board=${JETSON_PROJECT_DIR:-Jetson-VisDrone}
 board_python=${JETSON_PYTHON:-/usr/bin/python3}
 host_python=${PYTHON:-$project/.venv/bin/python}
 assets=${VISDRONE_ASSETS:-$project/../visdrone-assets}
@@ -35,9 +35,8 @@ fp16_batch=${PIPELINE_FP16_BATCH:-trt_fp16_20261019}
 for name in "$batch" "$fp16_batch"; do
     [[ "$name" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]*$ && "$name" != . && "$name" != .. ]] || exit 2
 done
-for path in "$board" "$board_python"; do
-    [[ "$path" == /* && ! "$path" =~ [^A-Za-z0-9_./-] ]] || exit 2
-done
+[[ ( "$board" == /* || "$board" == Jetson-VisDrone ) && ! "$board" =~ [^A-Za-z0-9_./-] ]] || exit 2
+[[ "$board_python" == /* && ! "$board_python" =~ [^A-Za-z0-9_./-] ]] || exit 2
 trap 'printf "FAIL at line %s (exit %s); outputs retained.\n" "$LINENO" "$?" >&2' ERR
 echo '[1/5] Check local source assets and prepare the sixteen-image workload'
 upstream="$assets/code/VisDrone-dataset-python-toolkit/scripts/inference.py"
@@ -77,7 +76,7 @@ test -f outputs/trt_quality_20261019_v2/engine/engine.json
 test ! -e 'outputs/$batch' || test '$mode' = check
 mkdir -p outputs/pipeline_assets/ultralytics_config models
 '$board_python' -c 'import time; assert abs(time.time()-$host_time) <= 600, \"Jetson clock differs from host; synchronize before benchmarking\"'
-YOLO_AUTOINSTALL=false YOLO_CONFIG_DIR='$board/outputs/pipeline_assets/ultralytics_config' \
+YOLO_AUTOINSTALL=false YOLO_CONFIG_DIR=\"\$PWD/outputs/pipeline_assets/ultralytics_config\" \
     '$board_python' tools/benchmark_python.py check
 "
 echo '[3/5] Sync checkpoint, upstream source and fixed inputs (incremental; first transfer can be large)'
@@ -100,7 +99,7 @@ run_ssh=("${ssh_cmd[@]}")
 if [[ "$mode" == run ]]; then run_ssh=(ssh -t -S "$socket" -o BatchMode=yes); fi
 "${run_ssh[@]}" "$remote" "set -eu
 cd '$board'
-export YOLO_AUTOINSTALL=false YOLO_CONFIG_DIR='$board/outputs/pipeline_assets/ultralytics_config'
+export YOLO_AUTOINSTALL=false YOLO_CONFIG_DIR=\"\$PWD/outputs/pipeline_assets/ultralytics_config\"
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENCV_FOR_THREADS_NUM=4
 '$board_python' tools/pipeline_benchmark.py '$mode' \
     --python '$board_python' --fp32-engine outputs/trt_quality_20261019_v2/engine/engine.json \

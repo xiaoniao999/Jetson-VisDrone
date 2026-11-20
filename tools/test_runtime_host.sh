@@ -10,10 +10,14 @@ flags=(-std=c++17 -Wall -Wextra -Werror -g
 if [[ ${JETSON_VISDRONE_TEST_SANITIZERS:-0} == 1 ]]; then
     flags+=(-fsanitize=address,undefined -fno-omit-frame-pointer)
 fi
-sources=("$project_dir/runtime/buffer_pool.cpp" "$project_dir/runtime/tensorrt_executor.cpp")
+sources=("$project_dir/runtime/buffer_pool.cpp" "$project_dir/runtime/tensorrt_executor.cpp"
+         "$project_dir/tests/fake_sdk/execution_trace.cpp")
 "$cxx" "${flags[@]}" "${sources[@]}" "$project_dir/tests/runtime_contract_test.cpp" -o "$test_dir/contracts"
 printf 'Host-test fixture, not a real TensorRT engine' > "$test_dir/fixture.engine"
 "$test_dir/contracts" "$test_dir/fixture.engine"
+"$cxx" "${flags[@]}" "$project_dir/runtime/buffer_pool.cpp" \
+    "$project_dir/tests/buffer_pool_external_test.cpp" -o "$test_dir/external_pool"
+"$test_dir/external_pool"
 "$cxx" "${flags[@]}" "${sources[@]}" "$project_dir/src/trt_raw.cpp" -o "$test_dir/trt_raw"
 python3 - "$test_dir" "$project_dir" <<'PYTHON'
 from array import array

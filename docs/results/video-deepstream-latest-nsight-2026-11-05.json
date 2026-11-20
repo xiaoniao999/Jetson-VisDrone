@@ -1,0 +1,2426 @@
+{
+  "experiment": "D003",
+  "model_changed": false,
+  "formal": {
+    "self": {
+      "run": "deep/outputs/cross_latest_20261105/self_latest",
+      "framework": "self",
+      "detection_hz": 15,
+      "seconds": 120,
+      "fps": 57.333333333333336,
+      "fresh_input_window": 6880,
+      "age_ms": {
+        "mean": 161.62523344218476,
+        "p50": 161.327638,
+        "p95": 199.473227,
+        "p99": 209.635595,
+        "maximum": 226.527744
+      },
+      "candidate_loss": 312,
+      "candidate_loss_percent": 4.33574207893274,
+      "counters": {
+        "decoded": 11520,
+        "selected": 7196,
+        "planned_skip": 4324,
+        "overload": 312,
+        "expired_prepare": 0,
+        "expired_inference": 0,
+        "fresh": 6884,
+        "late": 0
+      },
+      "detections_per_result_mean": 61.76481696687972,
+      "zero_detection_results": 0,
+      "source_written": 11520,
+      "captured": 11520,
+      "source_unobserved": 0,
+      "resources": {
+        "detector": {
+          "cpu_equivalent_cores": 2.343002086295546,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 11,
+          "smaps_rss_median_mib": 652.1953125,
+          "smaps_pss_median_mib": 613.1796875,
+          "smaps_read_mean_ms": 16.149064727272727,
+          "rss_median_mib": 931.2109375,
+          "rss_min_mib": 921.48828125,
+          "rss_max_mib": 946.87109375,
+          "rss_first10_median_mib": 927.4140625,
+          "rss_last10_median_mib": 933.84765625
+        },
+        "sender": {
+          "cpu_equivalent_cores": 0.025475353939066924,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 11,
+          "smaps_rss_median_mib": 309.22265625,
+          "smaps_pss_median_mib": 303.6416015625,
+          "smaps_read_mean_ms": 4.181594181818181,
+          "rss_median_mib": 309.22265625,
+          "rss_min_mib": 268.6875,
+          "rss_max_mib": 344.25,
+          "rss_first10_median_mib": 274.34765625,
+          "rss_last10_median_mib": 344.25
+        }
+      },
+      "board_ram_used_mb_median": 3541,
+      "input_power_mean_w": 21.90238532110092,
+      "input_power_max_w": 22.068,
+      "gpu_temperature_c": {
+        "min": 59.468,
+        "median": 67.156,
+        "max": 70.187
+      },
+      "gpu_clock_hz": [
+        1020000000
+      ],
+      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_next60_20261031_v1/full_model/engines/m8_m2unary_l5/model.engine",
+      "engine_sha256_reference": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3",
+      "libraries": [
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so"
+      ]
+    },
+    "deepstream": {
+      "run": "deep/outputs/cross_latest_20261105/deep_current",
+      "framework": "deepstream",
+      "detection_hz": 15,
+      "seconds": 120,
+      "fps": 57.833333333333336,
+      "fresh_input_window": 6940,
+      "age_ms": {
+        "mean": 196.67254219401266,
+        "p50": 197.035958,
+        "p95": 234.205024,
+        "p99": 244.575072,
+        "maximum": 251.906251
+      },
+      "candidate_loss": 248,
+      "candidate_loss_percent": 3.446359088382435,
+      "counters": {
+        "decoded": 11520,
+        "selected": 7196,
+        "planned_skip": 4324,
+        "overload": 248,
+        "expired_prepare": 0,
+        "expired_inference": 0,
+        "fresh": 6948,
+        "late": 0
+      },
+      "detections_per_result_mean": 61.38644214162349,
+      "zero_detection_results": 0,
+      "source_written": 11520,
+      "captured": 11520,
+      "source_unobserved": 0,
+      "resources": {
+        "detector": {
+          "cpu_equivalent_cores": 0.5868297262910356,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 11,
+          "smaps_rss_median_mib": 1088.734375,
+          "smaps_pss_median_mib": 1036.77734375,
+          "smaps_read_mean_ms": 21.126458181818183,
+          "rss_median_mib": 2156.26171875,
+          "rss_min_mib": 2156.20703125,
+          "rss_max_mib": 2156.26953125,
+          "rss_first10_median_mib": 2156.220703125,
+          "rss_last10_median_mib": 2156.26953125
+        },
+        "sender": {
+          "cpu_equivalent_cores": 0.02246766879256436,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 11,
+          "smaps_rss_median_mib": 310.3671875,
+          "smaps_pss_median_mib": 305.4287109375,
+          "smaps_read_mean_ms": 5.211973818181818,
+          "rss_median_mib": 310.3671875,
+          "rss_min_mib": 275.46875,
+          "rss_max_mib": 327.23828125,
+          "rss_first10_median_mib": 275.46875,
+          "rss_last10_median_mib": 327.23828125
+        }
+      },
+      "board_ram_used_mb_median": 4340,
+      "input_power_mean_w": 21.95730275229358,
+      "input_power_max_w": 22.068,
+      "gpu_temperature_c": {
+        "min": 69.718,
+        "median": 71.656,
+        "max": 72.968
+      },
+      "gpu_clock_hz": [
+        1020000000
+      ],
+      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_next60_20261031_v1/full_model/engines/m8_m2unary_l5/model.engine",
+      "engine_sha256_reference": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3",
+      "libraries": [
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so"
+      ]
+    }
+  },
+  "stages": {
+    "self": {
+      "source_to_decoded": {
+        "count": 6884,
+        "mean": 21.002651678094132,
+        "p50": 21.346283,
+        "p99": 26.702678,
+        "maximum": 29.343222
+      },
+      "decoded_to_sampled": {
+        "count": 6884,
+        "mean": 20.60594700290529,
+        "p50": 20.269424,
+        "p99": 43.225344,
+        "maximum": 49.497216
+      },
+      "sampled_to_claim": {
+        "count": 6884,
+        "mean": 33.394213243463106,
+        "p50": 33.58352,
+        "p99": 65.971456,
+        "maximum": 66.659136
+      },
+      "claim_to_prepared": {
+        "count": 6884,
+        "mean": 8.803003202789077,
+        "p50": 8.648448,
+        "p99": 14.430624,
+        "maximum": 18.912032
+      },
+      "prepared_to_entry": {
+        "count": 6884,
+        "mean": 6.237892629866357,
+        "p50": 6.10752,
+        "p99": 10.925568,
+        "maximum": 15.580896
+      },
+      "entry_to_result": {
+        "count": 6884,
+        "mean": 71.58152568506682,
+        "p50": 71.47247999999999,
+        "p99": 75.588,
+        "maximum": 94.497664
+      }
+    },
+    "deepstream": {
+      "source_to_decoded": {
+        "count": 6948,
+        "mean": 4.8080835181347155,
+        "p50": 5.039067,
+        "p99": 7.095936,
+        "maximum": 26.181696
+      },
+      "decoded_to_sampled": {
+        "count": 6948,
+        "mean": 20.3591373955095,
+        "p50": 20.109071999999998,
+        "p99": 38.456288,
+        "maximum": 44.20752
+      },
+      "sampled_to_claim": {
+        "count": 6948,
+        "mean": 34.42482932872769,
+        "p50": 34.56544,
+        "p99": 67.570656,
+        "maximum": 79.529696
+      },
+      "claim_to_prepared": {
+        "count": 6948,
+        "mean": 15.14771129994243,
+        "p50": 15.202272,
+        "p99": 16.47984,
+        "maximum": 17.588992
+      },
+      "prepared_to_entry": {
+        "count": 6948,
+        "mean": 0.0013521427748992515,
+        "p50": 0.001216,
+        "p99": 0.002976,
+        "maximum": 0.003744
+      },
+      "entry_to_result": {
+        "count": 6948,
+        "mean": 121.93142850892343,
+        "p50": 122.069792,
+        "p99": 124.994976,
+        "maximum": 144.239296
+      }
+    }
+  },
+  "traces": {
+    "self": {
+      "diagnostic_only": true,
+      "complete_batches": 42,
+      "excluded": {},
+      "observed_span_ms": 3025.207072,
+      "kernel_coverage_percent": 96.54943131112712,
+      "cuda_activity_coverage_percent": 97.60312711578905,
+      "uncovered_ms": 72.510368,
+      "metrics": {
+        "entry_to_first_kernel_ms": {
+          "count": 42,
+          "mean": 1.8785546666666666,
+          "p50": 1.906,
+          "p99": 2.197824,
+          "maximum": 2.197824
+        },
+        "entry_wait_overlapping_previous_inference_span_ms": {
+          "count": 41,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p99": 0.0,
+          "maximum": 0.0
+        },
+        "graph_api_ms": {
+          "count": 42,
+          "mean": 1.7090255238095238,
+          "p50": 1.73936,
+          "p99": 1.99904,
+          "maximum": 1.99904
+        },
+        "host_scope_ms": {
+          "count": 42,
+          "mean": 71.742896,
+          "p50": 71.921008,
+          "p99": 74.246112,
+          "maximum": 74.246112
+        },
+        "internal_kernel_gaps_ms": {
+          "count": 42,
+          "mean": 0.018724571428571427,
+          "p50": 0.018688,
+          "p99": 0.020704,
+          "maximum": 0.020704
+        },
+        "kernel_span_ms": {
+          "count": 42,
+          "mean": 69.56206323809523,
+          "p50": 69.753744,
+          "p99": 71.734144,
+          "maximum": 71.734144
+        },
+        "kernel_union_ms": {
+          "count": 42,
+          "mean": 69.54333866666667,
+          "p50": 69.73519999999999,
+          "p99": 71.715424,
+          "maximum": 71.715424
+        },
+        "last_kernel_to_result_boundary_ms": {
+          "count": 42,
+          "mean": 0.30227809523809523,
+          "p50": 0.22148800000000002,
+          "p99": 3.046272,
+          "maximum": 3.046272
+        },
+        "source_age_at_first_kernel_ms": {
+          "count": 42,
+          "mean": 89.86240158928571,
+          "p50": 85.507928625,
+          "p99": 132.73136000000002,
+          "maximum": 132.73136000000002
+        }
+      },
+      "inference_inter_batch_gap_ms": {
+        "count": 41,
+        "mean": 2.5268394146341464,
+        "p50": 2.46512,
+        "p99": 5.306368,
+        "maximum": 5.306368
+      },
+      "streams": {
+        "49": {
+          "count": 14826,
+          "union_ms": 2920.820224,
+          "example_kernel": "visdrone_stem_s2d::inputQuantizeSpaceToDepth(const float *, uint4 *, int, float)"
+        }
+      },
+      "copies": [
+        {
+          "kind": 1,
+          "bytes": 19660800,
+          "count": 42
+        },
+        {
+          "kind": 2,
+          "bytes": 2016000,
+          "count": 42
+        }
+      ],
+      "clock_offset_spread_us": null,
+      "profiler_diagnostics": [
+        {
+          "timestamp": -7657035776,
+          "timestampType": 1,
+          "source": 2,
+          "severity": 1,
+          "text": "Process was launched by the profiler, see /tmp/nvidia/nsight_systems/quadd_session_101964206/streams/pid_1964217_stdout.log and stderr.log for program output",
+          "globalPid": 314429069590528
+        },
+        {
+          "timestamp": -7555487808,
+          "timestampType": 1,
+          "source": 1,
+          "severity": 1,
+          "text": "Common injection library initialized successfully.",
+          "globalPid": 314429069590528
+        },
+        {
+          "timestamp": -7489732544,
+          "timestampType": 1,
+          "source": 1,
+          "severity": 1,
+          "text": "Buffers holding CUDA trace data will be flushed on CudaProfilerStop() call. See --flush-on-cudaprofilerstop to control this behavior.",
+          "globalPid": 314429069590528
+        },
+        {
+          "timestamp": -7471131584,
+          "timestampType": 1,
+          "source": 1,
+          "severity": 1,
+          "text": "Loaded CUPTI library: /opt/nvidia/nsight-systems/2025.6.3/target-linux-sbsa-armv8/libcupti-sbsa.so.13.2",
+          "globalPid": 314429069590528
+        },
+        {
+          "timestamp": -7340500384,
+          "timestampType": 1,
+          "source": 1,
+          "severity": 1,
+          "text": "CUDA injection initialized successfully.",
+          "globalPid": 314429069590528
+        },
+        {
+          "timestamp": -7332647520,
+          "timestampType": 1,
+          "source": 1,
+          "severity": 3,
+          "text": "CUDA device 0: Unified Memory trace is not supported by the current driver version or configuration.",
+          "globalPid": 314429069590528
+        },
+        {
+          "timestamp": -7112251552,
+          "timestampType": 1,
+          "source": 1,
+          "severity": 1,
+          "text": "NVTX injection initialized successfully.",
+          "globalPid": 314429069590528
+        },
+        {
+          "timestamp": 0,
+          "timestampType": 1,
+          "source": 3,
+          "severity": 1,
+          "text": "Profiling has started.",
+          "globalPid": -144115188075855872
+        },
+        {
+          "timestamp": 20641920,
+          "timestampType": 1,
+          "source": 1,
+          "severity": 1,
+          "text": "Profiling started due to cudaProfilerStart API invoked in the application.",
+          "globalPid": 314429069590528
+        },
+        {
+          "timestamp": 58281091,
+          "timestampType": 2,
+          "source": 3,
+          "severity": 2,
+          "text": "Not all NVTX events might have been collected.",
+          "globalPid": 314429069590528
+        },
+        {
+          "timestamp": 58292961,
+          "timestampType": 2,
+          "source": 3,
+          "severity": 1,
+          "text": "Number of NVTX events collected: \t1628.",
+          "globalPid": 314429069590528
+        },
+        {
+          "timestamp": 58299649,
+          "timestampType": 2,
+          "source": 3,
+          "severity": 2,
+          "text": "Not all CUDA events might have been collected.",
+          "globalPid": 314429069590528
+        },
+        {
+          "timestamp": 58301153,
+          "timestampType": 2,
+          "source": 3,
+          "severity": 1,
+          "text": "Number of CUDA events collected: \t15247.",
+          "globalPid": 314429069590528
+        },
+        {
+          "timestamp": 3091025664,
+          "timestampType": 1,
+          "source": 3,
+          "severity": 1,
+          "text": "Profiling has stopped.",
+          "globalPid": -144115188075855872
+        },
+        {
+          "timestamp": 3092094496,
+          "timestampType": 1,
+          "source": 1,
+          "severity": 1,
+          "text": "CUDA hardware tracing is not supported on this system. A legacy (software instrumented) trace was collected instead.",
+          "globalPid": 314429069590528
+        },
+        {
+          "timestamp": 3093076768,
+          "timestampType": 1,
+          "source": 1,
+          "severity": 1,
+          "text": "Number of CUPTI events produced: \t15502, CUPTI buffers: 50.",
+          "globalPid": 314429069590528
+        }
+      ],
+      "batches": [
+        {
+          "batch_id": 72,
+          "kernel_count": 353,
+          "entry_ns": 31822944,
+          "first_kernel_ns": 34020768,
+          "last_kernel_ns": 103530464,
+          "kernel_span_ms": 69.509696,
+          "kernel_union_ms": 69.49072,
+          "internal_kernel_gaps_ms": 0.018976,
+          "host_scope_ms": 71.917376,
+          "entry_to_first_kernel_ms": 2.197824,
+          "last_kernel_to_result_boundary_ms": 0.209856,
+          "source_age_at_first_kernel_ms": 76.566144,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.539808
+        },
+        {
+          "batch_id": 73,
+          "kernel_count": 353,
+          "entry_ns": 104040992,
+          "first_kernel_ns": 105641344,
+          "last_kernel_ns": 173518496,
+          "kernel_span_ms": 67.877152,
+          "kernel_union_ms": 67.858336,
+          "internal_kernel_gaps_ms": 0.018816,
+          "host_scope_ms": 69.689504,
+          "entry_to_first_kernel_ms": 1.600352,
+          "last_kernel_to_result_boundary_ms": 0.212,
+          "source_age_at_first_kernel_ms": 75.27082175,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.450848,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 74,
+          "kernel_count": 353,
+          "entry_ns": 174085440,
+          "first_kernel_ns": 175983616,
+          "last_kernel_ns": 245466560,
+          "kernel_span_ms": 69.482944,
+          "kernel_union_ms": 69.464416,
+          "internal_kernel_gaps_ms": 0.018528,
+          "host_scope_ms": 71.610752,
+          "entry_to_first_kernel_ms": 1.898176,
+          "last_kernel_to_result_boundary_ms": 0.229632,
+          "source_age_at_first_kernel_ms": 93.52992,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.737216,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 75,
+          "kernel_count": 353,
+          "entry_ns": 246079936,
+          "first_kernel_ns": 248143488,
+          "last_kernel_ns": 319877632,
+          "kernel_span_ms": 71.734144,
+          "kernel_union_ms": 71.715424,
+          "internal_kernel_gaps_ms": 0.01872,
+          "host_scope_ms": 73.997856,
+          "entry_to_first_kernel_ms": 2.063552,
+          "last_kernel_to_result_boundary_ms": 0.20016,
+          "source_age_at_first_kernel_ms": 82.35620300000001,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.890496,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 76,
+          "kernel_count": 353,
+          "entry_ns": 320405216,
+          "first_kernel_ns": 322228448,
+          "last_kernel_ns": 391625184,
+          "kernel_span_ms": 69.396736,
+          "kernel_union_ms": 69.377984,
+          "internal_kernel_gaps_ms": 0.018752,
+          "host_scope_ms": 71.423168,
+          "entry_to_first_kernel_ms": 1.823232,
+          "last_kernel_to_result_boundary_ms": 0.2032,
+          "source_age_at_first_kernel_ms": 104.3577015,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.67728,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 77,
+          "kernel_count": 353,
+          "entry_ns": 392117760,
+          "first_kernel_ns": 393868448,
+          "last_kernel_ns": 463667232,
+          "kernel_span_ms": 69.798784,
+          "kernel_union_ms": 69.779648,
+          "internal_kernel_gaps_ms": 0.019136,
+          "host_scope_ms": 71.770016,
+          "entry_to_first_kernel_ms": 1.750688,
+          "last_kernel_to_result_boundary_ms": 0.220544,
+          "source_age_at_first_kernel_ms": 103.081611,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.598496,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 78,
+          "kernel_count": 353,
+          "entry_ns": 464225312,
+          "first_kernel_ns": 466063712,
+          "last_kernel_ns": 536337472,
+          "kernel_span_ms": 70.27376,
+          "kernel_union_ms": 70.255008,
+          "internal_kernel_gaps_ms": 0.018752,
+          "host_scope_ms": 72.328704,
+          "entry_to_first_kernel_ms": 1.8384,
+          "last_kernel_to_result_boundary_ms": 0.216544,
+          "source_age_at_first_kernel_ms": 102.3596325,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.685024,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 79,
+          "kernel_count": 353,
+          "entry_ns": 536880992,
+          "first_kernel_ns": 538911168,
+          "last_kernel_ns": 609590656,
+          "kernel_span_ms": 70.679488,
+          "kernel_union_ms": 70.660544,
+          "internal_kernel_gaps_ms": 0.018944,
+          "host_scope_ms": 72.948448,
+          "entry_to_first_kernel_ms": 2.030176,
+          "last_kernel_to_result_boundary_ms": 0.238784,
+          "source_age_at_first_kernel_ms": 123.12407499999999,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.866976,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 80,
+          "kernel_count": 353,
+          "entry_ns": 610146176,
+          "first_kernel_ns": 611944032,
+          "last_kernel_ns": 680260256,
+          "kernel_span_ms": 68.316224,
+          "kernel_union_ms": 68.297344,
+          "internal_kernel_gaps_ms": 0.01888,
+          "host_scope_ms": 70.34448,
+          "entry_to_first_kernel_ms": 1.797856,
+          "last_kernel_to_result_boundary_ms": 0.2304,
+          "source_age_at_first_kernel_ms": 112.82366999999999,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.638912,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 81,
+          "kernel_count": 353,
+          "entry_ns": 680830112,
+          "first_kernel_ns": 682788864,
+          "last_kernel_ns": 751130336,
+          "kernel_span_ms": 68.341472,
+          "kernel_union_ms": 68.323488,
+          "internal_kernel_gaps_ms": 0.017984,
+          "host_scope_ms": 70.527296,
+          "entry_to_first_kernel_ms": 1.958752,
+          "last_kernel_to_result_boundary_ms": 0.227072,
+          "source_age_at_first_kernel_ms": 58.66831,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.795808,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 82,
+          "kernel_count": 353,
+          "entry_ns": 751708064,
+          "first_kernel_ns": 753754112,
+          "last_kernel_ns": 824143456,
+          "kernel_span_ms": 70.389344,
+          "kernel_union_ms": 70.370464,
+          "internal_kernel_gaps_ms": 0.01888,
+          "host_scope_ms": 72.645536,
+          "entry_to_first_kernel_ms": 2.046048,
+          "last_kernel_to_result_boundary_ms": 0.210144,
+          "source_age_at_first_kernel_ms": 46.300416,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.884352,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 83,
+          "kernel_count": 353,
+          "entry_ns": 824678112,
+          "first_kernel_ns": 826778528,
+          "last_kernel_ns": 896588064,
+          "kernel_span_ms": 69.809536,
+          "kernel_union_ms": 69.788832,
+          "internal_kernel_gaps_ms": 0.020704,
+          "host_scope_ms": 72.15904,
+          "entry_to_first_kernel_ms": 2.100416,
+          "last_kernel_to_result_boundary_ms": 0.249088,
+          "source_age_at_first_kernel_ms": 77.658102,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.94896,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 84,
+          "kernel_count": 353,
+          "entry_ns": 897146112,
+          "first_kernel_ns": 898789248,
+          "last_kernel_ns": 967800128,
+          "kernel_span_ms": 69.01088,
+          "kernel_union_ms": 68.992224,
+          "internal_kernel_gaps_ms": 0.018656,
+          "host_scope_ms": 70.8816,
+          "entry_to_first_kernel_ms": 1.643136,
+          "last_kernel_to_result_boundary_ms": 0.227584,
+          "source_age_at_first_kernel_ms": 66.335616,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.494528,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 85,
+          "kernel_count": 353,
+          "entry_ns": 968345536,
+          "first_kernel_ns": 970094848,
+          "last_kernel_ns": 1039617088,
+          "kernel_span_ms": 69.52224,
+          "kernel_union_ms": 69.5032,
+          "internal_kernel_gaps_ms": 0.01904,
+          "host_scope_ms": 71.49952,
+          "entry_to_first_kernel_ms": 1.749312,
+          "last_kernel_to_result_boundary_ms": 0.227968,
+          "source_age_at_first_kernel_ms": 85.55756325,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.600512,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 86,
+          "kernel_count": 353,
+          "entry_ns": 1040187968,
+          "first_kernel_ns": 1042193248,
+          "last_kernel_ns": 1112176864,
+          "kernel_span_ms": 69.983616,
+          "kernel_union_ms": 69.965216,
+          "internal_kernel_gaps_ms": 0.0184,
+          "host_scope_ms": 72.188032,
+          "entry_to_first_kernel_ms": 2.00528,
+          "last_kernel_to_result_boundary_ms": 0.199136,
+          "source_age_at_first_kernel_ms": 84.739488,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.844224,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 87,
+          "kernel_count": 353,
+          "entry_ns": 1112656512,
+          "first_kernel_ns": 1114225760,
+          "last_kernel_ns": 1182594080,
+          "kernel_span_ms": 68.36832,
+          "kernel_union_ms": 68.349152,
+          "internal_kernel_gaps_ms": 0.019168,
+          "host_scope_ms": 70.156864,
+          "entry_to_first_kernel_ms": 1.569248,
+          "last_kernel_to_result_boundary_ms": 0.219296,
+          "source_age_at_first_kernel_ms": 83.85539775000001,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.438592,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 88,
+          "kernel_count": 353,
+          "entry_ns": 1183133728,
+          "first_kernel_ns": 1185041728,
+          "last_kernel_ns": 1254826560,
+          "kernel_span_ms": 69.784832,
+          "kernel_union_ms": 69.766272,
+          "internal_kernel_gaps_ms": 0.01856,
+          "host_scope_ms": 71.92464,
+          "entry_to_first_kernel_ms": 1.908,
+          "last_kernel_to_result_boundary_ms": 0.231808,
+          "source_age_at_first_kernel_ms": 102.58809600000001,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.76272,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 89,
+          "kernel_count": 353,
+          "entry_ns": 1255404416,
+          "first_kernel_ns": 1257327872,
+          "last_kernel_ns": 1327431040,
+          "kernel_span_ms": 70.103168,
+          "kernel_union_ms": 70.08432,
+          "internal_kernel_gaps_ms": 0.018848,
+          "host_scope_ms": 72.235968,
+          "entry_to_first_kernel_ms": 1.923456,
+          "last_kernel_to_result_boundary_ms": 0.209344,
+          "source_age_at_first_kernel_ms": 91.540619,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.771328,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 90,
+          "kernel_count": 353,
+          "entry_ns": 1327959232,
+          "first_kernel_ns": 1329996480,
+          "last_kernel_ns": 1400978912,
+          "kernel_span_ms": 70.982432,
+          "kernel_union_ms": 70.964416,
+          "internal_kernel_gaps_ms": 0.018016,
+          "host_scope_ms": 73.214144,
+          "entry_to_first_kernel_ms": 2.037248,
+          "last_kernel_to_result_boundary_ms": 0.194464,
+          "source_age_at_first_kernel_ms": 112.12605350000001,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.88576,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 91,
+          "kernel_count": 353,
+          "entry_ns": 1401459104,
+          "first_kernel_ns": 1403128480,
+          "last_kernel_ns": 1471212480,
+          "kernel_span_ms": 68.084,
+          "kernel_union_ms": 68.06576,
+          "internal_kernel_gaps_ms": 0.01824,
+          "host_scope_ms": 69.981632,
+          "entry_to_first_kernel_ms": 1.669376,
+          "last_kernel_to_result_boundary_ms": 0.228256,
+          "source_age_at_first_kernel_ms": 112.341515,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.528,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 92,
+          "kernel_count": 353,
+          "entry_ns": 1471783328,
+          "first_kernel_ns": 1473727328,
+          "last_kernel_ns": 1542983168,
+          "kernel_span_ms": 69.25584,
+          "kernel_union_ms": 69.237344,
+          "internal_kernel_gaps_ms": 0.018496,
+          "host_scope_ms": 74.246112,
+          "entry_to_first_kernel_ms": 1.944,
+          "last_kernel_to_result_boundary_ms": 3.046272,
+          "source_age_at_first_kernel_ms": 99.60687,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.782048,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 93,
+          "kernel_count": 353,
+          "entry_ns": 1546370624,
+          "first_kernel_ns": 1548289536,
+          "last_kernel_ns": 1618649984,
+          "kernel_span_ms": 70.360448,
+          "kernel_union_ms": 70.342304,
+          "internal_kernel_gaps_ms": 0.018144,
+          "host_scope_ms": 72.508992,
+          "entry_to_first_kernel_ms": 1.918912,
+          "last_kernel_to_result_boundary_ms": 0.229632,
+          "source_age_at_first_kernel_ms": 132.50237900000002,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.75424,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 94,
+          "kernel_count": 353,
+          "entry_ns": 1619226048,
+          "first_kernel_ns": 1621195904,
+          "last_kernel_ns": 1691486432,
+          "kernel_span_ms": 70.290528,
+          "kernel_union_ms": 70.272096,
+          "internal_kernel_gaps_ms": 0.018432,
+          "host_scope_ms": 72.470464,
+          "entry_to_first_kernel_ms": 1.969856,
+          "last_kernel_to_result_boundary_ms": 0.21008,
+          "source_age_at_first_kernel_ms": 80.40881100000001,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.811104,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 95,
+          "kernel_count": 353,
+          "entry_ns": 1692008672,
+          "first_kernel_ns": 1693833600,
+          "last_kernel_ns": 1761612192,
+          "kernel_span_ms": 67.778592,
+          "kernel_union_ms": 67.759424,
+          "internal_kernel_gaps_ms": 0.019168,
+          "host_scope_ms": 69.831808,
+          "entry_to_first_kernel_ms": 1.824928,
+          "last_kernel_to_result_boundary_ms": 0.228288,
+          "source_age_at_first_kernel_ms": 69.712822,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.665888,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 96,
+          "kernel_count": 353,
+          "entry_ns": 1762193600,
+          "first_kernel_ns": 1763779456,
+          "last_kernel_ns": 1832177088,
+          "kernel_span_ms": 68.397632,
+          "kernel_union_ms": 68.378784,
+          "internal_kernel_gaps_ms": 0.018848,
+          "host_scope_ms": 70.214976,
+          "entry_to_first_kernel_ms": 1.585856,
+          "last_kernel_to_result_boundary_ms": 0.231488,
+          "source_age_at_first_kernel_ms": 56.325792,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.431904,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 97,
+          "kernel_count": 353,
+          "entry_ns": 1832768896,
+          "first_kernel_ns": 1834579136,
+          "last_kernel_ns": 1904301792,
+          "kernel_span_ms": 69.722656,
+          "kernel_union_ms": 69.704128,
+          "internal_kernel_gaps_ms": 0.018528,
+          "host_scope_ms": 71.754976,
+          "entry_to_first_kernel_ms": 1.81024,
+          "last_kernel_to_result_boundary_ms": 0.22208,
+          "source_age_at_first_kernel_ms": 85.458294,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.626048,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 98,
+          "kernel_count": 353,
+          "entry_ns": 1904849152,
+          "first_kernel_ns": 1907000480,
+          "last_kernel_ns": 1976107424,
+          "kernel_span_ms": 69.106944,
+          "kernel_union_ms": 69.088128,
+          "internal_kernel_gaps_ms": 0.018816,
+          "host_scope_ms": 71.47536,
+          "entry_to_first_kernel_ms": 2.151328,
+          "last_kernel_to_result_boundary_ms": 0.217088,
+          "source_age_at_first_kernel_ms": 74.54665600000001,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.99904,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 99,
+          "kernel_count": 353,
+          "entry_ns": 1976611744,
+          "first_kernel_ns": 1978300928,
+          "last_kernel_ns": 2046770752,
+          "kernel_span_ms": 68.469824,
+          "kernel_union_ms": 68.4512,
+          "internal_kernel_gaps_ms": 0.018624,
+          "host_scope_ms": 70.407872,
+          "entry_to_first_kernel_ms": 1.689184,
+          "last_kernel_to_result_boundary_ms": 0.248864,
+          "source_age_at_first_kernel_ms": 93.76402725,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.532192,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 100,
+          "kernel_count": 353,
+          "entry_ns": 2047360224,
+          "first_kernel_ns": 2049347968,
+          "last_kernel_ns": 2119493312,
+          "kernel_span_ms": 70.145344,
+          "kernel_union_ms": 70.126816,
+          "internal_kernel_gaps_ms": 0.018528,
+          "host_scope_ms": 72.339648,
+          "entry_to_first_kernel_ms": 1.987744,
+          "last_kernel_to_result_boundary_ms": 0.20656,
+          "source_age_at_first_kernel_ms": 91.89404800000001,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.8248,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 101,
+          "kernel_count": 353,
+          "entry_ns": 2120011424,
+          "first_kernel_ns": 2122062080,
+          "last_kernel_ns": 2193104416,
+          "kernel_span_ms": 71.042336,
+          "kernel_union_ms": 71.023648,
+          "internal_kernel_gaps_ms": 0.018688,
+          "host_scope_ms": 73.292736,
+          "entry_to_first_kernel_ms": 2.050656,
+          "last_kernel_to_result_boundary_ms": 0.199744,
+          "source_age_at_first_kernel_ms": 81.275051,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.893632,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 102,
+          "kernel_count": 353,
+          "entry_ns": 2193604544,
+          "first_kernel_ns": 2195355552,
+          "last_kernel_ns": 2264124224,
+          "kernel_span_ms": 68.768672,
+          "kernel_union_ms": 68.750048,
+          "internal_kernel_gaps_ms": 0.018624,
+          "host_scope_ms": 70.76416,
+          "entry_to_first_kernel_ms": 1.751008,
+          "last_kernel_to_result_boundary_ms": 0.24448,
+          "source_age_at_first_kernel_ms": 112.90192,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.601152,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 103,
+          "kernel_count": 353,
+          "entry_ns": 2266012192,
+          "first_kernel_ns": 2267631392,
+          "last_kernel_ns": 2337787712,
+          "kernel_span_ms": 70.15632,
+          "kernel_union_ms": 70.137728,
+          "internal_kernel_gaps_ms": 0.018592,
+          "host_scope_ms": 72.03568,
+          "entry_to_first_kernel_ms": 1.6192,
+          "last_kernel_to_result_boundary_ms": 0.26016,
+          "source_age_at_first_kernel_ms": 101.843691,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.444512,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 104,
+          "kernel_count": 353,
+          "entry_ns": 2338371104,
+          "first_kernel_ns": 2340185152,
+          "last_kernel_ns": 2410460896,
+          "kernel_span_ms": 70.275744,
+          "kernel_union_ms": 70.257088,
+          "internal_kernel_gaps_ms": 0.018656,
+          "host_scope_ms": 72.310688,
+          "entry_to_first_kernel_ms": 1.814048,
+          "last_kernel_to_result_boundary_ms": 0.220896,
+          "source_age_at_first_kernel_ms": 132.73136000000002,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.65344,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 105,
+          "kernel_count": 353,
+          "entry_ns": 2411024288,
+          "first_kernel_ns": 2413025440,
+          "last_kernel_ns": 2483487904,
+          "kernel_span_ms": 70.462464,
+          "kernel_union_ms": 70.443456,
+          "internal_kernel_gaps_ms": 0.019008,
+          "host_scope_ms": 72.687648,
+          "entry_to_first_kernel_ms": 2.001152,
+          "last_kernel_to_result_boundary_ms": 0.224032,
+          "source_age_at_first_kernel_ms": 122.23847500000001,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.838304,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 106,
+          "kernel_count": 353,
+          "entry_ns": 2484052128,
+          "first_kernel_ns": 2486102784,
+          "last_kernel_ns": 2554414816,
+          "kernel_span_ms": 68.312032,
+          "kernel_union_ms": 68.293248,
+          "internal_kernel_gaps_ms": 0.018784,
+          "host_scope_ms": 70.57056,
+          "entry_to_first_kernel_ms": 2.050656,
+          "last_kernel_to_result_boundary_ms": 0.207872,
+          "source_age_at_first_kernel_ms": 70.315723,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.882048,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 107,
+          "kernel_count": 353,
+          "entry_ns": 2554955872,
+          "first_kernel_ns": 2556838688,
+          "last_kernel_ns": 2625845344,
+          "kernel_span_ms": 69.006656,
+          "kernel_union_ms": 68.988256,
+          "internal_kernel_gaps_ms": 0.0184,
+          "host_scope_ms": 71.121888,
+          "entry_to_first_kernel_ms": 1.882816,
+          "last_kernel_to_result_boundary_ms": 0.232416,
+          "source_age_at_first_kernel_ms": 57.718357999999995,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.722816,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 108,
+          "kernel_count": 353,
+          "entry_ns": 2626417408,
+          "first_kernel_ns": 2628226048,
+          "last_kernel_ns": 2698289600,
+          "kernel_span_ms": 70.063552,
+          "kernel_union_ms": 70.044896,
+          "internal_kernel_gaps_ms": 0.018656,
+          "host_scope_ms": 72.089184,
+          "entry_to_first_kernel_ms": 1.80864,
+          "last_kernel_to_result_boundary_ms": 0.216992,
+          "source_age_at_first_kernel_ms": 77.02238424999999,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.652256,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 109,
+          "kernel_count": 353,
+          "entry_ns": 2698845216,
+          "first_kernel_ns": 2700854240,
+          "last_kernel_ns": 2770700256,
+          "kernel_span_ms": 69.846016,
+          "kernel_union_ms": 69.827328,
+          "internal_kernel_gaps_ms": 0.018688,
+          "host_scope_ms": 72.332864,
+          "entry_to_first_kernel_ms": 2.009024,
+          "last_kernel_to_result_boundary_ms": 0.477824,
+          "source_age_at_first_kernel_ms": 76.733622,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.842304,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 110,
+          "kernel_count": 353,
+          "entry_ns": 2771499360,
+          "first_kernel_ns": 2773408384,
+          "last_kernel_ns": 2842336096,
+          "kernel_span_ms": 68.927712,
+          "kernel_union_ms": 68.90944,
+          "internal_kernel_gaps_ms": 0.018272,
+          "host_scope_ms": 71.050208,
+          "entry_to_first_kernel_ms": 1.909024,
+          "last_kernel_to_result_boundary_ms": 0.213472,
+          "source_age_at_first_kernel_ms": 65.954624,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.74384,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 111,
+          "kernel_count": 353,
+          "entry_ns": 2842887200,
+          "first_kernel_ns": 2844791200,
+          "last_kernel_ns": 2914608384,
+          "kernel_span_ms": 69.817184,
+          "kernel_union_ms": 69.798464,
+          "internal_kernel_gaps_ms": 0.01872,
+          "host_scope_ms": 71.941568,
+          "entry_to_first_kernel_ms": 1.904,
+          "last_kernel_to_result_boundary_ms": 0.220384,
+          "source_age_at_first_kernel_ms": 95.670774,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.741504,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 112,
+          "kernel_count": 353,
+          "entry_ns": 2915174848,
+          "first_kernel_ns": 2917099648,
+          "last_kernel_ns": 2987712000,
+          "kernel_span_ms": 70.612352,
+          "kernel_union_ms": 70.59328,
+          "internal_kernel_gaps_ms": 0.019072,
+          "host_scope_ms": 72.739488,
+          "entry_to_first_kernel_ms": 1.9248,
+          "last_kernel_to_result_boundary_ms": 0.202336,
+          "source_age_at_first_kernel_ms": 84.645824,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.758144,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        },
+        {
+          "batch_id": 113,
+          "kernel_count": 353,
+          "entry_ns": 2988207104,
+          "first_kernel_ns": 2989888800,
+          "last_kernel_ns": 3059227840,
+          "kernel_span_ms": 69.33904,
+          "kernel_union_ms": 69.320352,
+          "internal_kernel_gaps_ms": 0.018688,
+          "host_scope_ms": 71.570176,
+          "entry_to_first_kernel_ms": 1.681696,
+          "last_kernel_to_result_boundary_ms": 0.54944,
+          "source_age_at_first_kernel_ms": 115.768406,
+          "streams": [
+            49
+          ],
+          "graph_api_ms": 1.538016,
+          "entry_wait_overlapping_previous_inference_span_ms": 0.0
+        }
+      ],
+      "limitations": [
+        "Profiler timings are diagnostic, not formal FPS or P99",
+        "Self scope ends after output copy; native result boundary is result-probe entry",
+        "Native batch association uses SDK buffer_process ID; seven warmups and no pre-infer drops required",
+        "GPU trace does not measure hardware JPEG decoder/VIC utilization or DRAM bandwidth"
+      ]
+    },
+    "deepstream": {
+      "diagnostic_only": true,
+      "complete_batches": 42,
+      "excluded": {
+        "incomplete_kernel_batch": 2
+      },
+      "observed_span_ms": 2898.201824,
+      "kernel_coverage_percent": 99.21197372070938,
+      "cuda_activity_coverage_percent": 99.22671720739349,
+      "uncovered_ms": 22.411296,
+      "metrics": {
+        "claim_to_mux_ms": {
+          "count": 42,
+          "mean": 10.186234666666667,
+          "p50": 10.127648,
+          "p99": 10.560864,
+          "maximum": 10.560864
+        },
+        "entry_to_first_kernel_ms": {
+          "count": 42,
+          "mean": 48.701424,
+          "p50": 48.757936,
+          "p99": 49.422528,
+          "maximum": 49.422528
+        },
+        "entry_wait_overlapping_previous_inference_span_ms": {
+          "count": 41,
+          "mean": 48.740717268292684,
+          "p50": 48.78768,
+          "p99": 49.421024,
+          "maximum": 49.421024
+        },
+        "host_scope_ms": {
+          "count": 42,
+          "mean": 25.428406095238095,
+          "p50": 25.648719999999997,
+          "p99": 27.083328,
+          "maximum": 27.083328
+        },
+        "internal_kernel_gaps_ms": {
+          "count": 42,
+          "mean": 1.1018224761904762,
+          "p50": 1.10032,
+          "p99": 1.171424,
+          "maximum": 1.171424
+        },
+        "kernel_span_ms": {
+          "count": 42,
+          "mean": 69.00330133333333,
+          "p50": 69.06340800000001,
+          "p99": 70.030368,
+          "maximum": 70.030368
+        },
+        "kernel_union_ms": {
+          "count": 42,
+          "mean": 67.90147885714286,
+          "p50": 67.955344,
+          "p99": 68.918496,
+          "maximum": 68.918496
+        },
+        "last_kernel_to_result_boundary_ms": {
+          "count": 42,
+          "mean": 2.867194666666667,
+          "p50": 2.844928,
+          "p99": 4.144224,
+          "maximum": 4.144224
+        },
+        "mux_to_entry_ms": {
+          "count": 42,
+          "mean": 5.178923428571428,
+          "p50": 5.324832000000001,
+          "p99": 7.11872,
+          "maximum": 7.11872
+        },
+        "source_age_at_first_kernel_ms": {
+          "count": 42,
+          "mean": 126.501116,
+          "p50": 128.35542450000003,
+          "p99": 164.440491,
+          "maximum": 164.440491
+        }
+      },
+      "inference_inter_batch_gap_ms": {
+        "count": 41,
+        "mean": 0.0015406829268292683,
+        "p50": 0.001536,
+        "p99": 0.001632,
+        "maximum": 0.001632
+      },
+      "streams": {
+        "51": {
+          "count": 15000,
+          "union_ms": 2851.862112,
+          "example_kernel": "visdrone_stem_s2d::inputQuantizeSpaceToDepth(const float *, uint4 *, int, float)"
+        },
+        "54": {
+          "count": 176,
+          "union_ms": 12.291296,
+          "example_kernel": "<unnamed>::packTensor(const unsigned char *, unsigned int, int, float *, bool)"
+        },
+        "55": {
+          "count": 176,
+          "union_ms": 18.6408,
+          "example_kernel": "RGBA_to_RGBA_cutex(unsigned long long, unsigned long long, unsigned long long, void *, void *, void *, void *, void *, void *, int, int, int, int, int, int, int, int, int, int, int, int, int)"
+        }
+      },
+      "copies": [
+        {
+          "kind": 2,
+          "bytes": 2016000,
+          "count": 42
+        }
+      ],
+      "clock_offset_spread_us": 1.184,
+      "profiler_diagnostics": [
+        {
+          "timestamp": -10162702560,
+          "timestampType": 1,
+          "source": 2,
+          "severity": 1,
+          "text": "Process was launched by the profiler, see /tmp/nvidia/nsight_systems/quadd_session_101964694/streams/pid_1964705_stdout.log and stderr.log for program output",
+          "globalPid": 314437256871936
+        },
+        {
+          "timestamp": -10069663104,
+          "timestampType": 1,
+          "source": 1,
+          "severity": 1,
+          "text": "Common injection library initialized successfully.",
+          "globalPid": 314437256871936
+        },
+        {
+          "timestamp": -9949398080,
+          "timestampType": 1,
+          "source": 1,
+          "severity": 1,
+          "text": "Buffers holding CUDA trace data will be flushed on CudaProfilerStop() call. See --flush-on-cudaprofilerstop to control this behavior.",
+          "globalPid": 314437256871936
+        },
+        {
+          "timestamp": -9930599872,
+          "timestampType": 1,
+          "source": 1,
+          "severity": 1,
+          "text": "Loaded CUPTI library: /opt/nvidia/nsight-systems/2025.6.3/target-linux-sbsa-armv8/libcupti-sbsa.so.13.2",
+          "globalPid": 314437256871936
+        },
+        {
+          "timestamp": -9874468704,
+          "timestampType": 1,
+          "source": 1,
+          "severity": 1,
+          "text": "Enabling trace for device graph launch",
+          "globalPid": 314437256871936
+        },
+        {
+          "timestamp": -9874451488,
+          "timestampType": 1,
+          "source": 1,
+          "severity": 1,
+          "text": "CUDA injection initialized successfully.",
+          "globalPid": 314437256871936
+        },
+        {
+          "timestamp": -9865785312,
+          "timestampType": 1,
+          "source": 1,
+          "severity": 3,
+          "text": "CUDA device 0: Unified Memory trace is not supported by the current driver version or configuration.",
+          "globalPid": 314437256871936
+        },
+        {
+          "timestamp": -7648178208,
+          "timestampType": 1,
+          "source": 1,
+          "severity": 1,
+          "text": "NVTX injection initialized successfully.",
+          "globalPid": 314437256871936
+        },
+        {
+          "timestamp": -668805408,
+          "timestampType": 1,
+          "source": 1,
+          "severity": 1,
+          "text": "Starting the profiling session using NVTX trigger.",
+          "globalPid": 314437256871936
+        },
+        {
+          "timestamp": 0,
+          "timestampType": 1,
+          "source": 3,
+          "severity": 1,
+          "text": "Profiling has started.",
+          "globalPid": -144115188075855872
+        },
+        {
+          "timestamp": 267509765,
+          "timestampType": 2,
+          "source": 3,
+          "severity": 2,
+          "text": "Not all NVTX events might have been collected.",
+          "globalPid": 314437256871936
+        },
+        {
+          "timestamp": 267519492,
+          "timestampType": 2,
+          "source": 3,
+          "severity": 1,
+          "text": "Number of NVTX events collected: \t46091.",
+          "globalPid": 314437256871936
+        },
+        {
+          "timestamp": 267526468,
+          "timestampType": 2,
+          "source": 3,
+          "severity": 2,
+          "text": "Not all CUDA events might have been collected.",
+          "globalPid": 314437256871936
+        },
+        {
+          "timestamp": 267529668,
+          "timestampType": 2,
+          "source": 3,
+          "severity": 1,
+          "text": "Number of CUDA events collected: \t40826.",
+          "globalPid": 314437256871936
+        },
+        {
+          "timestamp": 3042841952,
+          "timestampType": 1,
+          "source": 1,
+          "severity": 1,
+          "text": "Stopping the profiling session using NVTX trigger.",
+          "globalPid": 314437256871936
+        },
+        {
+          "timestamp": 3043435616,
+          "timestampType": 1,
+          "source": 3,
+          "severity": 1,
+          "text": "Profiling has stopped.",
+          "globalPid": -144115188075855872
+        },
+        {
+          "timestamp": 3043967808,
+          "timestampType": 1,
+          "source": 1,
+          "severity": 1,
+          "text": "CUDA hardware tracing is not supported on this system. A legacy (software instrumented) trace was collected instead.",
+          "globalPid": 314437256871936
+        },
+        {
+          "timestamp": 3104968416,
+          "timestampType": 1,
+          "source": 1,
+          "severity": 1,
+          "text": "Number of CUPTI events produced: \t41248, CUPTI buffers: 43 of 50. Some CUPTI events might be missing. To make sure all the events are collected, let the application run until it quits, and make sure cudaDeviceReset() is called before exit. Try using the \"Flush data periodically\" checkbox in CUDA trace options.",
+          "globalPid": 314437256871936
+        },
+        {
+          "timestamp": 3104985984,
+          "timestampType": 1,
+          "source": 1,
+          "severity": 1,
+          "text": "Number of incomplete CUPTI events dropped: 430. Incomplete events appear when GPU timestamp information have not been retrieved at the time the profiling session was stopped.",
+          "globalPid": 314437256871936
+        }
+      ],
+      "batches": [
+        {
+          "batch_id": 91,
+          "kernel_count": 353,
+          "entry_ns": 60778880,
+          "first_kernel_ns": 107806112,
+          "last_kernel_ns": 175915648,
+          "kernel_span_ms": 68.109536,
+          "kernel_union_ms": 67.005952,
+          "internal_kernel_gaps_ms": 1.103584,
+          "host_scope_ms": 17.72624,
+          "entry_to_first_kernel_ms": 47.027232,
+          "last_kernel_to_result_boundary_ms": 2.833408,
+          "source_age_at_first_kernel_ms": 151.789696,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.560864,
+          "mux_to_entry_ms": 3.77488
+        },
+        {
+          "batch_id": 92,
+          "kernel_count": 353,
+          "entry_ns": 128039616,
+          "first_kernel_ns": 175917152,
+          "last_kernel_ns": 244528128,
+          "kernel_span_ms": 68.610976,
+          "kernel_union_ms": 67.51232,
+          "internal_kernel_gaps_ms": 1.098656,
+          "host_scope_ms": 23.790048,
+          "entry_to_first_kernel_ms": 47.877536,
+          "last_kernel_to_result_boundary_ms": 2.89392,
+          "source_age_at_first_kernel_ms": 136.566027,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.126848,
+          "mux_to_entry_ms": 5.433152,
+          "entry_wait_overlapping_previous_inference_span_ms": 47.876032
+        },
+        {
+          "batch_id": 93,
+          "kernel_count": 353,
+          "entry_ns": 196131168,
+          "first_kernel_ns": 244529632,
+          "last_kernel_ns": 313391680,
+          "kernel_span_ms": 68.862048,
+          "kernel_union_ms": 67.767712,
+          "internal_kernel_gaps_ms": 1.094336,
+          "host_scope_ms": 22.891904,
+          "entry_to_first_kernel_ms": 48.398464,
+          "last_kernel_to_result_boundary_ms": 2.868288,
+          "source_age_at_first_kernel_ms": 121.845302,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.115104,
+          "mux_to_entry_ms": 5.455552,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.39696
+        },
+        {
+          "batch_id": 94,
+          "kernel_count": 353,
+          "entry_ns": 264265920,
+          "first_kernel_ns": 313393248,
+          "last_kernel_ns": 381986912,
+          "kernel_span_ms": 68.593664,
+          "kernel_union_ms": 67.479104,
+          "internal_kernel_gaps_ms": 1.11456,
+          "host_scope_ms": 26.89392,
+          "entry_to_first_kernel_ms": 49.127328,
+          "last_kernel_to_result_boundary_ms": 2.89904,
+          "source_age_at_first_kernel_ms": 149.042187,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.328224,
+          "mux_to_entry_ms": 3.448096,
+          "entry_wait_overlapping_previous_inference_span_ms": 49.12576
+        },
+        {
+          "batch_id": 95,
+          "kernel_count": 353,
+          "entry_ns": 333923104,
+          "first_kernel_ns": 381988480,
+          "last_kernel_ns": 450786016,
+          "kernel_span_ms": 68.797536,
+          "kernel_union_ms": 67.708384,
+          "internal_kernel_gaps_ms": 1.089152,
+          "host_scope_ms": 26.35136,
+          "entry_to_first_kernel_ms": 48.065376,
+          "last_kernel_to_result_boundary_ms": 2.826784,
+          "source_age_at_first_kernel_ms": 134.303318,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.080576,
+          "mux_to_entry_ms": 5.643072,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.063808
+        },
+        {
+          "batch_id": 96,
+          "kernel_count": 353,
+          "entry_ns": 402174272,
+          "first_kernel_ns": 450787552,
+          "last_kernel_ns": 519930496,
+          "kernel_span_ms": 69.142944,
+          "kernel_union_ms": 68.042816,
+          "internal_kernel_gaps_ms": 1.100128,
+          "host_scope_ms": 24.943648,
+          "entry_to_first_kernel_ms": 48.61328,
+          "last_kernel_to_result_boundary_ms": 2.824896,
+          "source_age_at_first_kernel_ms": 161.436587,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.223488,
+          "mux_to_entry_ms": 4.876032,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.611744
+        },
+        {
+          "batch_id": 97,
+          "kernel_count": 353,
+          "entry_ns": 471012800,
+          "first_kernel_ns": 519932064,
+          "last_kernel_ns": 589479872,
+          "kernel_span_ms": 69.547808,
+          "kernel_union_ms": 68.435744,
+          "internal_kernel_gaps_ms": 1.112064,
+          "host_scope_ms": 25.477728,
+          "entry_to_first_kernel_ms": 48.919264,
+          "last_kernel_to_result_boundary_ms": 1.822176,
+          "source_age_at_first_kernel_ms": 147.24750999999998,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.080928,
+          "mux_to_entry_ms": 5.435296,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.917696
+        },
+        {
+          "batch_id": 98,
+          "kernel_count": 353,
+          "entry_ns": 540191264,
+          "first_kernel_ns": 589481440,
+          "last_kernel_ns": 659006496,
+          "kernel_span_ms": 69.525056,
+          "kernel_union_ms": 68.353632,
+          "internal_kernel_gaps_ms": 1.171424,
+          "host_scope_ms": 25.984896,
+          "entry_to_first_kernel_ms": 49.290176,
+          "last_kernel_to_result_boundary_ms": 2.79968,
+          "source_age_at_first_kernel_ms": 133.463584,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.051808,
+          "mux_to_entry_ms": 5.530912,
+          "entry_wait_overlapping_previous_inference_span_ms": 49.288608
+        },
+        {
+          "batch_id": 99,
+          "kernel_count": 353,
+          "entry_ns": 609585472,
+          "first_kernel_ns": 659008000,
+          "last_kernel_ns": 728790336,
+          "kernel_span_ms": 69.782336,
+          "kernel_union_ms": 68.684256,
+          "internal_kernel_gaps_ms": 1.09808,
+          "host_scope_ms": 26.413728,
+          "entry_to_first_kernel_ms": 49.422528,
+          "last_kernel_to_result_boundary_ms": 2.782368,
+          "source_age_at_first_kernel_ms": 161.323766,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.12768,
+          "mux_to_entry_ms": 7.11872,
+          "entry_wait_overlapping_previous_inference_span_ms": 49.421024
+        },
+        {
+          "batch_id": 100,
+          "kernel_count": 353,
+          "entry_ns": 679566016,
+          "first_kernel_ns": 728791840,
+          "last_kernel_ns": 797198592,
+          "kernel_span_ms": 68.406752,
+          "kernel_union_ms": 67.286464,
+          "internal_kernel_gaps_ms": 1.120288,
+          "host_scope_ms": 25.664416,
+          "entry_to_first_kernel_ms": 49.225824,
+          "last_kernel_to_result_boundary_ms": 2.766848,
+          "source_age_at_first_kernel_ms": 147.774368,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.208352,
+          "mux_to_entry_ms": 5.688512,
+          "entry_wait_overlapping_previous_inference_span_ms": 49.22432
+        },
+        {
+          "batch_id": 101,
+          "kernel_count": 353,
+          "entry_ns": 748231424,
+          "first_kernel_ns": 797200160,
+          "last_kernel_ns": 866265472,
+          "kernel_span_ms": 69.065312,
+          "kernel_union_ms": 67.967072,
+          "internal_kernel_gaps_ms": 1.09824,
+          "host_scope_ms": 25.796992,
+          "entry_to_first_kernel_ms": 48.968736,
+          "last_kernel_to_result_boundary_ms": 2.783168,
+          "source_age_at_first_kernel_ms": 91.180352,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.090432,
+          "mux_to_entry_ms": 4.701184,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.967168
+        },
+        {
+          "batch_id": 102,
+          "kernel_count": 353,
+          "entry_ns": 816855232,
+          "first_kernel_ns": 866267008,
+          "last_kernel_ns": 935790912,
+          "kernel_span_ms": 69.523904,
+          "kernel_union_ms": 68.423584,
+          "internal_kernel_gaps_ms": 1.10032,
+          "host_scope_ms": 27.083328,
+          "entry_to_first_kernel_ms": 49.411776,
+          "last_kernel_to_result_boundary_ms": 2.948352,
+          "source_age_at_first_kernel_ms": 76.91597900000001,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.07072,
+          "mux_to_entry_ms": 4.949216,
+          "entry_wait_overlapping_previous_inference_span_ms": 49.41024
+        },
+        {
+          "batch_id": 103,
+          "kernel_count": 353,
+          "entry_ns": 886399872,
+          "first_kernel_ns": 935792416,
+          "last_kernel_ns": 1005421600,
+          "kernel_span_ms": 69.629184,
+          "kernel_union_ms": 68.527936,
+          "internal_kernel_gaps_ms": 1.101248,
+          "host_scope_ms": 26.283264,
+          "entry_to_first_kernel_ms": 49.392544,
+          "last_kernel_to_result_boundary_ms": 2.777984,
+          "source_age_at_first_kernel_ms": 104.774912,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.440864,
+          "mux_to_entry_ms": 5.10368,
+          "entry_wait_overlapping_previous_inference_span_ms": 49.39104
+        },
+        {
+          "batch_id": 104,
+          "kernel_count": 353,
+          "entry_ns": 956814496,
+          "first_kernel_ns": 1005423136,
+          "last_kernel_ns": 1074006240,
+          "kernel_span_ms": 68.583104,
+          "kernel_union_ms": 67.479648,
+          "internal_kernel_gaps_ms": 1.103456,
+          "host_scope_ms": 26.260864,
+          "entry_to_first_kernel_ms": 48.60864,
+          "last_kernel_to_result_boundary_ms": 2.766912,
+          "source_age_at_first_kernel_ms": 91.069387,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.11776,
+          "mux_to_entry_ms": 5.635104,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.607104
+        },
+        {
+          "batch_id": 105,
+          "kernel_count": 353,
+          "entry_ns": 1025630080,
+          "first_kernel_ns": 1074007744,
+          "last_kernel_ns": 1143665632,
+          "kernel_span_ms": 69.657888,
+          "kernel_union_ms": 68.565152,
+          "internal_kernel_gaps_ms": 1.092736,
+          "host_scope_ms": 25.810976,
+          "entry_to_first_kernel_ms": 48.377664,
+          "last_kernel_to_result_boundary_ms": 2.835488,
+          "source_age_at_first_kernel_ms": 117.99017599999999,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.077792,
+          "mux_to_entry_ms": 5.48816,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.37616
+        },
+        {
+          "batch_id": 106,
+          "kernel_count": 353,
+          "entry_ns": 1094989248,
+          "first_kernel_ns": 1143667200,
+          "last_kernel_ns": 1212615328,
+          "kernel_span_ms": 68.948128,
+          "kernel_union_ms": 67.841216,
+          "internal_kernel_gaps_ms": 1.106912,
+          "host_scope_ms": 25.202464,
+          "entry_to_first_kernel_ms": 48.677952,
+          "last_kernel_to_result_boundary_ms": 2.64064,
+          "source_age_at_first_kernel_ms": 104.316363,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.371136,
+          "mux_to_entry_ms": 5.92336,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.676384
+        },
+        {
+          "batch_id": 107,
+          "kernel_count": 353,
+          "entry_ns": 1163897280,
+          "first_kernel_ns": 1212616864,
+          "last_kernel_ns": 1281085120,
+          "kernel_span_ms": 68.468256,
+          "kernel_union_ms": 67.37136,
+          "internal_kernel_gaps_ms": 1.096896,
+          "host_scope_ms": 25.60608,
+          "entry_to_first_kernel_ms": 48.719584,
+          "last_kernel_to_result_boundary_ms": 2.761152,
+          "source_age_at_first_kernel_ms": 89.932566,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.156448,
+          "mux_to_entry_ms": 5.469568,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.718048
+        },
+        {
+          "batch_id": 108,
+          "kernel_count": 353,
+          "entry_ns": 1232470080,
+          "first_kernel_ns": 1281086688,
+          "last_kernel_ns": 1350190848,
+          "kernel_span_ms": 69.10416,
+          "kernel_union_ms": 68.009568,
+          "internal_kernel_gaps_ms": 1.094592,
+          "host_scope_ms": 26.368864,
+          "entry_to_first_kernel_ms": 48.616608,
+          "last_kernel_to_result_boundary_ms": 2.857984,
+          "source_age_at_first_kernel_ms": 116.735531,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.267104,
+          "mux_to_entry_ms": 5.277984,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.61504
+        },
+        {
+          "batch_id": 109,
+          "kernel_count": 353,
+          "entry_ns": 1301120576,
+          "first_kernel_ns": 1350192416,
+          "last_kernel_ns": 1418604800,
+          "kernel_span_ms": 68.412384,
+          "kernel_union_ms": 67.343936,
+          "internal_kernel_gaps_ms": 1.068448,
+          "host_scope_ms": 26.2192,
+          "entry_to_first_kernel_ms": 49.07184,
+          "last_kernel_to_result_boundary_ms": 2.91968,
+          "source_age_at_first_kernel_ms": 102.50767,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.214176,
+          "mux_to_entry_ms": 5.197344,
+          "entry_wait_overlapping_previous_inference_span_ms": 49.070272
+        },
+        {
+          "batch_id": 110,
+          "kernel_count": 353,
+          "entry_ns": 1370604608,
+          "first_kernel_ns": 1418606336,
+          "last_kernel_ns": 1487667840,
+          "kernel_span_ms": 69.061504,
+          "kernel_union_ms": 67.956768,
+          "internal_kernel_gaps_ms": 1.104736,
+          "host_scope_ms": 25.390944,
+          "entry_to_first_kernel_ms": 48.001728,
+          "last_kernel_to_result_boundary_ms": 2.874272,
+          "source_age_at_first_kernel_ms": 129.23844300000002,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.066208,
+          "mux_to_entry_ms": 5.725792,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.000192
+        },
+        {
+          "batch_id": 111,
+          "kernel_count": 353,
+          "entry_ns": 1438316064,
+          "first_kernel_ns": 1487669344,
+          "last_kernel_ns": 1556720160,
+          "kernel_span_ms": 69.050816,
+          "kernel_union_ms": 67.95392,
+          "internal_kernel_gaps_ms": 1.096896,
+          "host_scope_ms": 25.974848,
+          "entry_to_first_kernel_ms": 49.35328,
+          "last_kernel_to_result_boundary_ms": 2.839264,
+          "source_age_at_first_kernel_ms": 114.984982,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.498144,
+          "mux_to_entry_ms": 4.44304,
+          "entry_wait_overlapping_previous_inference_span_ms": 49.351776
+        },
+        {
+          "batch_id": 112,
+          "kernel_count": 353,
+          "entry_ns": 1507895840,
+          "first_kernel_ns": 1556721696,
+          "last_kernel_ns": 1625155168,
+          "kernel_span_ms": 68.433472,
+          "kernel_union_ms": 67.330592,
+          "internal_kernel_gaps_ms": 1.10288,
+          "host_scope_ms": 25.633024,
+          "entry_to_first_kernel_ms": 48.825856,
+          "last_kernel_to_result_boundary_ms": 2.832544,
+          "source_age_at_first_kernel_ms": 100.703936,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.14096,
+          "mux_to_entry_ms": 5.3456,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.82432
+        },
+        {
+          "batch_id": 113,
+          "kernel_count": 353,
+          "entry_ns": 1576367488,
+          "first_kernel_ns": 1625156800,
+          "last_kernel_ns": 1695093280,
+          "kernel_span_ms": 69.93648,
+          "kernel_union_ms": 68.836288,
+          "internal_kernel_gaps_ms": 1.100192,
+          "host_scope_ms": 25.877568,
+          "entry_to_first_kernel_ms": 48.789312,
+          "last_kernel_to_result_boundary_ms": 2.919424,
+          "source_age_at_first_kernel_ms": 127.472406,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.070592,
+          "mux_to_entry_ms": 4.774688,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.78768
+        },
+        {
+          "batch_id": 114,
+          "kernel_count": 353,
+          "entry_ns": 1645767712,
+          "first_kernel_ns": 1695094848,
+          "last_kernel_ns": 1763611488,
+          "kernel_span_ms": 68.51664,
+          "kernel_union_ms": 67.40576,
+          "internal_kernel_gaps_ms": 1.11088,
+          "host_scope_ms": 26.233408,
+          "entry_to_first_kernel_ms": 49.327136,
+          "last_kernel_to_result_boundary_ms": 2.950496,
+          "source_age_at_first_kernel_ms": 114.07718400000002,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.38912,
+          "mux_to_entry_ms": 5.444384,
+          "entry_wait_overlapping_previous_inference_span_ms": 49.325568
+        },
+        {
+          "batch_id": 115,
+          "kernel_count": 353,
+          "entry_ns": 1715371904,
+          "first_kernel_ns": 1763613024,
+          "last_kernel_ns": 1831623872,
+          "kernel_span_ms": 68.010848,
+          "kernel_union_ms": 66.917152,
+          "internal_kernel_gaps_ms": 1.093696,
+          "host_scope_ms": 25.617632,
+          "entry_to_first_kernel_ms": 48.24112,
+          "last_kernel_to_result_boundary_ms": 3.746496,
+          "source_age_at_first_kernel_ms": 140.928374,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.17376,
+          "mux_to_entry_ms": 5.313216,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.239584
+        },
+        {
+          "batch_id": 116,
+          "kernel_count": 353,
+          "entry_ns": 1783799232,
+          "first_kernel_ns": 1831625408,
+          "last_kernel_ns": 1900818976,
+          "kernel_span_ms": 69.193568,
+          "kernel_union_ms": 68.089536,
+          "internal_kernel_gaps_ms": 1.104032,
+          "host_scope_ms": 26.20848,
+          "entry_to_first_kernel_ms": 47.826176,
+          "last_kernel_to_result_boundary_ms": 2.799616,
+          "source_age_at_first_kernel_ms": 125.60764799999998,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.116448,
+          "mux_to_entry_ms": 4.664576,
+          "entry_wait_overlapping_previous_inference_span_ms": 47.82464
+        },
+        {
+          "batch_id": 117,
+          "kernel_count": 353,
+          "entry_ns": 1852633568,
+          "first_kernel_ns": 1900820512,
+          "last_kernel_ns": 1969890944,
+          "kernel_span_ms": 69.070432,
+          "kernel_union_ms": 67.947584,
+          "internal_kernel_gaps_ms": 1.122848,
+          "host_scope_ms": 26.50688,
+          "entry_to_first_kernel_ms": 48.186944,
+          "last_kernel_to_result_boundary_ms": 2.94928,
+          "source_age_at_first_kernel_ms": 111.469195,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.180704,
+          "mux_to_entry_ms": 4.404448,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.185408
+        },
+        {
+          "batch_id": 118,
+          "kernel_count": 353,
+          "entry_ns": 1920527744,
+          "first_kernel_ns": 1969892480,
+          "last_kernel_ns": 2039052480,
+          "kernel_span_ms": 69.16,
+          "kernel_union_ms": 68.04912,
+          "internal_kernel_gaps_ms": 1.11088,
+          "host_scope_ms": 26.196544,
+          "entry_to_first_kernel_ms": 49.364736,
+          "last_kernel_to_result_boundary_ms": 2.88416,
+          "source_age_at_first_kernel_ms": 138.874496,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.295904,
+          "mux_to_entry_ms": 4.616448,
+          "entry_wait_overlapping_previous_inference_span_ms": 49.3632
+        },
+        {
+          "batch_id": 119,
+          "kernel_count": 353,
+          "entry_ns": 1990075328,
+          "first_kernel_ns": 2039054016,
+          "last_kernel_ns": 2108096384,
+          "kernel_span_ms": 69.042368,
+          "kernel_union_ms": 67.945088,
+          "internal_kernel_gaps_ms": 1.09728,
+          "host_scope_ms": 26.267616,
+          "entry_to_first_kernel_ms": 48.978688,
+          "last_kernel_to_result_boundary_ms": 2.826016,
+          "source_age_at_first_kernel_ms": 124.70305099999999,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.087392,
+          "mux_to_entry_ms": 5.234336,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.977152
+        },
+        {
+          "batch_id": 120,
+          "kernel_count": 353,
+          "entry_ns": 2059242560,
+          "first_kernel_ns": 2108097920,
+          "last_kernel_ns": 2178128288,
+          "kernel_span_ms": 70.030368,
+          "kernel_union_ms": 68.918496,
+          "internal_kernel_gaps_ms": 1.111872,
+          "host_scope_ms": 25.408544,
+          "entry_to_first_kernel_ms": 48.85536,
+          "last_kernel_to_result_boundary_ms": 2.850592,
+          "source_age_at_first_kernel_ms": 152.08032,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.070624,
+          "mux_to_entry_ms": 5.330656,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.853824
+        },
+        {
+          "batch_id": 121,
+          "kernel_count": 353,
+          "entry_ns": 2128733824,
+          "first_kernel_ns": 2178129824,
+          "last_kernel_ns": 2247226144,
+          "kernel_span_ms": 69.09632,
+          "kernel_union_ms": 67.996512,
+          "internal_kernel_gaps_ms": 1.099808,
+          "host_scope_ms": 26.427232,
+          "entry_to_first_kernel_ms": 49.396,
+          "last_kernel_to_result_boundary_ms": 3.054848,
+          "source_age_at_first_kernel_ms": 138.778539,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.380832,
+          "mux_to_entry_ms": 5.54208,
+          "entry_wait_overlapping_previous_inference_span_ms": 49.394464
+        },
+        {
+          "batch_id": 122,
+          "kernel_count": 353,
+          "entry_ns": 2198327840,
+          "first_kernel_ns": 2247227712,
+          "last_kernel_ns": 2316344640,
+          "kernel_span_ms": 69.116928,
+          "kernel_union_ms": 68.042528,
+          "internal_kernel_gaps_ms": 1.0744,
+          "host_scope_ms": 24.846368,
+          "entry_to_first_kernel_ms": 48.899872,
+          "last_kernel_to_result_boundary_ms": 2.585312,
+          "source_age_at_first_kernel_ms": 124.543446,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.061856,
+          "mux_to_entry_ms": 5.414528,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.898304
+        },
+        {
+          "batch_id": 123,
+          "kernel_count": 353,
+          "entry_ns": 2268402016,
+          "first_kernel_ns": 2316346144,
+          "last_kernel_ns": 2384963072,
+          "kernel_span_ms": 68.616928,
+          "kernel_union_ms": 67.454336,
+          "internal_kernel_gaps_ms": 1.162592,
+          "host_scope_ms": 24.971168,
+          "entry_to_first_kernel_ms": 47.944128,
+          "last_kernel_to_result_boundary_ms": 2.774784,
+          "source_age_at_first_kernel_ms": 151.994987,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.094464,
+          "mux_to_entry_ms": 5.39632,
+          "entry_wait_overlapping_previous_inference_span_ms": 47.942624
+        },
+        {
+          "batch_id": 124,
+          "kernel_count": 353,
+          "entry_ns": 2336238048,
+          "first_kernel_ns": 2384964608,
+          "last_kernel_ns": 2453789792,
+          "kernel_span_ms": 68.825184,
+          "kernel_union_ms": 67.712864,
+          "internal_kernel_gaps_ms": 1.11232,
+          "host_scope_ms": 24.877856,
+          "entry_to_first_kernel_ms": 48.72656,
+          "last_kernel_to_result_boundary_ms": 4.144224,
+          "source_age_at_first_kernel_ms": 137.280246,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.221248,
+          "mux_to_entry_ms": 5.377472,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.725024
+        },
+        {
+          "batch_id": 125,
+          "kernel_count": 353,
+          "entry_ns": 2404661120,
+          "first_kernel_ns": 2453791296,
+          "last_kernel_ns": 2522911968,
+          "kernel_span_ms": 69.120672,
+          "kernel_union_ms": 68.074816,
+          "internal_kernel_gaps_ms": 1.045856,
+          "host_scope_ms": 25.928096,
+          "entry_to_first_kernel_ms": 49.130176,
+          "last_kernel_to_result_boundary_ms": 2.894528,
+          "source_age_at_first_kernel_ms": 164.440491,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.262528,
+          "mux_to_entry_ms": 4.568064,
+          "entry_wait_overlapping_previous_inference_span_ms": 49.128672
+        },
+        {
+          "batch_id": 126,
+          "kernel_count": 353,
+          "entry_ns": 2474690656,
+          "first_kernel_ns": 2522913504,
+          "last_kernel_ns": 2592099776,
+          "kernel_span_ms": 69.186272,
+          "kernel_union_ms": 68.073696,
+          "internal_kernel_gaps_ms": 1.112576,
+          "host_scope_ms": 25.361888,
+          "entry_to_first_kernel_ms": 48.222848,
+          "last_kernel_to_result_boundary_ms": 2.867648,
+          "source_age_at_first_kernel_ms": 150.228886,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.222176,
+          "mux_to_entry_ms": 4.14,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.221312
+        },
+        {
+          "batch_id": 127,
+          "kernel_count": 353,
+          "entry_ns": 2543507680,
+          "first_kernel_ns": 2592101408,
+          "last_kernel_ns": 2660337472,
+          "kernel_span_ms": 68.236064,
+          "kernel_union_ms": 67.135744,
+          "internal_kernel_gaps_ms": 1.10032,
+          "host_scope_ms": 25.393472,
+          "entry_to_first_kernel_ms": 48.593728,
+          "last_kernel_to_result_boundary_ms": 2.85168,
+          "source_age_at_first_kernel_ms": 136.083744,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.077152,
+          "mux_to_entry_ms": 5.627072,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.592096
+        },
+        {
+          "batch_id": 128,
+          "kernel_count": 353,
+          "entry_ns": 2612311360,
+          "first_kernel_ns": 2660338976,
+          "last_kernel_ns": 2730190880,
+          "kernel_span_ms": 69.851904,
+          "kernel_union_ms": 68.741952,
+          "internal_kernel_gaps_ms": 1.109952,
+          "host_scope_ms": 24.714272,
+          "entry_to_first_kernel_ms": 48.027616,
+          "last_kernel_to_result_boundary_ms": 2.916128,
+          "source_age_at_first_kernel_ms": 162.654294,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.08752,
+          "mux_to_entry_ms": 5.224064,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.026112
+        },
+        {
+          "batch_id": 129,
+          "kernel_count": 353,
+          "entry_ns": 2681324320,
+          "first_kernel_ns": 2730192416,
+          "last_kernel_ns": 2799432160,
+          "kernel_span_ms": 69.239744,
+          "kernel_union_ms": 68.1408,
+          "internal_kernel_gaps_ms": 1.098944,
+          "host_scope_ms": 24.663008,
+          "entry_to_first_kernel_ms": 48.868096,
+          "last_kernel_to_result_boundary_ms": 2.653024,
+          "source_age_at_first_kernel_ms": 149.174784,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.127616,
+          "mux_to_entry_ms": 4.868448,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.86656
+        },
+        {
+          "batch_id": 130,
+          "kernel_count": 353,
+          "entry_ns": 2750788480,
+          "first_kernel_ns": 2799433664,
+          "last_kernel_ns": 2867733504,
+          "kernel_span_ms": 68.29984,
+          "kernel_union_ms": 67.203392,
+          "internal_kernel_gaps_ms": 1.096448,
+          "host_scope_ms": 25.558624,
+          "entry_to_first_kernel_ms": 48.645184,
+          "last_kernel_to_result_boundary_ms": 2.790912,
+          "source_age_at_first_kernel_ms": 93.415648,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.10064,
+          "mux_to_entry_ms": 5.251296,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.64368
+        },
+        {
+          "batch_id": 131,
+          "kernel_count": 353,
+          "entry_ns": 2819154528,
+          "first_kernel_ns": 2867735072,
+          "last_kernel_ns": 2936728416,
+          "kernel_span_ms": 68.993344,
+          "kernel_union_ms": 67.953536,
+          "internal_kernel_gaps_ms": 1.039808,
+          "host_scope_ms": 24.5704,
+          "entry_to_first_kernel_ms": 48.580544,
+          "last_kernel_to_result_boundary_ms": 2.90272,
+          "source_age_at_first_kernel_ms": 78.383851,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.27984,
+          "mux_to_entry_ms": 5.319008,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.578976
+        },
+        {
+          "batch_id": 132,
+          "kernel_count": 353,
+          "entry_ns": 2887867584,
+          "first_kernel_ns": 2936729952,
+          "last_kernel_ns": 3006007936,
+          "kernel_span_ms": 69.277984,
+          "kernel_union_ms": 68.175776,
+          "internal_kernel_gaps_ms": 1.102208,
+          "host_scope_ms": 24.595264,
+          "entry_to_first_kernel_ms": 48.862368,
+          "last_kernel_to_result_boundary_ms": 2.90544,
+          "source_age_at_first_kernel_ms": 105.71264,
+          "streams": [
+            51
+          ],
+          "claim_to_mux_ms": 10.105824,
+          "mux_to_entry_ms": 5.339424,
+          "entry_wait_overlapping_previous_inference_span_ms": 48.860832
+        }
+      ],
+      "limitations": [
+        "Profiler timings are diagnostic, not formal FPS or P99",
+        "Self scope ends after output copy; native result boundary is result-probe entry",
+        "Native batch association uses SDK buffer_process ID; seven warmups and no pre-infer drops required",
+        "GPU trace does not measure hardware JPEG decoder/VIC utilization or DRAM bandwidth"
+      ]
+    }
+  }
+}

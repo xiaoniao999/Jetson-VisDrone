@@ -1,0 +1,515 @@
+{
+  "experiment": "V012",
+  "diagnostic_only": true,
+  "model_changed": false,
+  "trace_window_ns": [
+    32261856,
+    8066841696
+  ],
+  "trace_seconds": 8.03457984,
+  "raw_window": {
+    "begin_raw_ns": 820729075723456,
+    "end_raw_ns": 820737110300800,
+    "stages": {
+      "Video/CaptureRead": {
+        "count": 772,
+        "cpu_ms": 90.749952,
+        "wall_ms": 16388.153728
+      },
+      "Video/JpegDecode": {
+        "count": 772,
+        "cpu_ms": 14761.676544,
+        "wall_ms": 14941.704672
+      },
+      "Video/BgrCopy": {
+        "count": 772,
+        "cpu_ms": 761.999104,
+        "wall_ms": 773.542496
+      },
+      "Video/PrepareBatch": {
+        "count": 114,
+        "cpu_ms": 1882.086336,
+        "wall_ms": 1963.548448
+      },
+      "Video/WaitPrepared": {
+        "count": 115,
+        "cpu_ms": 0.323296,
+        "wall_ms": 9.821792
+      },
+      "Video/InferenceCall": {
+        "count": 113,
+        "cpu_ms": 250.05856,
+        "wall_ms": 7980.35328
+      },
+      "Video/OutputCopy": {
+        "count": 113,
+        "cpu_ms": 33.288512,
+        "wall_ms": 34.254112
+      },
+      "Video/ResultBatch": {
+        "count": 114,
+        "cpu_ms": 388.710688,
+        "wall_ms": 407.193216
+      },
+      "Video/Nms": {
+        "count": 448,
+        "cpu_ms": 178.698464,
+        "wall_ms": 185.928832
+      },
+      "Video/DetectionLog": {
+        "count": 448,
+        "cpu_ms": 187.965664,
+        "wall_ms": 200.919488
+      }
+    }
+  },
+  "complete_inference_batches": 113,
+  "graph_api_count": 113,
+  "kernel_count": 39889,
+  "kernels_per_graph": [
+    353
+  ],
+  "copy_count": 226,
+  "kernel_union_ms": 7681.349184,
+  "gpu_activity_union_ms": 7767.899648,
+  "kernel_coverage_percent": 95.60362006434427,
+  "gpu_activity_coverage_percent": 96.68084458290727,
+  "device_uncovered_ms": 266.680192,
+  "gpu_work_overlapping_jpeg_percent": 51.80852058298887,
+  "batch_metrics": {
+    "kernel_union_ms": {
+      "count": 113,
+      "mean": 67.97654145132744,
+      "p95": 69.318592,
+      "max": 69.87888
+    },
+    "kernel_span_ms": {
+      "count": 113,
+      "mean": 67.99366428318584,
+      "p95": 69.335744,
+      "max": 69.895936
+    },
+    "internal_kernel_gaps_ms": {
+      "count": 113,
+      "mean": 0.01712283185840708,
+      "p95": 0.017728,
+      "max": 0.01824
+    },
+    "graph_api_ms": {
+      "count": 113,
+      "mean": 1.8564089203539822,
+      "p95": 2.060928,
+      "max": 4.456704
+    },
+    "launch_start_to_first_kernel_ms": {
+      "count": 113,
+      "mean": 2.209932743362832,
+      "p95": 2.454624,
+      "max": 4.847424
+    },
+    "first_kernel_relative_to_api_end_ms": {
+      "count": 113,
+      "mean": 0.35352382300884955,
+      "p95": 0.428896,
+      "max": 0.510656
+    },
+    "graph_api_overlapping_kernel_ms": {
+      "count": 113,
+      "mean": 0.001247433628318584,
+      "p95": 0.011488,
+      "max": 0.015552
+    },
+    "gpu_union_ms": {
+      "count": 113,
+      "mean": 68.74247476106194,
+      "p95": 70.081984,
+      "max": 70.641824
+    }
+  },
+  "inter_batch_device_gap_ms": {
+    "count": 112,
+    "mean": 0.6876351428571429,
+    "p95": 0.847808,
+    "max": 3.075808
+  },
+  "cpu_stages": {
+    "Video/CaptureRead": {
+      "count": 772,
+      "cpu_ms": 90.749952,
+      "wall_ms": 16388.153728,
+      "mean_cpu_ms": 0.11755175129533678,
+      "mean_wall_ms": 21.22817840414508,
+      "equivalent_cpu_cores": 0.01129492543472365,
+      "gpu_overlap_ms": 4470.061856
+    },
+    "Video/JpegDecode": {
+      "count": 772,
+      "cpu_ms": 14761.676544,
+      "wall_ms": 14941.704672,
+      "mean_cpu_ms": 19.12134267357513,
+      "mean_wall_ms": 19.354539730569947,
+      "equivalent_cpu_cores": 1.837268584516597,
+      "gpu_overlap_ms": 4024.433888
+    },
+    "Video/BgrCopy": {
+      "count": 772,
+      "cpu_ms": 761.999104,
+      "wall_ms": 773.542496,
+      "mean_cpu_ms": 0.9870454715025907,
+      "mean_wall_ms": 1.0019980518134715,
+      "equivalent_cpu_cores": 0.09483997370055064,
+      "gpu_overlap_ms": 621.476928
+    },
+    "Video/PrepareBatch": {
+      "count": 114,
+      "cpu_ms": 1882.086336,
+      "wall_ms": 1963.548448,
+      "mean_cpu_ms": 16.509529263157894,
+      "mean_wall_ms": 17.224109192982457,
+      "equivalent_cpu_cores": 0.2342483313581504,
+      "gpu_overlap_ms": 1956.48864
+    },
+    "Video/WaitPrepared": {
+      "count": 115,
+      "cpu_ms": 0.323296,
+      "wall_ms": 9.821792,
+      "mean_cpu_ms": 0.002811269565217391,
+      "mean_wall_ms": 0.08540688695652174,
+      "equivalent_cpu_cores": 4.0238084239916925e-05,
+      "gpu_overlap_ms": 0.0
+    },
+    "Video/InferenceCall": {
+      "count": 113,
+      "cpu_ms": 250.05856,
+      "wall_ms": 7980.35328,
+      "mean_cpu_ms": 2.212907610619469,
+      "mean_wall_ms": 70.62259539823009,
+      "equivalent_cpu_cores": 0.03112280202103435,
+      "gpu_overlap_ms": 7767.899648
+    },
+    "Video/OutputCopy": {
+      "count": 113,
+      "cpu_ms": 33.288512,
+      "wall_ms": 34.254112,
+      "mean_cpu_ms": 0.2945886017699115,
+      "mean_wall_ms": 0.30313373451327436,
+      "equivalent_cpu_cores": 0.004143156581205723,
+      "gpu_overlap_ms": 0.0
+    },
+    "Video/ResultBatch": {
+      "count": 114,
+      "cpu_ms": 388.710688,
+      "wall_ms": 407.193216,
+      "mean_cpu_ms": 3.4097428771929823,
+      "mean_wall_ms": 3.571870315789474,
+      "equivalent_cpu_cores": 0.04837973067622261,
+      "gpu_overlap_ms": 233.472544
+    },
+    "Video/Nms": {
+      "count": 448,
+      "cpu_ms": 178.698464,
+      "wall_ms": 185.928832,
+      "mean_cpu_ms": 0.3988805,
+      "mean_wall_ms": 0.41501971428571427,
+      "equivalent_cpu_cores": 0.022241177892630165,
+      "gpu_overlap_ms": 103.25024
+    },
+    "Video/DetectionLog": {
+      "count": 448,
+      "cpu_ms": 187.965664,
+      "wall_ms": 200.919488,
+      "mean_cpu_ms": 0.4195662142857143,
+      "mean_wall_ms": 0.448481,
+      "equivalent_cpu_cores": 0.023394592640316986,
+      "gpu_overlap_ms": 116.095488
+    }
+  },
+  "top_kernels": [
+    {
+      "name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1_swish_execute_kernel_trt",
+      "count": 3616,
+      "total_ms": 1213.667776,
+      "share_of_summed_kernel_time": 0.15774765285432565
+    },
+    {
+      "name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_swish_execute_kernel_trt",
+      "count": 339,
+      "total_ms": 624.389376,
+      "share_of_summed_kernel_time": 0.08115561810151992
+    },
+    {
+      "name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_t1r3s3_swish_execute_kernel_trt",
+      "count": 2260,
+      "total_ms": 505.767872,
+      "share_of_summed_kernel_time": 0.06573767242966416
+    },
+    {
+      "name": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_simple_t1r1s1_linkable_execute_kernel_trt",
+      "count": 791,
+      "total_ms": 455.342592,
+      "share_of_summed_kernel_time": 0.059183597482780036
+    },
+    {
+      "name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f16_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_t1r3s3_execute_kernel_trt",
+      "count": 2260,
+      "total_ms": 453.939744,
+      "share_of_summed_kernel_time": 0.05900126094580718
+    },
+    {
+      "name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x256x64_stage4_warpsize2x4x1_g1_tensor16x8x32_t1r3s3_swish_execute_kernel_trt",
+      "count": 226,
+      "total_ms": 441.844352,
+      "share_of_summed_kernel_time": 0.0574291505741852
+    },
+    {
+      "name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_simple_t1r1s1_swish_execute_kernel_trt",
+      "count": 2599,
+      "total_ms": 350.600832,
+      "share_of_summed_kernel_time": 0.04556968507399322
+    },
+    {
+      "name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3_swish_execute_kernel_trt",
+      "count": 904,
+      "total_ms": 264.892192,
+      "share_of_summed_kernel_time": 0.03442962099987186
+    },
+    {
+      "name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8f16_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_t1r3s3_execute_kernel_trt",
+      "count": 1017,
+      "total_ms": 243.852704,
+      "share_of_summed_kernel_time": 0.03169499302763117
+    },
+    {
+      "name": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16_linkable_execute_kernel_trt",
+      "count": 113,
+      "total_ms": 243.423904,
+      "share_of_summed_kernel_time": 0.03163925932943011
+    },
+    {
+      "name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize256x64x64_stage4_warpsize4x1x1_g1_tensor16x8x32_swish_execute_kernel_trt",
+      "count": 113,
+      "total_ms": 233.490336,
+      "share_of_summed_kernel_time": 0.030348134140596856
+    },
+    {
+      "name": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x128x64_stage4_warpsize2x2x1_g1_tensor16x8x32_simple_t1r1s1",
+      "count": 565,
+      "total_ms": 173.911008,
+      "share_of_summed_kernel_time": 0.022604252877131553
+    }
+  ],
+  "jpeg_overlap_association": {
+    "eligible_nodes": 353,
+    "minimum_samples_per_group": 10,
+    "low_overlap_threshold": 0.2,
+    "high_overlap_threshold": 0.8,
+    "weighted_high_over_low_ratio": 1.0303961075387142,
+    "median_node_high_over_low_ratio": 1.001983008241701,
+    "causal": false
+  },
+  "application_counters": {
+    "decoded": 2880,
+    "selected": 1796,
+    "fresh": 1536,
+    "late": 0,
+    "planned_skip": 1084,
+    "overload": 244,
+    "expired_prepare": 0,
+    "expired_inference": 16
+  },
+  "phases": {
+    "before": {
+      "batches": 101,
+      "inference_ms": {
+        "count": 101,
+        "mean": 68.61672902970297,
+        "p95": 69.712192,
+        "max": 72.173056
+      }
+    },
+    "capture": {
+      "batches": 113,
+      "inference_ms": {
+        "count": 113,
+        "mean": 70.63503320353982,
+        "p95": 72.06656,
+        "max": 73.700576
+      }
+    },
+    "after": {
+      "batches": 109,
+      "inference_ms": {
+        "count": 109,
+        "mean": 68.9032208440367,
+        "p95": 70.147968,
+        "max": 70.43344
+      }
+    }
+  },
+  "largest_application_gaps": [
+    {
+      "previous_batch": 258,
+      "next_batch": 261,
+      "gap_ms": 2830.481184,
+      "next_submit_after_t0_s": 21.247344384
+    },
+    {
+      "previous_batch": 143,
+      "next_batch": 146,
+      "gap_ms": 350.143936,
+      "next_submit_after_t0_s": 10.394477056
+    },
+    {
+      "previous_batch": 146,
+      "next_batch": 147,
+      "gap_ms": 2.716224,
+      "next_submit_after_t0_s": 10.46614208
+    },
+    {
+      "previous_batch": 0,
+      "next_batch": 1,
+      "gap_ms": 1.299136,
+      "next_submit_after_t0_s": 0.1525272
+    }
+  ],
+  "clock_samples": [
+    {
+      "raw_ns": 820729318696768,
+      "cur_freq_hz": 1020000000,
+      "min_freq_hz": 306000000,
+      "max_freq_hz": 1020000000
+    },
+    {
+      "raw_ns": 820730324434176,
+      "cur_freq_hz": 1020000000,
+      "min_freq_hz": 306000000,
+      "max_freq_hz": 1020000000
+    },
+    {
+      "raw_ns": 820731329962592,
+      "cur_freq_hz": 1020000000,
+      "min_freq_hz": 306000000,
+      "max_freq_hz": 1020000000
+    },
+    {
+      "raw_ns": 820732335935040,
+      "cur_freq_hz": 1020000000,
+      "min_freq_hz": 306000000,
+      "max_freq_hz": 1020000000
+    },
+    {
+      "raw_ns": 820733341845664,
+      "cur_freq_hz": 1020000000,
+      "min_freq_hz": 306000000,
+      "max_freq_hz": 1020000000
+    },
+    {
+      "raw_ns": 820734347184032,
+      "cur_freq_hz": 1020000000,
+      "min_freq_hz": 306000000,
+      "max_freq_hz": 1020000000
+    },
+    {
+      "raw_ns": 820735353703712,
+      "cur_freq_hz": 1020000000,
+      "min_freq_hz": 306000000,
+      "max_freq_hz": 1020000000
+    },
+    {
+      "raw_ns": 820736359632352,
+      "cur_freq_hz": 1020000000,
+      "min_freq_hz": 306000000,
+      "max_freq_hz": 1020000000
+    }
+  ],
+  "diagnostics": [
+    {
+      "severity": 1,
+      "text": "Process was launched by the profiler, see /tmp/nvidia/nsight_systems/quadd_session_101791973/streams/pid_1791984_stdout.log and stderr.log for program output"
+    },
+    {
+      "severity": 1,
+      "text": "Common injection library initialized successfully."
+    },
+    {
+      "severity": 1,
+      "text": "Buffers holding CUDA trace data will be flushed on CudaProfilerStop() call. See --flush-on-cudaprofilerstop to control this behavior."
+    },
+    {
+      "severity": 1,
+      "text": "Loaded CUPTI library: /opt/nvidia/nsight-systems/2025.6.3/target-linux-sbsa-armv8/libcupti-sbsa.so.13.2"
+    },
+    {
+      "severity": 1,
+      "text": "CUDA injection initialized successfully."
+    },
+    {
+      "severity": 3,
+      "text": "CUDA device 0: Unified Memory trace is not supported by the current driver version or configuration."
+    },
+    {
+      "severity": 1,
+      "text": "NVTX injection initialized successfully."
+    },
+    {
+      "severity": 1,
+      "text": "Profiling has started."
+    },
+    {
+      "severity": 1,
+      "text": "Profiling started due to cudaProfilerStart API invoked in the application."
+    },
+    {
+      "severity": 2,
+      "text": "Not all NVTX events might have been collected."
+    },
+    {
+      "severity": 1,
+      "text": "Number of NVTX events collected: \t3784."
+    },
+    {
+      "severity": 2,
+      "text": "Not all CUDA events might have been collected."
+    },
+    {
+      "severity": 1,
+      "text": "Number of CUDA events collected: \t41020."
+    },
+    {
+      "severity": 2,
+      "text": "OS runtime libraries profiling might have not been started correctly."
+    },
+    {
+      "severity": 2,
+      "text": "No OS runtime libraries events collected. Does the process use OS runtime libraries?"
+    },
+    {
+      "severity": 1,
+      "text": "Profiling has stopped."
+    },
+    {
+      "severity": 1,
+      "text": "CUDA hardware tracing is not supported on this system. A legacy (software instrumented) trace was collected instead."
+    },
+    {
+      "severity": 1,
+      "text": "Number of CUPTI events produced: \t41630, CUPTI buffers: 50."
+    }
+  ],
+  "scope_notes": [
+    "Node tracing can distort host API and capture-boundary durations",
+    "CPU sums include full scopes entered before stop; NVTX/GPU joins use enclosed scopes",
+    "No hardware bandwidth counters or OS scheduling data; overlap is not causal contention evidence"
+  ],
+  "date": "2026-11-04",
+  "evidence_root": "/home/zls/workspace/Jetson-VisDrone/outputs/video_uvc_trace_20261104_v1",
+  "conclusion": "GPU kernel execution dominates; JPEG decode is the largest avoidable CPU work item. Prioritize optional compressed-frame sampling before JPEG decode; throughput benefit remains unproven.",
+  "next_candidate": {
+    "name": "sample latest owned JPEG at 15 Hz before decode",
+    "keep_current_mode_as_reference": true,
+    "model_changed": false,
+    "ideal_decode_work_reduction_percent": 37.5,
+    "ideal_jpeg_cpu_cores_saved": 0.6889757191937239,
+    "predicted_throughput_gain": null
+  }
+}

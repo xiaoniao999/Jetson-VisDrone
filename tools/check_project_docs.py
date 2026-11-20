@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the five primary documents, local links, Bash syntax and archive hashes.
+"""Check release documentation, portable links, Bash syntax and plugin source hashes.
 
 Does not execute documented commands or access external URLs.
 """
@@ -33,13 +33,10 @@ def anchors(text):
 
 def check(root):
     errors, link_count, blocks, commands = [], 0, 0, 0
-    active = {'README.md', *[str(p.relative_to(root)) for p in (root / 'docs').glob('*.md')]}
-    if active != set(PRIMARY) or list((root / 'docs/results').glob('*.md')):
-        errors.append(f'Expected only five primary Markdown documents, found {sorted(active)}')
-    paths = [root / name for name in PRIMARY] + [root / 'THIRD_PARTY.md']
-    # User-requested companion studies keep the five primary entry points intact.
-    paths += sorted((root / 'docs/reports').glob('*.md'))
-    paths += sorted((root / 'docs/archive').rglob('*.md'))
+    paths = sorted(set([root / name for name in PRIMARY]
+                       + list(root.glob('*.md'))
+                       + list((root / 'docs').rglob('*.md'))
+                       + list((root / 'plugins').rglob('*.md'))))
     for path in paths:
         if not path.is_file():
             errors.append(f'Missing document: {path.relative_to(root)}')
@@ -52,11 +49,18 @@ def check(root):
                 continue
             link_count += 1
             resolved = (path.parent / unquote(parsed.path)).resolve() if parsed.path else path
+            if not resolved.is_relative_to(root.resolve()):
+                errors.append(f'{path.relative_to(root)}: nonportable local link {target}')
+                continue
+            relative = resolved.relative_to(root.resolve())
+            if relative.parts and relative.parts[0] in {'outputs', 'models', '.local', '.venv', '.git'}:
+                errors.append(f'{path.relative_to(root)}: link to unpublished local asset {target}')
+                continue
             if not resolved.exists():
                 errors.append(f'{path.relative_to(root)}: broken link {target}')
             elif parsed.fragment and resolved.suffix == '.md' and unquote(parsed.fragment) not in anchors(resolved.read_text()):
                 errors.append(f'{path.relative_to(root)}: missing heading {target}')
-        if str(path.relative_to(root)) in PRIMARY:
+        if str(path.relative_to(root)) in (*PRIMARY, 'docs/release.md', 'plugins/README.md'):
             for script in re.findall(r'^```(?:bash|sh)\s*\n(.*?)^```\s*$', content, flags=re.M | re.S):
                 blocks += 1
                 result = subprocess.run(['bash', '-n'], input=script, text=True, capture_output=True)
@@ -66,18 +70,21 @@ def check(root):
                 commands += 1
                 if not (root / relative).is_file():
                     errors.append(f'{path.relative_to(root)}: missing documented tool {relative}')
-    archived = 0
-    for manifest in sorted((root / 'docs/archive').glob('*/manifest.json')):
-        for relative, expected in json.loads(manifest.read_text())['files_sha256'].items():
-            path = manifest.parent / relative
-            archived += 1
-            if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
-                errors.append(f'Archived bytes changed or missing: {path.relative_to(root)}')
+    source_count = 0
+    manifest = root / 'plugins/manifest.json'
+    if not manifest.is_file():
+        errors.append('Missing frozen plugin source manifest')
+    else:
+        for item in json.loads(manifest.read_text())['source_files']:
+            path = manifest.parent / item['path']
+            source_count += 1
+            if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != item['sha256']:
+                errors.append(f'Plugin source changed or missing: {path.relative_to(root)}')
     return dict(status='pass' if not errors else 'fail', primary_documents=list(PRIMARY),
                 documents_checked=len(paths), local_links_checked=link_count,
                 bash_blocks_syntax_checked=blocks, documented_tools_checked=commands,
-                archive_files_hash_verified=archived, errors=errors,
-                scope='Local links/headings, referenced tools, Bash syntax and immutable snapshot bytes; '
+                plugin_sources_hash_verified=source_count, errors=errors,
+                scope='Portable local links/headings, referenced tools, Bash syntax and frozen plugin source bytes; '
                       'commands were not executed; no external URL, GPU or inference validation')
 
 

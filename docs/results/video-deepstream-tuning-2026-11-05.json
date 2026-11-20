@@ -1,0 +1,831 @@
+{
+  "experiment": "D002",
+  "plan": {
+    "date": "2026-11-05",
+    "experiment": "D002",
+    "seconds_per_case": 120,
+    "order": [
+      "baseline15_a",
+      "compact15_a",
+      "compact15_b",
+      "baseline15_b",
+      "self15",
+      "compact12"
+    ],
+    "design": "A-B-B-A at 15Hz, then same-session self anchor and candidate 12Hz",
+    "candidate_changes": [
+      "I420 retained until selection; identical RGBA conversion after sampling",
+      "selected color pool four per stream instead of eight before sampling",
+      "scaling/tensor pools two instead of four; maximum two groups unchanged"
+    ],
+    "rejected": [
+      "startup malloc_trim recovered only about 1MiB",
+      "direct NV12 decoder caps incompatible with this I420 MJPEG output"
+    ],
+    "model_changed": false,
+    "raw_and_input_equivalence": "deferred_short02/move_color_contract.json, four source frames exact after slot association",
+    "memory_sampling": "existing VmRSS every second plus smaps_rollup every ten seconds for both frameworks",
+    "trace_evidence": "deferred_trace/trace_summary.json",
+    "trace_not_a_benchmark": true,
+    "power_clocks_changed": false,
+    "followup_order": [
+      "baseline12",
+      "pooled12"
+    ],
+    "followup_reason": "compact12 P99 129.803ms: deferred conversion may enter low-load critical path; compare same-session baseline against pool-only candidate, not blindly deploy the 15Hz profile"
+  },
+  "rows": [
+    {
+      "run": "/home/zhang/deep/outputs/tuning/baseline15_a",
+      "framework": "deepstream",
+      "detection_hz": 15,
+      "seconds": 120,
+      "fps": 58.31666666666667,
+      "fresh_input_window": 6998,
+      "age_ms": {
+        "mean": 200.28035233019406,
+        "p50": 200.647136,
+        "p95": 239.003947,
+        "p99": 248.152651,
+        "maximum": 257.211446
+      },
+      "candidate_loss": 188,
+      "candidate_loss_percent": 2.612562534741523,
+      "counters": {
+        "decoded": 11520,
+        "selected": 7196,
+        "planned_skip": 4324,
+        "overload": 188,
+        "expired_prepare": 0,
+        "expired_inference": 0,
+        "fresh": 7008,
+        "late": 0
+      },
+      "detections_per_result_mean": 61.42166095890411,
+      "zero_detection_results": 0,
+      "source_written": 11520,
+      "captured": 11520,
+      "source_unobserved": 0,
+      "resources": {
+        "detector": {
+          "cpu_equivalent_cores": 0.7163159216025192,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 11,
+          "smaps_rss_median_mib": 1084.515625,
+          "smaps_pss_median_mib": 1032.5927734375,
+          "smaps_read_mean_ms": 26.407889454545455,
+          "rss_median_mib": 2258.296875,
+          "rss_min_mib": 2258.2890625,
+          "rss_max_mib": 2258.296875,
+          "rss_first10_median_mib": 2258.296875,
+          "rss_last10_median_mib": 2258.296875
+        },
+        "sender": {
+          "cpu_equivalent_cores": 0.02242190058712555,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 11,
+          "smaps_rss_median_mib": 267.13671875,
+          "smaps_pss_median_mib": 262.2138671875,
+          "smaps_read_mean_ms": 12.116229818181818,
+          "rss_median_mib": 267.13671875,
+          "rss_min_mib": 266.8515625,
+          "rss_max_mib": 267.13671875,
+          "rss_first10_median_mib": 266.8515625,
+          "rss_last10_median_mib": 267.13671875
+        }
+      },
+      "board_ram_used_mb_median": 4181.0,
+      "input_power_mean_w": 21.77618181818182,
+      "input_power_max_w": 22.065,
+      "gpu_temperature_c": {
+        "min": 60.218,
+        "median": 67.8275,
+        "max": 70.906
+      },
+      "gpu_clock_hz": [
+        1020000000
+      ],
+      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_next60_20261031_v1/full_model/engines/m8_m2unary_l5/model.engine",
+      "engine_sha256_reference": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3",
+      "libraries": [
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so"
+      ],
+      "label": "baseline15_a"
+    },
+    {
+      "run": "/home/zhang/deep/outputs/tuning/compact15_a",
+      "framework": "deepstream",
+      "detection_hz": 15,
+      "seconds": 120,
+      "fps": 58.06666666666667,
+      "fresh_input_window": 6968,
+      "age_ms": {
+        "mean": 196.1958722901376,
+        "p50": 196.73199,
+        "p95": 234.76047,
+        "p99": 244.535926,
+        "maximum": 248.725366
+      },
+      "candidate_loss": 220,
+      "candidate_loss_percent": 3.0572540300166757,
+      "counters": {
+        "decoded": 11520,
+        "selected": 7196,
+        "planned_skip": 4324,
+        "overload": 220,
+        "expired_prepare": 0,
+        "expired_inference": 0,
+        "fresh": 6976,
+        "late": 0
+      },
+      "detections_per_result_mean": 61.38919151376147,
+      "zero_detection_results": 0,
+      "source_written": 11520,
+      "captured": 11520,
+      "source_unobserved": 0,
+      "resources": {
+        "detector": {
+          "cpu_equivalent_cores": 0.5892696616077864,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 11,
+          "smaps_rss_median_mib": 1086.65234375,
+          "smaps_pss_median_mib": 1034.7568359375,
+          "smaps_read_mean_ms": 26.941460363636363,
+          "rss_median_mib": 2154.205078125,
+          "rss_min_mib": 2154.14453125,
+          "rss_max_mib": 2154.20703125,
+          "rss_first10_median_mib": 2154.1640625,
+          "rss_last10_median_mib": 2154.20703125
+        },
+        "sender": {
+          "cpu_equivalent_cores": 0.02252392547463993,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 11,
+          "smaps_rss_median_mib": 267.16796875,
+          "smaps_pss_median_mib": 262.24609375,
+          "smaps_read_mean_ms": 12.415691636363636,
+          "rss_median_mib": 267.16796875,
+          "rss_min_mib": 266.8828125,
+          "rss_max_mib": 267.16796875,
+          "rss_first10_median_mib": 266.8828125,
+          "rss_last10_median_mib": 267.16796875
+        }
+      },
+      "board_ram_used_mb_median": 4085.0,
+      "input_power_mean_w": 21.91820909090909,
+      "input_power_max_w": 22.031,
+      "gpu_temperature_c": {
+        "min": 70.156,
+        "median": 72.17150000000001,
+        "max": 73.562
+      },
+      "gpu_clock_hz": [
+        1020000000
+      ],
+      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_next60_20261031_v1/full_model/engines/m8_m2unary_l5/model.engine",
+      "engine_sha256_reference": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3",
+      "libraries": [
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so"
+      ],
+      "label": "compact15_a"
+    },
+    {
+      "run": "/home/zhang/deep/outputs/tuning/compact15_b",
+      "framework": "deepstream",
+      "detection_hz": 15,
+      "seconds": 120,
+      "fps": 57.86666666666667,
+      "fresh_input_window": 6944,
+      "age_ms": {
+        "mean": 196.694574858458,
+        "p50": 196.458016,
+        "p95": 235.489611,
+        "p99": 244.182358,
+        "maximum": 248.872672
+      },
+      "candidate_loss": 244,
+      "candidate_loss_percent": 3.3907726514730405,
+      "counters": {
+        "decoded": 11520,
+        "selected": 7196,
+        "planned_skip": 4324,
+        "overload": 244,
+        "expired_prepare": 0,
+        "expired_inference": 0,
+        "fresh": 6952,
+        "late": 0
+      },
+      "detections_per_result_mean": 61.397871116225545,
+      "zero_detection_results": 0,
+      "source_written": 11520,
+      "captured": 11520,
+      "source_unobserved": 0,
+      "resources": {
+        "detector": {
+          "cpu_equivalent_cores": 0.5895437436723223,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 11,
+          "smaps_rss_median_mib": 1086.640625,
+          "smaps_pss_median_mib": 1034.7158203125,
+          "smaps_read_mean_ms": 26.932826181818182,
+          "rss_median_mib": 2154.16796875,
+          "rss_min_mib": 2154.11328125,
+          "rss_max_mib": 2154.171875,
+          "rss_first10_median_mib": 2154.12890625,
+          "rss_last10_median_mib": 2154.171875
+        },
+        "sender": {
+          "cpu_equivalent_cores": 0.022608141090263788,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 11,
+          "smaps_rss_median_mib": 298.98046875,
+          "smaps_pss_median_mib": 294.05859375,
+          "smaps_read_mean_ms": 10.065291636363636,
+          "rss_median_mib": 292.11328125,
+          "rss_min_mib": 266.88671875,
+          "rss_max_mib": 334.85546875,
+          "rss_first10_median_mib": 266.9765625,
+          "rss_last10_median_mib": 327.890625
+        }
+      },
+      "board_ram_used_mb_median": 4136.0,
+      "input_power_mean_w": 21.955281818181817,
+      "input_power_max_w": 22.109,
+      "gpu_temperature_c": {
+        "min": 72.375,
+        "median": 73.79650000000001,
+        "max": 74.781
+      },
+      "gpu_clock_hz": [
+        1020000000
+      ],
+      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_next60_20261031_v1/full_model/engines/m8_m2unary_l5/model.engine",
+      "engine_sha256_reference": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3",
+      "libraries": [
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so"
+      ],
+      "label": "compact15_b"
+    },
+    {
+      "run": "/home/zhang/deep/outputs/tuning/baseline15_b",
+      "framework": "deepstream",
+      "detection_hz": 15,
+      "seconds": 120,
+      "fps": 57.53333333333333,
+      "fresh_input_window": 6904,
+      "age_ms": {
+        "mean": 202.61842143402777,
+        "p50": 205.827542,
+        "p95": 236.986763,
+        "p99": 249.285046,
+        "maximum": 255.220502
+      },
+      "candidate_loss": 284,
+      "candidate_loss_percent": 3.946637020566982,
+      "counters": {
+        "decoded": 11520,
+        "selected": 7196,
+        "planned_skip": 4324,
+        "overload": 284,
+        "expired_prepare": 0,
+        "expired_inference": 0,
+        "fresh": 6912,
+        "late": 0
+      },
+      "detections_per_result_mean": 61.46050347222222,
+      "zero_detection_results": 0,
+      "source_written": 11520,
+      "captured": 11520,
+      "source_unobserved": 0,
+      "resources": {
+        "detector": {
+          "cpu_equivalent_cores": 0.7325950648366112,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 11,
+          "smaps_rss_median_mib": 1084.62890625,
+          "smaps_pss_median_mib": 1032.7255859375,
+          "smaps_read_mean_ms": 26.657492363636365,
+          "rss_median_mib": 2258.4296875,
+          "rss_min_mib": 2258.328125,
+          "rss_max_mib": 2258.4375,
+          "rss_first10_median_mib": 2258.3359375,
+          "rss_last10_median_mib": 2258.4375
+        },
+        "sender": {
+          "cpu_equivalent_cores": 0.02325552715227887,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 11,
+          "smaps_rss_median_mib": 310.5234375,
+          "smaps_pss_median_mib": 305.61328125,
+          "smaps_read_mean_ms": 9.458699636363637,
+          "rss_median_mib": 310.5234375,
+          "rss_min_mib": 269.65625,
+          "rss_max_mib": 345.6015625,
+          "rss_first10_median_mib": 275.51171875,
+          "rss_last10_median_mib": 342.08203125
+        }
+      },
+      "board_ram_used_mb_median": 4266,
+      "input_power_mean_w": 22.01475229357798,
+      "input_power_max_w": 22.109,
+      "gpu_temperature_c": {
+        "min": 73.343,
+        "median": 74.5,
+        "max": 75.156
+      },
+      "gpu_clock_hz": [
+        1020000000
+      ],
+      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_next60_20261031_v1/full_model/engines/m8_m2unary_l5/model.engine",
+      "engine_sha256_reference": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3",
+      "libraries": [
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so"
+      ],
+      "label": "baseline15_b"
+    },
+    {
+      "run": "/home/zhang/deep/outputs/tuning/self15",
+      "framework": "self",
+      "detection_hz": 15,
+      "seconds": 120,
+      "fps": 56.49166666666667,
+      "fresh_input_window": 6779,
+      "age_ms": {
+        "mean": 213.7030815376455,
+        "p50": 213.38927,
+        "p95": 251.727104,
+        "p99": 260.798902,
+        "maximum": 270.641003
+      },
+      "candidate_loss": 409,
+      "candidate_loss_percent": 5.683713173985548,
+      "counters": {
+        "decoded": 11520,
+        "selected": 7196,
+        "planned_skip": 4324,
+        "overload": 408,
+        "expired_prepare": 0,
+        "expired_inference": 1,
+        "fresh": 6787,
+        "late": 0
+      },
+      "detections_per_result_mean": 61.794607337557096,
+      "zero_detection_results": 0,
+      "source_written": 11520,
+      "captured": 11520,
+      "source_unobserved": 0,
+      "resources": {
+        "detector": {
+          "cpu_equivalent_cores": 2.4474979132435575,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 11,
+          "smaps_rss_median_mib": 644.0859375,
+          "smaps_pss_median_mib": 604.982421875,
+          "smaps_read_mean_ms": 21.950504727272726,
+          "rss_median_mib": 925.33984375,
+          "rss_min_mib": 912.3046875,
+          "rss_max_mib": 938.28515625,
+          "rss_first10_median_mib": 925.07421875,
+          "rss_last10_median_mib": 925.3515625
+        },
+        "sender": {
+          "cpu_equivalent_cores": 0.026055821745022266,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 11,
+          "smaps_rss_median_mib": 309.703125,
+          "smaps_pss_median_mib": 304.1650390625,
+          "smaps_read_mean_ms": 9.03305309090909,
+          "rss_median_mib": 309.703125,
+          "rss_min_mib": 269.12890625,
+          "rss_max_mib": 344.828125,
+          "rss_first10_median_mib": 274.89453125,
+          "rss_last10_median_mib": 344.828125
+        }
+      },
+      "board_ram_used_mb_median": 3540,
+      "input_power_mean_w": 22.12816513761468,
+      "input_power_max_w": 22.227,
+      "gpu_temperature_c": {
+        "min": 73.906,
+        "median": 75.218,
+        "max": 76.125
+      },
+      "gpu_clock_hz": [
+        1020000000
+      ],
+      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_next60_20261031_v1/full_model/engines/m8_m2unary_l5/model.engine",
+      "engine_sha256_reference": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3",
+      "libraries": [
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so"
+      ],
+      "label": "self15"
+    },
+    {
+      "run": "/home/zhang/deep/outputs/tuning/compact12",
+      "framework": "deepstream",
+      "detection_hz": 12,
+      "seconds": 120,
+      "fps": 47.93333333333333,
+      "fresh_input_window": 5752,
+      "age_ms": {
+        "mean": 126.30677705976372,
+        "p50": 126.16288,
+        "p95": 128.551776,
+        "p99": 129.802955,
+        "maximum": 151.981579
+      },
+      "candidate_loss": 0,
+      "candidate_loss_percent": 0.0,
+      "counters": {
+        "decoded": 11520,
+        "selected": 5756,
+        "planned_skip": 5764,
+        "overload": 0,
+        "expired_prepare": 0,
+        "expired_inference": 0,
+        "fresh": 5756,
+        "late": 0
+      },
+      "detections_per_result_mean": 61.394544822793605,
+      "zero_detection_results": 0,
+      "source_written": 11520,
+      "captured": 11520,
+      "source_unobserved": 0,
+      "resources": {
+        "detector": {
+          "cpu_equivalent_cores": 0.4684904953824174,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 11,
+          "smaps_rss_median_mib": 1085.7890625,
+          "smaps_pss_median_mib": 1033.775390625,
+          "smaps_read_mean_ms": 24.717754181818183,
+          "rss_median_mib": 2153.2265625,
+          "rss_min_mib": 2153.0703125,
+          "rss_max_mib": 2153.2265625,
+          "rss_first10_median_mib": 2153.185546875,
+          "rss_last10_median_mib": 2153.2265625
+        },
+        "sender": {
+          "cpu_equivalent_cores": 0.02060701672954969,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 11,
+          "smaps_rss_median_mib": 310.55078125,
+          "smaps_pss_median_mib": 305.62890625,
+          "smaps_read_mean_ms": 9.155607272727273,
+          "rss_median_mib": 310.55078125,
+          "rss_min_mib": 275.5546875,
+          "rss_max_mib": 345.61328125,
+          "rss_first10_median_mib": 275.5546875,
+          "rss_last10_median_mib": 345.61328125
+        }
+      },
+      "board_ram_used_mb_median": 4185.5,
+      "input_power_mean_w": 19.578027272727272,
+      "input_power_max_w": 20.0,
+      "gpu_temperature_c": {
+        "min": 72.875,
+        "median": 73.531,
+        "max": 74.187
+      },
+      "gpu_clock_hz": [
+        1020000000
+      ],
+      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_next60_20261031_v1/full_model/engines/m8_m2unary_l5/model.engine",
+      "engine_sha256_reference": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3",
+      "libraries": [
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so"
+      ],
+      "label": "compact12"
+    },
+    {
+      "run": "/home/zhang/deep/outputs/tuning/baseline12",
+      "framework": "deepstream",
+      "detection_hz": 12,
+      "seconds": 120,
+      "fps": 47.96666666666667,
+      "fresh_input_window": 5756,
+      "age_ms": {
+        "mean": 115.78143666782488,
+        "p50": 115.632203,
+        "p95": 117.359158,
+        "p99": 118.360587,
+        "maximum": 165.797163
+      },
+      "candidate_loss": 0,
+      "candidate_loss_percent": 0.0,
+      "counters": {
+        "decoded": 11520,
+        "selected": 5756,
+        "planned_skip": 5764,
+        "overload": 0,
+        "expired_prepare": 0,
+        "expired_inference": 0,
+        "fresh": 5756,
+        "late": 0
+      },
+      "detections_per_result_mean": 61.394544822793605,
+      "zero_detection_results": 0,
+      "source_written": 11520,
+      "captured": 11520,
+      "source_unobserved": 0,
+      "resources": {
+        "detector": {
+          "cpu_equivalent_cores": 0.5060870396468437,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 11,
+          "smaps_rss_median_mib": 1082.29296875,
+          "smaps_pss_median_mib": 1030.4619140625,
+          "smaps_read_mean_ms": 22.789707636363637,
+          "rss_median_mib": 2256.20703125,
+          "rss_min_mib": 2256.1953125,
+          "rss_max_mib": 2256.28515625,
+          "rss_first10_median_mib": 2256.19921875,
+          "rss_last10_median_mib": 2256.21875
+        },
+        "sender": {
+          "cpu_equivalent_cores": 0.01978398263436589,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 11,
+          "smaps_rss_median_mib": 267.18359375,
+          "smaps_pss_median_mib": 262.2734375,
+          "smaps_read_mean_ms": 11.966775272727272,
+          "rss_median_mib": 267.18359375,
+          "rss_min_mib": 266.8984375,
+          "rss_max_mib": 267.18359375,
+          "rss_first10_median_mib": 266.8984375,
+          "rss_last10_median_mib": 267.18359375
+        }
+      },
+      "board_ram_used_mb_median": 4262.0,
+      "input_power_mean_w": 19.162172727272726,
+      "input_power_max_w": 19.526,
+      "gpu_temperature_c": {
+        "min": 61.437,
+        "median": 67.5775,
+        "max": 69.656
+      },
+      "gpu_clock_hz": [
+        1020000000
+      ],
+      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_next60_20261031_v1/full_model/engines/m8_m2unary_l5/model.engine",
+      "engine_sha256_reference": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3",
+      "libraries": [
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so"
+      ],
+      "label": "baseline12"
+    },
+    {
+      "run": "/home/zhang/deep/outputs/tuning/pooled12",
+      "framework": "deepstream",
+      "detection_hz": 12,
+      "seconds": 120,
+      "fps": 47.96666666666667,
+      "fresh_input_window": 5756,
+      "age_ms": {
+        "mean": 116.02880820917304,
+        "p50": 115.944502,
+        "p95": 117.595702,
+        "p99": 118.570848,
+        "maximum": 138.23792
+      },
+      "candidate_loss": 0,
+      "candidate_loss_percent": 0.0,
+      "counters": {
+        "decoded": 11520,
+        "selected": 5756,
+        "planned_skip": 5764,
+        "overload": 0,
+        "expired_prepare": 0,
+        "expired_inference": 0,
+        "fresh": 5756,
+        "late": 0
+      },
+      "detections_per_result_mean": 61.394544822793605,
+      "zero_detection_results": 0,
+      "source_written": 11520,
+      "captured": 11520,
+      "source_unobserved": 0,
+      "resources": {
+        "detector": {
+          "cpu_equivalent_cores": 0.5112054121509172,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 11,
+          "smaps_rss_median_mib": 1082.2109375,
+          "smaps_pss_median_mib": 1030.388671875,
+          "smaps_read_mean_ms": 22.657408,
+          "rss_median_mib": 2206.1171875,
+          "rss_min_mib": 2206.1015625,
+          "rss_max_mib": 2206.203125,
+          "rss_first10_median_mib": 2206.109375,
+          "rss_last10_median_mib": 2206.203125
+        },
+        "sender": {
+          "cpu_equivalent_cores": 0.020034714613645463,
+          "rss_counter_source": "/proc/PID/status VmRSS, approximate; use smaps fields for page-table totals",
+          "smaps_samples": 11,
+          "smaps_rss_median_mib": 267.18359375,
+          "smaps_pss_median_mib": 262.2734375,
+          "smaps_read_mean_ms": 11.882408727272727,
+          "rss_median_mib": 267.18359375,
+          "rss_min_mib": 266.8984375,
+          "rss_max_mib": 267.18359375,
+          "rss_first10_median_mib": 266.8984375,
+          "rss_last10_median_mib": 267.18359375
+        }
+      },
+      "board_ram_used_mb_median": 4235.0,
+      "input_power_mean_w": 19.424036363636365,
+      "input_power_max_w": 19.767,
+      "gpu_temperature_c": {
+        "min": 68.812,
+        "median": 70.23400000000001,
+        "max": 71.125
+      },
+      "gpu_clock_hz": [
+        1020000000
+      ],
+      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_next60_20261031_v1/full_model/engines/m8_m2unary_l5/model.engine",
+      "engine_sha256_reference": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3",
+      "libraries": [
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so"
+      ],
+      "label": "pooled12"
+    }
+  ],
+  "groups": {
+    "baseline15": {
+      "runs": [
+        "baseline15_a",
+        "baseline15_b"
+      ],
+      "fps_mean": 57.925,
+      "fps_range": [
+        57.53333333333333,
+        58.31666666666667
+      ],
+      "p99_run_mean_ms": 248.71884849999998,
+      "total_candidate_loss": 472,
+      "cpu_cores_mean": 0.7244554932195653,
+      "vmrss_run_median_mean_mib": 2258.36328125,
+      "smaps_rss_run_median_mean_mib": 1084.572265625,
+      "pss_run_median_mean_mib": 1032.6591796875
+    },
+    "compact15": {
+      "runs": [
+        "compact15_a",
+        "compact15_b"
+      ],
+      "fps_mean": 57.96666666666667,
+      "fps_range": [
+        57.86666666666667,
+        58.06666666666667
+      ],
+      "p99_run_mean_ms": 244.359142,
+      "total_candidate_loss": 464,
+      "cpu_cores_mean": 0.5894067026400543,
+      "vmrss_run_median_mean_mib": 2154.1865234375,
+      "smaps_rss_run_median_mean_mib": 1086.646484375,
+      "pss_run_median_mean_mib": 1034.736328125
+    }
+  },
+  "normal_load": {
+    "compact12": {
+      "fps": 47.93333333333333,
+      "p99_ms": 129.802955,
+      "cpu_cores": 0.4684904953824174,
+      "vmrss_mib": 2153.2265625,
+      "page_rss_mib": 1085.7890625
+    },
+    "baseline12": {
+      "fps": 47.96666666666667,
+      "p99_ms": 118.360587,
+      "cpu_cores": 0.5060870396468437,
+      "vmrss_mib": 2256.20703125,
+      "page_rss_mib": 1082.29296875
+    },
+    "pooled12": {
+      "fps": 47.96666666666667,
+      "p99_ms": 118.570848,
+      "cpu_cores": 0.5112054121509172,
+      "vmrss_mib": 2206.1171875,
+      "page_rss_mib": 1082.2109375
+    }
+  },
+  "candidate_minus_baseline": {
+    "fps_percent": 0.07193209610127926,
+    "p99_ms": -4.359706499999987,
+    "cpu_percent": -18.641419913780798,
+    "smaps_rss_mib": 2.07421875,
+    "pss_mib": 2.0771484375
+  },
+  "limitations": [
+    "Two repetitions per DeepStream 15Hz condition, no confidence interval",
+    "smaps/PSS covers process CPU mappings, not all device/DMA allocations",
+    "VmRSS fast counters disagree with page-table totals on this board",
+    "Original model and sampling retained; no AP rerun or physical USB acceptance"
+  ],
+  "report": "/home/zls/workspace/deep/docs/tuning-2026-11-05.md",
+  "local_evidence": "/home/zls/workspace/deep/outputs/tuning",
+  "model_changed": false,
+  "AP_retested": false,
+  "recommended_profiles": {
+    "12": "pooled12",
+    "15": "compact15"
+  }
+}

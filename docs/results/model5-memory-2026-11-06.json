@@ -1,0 +1,362 @@
+{
+  "date": "2026-11-06",
+  "target": "historical native model.5 INT8 convolution",
+  "kernel": "sm80_xmma_fprop_implicit_gemm_interleaved_i8i8_i8i32_f32_nchw_vect_c_32kcrs_vect_c_32_nchw_vect_c_32_tilesize128x256x64_stage4_warpsize2x4x1_g1_tensor16x8x32_t1r3s3_swish_execute_kernel_trt",
+  "action_count": 1,
+  "metric_count": 975,
+  "collection": {
+    "state": "complete",
+    "completed_unix_ns": 1793941267478115434,
+    "replay_outputs_equal": true,
+    "passes": 28,
+    "model_changed": false
+  },
+  "target_identity": {
+    "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv35_pack_20261031_v1/build/conv5_reference/model.engine": "a897e6e7689ca434c8e090219fec5e58ab71d95901c030dc078602f423eb9883",
+    "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/bin/check_native": "814e71576d8065346444a3f9a1ac97a854c012a26a1058e4bd829fadb178d9f9"
+  },
+  "metrics": {
+    "gpu__time_duration.sum": {
+      "available": true,
+      "value": 2943904.0,
+      "unit": "ns"
+    },
+    "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+      "available": true,
+      "value": 89.00296590709114,
+      "unit": "%"
+    },
+    "l1tex__throughput.avg.pct_of_peak_sustained_elapsed": {
+      "available": true,
+      "value": 60.610371661208426,
+      "unit": "%"
+    },
+    "lts__throughput.avg.pct_of_peak_sustained_elapsed": {
+      "available": true,
+      "value": 24.898714883342414,
+      "unit": "%"
+    },
+    "lts__t_sector_hit_rate.pct": {
+      "available": true,
+      "value": 67.20188640612332,
+      "unit": "%"
+    },
+    "l1tex__t_requests_pipe_lsu_mem_global_op_ld.sum": {
+      "available": true,
+      "value": 785472.0,
+      "unit": ""
+    },
+    "l1tex__t_requests_pipe_lsu_mem_global_op_st.sum": {
+      "available": true,
+      "value": 19200.0,
+      "unit": ""
+    },
+    "l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum": {
+      "available": true,
+      "value": 12411168.0,
+      "unit": "sector"
+    },
+    "l1tex__t_sectors_pipe_lsu_mem_global_op_st.sum": {
+      "available": true,
+      "value": 153600.0,
+      "unit": "sector"
+    },
+    "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum": {
+      "available": true,
+      "value": 0.0,
+      "unit": ""
+    },
+    "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum": {
+      "available": true,
+      "value": 362521.0,
+      "unit": ""
+    },
+    "memory_l2_theoretical_sectors_global": {
+      "available": true,
+      "value": 12556048,
+      "unit": "sectors"
+    },
+    "memory_l2_theoretical_sectors_global_ideal": {
+      "available": true,
+      "value": 12556048,
+      "unit": "sectors"
+    },
+    "derived__memory_l2_theoretical_sectors_global_excessive": {
+      "available": true,
+      "value": 0,
+      "unit": "sector"
+    },
+    "memory_l1_wavefronts_shared": {
+      "available": true,
+      "value": 12567360,
+      "unit": "sectors"
+    },
+    "memory_l1_wavefronts_shared_ideal": {
+      "available": true,
+      "value": 11539200,
+      "unit": "sectors"
+    },
+    "l1tex__cycles_active.sum": {
+      "available": true,
+      "value": 18301817.0,
+      "unit": "cycle"
+    },
+    "l1tex__cycles_elapsed.sum": {
+      "available": true,
+      "value": 18638480.0,
+      "unit": "cycle"
+    },
+    "lts__cycles_active.sum": {
+      "available": true,
+      "value": 23066086.0,
+      "unit": "cycle"
+    },
+    "lts__cycles_elapsed.sum": {
+      "available": true,
+      "value": 23789280.0,
+      "unit": "cycle"
+    },
+    "dram__bytes.sum.per_second": {
+      "available": false,
+      "value": null,
+      "unit": null
+    },
+    "smsp__sass_average_data_bytes_per_sector_mem_global_op_ld.ratio": {
+      "available": true,
+      "value": 16.0,
+      "unit": "byte/sector"
+    },
+    "smsp__sass_average_data_bytes_per_sector_mem_global_op_ld.max_rate": {
+      "available": true,
+      "value": 32.0,
+      "unit": "byte/sector"
+    },
+    "smsp__sass_average_data_bytes_per_sector_mem_global_op_st.ratio": {
+      "available": true,
+      "value": 32.0,
+      "unit": "byte/sector"
+    },
+    "smsp__sass_average_data_bytes_per_sector_mem_global_op_st.max_rate": {
+      "available": true,
+      "value": 32.0,
+      "unit": "byte/sector"
+    },
+    "smsp__sass_average_data_bytes_per_sector_mem_local_op_ld.ratio": {
+      "available": true,
+      "value": 0.0,
+      "unit": "byte/sector"
+    },
+    "smsp__sass_average_data_bytes_per_sector_mem_local_op_ld.max_rate": {
+      "available": true,
+      "value": 32.0,
+      "unit": "byte/sector"
+    },
+    "smsp__sass_average_data_bytes_per_sector_mem_local_op_st.ratio": {
+      "available": true,
+      "value": 0.0,
+      "unit": "byte/sector"
+    },
+    "smsp__sass_average_data_bytes_per_sector_mem_local_op_st.max_rate": {
+      "available": true,
+      "value": 32.0,
+      "unit": "byte/sector"
+    }
+  },
+  "rule_results": [
+    {
+      "rule_identifier": "SOLBottleneck",
+      "name": "Bottleneck",
+      "section_identifier": "SpeedOfLight",
+      "rule_message": {
+        "title": "High Throughput",
+        "message": "This workload is utilizing greater than 80.0% of the available compute or memory performance of this device. To further improve performance, work will likely need to be shifted from the most utilized to another unit. Start by analyzing workloads in the @section:ComputeWorkloadAnalysis:Compute Workload Analysis@ section.",
+        "type": 1
+      }
+    },
+    {
+      "rule_identifier": "MemoryCacheAccessPattern",
+      "name": "Memory Cache Access Pattern",
+      "section_identifier": "MemoryWorkloadAnalysis_Tables",
+      "rule_message": {
+        "title": "L1TEX Global Load Access Pattern",
+        "message": "The memory access pattern for global loads from L1TEX might not be optimal. On average, only 16.0 of the 32 bytes transmitted per sector are utilized by each thread. This could possibly be caused by a stride between threads. Check the @section:SourceCounters:Source Counters@ section for uncoalesced global loads.",
+        "type": 2
+      },
+      "focus_metrics": [
+        {
+          "name": "smsp__sass_average_data_bytes_per_sector_mem_global_op_ld.ratio",
+          "value": 16.0,
+          "severity": 2,
+          "info": "Increase the average number of bytes utilized per sector towards 32 bytes"
+        },
+        {
+          "name": "l1tex__throughput.avg.pct_of_peak_sustained_elapsed",
+          "value": 60.610371661208426,
+          "severity": 1,
+          "info": "The higher the L1TEX throughput the more severe the issue becomes"
+        }
+      ],
+      "speedup_estimation": {
+        "type": 2,
+        "speedup": 30.305185830604213
+      }
+    },
+    {
+      "rule_identifier": "MemoryL2Compression",
+      "name": "Memory L2 Compression",
+      "section_identifier": "MemoryWorkloadAnalysis_Chart",
+      "rule_message": {
+        "title": "",
+        "message": "The optional metric dram__bytes_read.sum.pct_of_peak_sustained_elapsed could not be found. Collecting it as an additional metric could enable the rule to provide more guidance.",
+        "type": 3
+      }
+    },
+    {
+      "rule_identifier": "UncoalescedSharedAccess",
+      "name": "Uncoalesced Shared Accesses",
+      "section_identifier": "SourceCounters",
+      "rule_message": {
+        "title": "",
+        "message": "This workload has uncoalesced shared accesses resulting in a total of 1028160 excessive wavefronts (8% of the total 12567360 wavefronts). Check the L1 Wavefronts Shared Excessive table for the primary source locations. The @url:CUDA Best Practices Guide:https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#shared-memory-in-matrix-multiplication-c-ab@ has an example on optimizing shared memory accesses.",
+        "type": 2
+      },
+      "focus_metrics": [
+        {
+          "name": "derived__memory_l1_wavefronts_shared_excessive",
+          "value": 1028160.0,
+          "severity": 0,
+          "info": "Reduce the number of excessive wavefronts in L1TEX"
+        }
+      ],
+      "speedup_estimation": {
+        "type": 2,
+        "speedup": 8.033417989810248
+      }
+    },
+    {
+      "rule_identifier": "UncoalescedSharedAccess",
+      "name": "Uncoalesced Shared Accesses",
+      "section_identifier": "SourceCounters",
+      "rule_message": {
+        "title": "",
+        "message": "",
+        "type": 0
+      }
+    }
+  ],
+  "shared_excess_locations": [
+    {
+      "address": "0x101b249c0",
+      "sass": "      LDGSTS.E.LTC128B.128 [R224][R228.64], P0",
+      "actual_wavefronts": 1013460,
+      "ideal_wavefronts": 518400,
+      "excess_wavefronts": 495060,
+      "source": null
+    },
+    {
+      "address": "0x101b24a10",
+      "sass": "      LDGSTS.E.LTC128B.128 [R224+0x800][R226.64], P1",
+      "actual_wavefronts": 1013460,
+      "ideal_wavefronts": 518400,
+      "excess_wavefronts": 495060,
+      "source": null
+    },
+    {
+      "address": "0x101b23960",
+      "sass": "      LDGSTS.E.LTC128B.128 [R24][R30.64], P0",
+      "actual_wavefronts": 28620,
+      "ideal_wavefronts": 14400,
+      "excess_wavefronts": 14220,
+      "source": null
+    },
+    {
+      "address": "0x101b23990",
+      "sass": "      LDGSTS.E.LTC128B.128 [R24+0x800][R28.64], P1",
+      "actual_wavefronts": 28620,
+      "ideal_wavefronts": 14400,
+      "excess_wavefronts": 14220,
+      "source": null
+    },
+    {
+      "address": "0x101b240d0",
+      "sass": "      LDGSTS.E.LTC128B.128 [R9][R12.64], P0",
+      "actual_wavefronts": 9600,
+      "ideal_wavefronts": 4800,
+      "excess_wavefronts": 4800,
+      "source": null
+    },
+    {
+      "address": "0x101b24110",
+      "sass": "      LDGSTS.E.LTC128B.128 [R9+0x800][R10.64], P1",
+      "actual_wavefronts": 9600,
+      "ideal_wavefronts": 4800,
+      "excess_wavefronts": 4800,
+      "source": null
+    }
+  ],
+  "source_markers": [
+    {
+      "rule_identifier": "UncoalescedSharedAccess",
+      "section_identifier": "SourceCounters",
+      "kind": 0,
+      "message_type": 4,
+      "message": "49.69% of this line's shared wavefronts are excessive.",
+      "source_address": 4323424608
+    },
+    {
+      "rule_identifier": "UncoalescedSharedAccess",
+      "section_identifier": "SourceCounters",
+      "kind": 0,
+      "message_type": 4,
+      "message": "49.69% of this line's shared wavefronts are excessive.",
+      "source_address": 4323424656
+    },
+    {
+      "rule_identifier": "UncoalescedSharedAccess",
+      "section_identifier": "SourceCounters",
+      "kind": 0,
+      "message_type": 4,
+      "message": "50.00% of this line's shared wavefronts are excessive.",
+      "source_address": 4323426512
+    },
+    {
+      "rule_identifier": "UncoalescedSharedAccess",
+      "section_identifier": "SourceCounters",
+      "kind": 0,
+      "message_type": 4,
+      "message": "50.00% of this line's shared wavefronts are excessive.",
+      "source_address": 4323426576
+    },
+    {
+      "rule_identifier": "UncoalescedSharedAccess",
+      "section_identifier": "SourceCounters",
+      "kind": 0,
+      "message_type": 4,
+      "message": "48.85% of this line's shared wavefronts are excessive.",
+      "source_address": 4323428800
+    },
+    {
+      "rule_identifier": "UncoalescedSharedAccess",
+      "section_identifier": "SourceCounters",
+      "kind": 0,
+      "message_type": 4,
+      "message": "48.85% of this line's shared wavefronts are excessive.",
+      "source_address": 4323428880
+    }
+  ],
+  "limitations": [
+    "Rule speedup estimates are not measured improvements and cannot be added",
+    "Application replay and SASS instrumentation affect profiling time",
+    "One historical convolution does not represent whole-model or video performance"
+  ],
+  "report": "outputs/model5_memory_20261106_v1/model5_memory_20261106.ncu-rep",
+  "capture_attempts": 1,
+  "gpu_job_active": false,
+  "gui_open_requested": true,
+  "gui_existing_process_verified": true,
+  "actual_visible_tab_verified": false,
+  "report_bytes": 2322883,
+  "collection_elapsed_seconds": 183.951533429,
+  "optimization_message_count": 2,
+  "offline_export_note": "Initial import with --apply-rules rejected; corrected import succeeded without new GPU work."
+}

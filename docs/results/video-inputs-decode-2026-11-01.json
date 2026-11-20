@@ -1,0 +1,245 @@
+{
+  "date": "2026-11-01",
+  "status": "four_frozen_inputs_and_jetson_cpp_decode_complete",
+  "model_changed": false,
+  "model_accuracy_retested": false,
+  "model_inference_run": false,
+  "realtime_acceptance": false,
+  "full_pipeline_performance_measured": false,
+  "source_timebase_status": "assumption_not_original_capture_timestamps",
+  "assumed_source_fps": "24",
+  "source_mapping": "floor(output_frame_id * 24 / 15), output IDs zero based",
+  "source_timebase_note": "Synthetic benchmark timeline: local JPEG sequences and consulted dataset documentation provide no verified per-sequence capture PTS/rate. Assume 24 FPS before deterministic 15 FPS sampling; do not claim original motion timing.",
+  "encoding": {
+    "name": "libx264",
+    "pixel_format": "yuv420p",
+    "crf": "18",
+    "preset": "medium",
+    "bframes": 0,
+    "gop": 30,
+    "threads": 2,
+    "reason": "quality-preserving test inputs; no B-frame reorder; bounded host CPU use"
+  },
+  "streams": [
+    {
+      "stream_id": 0,
+      "source_sequence": "uav0000268_05773_v",
+      "source_frames": 978,
+      "source_dimensions": [
+        3840,
+        2160
+      ],
+      "resized_dimensions": [
+        1280,
+        720
+      ],
+      "padding_left_top": [
+        0,
+        0
+      ],
+      "scale_x_y": [
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "video": "stream0.mp4",
+      "sha256": "794a7b9a71b83a02d1e99f49d2e679547e889eb4f64e48b831998caf76f32ece",
+      "bytes": 49997797,
+      "frames": 612,
+      "duration_seconds": "204/5",
+      "time_base": "1/15360",
+      "first_pts": 0,
+      "last_pts": 625664,
+      "mapping": "stream0_mapping.csv",
+      "mapping_sha256": "b441dba667b135e51c51b68ecf53160812920f43e4dc1e94a648c708fdfd9785",
+      "validation": "full_decode_frame_count_dimensions_exact_pts_pass"
+    },
+    {
+      "stream_id": 1,
+      "source_sequence": "uav0000086_00000_v",
+      "source_frames": 464,
+      "source_dimensions": [
+        1344,
+        756
+      ],
+      "resized_dimensions": [
+        1280,
+        720
+      ],
+      "padding_left_top": [
+        0,
+        0
+      ],
+      "scale_x_y": [
+        0.9523809523809523,
+        0.9523809523809523
+      ],
+      "video": "stream1.mp4",
+      "sha256": "886b0a69dcec96ab2e55a15b62210aa0096a715338d0dc12ef01fa0330caaaec",
+      "bytes": 23274838,
+      "frames": 290,
+      "duration_seconds": "58/3",
+      "time_base": "1/15360",
+      "first_pts": 0,
+      "last_pts": 295936,
+      "mapping": "stream1_mapping.csv",
+      "mapping_sha256": "0e7357c5591a9c3c84903aa3f372d5b9dfd03e9c7450cccaaa1c195f4e5e62a3",
+      "validation": "full_decode_frame_count_dimensions_exact_pts_pass"
+    },
+    {
+      "stream_id": 2,
+      "source_sequence": "uav0000182_00000_v",
+      "source_frames": 363,
+      "source_dimensions": [
+        1344,
+        756
+      ],
+      "resized_dimensions": [
+        1280,
+        720
+      ],
+      "padding_left_top": [
+        0,
+        0
+      ],
+      "scale_x_y": [
+        0.9523809523809523,
+        0.9523809523809523
+      ],
+      "video": "stream2.mp4",
+      "sha256": "df59be33418a52f7cbe7c8ef4ac13065655cf887e17d2d3ed48c441733460260",
+      "bytes": 24098141,
+      "frames": 227,
+      "duration_seconds": "227/15",
+      "time_base": "1/15360",
+      "first_pts": 0,
+      "last_pts": 231424,
+      "mapping": "stream2_mapping.csv",
+      "mapping_sha256": "b8fb5e995ccff7cfd7e818197e8cfeb54d4af1ab72dadb1ce92435bc0dfa61b3",
+      "validation": "full_decode_frame_count_dimensions_exact_pts_pass"
+    },
+    {
+      "stream_id": 3,
+      "source_sequence": "uav0000117_02622_v",
+      "source_frames": 349,
+      "source_dimensions": [
+        2720,
+        1530
+      ],
+      "resized_dimensions": [
+        1280,
+        720
+      ],
+      "padding_left_top": [
+        0,
+        0
+      ],
+      "scale_x_y": [
+        0.47058823529411764,
+        0.47058823529411764
+      ],
+      "video": "stream3.mp4",
+      "sha256": "efeaa2e33ee418ca9ec0eff6048452e82e2c5a24a73c38ad3e0401baa5419173",
+      "bytes": 11262696,
+      "frames": 219,
+      "duration_seconds": "73/5",
+      "time_base": "1/15360",
+      "first_pts": 0,
+      "last_pts": 223232,
+      "mapping": "stream3_mapping.csv",
+      "mapping_sha256": "0d09bd7b74f597f437460c3b37fe6f9ac4a48139595ef9d21973e182d8fb1be4",
+      "validation": "full_decode_frame_count_dimensions_exact_pts_pass"
+    }
+  ],
+  "total_frames": 1348,
+  "board_backend": "nvv4l2decoder",
+  "board_gstreamer": "1.24.2",
+  "decoder_output": "NVMM NV12, bt601, surface-array observed on all four streams",
+  "application_output": "owned host BGR8, 1280x720, stride3840; 2764800 bytes per frame",
+  "copy_path": [
+    "hardware decoder owns NVMM/NV12 surfaces",
+    "nvvidconv converts NV12 to host BGRx (surface-to-host path; internal staging not profiled)",
+    "videoconvert converts host BGRx to host BGR",
+    "VideoDecoder copies mapped BGR rows into owned vector; GstSample released after copy"
+  ],
+  "application_explicit_copy_total_bytes": 3726950400,
+  "buffering": {
+    "compressed_queue_max_buffers": 2,
+    "appsink_max_buffers": 2,
+    "drop": false,
+    "decoder_surface_pool": "backend-managed, pool depth not measured",
+    "read_ahead": true
+  },
+  "checks": {
+    "host_preparation_full_decode": "1348 frames, exact rational PTS, H264/720p/15FPS/no B frames",
+    "board_concurrent_decode": "1348 frames, no missing/duplicates, expected PTS, EOS for all 4",
+    "host_software_branch": "5-frame bounded decode passed",
+    "missing_file": "nonzero exit with recorded error, not successful EOS",
+    "resampling_unit_tests": 4
+  },
+  "first_frame_rgb_comparison": [
+    {
+      "stream_id": 0,
+      "sample": "first_frame_only",
+      "rgb_mae_8bit": 1.0373191550925926,
+      "rgb_abs_p99_8bit": 6.0,
+      "rgb_abs_max_8bit": 48,
+      "rgb_channel_swap_mae_8bit": 9.55640625,
+      "bitexact": false
+    },
+    {
+      "stream_id": 1,
+      "sample": "first_frame_only",
+      "rgb_mae_8bit": 1.704306640625,
+      "rgb_abs_p99_8bit": 14.0,
+      "rgb_abs_max_8bit": 54,
+      "rgb_channel_swap_mae_8bit": 52.64594943576389,
+      "bitexact": false
+    },
+    {
+      "stream_id": 2,
+      "sample": "first_frame_only",
+      "rgb_mae_8bit": 1.3402217158564815,
+      "rgb_abs_p99_8bit": 8.0,
+      "rgb_abs_max_8bit": 38,
+      "rgb_channel_swap_mae_8bit": 13.202264539930555,
+      "bitexact": false
+    },
+    {
+      "stream_id": 3,
+      "sample": "first_frame_only",
+      "rgb_mae_8bit": 1.0461635561342593,
+      "rgb_abs_p99_8bit": 6.0,
+      "rgb_abs_max_8bit": 73,
+      "rgb_channel_swap_mae_8bit": 17.395170355902778,
+      "bitexact": false
+    }
+  ],
+  "rgb_comparison_scope": "Four first frames only; not bitexact and no AP/quality equivalence conclusion. Different decoder/color-conversion paths; cause not separately isolated.",
+  "source_sha256": {
+    "CMakeLists.txt": "e419180c45a219dc103eca8ee448dee81b395d7d4e8cdeab8348664f6d21193e",
+    "include/jetson_visdrone/video_decoder.hpp": "d637a4c6be3fcd16e4822e426beb573e2ed3e0390a717bd506bc05af0b5b3d8a",
+    "runtime/video_decoder.cpp": "cb49392097e5521df6415025507f81091ca3bf97ff74cea792cb56be0629cdb2",
+    "src/video_decode.cpp": "7f371c1b78531ee50f309252525e79697698774dd1e0cef3ea6c3b095e8e6664",
+    "tools/prepare_video_inputs.py": "d21074a176405ec92da6f692dc564136d62f6462de10e6bc1d9dd15bbd9a53dc",
+    "tools/review_video_decode.py": "21afcbde2d09d32f9c7a7ee819d161b82881ea8996a3d54a2917b4c6ad2606af",
+    "tests/video_inputs_test.py": "780fec6a6b2e22c9cf584931f97e77d91c7f44929b4197df1c7263e0e8e5b9e3"
+  },
+  "evidence": {
+    "manifest": "/home/zls/workspace/Jetson-VisDrone/outputs/video_inputs_20261101_v1/video_manifest.json",
+    "decode_review": "/home/zls/workspace/Jetson-VisDrone/outputs/video_decode_20261101_v1/decode_review.json",
+    "board_run": "/home/zls/workspace/Jetson-VisDrone/outputs/video_decode_20261101_v1/board/decode_all",
+    "board_log": "/home/zls/workspace/Jetson-VisDrone/outputs/video_decode_20261101_v1/board/decode_all.log",
+    "preview": "/home/zls/workspace/Jetson-VisDrone/outputs/video_decode_20261101_v1/first_frames.jpg"
+  },
+  "remaining": [
+    "Fixed-release pacing before decode and E2E time boundary",
+    "Single-stream decode->frozen B4 engine->postprocess integration",
+    "Multi-stream inference scheduling, system optimization and DeepStream comparison"
+  ],
+  "official_references": [
+    "https://docs.nvidia.com/jetson/archives/r39.2/DeveloperGuide/SD/Multimedia/AcceleratedGstreamer.html",
+    "https://gstreamer.freedesktop.org/documentation/applib/gstappsink.html",
+    "https://gstreamer.freedesktop.org/documentation/video/video-frame.html",
+    "https://arxiv.org/html/2001.06303v2"
+  ]
+}

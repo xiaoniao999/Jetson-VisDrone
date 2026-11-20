@@ -283,6 +283,47 @@ void checkCudaInputFailures(const char* path) {
     }
 }
 
+void checkInputSlots(const char* path, bool graph, bool mapped) {
+    reset();
+    {
+        jetson_visdrone::PinnedInputBuffer first(4, mapped), second(4, mapped);
+        for (unsigned i = 0; i < 4; ++i) {
+            first.data()[i] = static_cast<float>(i + 1);
+            second.data()[i] = static_cast<float>(i + 10);
+        }
+        jetson_visdrone::TensorRTExecutor executor(path, jetson_visdrone::HostMemoryMode::Pinned);
+        requireThrows([&] { executor.enableCudaGraph(); });
+        if (mapped) {
+            executor.enableMappedInputSlots(first, second, graph);
+            requireThrows([&] { executor.uploadInput(0, second, 1); });
+        } else {
+            executor.runWithPinnedInput(first);
+            if (graph) executor.enableCudaGraph();
+            executor.enableInputSlots();
+        }
+        require(executor.cudaGraphEnabled() == graph, "Wrong Graph state");
+        const auto allocated = fake_sdk::state.allocation_calls;
+        executor.uploadInput(0, first, 10);
+        executor.uploadInput(1, second, 20);
+        requireThrows([&] { executor.runUploadedInput(0, 9); });
+        // Running the later upload first forces compute to wait for the copy
+        // stream; Graph replay must retain this slot's fixed tensor addresses.
+        executor.runUploadedInput(1, 20);
+        require(executor.output()[0] == 21.0f, "Second slot consumed stale input");
+        executor.runUploadedInput(0, 10);
+        require(executor.output()[0] == 3.0f, "First slot aliased the second slot");
+        requireThrows([&] { executor.runUploadedInput(0, 10); });
+        first.data()[0] = -7.0f;
+        executor.uploadInput(0, first, 11);
+        executor.waitInputUpload(0);
+        executor.runUploadedInput(0, 11);
+        require(executor.output()[0] == -13.0f, "Reused slot did not consume the new generation");
+        require(!fake_sdk::hasPending(), "Input slot request returned with pending work");
+        require(fake_sdk::state.allocation_calls == allocated, "Input slot request allocated storage");
+    }
+    reset(); // Includes both contexts, captured graphs and mapped host owners.
+}
+
 void checkFailures(const char* path) {
     using fake_sdk::Model;
     for (auto model : {Model::WrongNames, Model::Dynamic, Model::WrongType,
@@ -315,7 +356,7 @@ void checkFailures(const char* path) {
             if (enqueue_failure) fake_sdk::state.fail_enqueue = true;
             else fake_sdk::state.fail_call = fake_sdk::state.api_calls + 3;
             requireThrows([&] { executor.run(); });
-            require(fake_sdk::hasPending(), "Failure did not exercise pending GPU work");
+            require(!fake_sdk::hasPending(), "Failed CPU request did not drain borrowed input work");
             requireThrows([&] { executor.output(); });
             requireThrows([&] { executor.prepareInput(input, 4); });
             requireThrows([&] { executor.run(); });
@@ -342,8 +383,11 @@ int main(int argc, char** argv) {
         checkCudaInputExecutor(argv[1], jetson_visdrone::HostMemoryMode::Pageable);
         checkCudaInputExecutor(argv[1], jetson_visdrone::HostMemoryMode::Pinned);
         checkCudaInputFailures(argv[1]);
+        for (bool graph : {false, true})
+            for (bool mapped : {false, true})
+                checkInputSlots(argv[1], graph, mapped);
         checkFailures(argv[1]);
-        std::cout << "PASS: host simulation: reuse, leases, CPU/CUDA input ownership and failure cleanup\n";
+        std::cout << "PASS: host simulation: reuse, leases, input ownership, Graph/slot ordering and failure cleanup\n";
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << '\n';
         return 1;

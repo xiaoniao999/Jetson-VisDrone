@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-06",
+  "status": "finished_candidate_qualified_current_model_unchanged",
+  "qualified": true,
+  "batch": 4,
+  "contexts": 1,
+  "launch": "graph",
+  "candidate_FPS": 60.35980973914355,
+  "reference_FPS": 59.96020410074527,
+  "gain_percent": 0.666451431230719,
+  "all_pairs_faster": true,
+  "P95_P99_nonregression": true,
+  "quality": {
+    "AP_percent": 28.12994675669817,
+    "AP50_percent": 48.0981703783805,
+    "AP_delta_selected_pp": 0.009068214027818655,
+    "original_gates_pass": true,
+    "int8_MAC_coverage_preserved": true
+  },
+  "measured_batches": 3200,
+  "measured_images": 12800,
+  "RAW_errors": 0,
+  "event_errors": 0,
+  "mean_capacity_over60": true,
+  "video_or_long_term_accepted": false,
+  "selected_model_unchanged": true,
+  "candidate_bundle": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_m14_20261106_v1/candidate_bundle",
+  "formal_result": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_m14_20261106_v1/FORMAL_RESULT.json",
+  "investigation_log": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_m14_20261106_v1/INVESTIGATION_LOG.json",
+  "profile_time_ledger": {
+    "target_saving_ms": 0.34589689922480615,
+    "neighbor_saving_ms": -0.3652868217054257,
+    "total_profile_saving_ms": -0.2852061317829566,
+    "other_layers_saving_ms": -0.26581620930233707
+  },
+  "all_entries_finished": true
+}

@@ -33,6 +33,20 @@ __pycache__/
 *.qdstrm
 *.sqlite
 *.sqlite-*
+*.ncu-rep
+*.o
+*.a
+*.so
+*.so.*
+*.out
+*.log
+
+# Local writing drafts, cleanup backups and release packages
+*.docx
+*.zip
+/dist/
+/release/
+/local-archive/
 
 # Editor and OS temporary files
 *.swp

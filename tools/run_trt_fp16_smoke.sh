@@ -5,7 +5,7 @@ reuse_engine=0
 if [[ ${1:-} == --reuse-engine ]]; then reuse_engine=1; shift; fi
 if [[ ${1:-} == --help || $# -gt 2 ]]; then
     echo 'Usage: bash tools/run_trt_fp16_smoke.sh [--reuse-engine] [USER@HOST] [BATCH]'
-    echo 'Defaults: zhang@192.168.50.2 trt_fp16_20261019'
+    echo 'Specify USER@HOST or set JETSON_HOST. Default batch: trt_fp16_20261019'
     echo 'Reuses images from JETSON_QUALITY_IMAGES_BATCH (default: trt_quality_20261019_v2).'
     echo '--reuse-engine requires a completed matching FP16 engine and no existing smoke exports.'
     exit 0
@@ -13,16 +13,16 @@ fi
 [[ ${1:-} != --* ]] || { echo 'Unknown option' >&2; exit 2; }
 project_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 cd -- "$project_dir"
-remote=${1:-zhang@192.168.50.2}
+remote=${1:-${JETSON_HOST:?Pass USER@HOST or set JETSON_HOST.}}
 batch=${2:-trt_fp16_20261019}
 images_batch=${JETSON_QUALITY_IMAGES_BATCH:-trt_quality_20261019_v2}
-board=${JETSON_PROJECT_DIR:-/home/zhang/Jetson-VisDrone}
+board=${JETSON_PROJECT_DIR:-Jetson-VisDrone}
 host_python=${PYTHON:-$project_dir/.venv/bin/python}
 for name in "$batch" "$images_batch"; do
     [[ "$name" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]*$ && "$name" != . && "$name" != .. ]] || exit 2
 done
 [[ "$remote" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]*(@[A-Za-z0-9_][A-Za-z0-9_.-]*)?$ &&
-   "$board" == /* && ! "$board" =~ [^A-Za-z0-9_./-] ]] || exit 2
+   ( "$board" == /* || "$board" == Jetson-VisDrone ) && ! "$board" =~ [^A-Za-z0-9_./-] ]] || exit 2
 trap 'printf "FAIL at line %s (exit %s); existing outputs retained.\n" "$LINENO" "$?" >&2' ERR
 echo '[1/5] Check freshly prepared host jobs and sources'
 "$host_python" - "$batch" <<'PY'

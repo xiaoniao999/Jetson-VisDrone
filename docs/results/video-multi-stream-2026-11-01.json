@@ -1,0 +1,556 @@
+{
+  "date": "2026-11-01",
+  "status": "dual_and_four_stream_valid_batching_integrated",
+  "model_label": "m8_m2unary_l5",
+  "model_engine_sha256": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3",
+  "model_changed": false,
+  "model_accuracy_retested": false,
+  "model_artifacts_rehashed": false,
+  "identity_reference": "outputs/video_single_20261101_v1/board/diagnostic/launch.json",
+  "input_manifest": "outputs/video_inputs_20261101_v1/video_manifest.json",
+  "input_scope": "Declared common 219-frame prefix of each selected frozen file; 15 FPS per stream; synthetic source timebase assumption unchanged",
+  "contract": {
+    "clock": "CLOCK_MONOTONIC_RAW",
+    "release": "common t0 + floor(frame_id*1e9/15)",
+    "slots": "stable command-line stream order; at most one FIFO frame per stream per batch",
+    "batch": 4,
+    "contexts": 1,
+    "launch": "ordinary enqueue; no Graph",
+    "fifo_capacity_per_stream": 2,
+    "additional_producer_owned_frame_max": 1,
+    "decoder_internal_buffers": "additional, not included in FIFO capacity",
+    "deadline_ms_from_oldest_queued_frame": 20,
+    "invalid_slots": "constant gray 114/255, excluded from delivery and FPS",
+    "frozen_preprocess_postprocess_reused": true,
+    "warmup_batches": 5,
+    "startup_lead_ms": 200
+  },
+  "necessary_validation": {
+    "reason": "New batching can mix stream/slot output or lose/reorder frames under backpressure; these would invalidate measurements.",
+    "queue_cpu_test": "FIFO, fixed slots, deadline partial batch, bounded blocking, EOS drain, exception/cancel passed",
+    "diagnostic": {
+      "scope": "saved_first_batch_only_no_AP_no_model_rerun",
+      "slots": [
+        {
+          "slot": 0,
+          "stream_id": 3,
+          "frame_id": 0,
+          "preprocess_bitexact": true,
+          "output_matches_reference": true,
+          "detections": 53,
+          "max_box_abs_delta_pixels": 0.0,
+          "reference_truncated": false
+        },
+        {
+          "slot": 1,
+          "stream_id": 1,
+          "frame_id": 0,
+          "preprocess_bitexact": true,
+          "output_matches_reference": true,
+          "detections": 43,
+          "max_box_abs_delta_pixels": 0.0,
+          "reference_truncated": false
+        },
+        {
+          "slot": 2,
+          "stream_id": 0,
+          "frame_id": 0,
+          "preprocess_bitexact": true,
+          "output_matches_reference": true,
+          "detections": 4,
+          "max_box_abs_delta_pixels": 0.0,
+          "reference_truncated": false
+        },
+        {
+          "slot": 3,
+          "stream_id": 2,
+          "frame_id": 0,
+          "preprocess_bitexact": true,
+          "output_matches_reference": true,
+          "detections": 76,
+          "max_box_abs_delta_pixels": 0.0,
+          "reference_truncated": false
+        }
+      ],
+      "invalid_slots_gray": null,
+      "raw_head_finite": true,
+      "invalid_slots_checked": 0
+    },
+    "diagnostic_stream_order": [
+      3,
+      1,
+      0,
+      2
+    ],
+    "diagnostic_frames_per_stream": 2,
+    "gpu_runs": "one diagnostic, one dual observation, one four observation; no retries"
+  },
+  "dual": {
+    "status": "multi_stream_fixed_release_batch_mapping_and_delivery_verified",
+    "scope": "multi_stream_integration_observation_not_formal_performance",
+    "model_changed": false,
+    "model_accuracy_retested": false,
+    "streams": 2,
+    "frames_per_stream": 219,
+    "planned_real_frames": 438,
+    "delivered_real_frames": 438,
+    "missing_frames": 0,
+    "duplicates": 0,
+    "filler_slots_counted": 0,
+    "early_decode_frames": 0,
+    "shifted_release_frames": 0,
+    "batch": 4,
+    "contexts": 1,
+    "launch": "enqueue",
+    "batch_wait_ms": 20,
+    "submitted_batches": 219,
+    "valid_frames_per_batch": {
+      "mean": 2.0,
+      "p95": 2,
+      "p99": 2,
+      "max": 2
+    },
+    "batch_mask_counts": {
+      "3": 219
+    },
+    "batch_reason_counts": {
+      "all_ready": 219
+    },
+    "fps_offered": 30,
+    "input_window_seconds": 14.6,
+    "delivered_by_input_window_end": 350,
+    "backlog_at_input_window_end": 88,
+    "completed_fps_within_input_window": 23.972602739726028,
+    "completion_fps_including_drain": 24.084917088269,
+    "drain_after_input_window_ms": 3585.655296,
+    "peak_due_minus_delivered_including_inflight": 90,
+    "per_stream": [
+      {
+        "stream_id": 0,
+        "slot": 0,
+        "delivered": 219,
+        "delivered_by_input_window_end": 175,
+        "backlog_at_input_window_end": 44,
+        "completion_fps_common_window_including_drain": 12.0424585441345,
+        "e2e_ms": {
+          "mean": 2017.864056150685,
+          "p95": 3503.846646,
+          "p99": 3622.490912,
+          "max": 3651.332843
+        },
+        "first_last_e2e_ms": [
+          352.750688,
+          3651.332843
+        ],
+        "fifo_highwater": 2
+      },
+      {
+        "stream_id": 1,
+        "slot": 1,
+        "delivered": 219,
+        "delivered_by_input_window_end": 175,
+        "backlog_at_input_window_end": 44,
+        "completion_fps_common_window_including_drain": 12.0424585441345,
+        "e2e_ms": {
+          "mean": 2018.9232489908677,
+          "p95": 3504.763478,
+          "p99": 3623.483936,
+          "max": 3652.321963
+        },
+        "first_last_e2e_ms": [
+          353.665664,
+          3652.321963
+        ],
+        "fifo_highwater": 2
+      }
+    ],
+    "stage_ms": {
+      "e2e": {
+        "mean": 2018.3936525707763,
+        "p95": 3503.846646,
+        "p99": 3623.483936,
+        "max": 3652.321963
+      },
+      "gate_lateness": {
+        "mean": 403.58174645205474,
+        "p95": 1467.746198,
+        "p99": 1589.7512,
+        "max": 1620.106443
+      },
+      "decoder_submit_to_output": {
+        "mean": 1054.0815623744293,
+        "p95": 1478.286752,
+        "p99": 1480.515008,
+        "max": 1481.739328
+      },
+      "decoded_output_to_owned_frame": {
+        "mean": 237.1716104474886,
+        "p95": 247.689888,
+        "p99": 264.196576,
+        "max": 265.342816
+      },
+      "producer_queue_backpressure": {
+        "mean": 79.84550151598172,
+        "p95": 82.899584,
+        "p99": 85.83008,
+        "max": 101.182976
+      },
+      "queue_residence": {
+        "mean": 162.43915536073058,
+        "p95": 167.085664,
+        "p99": 182.676608,
+        "max": 183.25664
+      },
+      "preprocess": {
+        "mean": 4.880276602739727,
+        "p95": 5.352672,
+        "p99": 5.736192,
+        "max": 11.617472
+      },
+      "result_write": {
+        "mean": 0.35005282191780823,
+        "p95": 0.5024,
+        "p99": 0.55328,
+        "max": 20.946208
+      }
+    },
+    "batch_stage_ms": {
+      "prepare_all_valid_slots_and_pinned_copy": {
+        "mean": 13.350569059360732,
+        "p95": 14.215648,
+        "p99": 15.199488,
+        "max": 18.778624
+      },
+      "inference_host_with_transfers": {
+        "mean": 66.90241753424658,
+        "p95": 67.536576,
+        "p99": 71.181856,
+        "max": 71.617376
+      }
+    },
+    "cuda_event_ms": {
+      "h2d_ms": {
+        "mean": 0.7739145929954913,
+        "p95": 0.7928320169448853,
+        "p99": 0.9413120150566101,
+        "max": 1.1103039979934692
+      },
+      "gpu_inference_ms": {
+        "mean": 65.79450121317824,
+        "p95": 66.41725158691406,
+        "p99": 69.84226989746094,
+        "max": 70.4734115600586
+      },
+      "d2h_ms": {
+        "mean": 0.07808891347009841,
+        "p95": 0.08131200075149536,
+        "p99": 0.08179199695587158,
+        "max": 0.08182399719953537
+      }
+    },
+    "diagnostic_first": false,
+    "delivery_boundary": "complete JSONL line flushed; no fsync durability claim",
+    "limitations": [
+      "short integration observation; no controlled clock/power or long stability claim",
+      "CPU preprocessing, ordinary enqueue; no Graph",
+      "decode interval includes codec buffering and downstream backpressure",
+      "FIFO 2 plus producer-owned frame and decoder internal buffers; pending is not queue size"
+    ]
+  },
+  "four": {
+    "status": "multi_stream_fixed_release_batch_mapping_and_delivery_verified",
+    "scope": "multi_stream_integration_observation_not_formal_performance",
+    "model_changed": false,
+    "model_accuracy_retested": false,
+    "streams": 4,
+    "frames_per_stream": 219,
+    "planned_real_frames": 876,
+    "delivered_real_frames": 876,
+    "missing_frames": 0,
+    "duplicates": 0,
+    "filler_slots_counted": 0,
+    "early_decode_frames": 0,
+    "shifted_release_frames": 0,
+    "batch": 4,
+    "contexts": 1,
+    "launch": "enqueue",
+    "batch_wait_ms": 20,
+    "submitted_batches": 219,
+    "valid_frames_per_batch": {
+      "mean": 4.0,
+      "p95": 4,
+      "p99": 4,
+      "max": 4
+    },
+    "batch_mask_counts": {
+      "15": 219
+    },
+    "batch_reason_counts": {
+      "all_ready": 219
+    },
+    "fps_offered": 60,
+    "input_window_seconds": 14.6,
+    "delivered_by_input_window_end": 616,
+    "backlog_at_input_window_end": 260,
+    "completed_fps_within_input_window": 42.19178082191781,
+    "completion_fps_including_drain": 42.474434734706776,
+    "drain_after_input_window_ms": 6024.17088,
+    "peak_due_minus_delivered_including_inflight": 264,
+    "per_stream": [
+      {
+        "stream_id": 0,
+        "slot": 0,
+        "delivered": 219,
+        "delivered_by_input_window_end": 154,
+        "backlog_at_input_window_end": 65,
+        "completion_fps_common_window_including_drain": 10.618608683676694,
+        "e2e_ms": {
+          "mean": 3195.6330934474886,
+          "p95": 5824.835862,
+          "p99": 6037.710848,
+          "max": 6087.931691
+        },
+        "first_last_e2e_ms": [
+          359.477632,
+          6087.931691
+        ],
+        "fifo_highwater": 2
+      },
+      {
+        "stream_id": 1,
+        "slot": 1,
+        "delivered": 219,
+        "delivered_by_input_window_end": 154,
+        "backlog_at_input_window_end": 65,
+        "completion_fps_common_window_including_drain": 10.618608683676694,
+        "e2e_ms": {
+          "mean": 3196.560928479452,
+          "p95": 5825.786902,
+          "p99": 6038.702304,
+          "max": 6088.941003
+        },
+        "first_last_e2e_ms": [
+          360.20288,
+          6088.941003
+        ],
+        "fifo_highwater": 2
+      },
+      {
+        "stream_id": 2,
+        "slot": 2,
+        "delivered": 219,
+        "delivered_by_input_window_end": 154,
+        "backlog_at_input_window_end": 65,
+        "completion_fps_common_window_including_drain": 10.618608683676694,
+        "e2e_ms": {
+          "mean": 3197.6699859406394,
+          "p95": 5826.63023,
+          "p99": 6039.324736,
+          "max": 6089.579531
+        },
+        "first_last_e2e_ms": [
+          361.076864,
+          6089.579531
+        ],
+        "fifo_highwater": 2
+      },
+      {
+        "stream_id": 3,
+        "slot": 3,
+        "delivered": 219,
+        "delivered_by_input_window_end": 154,
+        "backlog_at_input_window_end": 65,
+        "completion_fps_common_window_including_drain": 10.618608683676694,
+        "e2e_ms": {
+          "mean": 3198.7485295753427,
+          "p95": 5827.87247,
+          "p99": 6040.678528,
+          "max": 6090.837547
+        },
+        "first_last_e2e_ms": [
+          361.85296,
+          6090.837547
+        ],
+        "fifo_highwater": 2
+      }
+    ],
+    "stage_ms": {
+      "e2e": {
+        "mean": 3197.1531343607307,
+        "p95": 5824.835862,
+        "p99": 6040.678528,
+        "max": 6090.837547
+      },
+      "gate_lateness": {
+        "mean": 1225.7225784885845,
+        "p95": 3488.378646,
+        "p99": 3711.079328,
+        "max": 3764.467691
+      },
+      "decoder_submit_to_output": {
+        "mean": 1334.5736931872148,
+        "p95": 1686.253952,
+        "p99": 1694.038208,
+        "max": 1699.956928
+      },
+      "decoded_output_to_owned_frame": {
+        "mean": 270.2724306849315,
+        "p95": 283.972512,
+        "p99": 303.386784,
+        "max": 305.160256
+      },
+      "producer_queue_backpressure": {
+        "mean": 90.6921014063927,
+        "p95": 93.9672,
+        "p99": 95.068768,
+        "max": 113.203136
+      },
+      "queue_residence": {
+        "mean": 184.54124456621005,
+        "p95": 188.935808,
+        "p99": 206.110304,
+        "max": 209.471808
+      },
+      "preprocess": {
+        "mean": 4.706251726027397,
+        "p95": 5.502912,
+        "p99": 5.897408,
+        "max": 14.20048
+      },
+      "result_write": {
+        "mean": 0.45428752511415527,
+        "p95": 0.76544,
+        "p99": 0.83632,
+        "max": 20.527072
+      }
+    },
+    "batch_stage_ms": {
+      "prepare_all_valid_slots_and_pinned_copy": {
+        "mean": 21.50107397260274,
+        "p95": 23.216448,
+        "p99": 23.724832,
+        "max": 26.65376
+      },
+      "inference_host_with_transfers": {
+        "mean": 67.85166451141552,
+        "p95": 68.794688,
+        "p99": 71.41136,
+        "max": 71.93776
+      }
+    },
+    "cuda_event_ms": {
+      "h2d_ms": {
+        "mean": 0.7825021376348522,
+        "p95": 0.7899839878082275,
+        "p99": 0.9114879965782166,
+        "max": 0.9670400023460388
+      },
+      "gpu_inference_ms": {
+        "mean": 66.7639161898121,
+        "p95": 67.79497528076172,
+        "p99": 70.17974090576172,
+        "max": 70.76361846923828
+      },
+      "d2h_ms": {
+        "mean": 0.07780938833679783,
+        "p95": 0.08160000294446945,
+        "p99": 0.08188799768686295,
+        "max": 0.08236800134181976
+      }
+    },
+    "diagnostic_first": false,
+    "delivery_boundary": "complete JSONL line flushed; no fsync durability claim",
+    "limitations": [
+      "short integration observation; no controlled clock/power or long stability claim",
+      "CPU preprocessing, ordinary enqueue; no Graph",
+      "decode interval includes codec buffering and downstream backpressure",
+      "FIFO 2 plus producer-owned frame and decoder internal buffers; pending is not queue size"
+    ]
+  },
+  "resources": {
+    "dual_01": {
+      "process": {
+        "scope": "whole_process_including_model_load_warmup_and_drain",
+        "elapsed_seconds": 19.673698348924518,
+        "user_cpu_seconds": 9.238752999999999,
+        "system_cpu_seconds": 1.8030279999999999,
+        "max_rss_kib": 1008080
+      },
+      "tegrastats_samples": 19,
+      "sampled_values": {
+        "system_ram_mb": {
+          "min": 2470.0,
+          "max": 2628.0,
+          "sample_mean": 2599.157894736842
+        },
+        "gpu_util_percent": {
+          "min": 0.0,
+          "max": 99.0,
+          "sample_mean": 76.26315789473684
+        },
+        "gpu_temperature_c": {
+          "min": 53.156,
+          "max": 59.843,
+          "sample_mean": 57.65752631578947
+        },
+        "board_input_power_mw": {
+          "min": 12954.0,
+          "max": 19317.0,
+          "sample_mean": 18517.947368421053
+        }
+      },
+      "scope": "whole child lifetime including load/warmup/drain; 1 second point samples",
+      "missing_fields": [
+        "GPU clock MHz",
+        "EMC clock/utilization"
+      ],
+      "clock_power_control_changed": false
+    },
+    "four_0123": {
+      "process": {
+        "scope": "whole_process_including_model_load_warmup_and_drain",
+        "elapsed_seconds": 22.08854337898083,
+        "user_cpu_seconds": 14.222254999999999,
+        "system_cpu_seconds": 3.050957,
+        "max_rss_kib": 1114636
+      },
+      "tegrastats_samples": 21,
+      "sampled_values": {
+        "system_ram_mb": {
+          "min": 2572.0,
+          "max": 2748.0,
+          "sample_mean": 2660.6666666666665
+        },
+        "gpu_util_percent": {
+          "min": 0.0,
+          "max": 99.0,
+          "sample_mean": 67.42857142857143
+        },
+        "gpu_temperature_c": {
+          "min": 57.875,
+          "max": 62.25,
+          "sample_mean": 60.76457142857143
+        },
+        "board_input_power_mw": {
+          "min": 14097.0,
+          "max": 18487.0,
+          "sample_mean": 17741.904761904763
+        }
+      },
+      "scope": "whole child lifetime including load/warmup/drain; 1 second point samples",
+      "missing_fields": [
+        "GPU clock MHz",
+        "EMC clock/utilization"
+      ],
+      "clock_power_control_changed": false
+    }
+  },
+  "artifacts_root": "outputs/video_multi_20261101_v1",
+  "conclusion": "Batch mapping and complete delivery pass. Dual 30 FPS and four-stream 60 FPS offered rates are not sustained; backlog and E2E grow. No model quality reevaluation.",
+  "next_action": "Optimize/reuse input preparation buffers and overlap next-batch CPU preparation with the current batch inference, preserving the model and timing contract. Measure changes separately.",
+  "not_completed": [
+    "controlled comparative benchmark",
+    "long-duration stability",
+    "DeepStream comparison"
+  ]
+}

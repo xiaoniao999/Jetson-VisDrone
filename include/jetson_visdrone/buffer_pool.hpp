@@ -12,22 +12,23 @@ enum class HostMemoryMode { Pageable, Pinned };
 class BufferPool {
     struct State;
 
-public:
+  public:
     class Lease {
-    public:
+      public:
         Lease() noexcept = default;
         ~Lease();
-        Lease(const Lease&) = delete;
-        Lease& operator=(const Lease&) = delete;
-        Lease(Lease&& other) noexcept;
-        Lease& operator=(Lease&& other) noexcept;
+        Lease(const Lease &) = delete;
+        Lease &operator=(const Lease &) = delete;
+        Lease(Lease &&other) noexcept;
+        Lease &operator=(Lease &&other) noexcept;
 
-        float* hostInput() const;
-        float* hostOutput() const;
-        void* deviceInput() const;
-        void* deviceOutput() const;
+        // Null when construction explicitly omitted owned host input storage.
+        float *hostInput() const;
+        float *hostOutput() const;
+        void *deviceInput() const;
+        void *deviceOutput() const;
 
-    private:
+      private:
         friend class BufferPool;
         Lease(std::shared_ptr<State> state, std::size_t index) noexcept;
         void release() noexcept;
@@ -38,21 +39,21 @@ public:
         std::size_t index_ = 0;
     };
 
-    BufferPool(std::size_t input_count, std::size_t output_count,
-               HostMemoryMode mode, std::size_t capacity = 1);
+    BufferPool(std::size_t input_count, std::size_t output_count, HostMemoryMode mode,
+               std::size_t capacity = 1, bool allocate_host_input = true);
     ~BufferPool();
-    BufferPool(const BufferPool&) = delete;
-    BufferPool& operator=(const BufferPool&) = delete;
-    BufferPool(BufferPool&&) = delete;
-    BufferPool& operator=(BufferPool&&) = delete;
+    BufferPool(const BufferPool &) = delete;
+    BufferPool &operator=(const BufferPool &) = delete;
+    BufferPool(BufferPool &&) = delete;
+    BufferPool &operator=(BufferPool &&) = delete;
 
     // Acquire an existing slot; throws when every slot is leased.
     Lease acquire();
     std::size_t capacity() const noexcept;
     std::size_t available() const noexcept;
 
-private:
+  private:
     std::shared_ptr<State> state_;
 };
 
-}  // namespace jetson_visdrone
+} // namespace jetson_visdrone

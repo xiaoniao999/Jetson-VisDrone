@@ -238,4 +238,4 @@ else
     echo 'Unprofiled performance experiment complete. Profiles were explicitly skipped; root COMPLETE.txt is not created.'
 fi
 echo "Results retained in: $result_dir"
-echo 'Pull with: ./tools/sync_jetson.sh pull zhang@192.168.50.2'
+echo 'Pull with: ./tools/sync_jetson.sh pull USER@HOST'
