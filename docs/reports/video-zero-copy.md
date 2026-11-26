@@ -63,7 +63,7 @@ VmRSS排除启动前10秒，只是进程快计数，不能当作完整物理内�
 
 ## Systems证明：省掉了什么
 
-正式无Profiler对照结束后，只对映射路径做一次20秒诊断、延迟5秒捕获3秒；实际`Video/TraceWindow`为3.031961824秒。使用[分析脚本](../../tools/review_zero_copy_trace.py)按NVTX batch ID、CUDA API correlation ID关联，不靠程序自行填0作为唯一证据。
+正式无Profiler对照结束后，只对映射路径做一次20秒诊断、延迟5秒捕获3秒；实际`Video/TraceWindow`为3.031961824秒。分析时按 NVTX batch ID 与 CUDA API correlation ID 匹配提交和设备事件。
 
 - 42个完整推理Scope各有一次Graph启动、353个GPU kernel、一次2,016,000字节结果D2H。
 - 42个输入槽发布Scope没有任何Memcpy API。
@@ -79,13 +79,5 @@ VmRSS排除启动前10秒，只是进程快计数，不能当作完整物理内�
 原本H2D只有约0.76ms，远小于约69ms推理及前轮定位的采样/取批等待；消除它没有自动解决约208ms的P99。无需为这点差异再盲扫余量或重跑成功检查。下一项大延迟空间仍是固定采样网格内有条件调整取批时机；它尚未实现，见[V015复审](video-latency-followup.md)。
 
 原始归档为`outputs/video_zero_copy_20261105_v1/evidence.tar.gz`；展开`board/`含三项120秒正式运行、一次短轨迹、构建日志、契约检查、当时源码和完整实验脚本。每项`launch.json`记录完整命令、输入/检测二进制身份引用及退出码。模型沿用既有身份引用，没有重新哈希或跑AP。汇总见[结构化结果](../results/video-zero-copy-2026-11-05.json)。
-
-仅离线复核轨迹，不启动GPU：
-
-```bash
-python3 tools/review_zero_copy_trace.py \
-  --run outputs/video_zero_copy_20261105_v1/board/mapped_trace \
-  --output outputs/video_zero_copy_20261105_v1/trace_review.json
-```
 
 如需复现运行，使用V014运行命令，将`--h2d-mode serial`改为`zero-copy`，使用本轮`source/`与`build/`及新输出目录；不要重复执行已完成的`run_experiment.py`覆盖现有结果。全部本轮GPU作业已结束。

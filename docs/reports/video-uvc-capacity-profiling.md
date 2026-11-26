@@ -82,4 +82,4 @@ JPEG解码约19.39 ms/源帧，由四个独立线程处理24 Hz输入，全部�
 - [结构化结果](../results/video-uvc-capacity-2026-11-04.json)
 - 板端保留证据（本地归档：`outputs/video_uvc_capacity_20261104_v1/board`）
 - 源码身份记录（本地归档：`outputs/video_uvc_capacity_20261104_v1/source_identity.json`）
-- [阶梯启动脚本](../../tools/run_video_uvc_capacity.py)、[汇总脚本](../../tools/review_video_uvc_capacity.py)
+- [容量统计工具](../../tools/review_video_uvc_capacity.py)按速率汇总各阶段计时。

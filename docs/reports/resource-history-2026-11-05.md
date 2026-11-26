@@ -828,6 +828,4 @@
 - V012/V013带Nsight的诊断行包含工具影响，不能当普通性能或内存基准。
 - 所有数值的JSON定位、GPU频率、资源窗口、退出状态和发送端RSS见[结构化明细](../results/resource-history-2026-11-05.json)。
 
-复现本汇总：在项目根目录执行`python3 tools/summarize_resource_history.py`。脚本只读本地保留证据，输出本报告与结构化明细；独立Profile/NCU不混入版本功率表。
-
 记录数：{"image_application": 4, "image_stability": 3, "local": 48, "local_screen_missing": 16, "model_b1_pure": 9, "model_full": 94, "model_full_diagnostic": 4, "video": 22, "video_diagnostic": 6, "video_failed": 2, "video_fault": 3}

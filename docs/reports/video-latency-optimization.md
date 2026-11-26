@@ -155,6 +155,4 @@ python3 source_v3/tools/run_video_uvc_stability.py \
 
 原路径对应`--prepare-policy eager --normalize-mode divide --prepare-workers 1`。旧12 Hz/enqueue默认保持；本轮采用的是上面明确的15 Hz低延迟研究配置，不自动切换部署服务。
 
-[结构化结果](../results/video-latency-2026-11-05.json)、全部原始证据（本地归档：`outputs/video_latency_20261105_v1/board`）、采用配置（本地归档：`outputs/video_latency_20261105_v1/SELECTED_PROFILE.json`）、[逐帧分析脚本](../../tools/review_video_latency.py)、[Nsight关联与画图脚本](../../tools/review_preparation_trace.py)、归一化汇编摘录（本地归档：`outputs/video_latency_20261105_v1/normalization_assembly_excerpt.txt`）。
-
-本轮全部GPU任务已结束，无待运行实验。
+[结构化结果](../results/video-latency-2026-11-05.json)、全部原始证据（本地归档：`outputs/video_latency_20261105_v1/board`）、采用配置（本地归档：`outputs/video_latency_20261105_v1/SELECTED_PROFILE.json`）、[逐帧分析脚本](../../tools/review_video_latency.py)、归一化汇编摘录（本地归档：`outputs/video_latency_20261105_v1/normalization_assembly_excerpt.txt`）。

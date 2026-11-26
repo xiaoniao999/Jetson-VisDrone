@@ -79,7 +79,6 @@ Graph仍有明显过载与排队，不应把启用Graph等同达到4×15 FPS。
 - [完整结构化结果](../results/video-uvc-graph-2026-11-04.json)
 - 实测源码与保留日志（本地归档：`outputs/video_uvc_graph_20261104_v1/board`）
 - 源码身份记录（本地归档：`outputs/video_uvc_graph_20261104_v1/source_identity.json`）
-- [对照启动器](../../tools/run_video_uvc_graph.py)、[比较汇总器](../../tools/compare_video_uvc_graph.py)
 
 四组均已正常退出；同条件元数据、完整帧/批CSV覆盖、源/候选计数及阶段样本数对账通过。
 源码9项与实测归档一致；未重算模型哈希。所有必要检查均针对新增执行路径或比较口径。
@@ -119,10 +118,4 @@ Graph仍有明显过载与排队，不应把启用Graph等同达到4×15 FPS。
    减CPU/内存流量候选。实现会改变采样与解码的衔接，需保持时间戳与终态计数语义，
    收益通过后续实测确认，不能提前当作已定位吞吐收益。
 
-可复现绘图：
-
-```bash
-MPLCONFIGDIR=/tmp/visdrone-matplotlib .venv/bin/python tools/plot_video_uvc_parallel.py \
-  --comparison outputs/video_uvc_graph_20261104_v1/board/comparison \
-  --output outputs/video_uvc_graph_20261104_v1/parallel_timeline.png
-```
+各阶段的计时和排队统计见 [V011 对照数据](../results/video-uvc-graph-2026-11-04.json)。

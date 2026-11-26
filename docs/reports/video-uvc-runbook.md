@@ -31,8 +31,8 @@ Jetson 上用四个 v4l2loopback 设备模拟四路 720p MJPEG，分别验证接
 | `include/jetson_visdrone/realtime_candidates.hpp` | 最新帧、单候选替换、组批和取消 |
 | `src/detect_video_realtime.cpp` | 增加 `--uvc-stream` 输入分支，复用12 Hz、过期与固定模型执行 |
 | `tools/run_video_uvc.py` | 复用交付身份，协调发送先就绪、采集打开、模型预热后发布t0，保存日志 |
-| `tools/review_video_uvc.py` | 对齐发送/采集/候选/结果身份，统计有效吞吐与两个时间口径 |
-| `tools/review_video_uvc_recovery.py` | 复用基本对账，分开停供与运行损失，关联恢复首帧/首结果及恢复后指标 |
+
+采集、候选替换和交付帧的原始对照见 [MJPEG 实验数据](../results/video-uvc-mjpeg-2026-11-04.json)。停供期间的丢失及恢复后的首帧、首结果时间见[恢复实验](../results/video-uvc-recovery-2026-11-04.json)。
 
 ## 时间与身份契约
 
@@ -124,7 +124,7 @@ RSS按预先约定剔除前2分钟计算趋势，比较第2–5分钟与最后3�
 
 ## V010：容量阶梯与阶段计时
 
-`tools/run_video_uvc_capacity.py` 以四路 24 Hz 循环素材测试 `--rates 12 14 15`，每档 120 秒。每档使用独立采样时间网格、5 批预热、150/200/300 ms 期限及 10 ms 组批等待。阶段汇总记录在 `stage_timing.json`，直方图步长 0.25 ms，超出 500 ms 范围的分位数记为 null。
+[V010](../results/video-uvc-capacity-2026-11-04.json) 使用四路 24 Hz 循环素材，分别以 12、14、15 Hz 采样，每档 120 秒。每档使用独立采样时间网格、5 批预热、150/200/300 ms 期限及 10 ms 组批等待。阶段汇总记录在 `stage_timing.json`，直方图步长 0.25 ms，超出 500 ms 范围的分位数记为 null。
 
 | 阶段键 | 口径/单位 |
 | --- | --- |
@@ -153,19 +153,13 @@ RSS按预先约定剔除前2分钟计算趋势，比较第2–5分钟与最后3�
 
 `--execution graph` 只捕获 TensorRT 的 `enqueueV3`，设备地址和 context 固定。H2D、D2H 和事件计时留在 Graph 外。5 批普通预热、Graph 捕获及首次回放均在源时间窗口之前。
 
-`tools/run_video_uvc_graph.py` 依次执行 14 Hz enqueue、14 Hz Graph、15 Hz Graph、15 Hz enqueue，每组 120 秒。对照前交替回放两组输入（其中一组含灰槽），将全部 RAW 输出与同一 context 的 enqueue 结果比较，容差为 `1e-5 + 1e-5 * |reference|`。每种条件只有一轮。[Graph 对照结果](video-uvc-graph-comparison.md)
+V011 依次测试 14 Hz enqueue、14 Hz Graph、15 Hz Graph、15 Hz enqueue，每组 120 秒。对照前交替回放两组输入（其中一组含灰槽），将全部 RAW 输出与同一 context 的 enqueue 结果比较，容差为 `1e-5 + 1e-5 * |reference|`。每种条件只有一轮。[Graph 对照结果](video-uvc-graph-comparison.md)
 
 ## V012：15 Hz短执行轨迹
 
 在稳定性启动器上指定 `--seconds 30 --detection-hz 15 --execution graph --stage-timing --trace-delay-seconds 10 --trace-seconds 8`。板端工具为 Nsight Systems 2025.6.3。113 个完整推理范围各包含一次 Graph API、353 个相关 kernel 和两次复制。启停捕获边界出现约 350 ms 和 2830 ms 的相邻推理空隙，吞吐取独立的无跟踪运行。
 
-已有轨迹可在仓库根目录离线解析。例如：
-
-```bash
-python3 tools/review_video_execution_trace.py \
-  --run-dir outputs/video_uvc_trace_20261104_v1/board/graph15_trace \
-  --output /path/to/new-trace-review.json
-```
+逐批时间、拷贝与推理区间见 [V012 轨迹记录](../results/video-uvc-trace-2026-11-04.json)。
 
 [对应时间线与计时口径](video-uvc-execution-trace.md)
 
@@ -195,7 +189,7 @@ pinned灰槽并重新上传；没有取消过期检查。取消时排空未消�
 模式下它可位于`inference_submit_ns`之前，不能再把H2D+推理+D2H相加当成串行墙钟。
 批CSV追加上传提交起止、是否过期修复；summary记录真实context数与推理并发上限。
 
-复现实验使用 `tools/run_video_h2d_overlap.py`。实测 6,048,000 个 RAW 值逐位一致，41 次 N+1 批 H2D 与 N 批 kernel 在设备上重叠。首轮 overlap 在进程退出阶段遇到 `/proc/<pid>/fd` 采样权限错误，缺失退出码，正式比较采用补测的 `overlap_retry`。serial / overlap_retry / slots_serial 各 120 秒，分别为 57.333 / 57.767 / 56.867 FPS，P99 为 257.624 / 254.910 / 259.995 ms。离线比较时使用 `tools/compare_video_h2d_overlap.py --overlap-run overlap_retry`。[轨迹与对照结果](video-h2d-overlap-comparison.md)
+实测 6,048,000 个 RAW 值逐位一致，41 次 N+1 批 H2D 与 N 批 kernel 在设备上重叠。首轮 overlap 在进程退出阶段遇到 `/proc/<pid>/fd` 采样权限错误，缺失退出码，正式比较采用补测的 `overlap_retry`。serial / overlap_retry / slots_serial 各 120 秒，分别为 57.333 / 57.767 / 56.867 FPS，P99 为 257.624 / 254.910 / 259.995 ms。[轨迹与对照结果](video-h2d-overlap-comparison.md)
 
 ## V014：Nsight Systems驱动的低延迟配置
 

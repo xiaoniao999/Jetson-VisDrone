@@ -110,17 +110,6 @@ NVMM 检测 CPU 两轮为0.380/0.383核。排除前10秒，比较 `[10,40)` 与 
 
 [结构化完整结果](../results/video-hardware-input-2026-11-13.json)。主机原始归档 `outputs/video_nvmm_20261113_v1/evidence.tar.gz` 包含实际二进制、输入/RAW、四轮全量日志、Systems `.nsys-rep`/SQLite、模型身份引用及 `source-v2.tar.gz`。仓库随后仅整理了一处warmup缩进，与实测源码忽略空白完全一致；记录见 `host_checks/source-format-note.txt`。
 
-仅离线重算，不重新跑GPU：
-
-```bash
-python3 tools/review_video_nvmm.py \
-  --runs outputs/video_nvmm_20261113_v1/board/{cpu_a,nvmm_a,nvmm_b,cpu_b} \
-  --output outputs/video_nvmm_20261113_v1/analysis.json
-python3 tools/review_video_nvmm_trace.py \
-  --run-dir outputs/video_nvmm_20261113_v1/board/nvmm_trace \
-  --output outputs/video_nvmm_20261113_v1/trace-analysis.json
-```
-
 
 ## 代码入口
 

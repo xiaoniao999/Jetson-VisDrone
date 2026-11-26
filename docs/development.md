@@ -56,12 +56,19 @@ build-jetson/detect_images models/visdrone-b1.engine outputs/single-image-run /p
 
 准备与目标设备匹配的 Engine、插件库、`RUNTIME_DELIVERY.json` 和记录该 Engine、库及校验值的 `launch.json`。`m8_m2unary_l5` 使用 13 个插件库，attention 候选使用 15 个。加载顺序见各自的交付清单。[模型与插件版本](model-analysis.md)
 
-下面是 CPU 输入的四路 MJPEG 测试配置。准备四段等长的 24 Hz 输入和 `/dev/video10` 到 `/dev/video13` 四个 v4l2loopback 设备，将示例路径换成实际位置。`--run-dir` 需指向尚未创建的目录。
+用 [prepare_mjpeg_inputs.py](../tools/prepare_mjpeg_inputs.py) 从 VisDrone VID 的四个固定序列生成 720p JPEG 与帧清单。`--sequences` 指向各序列的父目录。下面每路取 288 帧，以 24 Hz 循环发送。输入准备目录和运行目录各使用一个新路径。
+
+```bash
+python3 tools/prepare_mjpeg_inputs.py --sequences /path/to/VID/sequences \
+  --output outputs/mjpeg-inputs --frames 288
+```
+
+在 Jetson 上准备 `/dev/video10` 到 `/dev/video13` 四个 v4l2loopback 设备。以下配置走 CPU 输入路径，用 CUDA Graph 执行推理。
 
 ```bash
 python3 tools/run_video_uvc_stability.py \
   --build build-jetson --delivery /path/to/RUNTIME_DELIVERY.json \
-  --inputs /path/to/mjpeg-inputs --identity-reference /path/to/diagnostic/launch.json \
+  --inputs outputs/mjpeg-inputs --identity-reference /path/to/diagnostic/launch.json \
   --run-dir outputs/video-new-run --seconds 300 --detection-hz 15 \
   --video-path cpu --execution graph --h2d-mode serial --stage-timing \
   --prepare-policy sample-aware --prepare-margin-ms 6 \
@@ -72,13 +79,17 @@ python3 tools/run_video_uvc_stability.py \
 
 ## 分析运行结果
 
-以下命令从已有运行目录读取日志，生成稳定性和帧年龄统计。`completed-run` 指向上一步的 `--run-dir`。
+从上一步的运行目录读取日志，分别汇总吞吐、内存趋势和逐帧年龄。
 
 ```bash
-python3 tools/review_video_uvc_stability.py /path/to/completed-run \
+python3 tools/review_video_uvc_stability.py outputs/video-new-run \
   --output /path/to/new-stability-review.json
-python3 tools/review_video_freshness.py --runs /path/to/completed-run \
+python3 tools/review_video_freshness.py --runs outputs/video-new-run \
   --output /path/to/new-freshness-review.json
 ```
 
-精度计分协议及结果见[精度验证](accuracy-validation.md)，性能计时范围见[性能优化](performance-optimization.md)。
+| 其他任务 | 入口 |
+|---|---|
+| 按 VisDrone DET 协议为逐图预测重计分 | [计分命令与评测协议](accuracy-validation.md) |
+| 比较 Python、C++、CUDA 预处理和 mixed FP16 图片管线 | [四阶段基准工具](../tools/pipeline_benchmark.py) · [计时范围与原始结果](performance-optimization.md) |
+| 在主机查看 GPU 时间线或 kernel 指标 | [Nsight 报告查看说明](reports/video-profiling-viewer.md) |

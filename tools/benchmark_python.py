@@ -34,8 +34,7 @@ def dependencies(require_cuda=True):
         if error.name != 'torch':
             raise
         raise RuntimeError(f'{sys.executable} (Python {platform.python_version()}) has no PyTorch. '
-            'Inspect existing environments with tools/inspect_jetson_python.py; '
-            'set JETSON_PYTHON to an existing GPU environment or select a JetPack-compatible installation.') from error
+            'Set JETSON_PYTHON to a Python interpreter with a JetPack-compatible GPU PyTorch build.') from error
     import cv2
     import ultralytics
     require(ultralytics.__version__ == '8.4.163', 'Use ultralytics==8.4.163 to match the frozen model contract')

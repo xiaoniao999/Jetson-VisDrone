@@ -131,13 +131,7 @@ G = max(1 ms, 过去准备更慢误差包络 + 过去推理提前结束误差包
 - `export_result.py`：从完整分析提取公开摘要，排除体积较大的逐批决策明细。
 - `plot_results.py`：本页PNG/SVG的生成脚本。
 
-只读复算：
-
-```bash
-python3 tools/review_video_ready_admission.py \
-  --output outputs/video_admission_20261113_v1/analysis.json \
-  > outputs/video_admission_20261113_v1/analysis.log
-```
+逐轮准入决定与配对结果见 [V021 实验数据](../results/video-candidate-admission-2026-11-13.json)。
 
 公开摘要：[结构化结果](../results/video-candidate-admission-2026-11-13.json)。完整决策行保留在本地原始分析中，不混入精简结果文件。
 

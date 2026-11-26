@@ -103,7 +103,7 @@ V012/V014的Nsight Systems已经表明GPU大部分时间在执行kernel。V015�
 
 新的等待改变同步，因此主机覆盖采样完成、GPU提前完成、取消、4ms截止、采样结束和GPU空闲六种情形；省去主机输入的BufferPool检查其余host/device缓冲仍在。新的JPEG目标改变所有权，因此板端四路各3张真实图片比较33,177,600字节完整BGR，并保留首帧跨后续解码检查未覆盖。发送端1152份文件逐字节相同。检查均通过，像素/预处理/模型路径保持，本轮没有重新跑RAW/AP、量化或模型哈希。
 
-必要注释与空行已加入[pacer](../../include/jetson_visdrone/preparation_pacer.hpp)、[实时调度](../../src/detect_video_realtime.cpp)、[JPEG所有权](../../runtime/mjpeg_capture.cpp)、[压缩包复用](../../src/realtime_uvc_source.hpp)、[预加载](../../src/preload_jpeg.hpp)及缓冲接口。计数和资源观察在[运行工具](../../tools/run_video_uvc_stability.py)，帧年龄/AoI分析和[Systems关联](../../tools/review_video_freshness_trace.py)与生产代码分开。
+实现涉及[候选领取](../../include/jetson_visdrone/preparation_pacer.hpp)、[实时调度](../../src/detect_video_realtime.cpp)、[JPEG 缓冲所有权](../../runtime/mjpeg_capture.cpp)、[采集缓冲复用](../../src/realtime_uvc_source.hpp)和[压缩帧预加载](../../src/preload_jpeg.hpp)。[运行工具](../../tools/run_video_uvc_stability.py)记录帧计数和资源用量，[离线分析](../../tools/review_video_freshness.py)按运行目录计算帧年龄和信息年龄（AoI）。
 
 当前推荐参数为：
 

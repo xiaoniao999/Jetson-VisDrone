@@ -133,18 +133,5 @@ PSS增加约296.7 MiB是正式观察事实。实现新增硬解池、NVMM/GstSam
 - [本轮原因分析JSON](../results/video-hardware-input-causes-2026-11-13.json)：正式账本分解与配对Systems分析分别保留。
 - `outputs/video_nvmm_20261113_v1/causes-traces.tar.gz`：两条新轨迹的 `.nsys-rep`、SQLite、实际命令、日志与CPU计时。
 - `outputs/video_nvmm_20261113_v1/causal-frame-analysis.json` 与 `analyze_causal_frames.py`：相同tick/stream和source_id跨越发布门限的证据、尾部同cohort分段。
-- `tools/review_video_nvmm_causes.py`：Graph correlation、输入复制、调用线程CPU、排队和kernel名分类。
-- `tools/plot_video_nvmm_causes.py`：两张PNG/SVG的生成程序，图中保留来源、批号和采集限制。
-
-所有GPU任务已结束。复核只需读取归档，无需重复跑模型：
-
-```bash
-python3 tools/review_video_nvmm_causes.py \
-  --cpu-run outputs/video_nvmm_20261113_v1/board/cpu_trace_causes \
-  --nvmm-run outputs/video_nvmm_20261113_v1/board/nvmm_trace_causes \
-  --output outputs/video_nvmm_20261113_v1/causes-analysis.json
-python3 outputs/video_nvmm_20261113_v1/analyze_causal_frames.py
-MPLCONFIGDIR=/tmp/jetson-visdrone-mpl .venv/bin/python tools/plot_video_nvmm_causes.py
-```
 
 在Nsight Systems GUI中打开两份 `execution.nsys-rep`，从 `Video/TraceWindow` 定位到 `Video/InferenceCall` 的batch payload；展开CUDA kernel与memcpy，分别找对应337节点、H2D/D2D和准备stream。图示CPU169–170、NVMM172–173是可直接复查的中间批次。绿色NVTX跨度表示调用wall，不等于CPU忙时间；线程CPU计数另见 `result/trace_cpu.json`。
