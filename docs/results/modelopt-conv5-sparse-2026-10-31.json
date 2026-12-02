@@ -7,7 +7,7 @@
   },
   "training_started": false,
   "adopted": false,
-  "report": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_conv5_sparse_20261031_v1/result.md",
+  "report": "${HOST_PROJECT_DIR}/outputs/modelopt_conv5_sparse_20261031_v1/result.md",
   "scope": "Orin SM87 TRT10.16.2.10 model5 B4 INT8",
   "tested_forms": [
     "fused3x3",

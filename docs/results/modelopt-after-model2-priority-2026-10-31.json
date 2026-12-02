@@ -338,7 +338,7 @@
     "No input-resolution/model change/training requested;retain640 and original learned weights."
   ],
   "proposed_new_quality_policy": {
-    "status": "proposal_pending_user_preference_not_applied",
+    "status": "proposal_not_applied",
     "reference": "current53022 native548val",
     "maximum_additional_AP_loss_pp": 0.5,
     "AP_floor_percent": 27.57356201378716,

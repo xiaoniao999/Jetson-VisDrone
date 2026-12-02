@@ -1,8 +1,8 @@
-# model.5原生INT8卷积：访存分析补采
+# model.5 原生 INT8 卷积的访存分析
 
-2026-11-06，在 [Roofline 实验](model5-roofline-2026-11-05.md)使用的单层 Engine、`check_native`、输入及插件上采集访存计数。目标为 B4、768 → 768、3×3/stride 2 的 INT8 CHW32 卷积，融合 bias、SiLU 和量化。报告含一个目标 kernel、975 项指标（含派生量和属性）。28 趟应用重放的输出均与历史参考一致。[结构化结果](../results/model5-memory-2026-11-06.json)
+在 [Roofline 实验](model5-roofline.md)使用的单层 Engine、`check_native`、输入及插件上采集访存计数。目标为 B4、768 → 768、3×3/stride 2 的 INT8 CHW32 卷积，融合 bias、SiLU 和量化。报告含一个目标 kernel、975 项指标（含派生量和属性）。28 趟应用重放的输出均与历史参考一致。[结构化结果](../results/model5-memory-2026-11-06.json)
 
-## 必要核对与采集内容
+## 采集范围
 
 只核对该Engine和执行程序的历史指纹，确认目标未变；采集前确认没有已知并行GPU作业，
 避免混入其他任务；每趟重放输出对照历史输出，确认采集未改变结果。
@@ -25,17 +25,9 @@ Source Counters提供按指令实际/理想sector与共享内存wavefront。
 显式`--apply-rules yes`，保留完整规则输出和警告，不用零替代不可用指标。
 应用重放、时钟/缓存不控制，最大900秒。重放次数不等于独立性能实验次数。
 
-## 入口与证据
+## 分析指标
 
-- 采集入口：`outputs/model5_memory_20261106_v1/collect.py`。
-- 板端目录：`outputs/model5_memory_20261106_v1/`。
-- 采集输出：`capture/command.json`、`capture/plan.json`、`capture/status.json`、
-  `capture/stdout.log`、`capture/stderr.log`、`capture/report.ncu-rep`、`capture/passes/`。
-- 查看时：Summary下方查看Prioritized Rules，Details查看Memory Workload Analysis和Source Counters，
-  Source查看相关SASS指令。原生TensorRT库未必包含可对应到CUDA C++的源码行信息。
-
-有数据且触发规则才会出现相应提示。Estimated Speedup是规则估计，不是已经实现的提速，
-多个建议不能相加。单个kernel的诊断不代表整网或视频的可实现收益。
+在 Nsight Compute 中，Memory Workload Analysis 显示每个 sector 的有效字节，Source Counters 对比实际与理想访问次数。规则的 Estimated Speedup 是针对当前 kernel 的工具估算，需用未挂分析器的配对测量验证。
 
 ## 实际提示与指标依据
 
@@ -53,7 +45,7 @@ Source Counters提供按指令实际/理想sector与共享内存wavefront。
 共享内存额外wavefront占实际总数8.1812%，规则再按L1TEX活跃周期比例加权，给出8.0334%的估计。
 本次硬件shared load bank conflict为0、shared store bank conflict为362,521；
 硬件bank conflict与SASS理论wavefront统计口径不同，不要求数值相等。
-不是因为load为0，就能断言所有shared访问都没有问题。
+主要冲突出现在写入路径。
 
 此外有一条High Throughput信息：SM吞吐89.0030%，超过80%规则阈值。
 该卷积已高度利用计算资源，不能把30.31%解释成整个卷积一定能缩短30.31%。
@@ -69,26 +61,13 @@ Source Counters提供按指令实际/理想sector与共享内存wavefront。
 | `0x101b249c0` | `LDGSTS.E.LTC128B.128 [R224][R228.64], P0` | 1,013,460 | 518,400 | 495,060 |
 | `0x101b24a10` | `LDGSTS.E.LTC128B.128 [R224+0x800][R226.64], P1` | 1,013,460 | 518,400 | 495,060 |
 
-这些地址只用于本报告定位，不作为跨运行固定地址。该原生库没有可用CUDA C++行号映射；
-能定位到SASS指令，不能据此声称找到了某个可修改的原始CUDA源码行。
+地址对应本次库加载位置。原生库提供 SASS 级定位，缺少对应 CUDA C++ 源码行的映射。
 
-## 在Nsight Compute里查看
+## 查看指令级计数
 
-1. 确认标签是`model5_memory_20261106.ncu-rep`，不要停在之前的Roofline标签。
-2. 点Summary，选中唯一kernel，在Prioritized Rules中看上述两条建议及Estimated Speedup。
-3. 点Details，查看Memory Workload Analysis Tables中的全局读访问模式建议；
-   在Source Counters查看Uncoalesced Shared Accesses和L1 Wavefronts Shared Excessive。
-4. 点Source，选择SASS，查看Memory Access组中的L1 Wavefronts Shared Excessive列，
-   按值排序或跳转上述地址。报告中也有6个规则标记。
+在报告的 Source → SASS 中选择 Memory Access，按 L1 Wavefronts Shared Excessive 排序即可定位上述两条指令。各次重放的指令和源映射记录均保存在该次采集的报告中。
 
-在有原始报告的工作树根目录执行：
-
-```bash
-tools/open_compute_report.sh \
-  outputs/model5_memory_20261106_v1/model5_memory_20261106.ncu-rep
-```
-
-## 限制、核对结果及离线证据
+## 复核与测量范围
 
 - Engine和runner分别与历史指纹一致；28份`out.cls.bin`全部等于历史参考
   `8ae8db659721c2ad66bc3b27b940c3ed6e9d1c8b19d3bc67e00b45ee513a76bd`。
@@ -97,12 +76,4 @@ tools/open_compute_report.sh \
   标准DRAM字节指标在此前Orin指标查询中不可用，本次也缺失；不反复重采或填零，
   不把该警告当作已证明的L2压缩问题。L1/L2与上述两条建议数据可用。
 
-主机证据根目录`outputs/model5_memory_20261106_v1/`：
-
-- `evidence.tar.gz`与`board/capture/`：板端报告、命令和采集状态，重放输出按实验目录的清理清单保留。
-- `model5_memory_20261106.ncu-rep`：便于GUI识别的报告副本。
-- `memory_review.json`：报告API直接读取的指标、原始规则消息、估计与6处指令位置。
-- `details-all.txt`：CLI导出的完整指标和规则建议；`source-memory.txt`：相关SASS列。
-- `board_sections/`：板端实际section与规则；`gui.log`：打开请求日志。
-
-完整分组和资源采样见[完整分析集](model5-full-2026-11-06.md)。
+[访存计数、规则与指令位置](../results/model5-memory-2026-11-06.json) · [完整分析集与资源采样](model5-full.md)

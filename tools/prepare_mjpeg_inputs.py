@@ -22,7 +22,7 @@ def main():
         parser.error('Use a finite prefix of 1..349 source frames')
     args.output.mkdir(parents=True, exist_ok=False)
     started = time.monotonic()
-    manifest = dict(source_fps=24, source_rate_provenance='user_confirmed_original_JPEG_sequence_rate',
+    manifest = dict(source_fps=24, source_rate_provenance='reported_original_JPEG_sequence_rate',
                     timebase='reconstructed fixed 24 Hz; original capture PTS unavailable',
                     format='MJPG', width=1280, height=720, jpeg_quality=90,
                     sampling='one original JPEG per output frame; no repetition or 12 Hz offline sampling',

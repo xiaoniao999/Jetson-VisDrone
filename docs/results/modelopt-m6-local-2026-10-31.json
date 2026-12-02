@@ -21,7 +21,7 @@
   "candidate_gpu_mhz_mean": 1005.9409722222222,
   "reference_board_power_mean_w": 20.95245,
   "candidate_board_power_mean_w": 21.21740972222222,
-  "model13_authorized_condition_satisfied": true,
+  "model13_entry_criterion_met": true,
   "current_full_engine_unchanged": true,
   "full_quality_pending": true
 }

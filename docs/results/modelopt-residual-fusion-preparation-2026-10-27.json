@@ -1,11 +1,10 @@
 {
   "date": "2026-10-27",
   "status": "completed_quality_pass_candidate_rejected_no_capacity_gain",
-  "scope": "User confirmed original48-channel residual/layout fusion; unchangedYOLO26x/640/ModelOpt weights/scales, no video/training.",
+  "scope": "Evaluate the original 48-channel residual/layout fusion. Keep the YOLO26x model, 640 input, ModelOpt weights and scales fixed.",
   "experiment": {
     "date": "2026-10-27",
     "status": "native_fixture_exact_full_build_pending",
-    "user_authorized": true,
     "scope": "One model.2.m.0.m.0 residual; unchanged48 channels, Conv weights/scales/MACs, no video/training/model replacement",
     "baseline": "default_l5",
     "candidate": "residual_fused_l5",
@@ -61,7 +60,7 @@
   },
   "runtime_extension": {
     "scope": "Same original RAW Runtime binary plus independently hashed, required PluginV3 preload on both control/candidate runs.",
-    "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_fusion_20261027_v1/build/libvisdrone_residual.so",
+    "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_fusion_20261027_v1/build/libvisdrone_residual.so",
     "sha256": "fea833ae30f032a6b4b7ce86c3dd97a4c0527df24f5748754153dbf57de36946",
     "plugin_name": "VisDroneResidualQuantize",
     "plugin_version": "2",
@@ -303,7 +302,7 @@
     ],
     "attribution_limit": "One source-graph factor can alter compiler decisions beyond the selected block. Report all spillover; do not attribute all whole-Engine changes solely to eliminated local copies."
   },
-  "user_started_formal_collection": true,
+  "formal_collection_started": true,
   "performance_audited": true,
   "candidate_adopted": false,
   "deployment_replaced": false,

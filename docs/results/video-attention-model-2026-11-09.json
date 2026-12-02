@@ -2,11 +2,11 @@
   "experiment": "V019",
   "date": "2026-11-09",
   "status": "complete_single_300s_run",
-  "correct_user_requested_model": true,
+  "target_model_matches": true,
   "corrects_wrong_model_run": "V018",
   "model_label": "2026-11-06 attention transpose/QDQ fusion",
   "engine": {
-    "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
+    "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
     "sha256": "007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41"
   },
   "model_changed_from_previous_video": true,
@@ -93,7 +93,7 @@
     "combined_pss_change_mib": -79.03652686403518
   },
   "run": {
-    "run": "/home/zls/workspace/Jetson-VisDrone/outputs/video_attention_20261109_v1/board/attention_300s",
+    "run": "${HOST_PROJECT_DIR}/outputs/video_attention_20261109_v1/board/attention_300s",
     "execution": "graph",
     "detection_hz_per_stream": 15,
     "seconds": 300,
@@ -2635,6 +2635,6 @@
     "Five minutes does not establish one-hour or 24-hour stability.",
     "No new Nsight trace was needed for this requested measurement."
   ],
-  "raw_archive": "/home/zls/workspace/Jetson-VisDrone/outputs/video_attention_20261109_v1/evidence.tar.gz",
+  "raw_archive": "${HOST_PROJECT_DIR}/outputs/video_attention_20261109_v1/evidence.tar.gz",
   "report": "docs/reports/video-attention-model.md"
 }

@@ -18,16 +18,16 @@
   },
   "assets": {
     "weights": {
-      "path": "/home/zls/workspace/visdrone-assets/models/yolo26x-visdrone/best.pt",
+      "path": "${VISDRONE_ASSETS}/models/yolo26x-visdrone/best.pt",
       "sha256": "0292dfafe94d08ba9db9cecbef482f1c0dc156e1575284cd2ba6f28547723936"
     },
     "onnx": {
-      "path": "/home/zls/workspace/Jetson-VisDrone/models/visdrone-yolo26x.onnx",
+      "path": "${HOST_PROJECT_DIR}/models/visdrone-yolo26x.onnx",
       "sha256": "0fa60b36521d04ca65b6647dcb12c760f0eb0656dd8f891f41ef9cc458122847"
     },
     "engine": {
       "binary_local": false,
-      "evidence_path": "/home/zls/workspace/Jetson-VisDrone/outputs/pipeline_20261019_abcd/engines/fp16",
+      "evidence_path": "${HOST_PROJECT_DIR}/outputs/pipeline_20261019_abcd/engines/fp16",
       "metadata_sha256": "2ebd072f82aca765422f1ed2d37baff45e38df63ca51f72791ab12da52203cc9",
       "inspector_sha256": "ab3f24e602779a5e45f755e57549a934b592187f62b80a90ba4d31da64b52353",
       "sha256": "561dc85a3f279875dcf8751236ed4c09bebba2f6b5d860daa54961e7fc07870b",
@@ -44,13 +44,13 @@
     }
   },
   "source_sha256": {
-    "/home/zls/workspace/Jetson-VisDrone/tools/analyze_fp16_project.py": "6fb7c25b39002b8628692ff63005e37f779d6c0fccd6d8b8fb17218bad8f23da",
-    "/home/zls/workspace/Jetson-VisDrone/tools/export_visdrone.py": "133a5aff083c80d82082002a5e3b80ccfa8cc911bb139824d44a814c52c91602",
-    "/home/zls/workspace/Jetson-VisDrone/.venv/lib/python3.12/site-packages/ultralytics/nn/tasks.py": "50ffe702b9b122150f06105b50ea7b8c7990b709b990c50681a7de670717fe9e",
-    "/home/zls/workspace/Jetson-VisDrone/.venv/lib/python3.12/site-packages/ultralytics/nn/modules/head.py": "617b5bdd6e2d609c7187e00df11500fd40825f3d2232a349e6d8f3f07656d979",
-    "/home/zls/workspace/Jetson-VisDrone/.venv/lib/python3.12/site-packages/ultralytics/nn/modules/block.py": "f815c656fc5c0d6f689322f1ef13655349c5d013792fdf08a7b9156751e21be3",
-    "/home/zls/workspace/Jetson-VisDrone/.venv/lib/python3.12/site-packages/ultralytics/nn/backends/pytorch.py": "98b72cbf89cc811b054c2e20fc2ce49e5ebfcc2ef6844a966f51e1fab07fd52c",
-    "/home/zls/workspace/Jetson-VisDrone/.venv/lib/python3.12/site-packages/torch/utils/flop_counter.py": "37f9d222b4f2c968348b6fdd13b7b31bcfabd450cf54f0f4b429f537345c0d06"
+    "${HOST_PROJECT_DIR}/tools/analyze_fp16_project.py": "6fb7c25b39002b8628692ff63005e37f779d6c0fccd6d8b8fb17218bad8f23da",
+    "${HOST_PROJECT_DIR}/tools/export_visdrone.py": "133a5aff083c80d82082002a5e3b80ccfa8cc911bb139824d44a814c52c91602",
+    "${HOST_PROJECT_DIR}/.venv/lib/python3.12/site-packages/ultralytics/nn/tasks.py": "50ffe702b9b122150f06105b50ea7b8c7990b709b990c50681a7de670717fe9e",
+    "${HOST_PROJECT_DIR}/.venv/lib/python3.12/site-packages/ultralytics/nn/modules/head.py": "617b5bdd6e2d609c7187e00df11500fd40825f3d2232a349e6d8f3f07656d979",
+    "${HOST_PROJECT_DIR}/.venv/lib/python3.12/site-packages/ultralytics/nn/modules/block.py": "f815c656fc5c0d6f689322f1ef13655349c5d013792fdf08a7b9156751e21be3",
+    "${HOST_PROJECT_DIR}/.venv/lib/python3.12/site-packages/ultralytics/nn/backends/pytorch.py": "98b72cbf89cc811b054c2e20fc2ce49e5ebfcc2ef6844a966f51e1fab07fd52c",
+    "${HOST_PROJECT_DIR}/.venv/lib/python3.12/site-packages/torch/utils/flop_counter.py": "37f9d222b4f2c968348b6fdd13b7b31bcfabd450cf54f0f4b429f537345c0d06"
   },
   "flop_scope": "Counted Conv and bmm/MatMul dispatch formulas, 2 FLOPs/MAC, bias excluded. Not full all-operator arithmetic: activations, BN, softmax, pooling, resize, concat, elementwise decode and copies are not included. CPU runs establish structure, not performance.",
   "memory_scope": "Logical outputs of distinct tensor objects, FP32 trace; not liveness peak, unique storage, TensorRT workspace or measured device allocation.",
@@ -1175,6 +1175,6 @@
     "runtime_layer_timings_available": false,
     "detail_file": "engine_layers.json"
   },
-  "full_local_results": "/home/zls/workspace/Jetson-VisDrone/outputs/model_fp16_analysis_20261021/structure",
+  "full_local_results": "${HOST_PROJECT_DIR}/outputs/model_fp16_analysis_20261021/structure",
   "full_json_sha256": "900d8f1ee259037d312abf6ac7f1cd0b6a0e85d3b96787c6287155c00292bafd"
 }

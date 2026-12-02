@@ -24,9 +24,9 @@
   "mean_capacity_over60": true,
   "video_or_long_term_accepted": false,
   "selected_model_unchanged": true,
-  "candidate_bundle": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_m14_20261106_v1/candidate_bundle",
-  "formal_result": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_m14_20261106_v1/FORMAL_RESULT.json",
-  "investigation_log": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_m14_20261106_v1/INVESTIGATION_LOG.json",
+  "candidate_bundle": "${HOST_PROJECT_DIR}/outputs/modelopt_m14_20261106_v1/candidate_bundle",
+  "formal_result": "${HOST_PROJECT_DIR}/outputs/modelopt_m14_20261106_v1/FORMAL_RESULT.json",
+  "investigation_log": "${HOST_PROJECT_DIR}/outputs/modelopt_m14_20261106_v1/INVESTIGATION_LOG.json",
   "profile_time_ledger": {
     "target_saving_ms": 0.34589689922480615,
     "neighbor_saving_ms": -0.3652868217054257,

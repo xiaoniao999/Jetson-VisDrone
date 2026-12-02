@@ -2606,17 +2606,17 @@
   },
   "engine_identity": {
     "control_t0": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_layout_20261025_v1/engines/control_t0/model.engine",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_layout_20261025_v1/engines/control_t0/model.engine",
       "sha256": "4d85658facbae57d7d7576daa177b67ccef99a35eb7305e0e43a7226d674d506",
       "onnx_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224"
     },
     "tiling_t1": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_layout_20261025_v1/engines/tiling_t1/model.engine",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_layout_20261025_v1/engines/tiling_t1/model.engine",
       "sha256": "95d6982e30473724bdecc5c30049c073dc51d2a482fd31ff876c3fffc9966b95",
       "onnx_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224"
     },
     "old_B": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_capacity_20261025_v1/engines/B/batch4/model.engine",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_capacity_20261025_v1/engines/B/batch4/model.engine",
       "sha256": "3d81748d258435493f4c15abdc328d67c4654dec89388483ca754435becccc20"
     }
   },
@@ -2696,16 +2696,16 @@
         "--capture-range-end=stop",
         "--cuda-graph-trace=node",
         "--force-overwrite=false",
-        "--output=/home/zhang/Jetson-VisDrone/outputs/modelopt_layout_20261025_v1/measurement/trace_old_B_enqueue_c2/timeline",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_layout_20261025_v1/build_raw_v2/optimization_runner",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_capacity_20261025_v1/engines/B/batch4/model.engine",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_layout_20261025_v1/measurement/trace_old_B_enqueue_c2/session",
+        "--output=${JETSON_PROJECT_DIR}/outputs/modelopt_layout_20261025_v1/measurement/trace_old_B_enqueue_c2/timeline",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_layout_20261025_v1/build_raw_v2/optimization_runner",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_capacity_20261025_v1/engines/B/batch4/model.engine",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_layout_20261025_v1/measurement/trace_old_B_enqueue_c2/session",
         "--batch",
         "4",
         "--contexts",
         "2",
         "--input",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_layout_20261025_v1/input4.bin",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_layout_20261025_v1/input4.bin",
         "--duration-ms",
         "1000",
         "--min-jobs",
@@ -2721,7 +2721,7 @@
       ],
       "scope": "Separate instrumented measured-loop capture only; excludes warmup/startup by cudaProfilerStart/Stop, not formal capacity. RSS sampling is the nsys wrapper, not the target runner.",
       "status": "trace_failed",
-      "error": "trtexec failed (143); see /home/zhang/Jetson-VisDrone/outputs/modelopt_layout_20261025_v1/measurement/trace_old_B_enqueue_c2/run.log"
+      "error": "trtexec failed (143); see ${JETSON_PROJECT_DIR}/outputs/modelopt_layout_20261025_v1/measurement/trace_old_B_enqueue_c2/run.log"
     },
     "graph": {
       "launch": "graph",
@@ -2735,16 +2735,16 @@
         "--capture-range-end=stop",
         "--cuda-graph-trace=node",
         "--force-overwrite=false",
-        "--output=/home/zhang/Jetson-VisDrone/outputs/modelopt_layout_20261025_v1/measurement/trace_old_B_graph_c2/timeline",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_layout_20261025_v1/build_raw_v2/optimization_runner",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_capacity_20261025_v1/engines/B/batch4/model.engine",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_layout_20261025_v1/measurement/trace_old_B_graph_c2/session",
+        "--output=${JETSON_PROJECT_DIR}/outputs/modelopt_layout_20261025_v1/measurement/trace_old_B_graph_c2/timeline",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_layout_20261025_v1/build_raw_v2/optimization_runner",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_capacity_20261025_v1/engines/B/batch4/model.engine",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_layout_20261025_v1/measurement/trace_old_B_graph_c2/session",
         "--batch",
         "4",
         "--contexts",
         "2",
         "--input",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_layout_20261025_v1/input4.bin",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_layout_20261025_v1/input4.bin",
         "--duration-ms",
         "1000",
         "--min-jobs",
@@ -2760,7 +2760,7 @@
       ],
       "scope": "Separate instrumented measured-loop capture only; excludes warmup/startup by cudaProfilerStart/Stop, not formal capacity. RSS sampling is the nsys wrapper, not the target runner.",
       "status": "trace_failed",
-      "error": "trtexec failed (143); see /home/zhang/Jetson-VisDrone/outputs/modelopt_layout_20261025_v1/measurement/trace_old_B_graph_c2/run.log"
+      "error": "trtexec failed (143); see ${JETSON_PROJECT_DIR}/outputs/modelopt_layout_20261025_v1/measurement/trace_old_B_graph_c2/run.log"
     }
   },
   "nsight_shutdown_fully_resolved": false,

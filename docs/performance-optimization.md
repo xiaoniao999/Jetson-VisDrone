@@ -40,7 +40,7 @@
 
 | 实验 | 改动与结果 | 结论 |
 |---|---|---|
-| V005 | direct pinned 输入 + 结果重叠；有限 876 帧含排空吞吐 55.814 FPS | 末积压 64 帧，不能称持续 60 FPS |
+| V005 | direct pinned 输入 + 结果重叠；有限 876 帧含排空吞吐 55.814 FPS | 输入结束时仍积压 64 帧 |
 | V009 | 虚拟输入每路 24 Hz、检测 12 Hz，连续 30 分钟 | 旧基线四路合计 47.996 FPS，[逐分钟记录](results/video-uvc-stability-2026-11-04.json) |
 | V013 | 下一批 H2D 重叠；57.333→57.767 FPS，检测 RSS 中位数 926.00→1110.15 MiB | 单次短测小收益，显著内存代价 |
 | V014 | 延后候选取出 + lookup + 4 workers | 同构建 P99 260.418→209.183 ms，降低 19.67%；吞吐 57.167→57.467 FPS |
@@ -48,9 +48,9 @@
 | V017 | sample-aware + compact | 新方案 300 秒 56.587 FPS、P99 207.354 ms、两进程 PSS 932.003 MiB |
 | V019 | V017 路径改用 attention Engine | 300 秒 57.853 FPS、P99 205.039 ms、两进程 PSS 852.967 MiB |
 | V020 | CPU→NVMM硬解/VIC/CUDA准备，同模型ABBA | 57.833→59.250 FPS，P99 205.187→190.786 ms；检测PSS增加296.678 MiB |
-| V021 | NVMM候选准入改用预测余量，新旧同二进制ABBA | 59.333→59.217 FPS，P99 189.498→189.704 ms；配对方向不一致，保留原推荐 |
+| V021 | NVMM候选准入改用预测余量，新旧同二进制ABBA | 59.333→59.217 FPS，P99 189.498→189.704 ms；配对方向不一致，沿用原调度策略 |
 
-V017 和 V019 在不同日期测试。V019 的 300 秒内，四路输入共解码 28,800 帧，17,996 个候选中有 632 个被更新帧替换（3.512%），过期和晚结果均为 0。首末分钟吞吐分别为 58.533 和 57.400 FPS。
+V017 和 V019 来自两轮独立测量。V019 的 300 秒内，四路输入共解码 28,800 帧，17,996 个候选中有 632 个被更新帧替换（3.512%），过期和晚结果均为 0。首末分钟吞吐分别为 58.533 和 57.400 FPS。
 
 对应专题：[V005](results/video-pinned-results-overlap-2026-11-01.json)、[H2D](reports/video-h2d-overlap-comparison.md)、[延迟优化](reports/video-latency-optimization.md)、[零拷贝](reports/video-zero-copy.md)、[新鲜度/内存](reports/video-freshness-memory.md)、[attention 视频](reports/video-attention-model.md)、[硬件输入](reports/video-hardware-input.md)、[候选准入负结果](reports/video-candidate-admission.md)。
 

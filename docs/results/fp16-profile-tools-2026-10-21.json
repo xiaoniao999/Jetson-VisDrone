@@ -58,8 +58,8 @@
     "docs/model-analysis.md": "050908fa502aa2235e8db069f38fe0378d57398e9f2175c834db57c90e590b51",
     "README.md": "96bdb8091ab9beec2944c6a4d33cde5c95e33100b37323da066381f093d66f1a"
   },
-  "ssh_observation": "Server reaches authentication after IdentitiesOnly=yes; this tool session has no noninteractive credentials. User reports interactive login works.",
-  "run_command": "bash tools/run_fp16_engine_profile.sh zhang@192.168.50.2 NEW_BATCH",
+  "ssh_observation": "SSH reached authentication with IdentitiesOnly=yes. This run did not establish a noninteractive connection.",
+  "run_command": "bash tools/run_fp16_engine_profile.sh ${JETSON_HOST} NEW_BATCH",
   "result_directory": "outputs/NEW_BATCH/measurement/",
   "scope": "Preparation/testing only. Real latency, temperatures, power, memory and layer times remain pending; no generated synthetic fixture is published as performance evidence.",
   "local_evidence_directory": "outputs/fp16_profile_tools_20261021_v2",

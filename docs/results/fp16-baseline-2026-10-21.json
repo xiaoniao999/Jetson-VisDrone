@@ -2,10 +2,10 @@
   "status": "historical_baseline_reconstructed_new_board_runs_pending",
   "analysis_date": "2026-10-21",
   "measurement_date": "2026-10-19",
-  "experiment": "/home/zls/workspace/Jetson-VisDrone/outputs/pipeline_20261019_abcd",
+  "experiment": "${HOST_PROJECT_DIR}/outputs/pipeline_20261019_abcd",
   "analyzer_sha256": "6fb7c25b39002b8628692ff63005e37f779d6c0fccd6d8b8fb17218bad8f23da",
   "audit": {
-    "path": "/home/zls/workspace/Jetson-VisDrone/outputs/pipeline_20261019_abcd/artifact_sha256.json",
+    "path": "${HOST_PROJECT_DIR}/outputs/pipeline_20261019_abcd/artifact_sha256.json",
     "sha256": "62fd715c0c446b1ee40a6924258311493bc4b42c72c2b470a7486a1b8cd2c93e",
     "verified_files": 191
   },
@@ -129,7 +129,7 @@
     "python_executable_sha256": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
     "python_adapter_sha256": "884b21a8203da85219009960965c8a480aad8864996c676187c195edb480978a",
     "upstream_source": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/pipeline_assets/inference.py",
+      "path": "${JETSON_PROJECT_DIR}/outputs/pipeline_assets/inference.py",
       "sha256": "39e3ce1847945ce4bdd2f26195df3b45fdb7f598462e9bfe1f564ccea0986316",
       "reused_core": "ultralytics.YOLO.predict, as called by upstream run_yolo",
       "adaptation": "benchmark caller replaces saving/drawing wrapper; original asset source is unchanged"
@@ -323,12 +323,12 @@
     },
     "command": [
       "/usr/bin/trtexec",
-      "--onnx=/home/zhang/Jetson-VisDrone/models/visdrone-yolo26x.onnx",
-      "--saveEngine=/home/zhang/Jetson-VisDrone/outputs/trt_fp16_20261019/engine/model.engine",
+      "--onnx=${JETSON_PROJECT_DIR}/models/visdrone-yolo26x.onnx",
+      "--saveEngine=${JETSON_PROJECT_DIR}/outputs/trt_fp16_20261019/engine/model.engine",
       "--noTF32",
       "--profilingVerbosity=detailed",
       "--skipInference",
-      "--exportLayerInfo=/home/zhang/Jetson-VisDrone/outputs/trt_fp16_20261019/engine/layers.json",
+      "--exportLayerInfo=${JETSON_PROJECT_DIR}/outputs/trt_fp16_20261019/engine/layers.json",
       "--fp16",
       "--inputIOFormats=fp32:chw",
       "--outputIOFormats=fp32:chw"
@@ -1041,6 +1041,6 @@
     "GPU event child timers overlap host transfer_inference_ms; do not add them again.",
     "Python full-split AP against best.pt remains pending; existing full FP16 quality reference is TRT FP32."
   ],
-  "full_local_results": "/home/zls/workspace/Jetson-VisDrone/outputs/model_fp16_analysis_20261021/baseline",
+  "full_local_results": "${HOST_PROJECT_DIR}/outputs/model_fp16_analysis_20261021/baseline",
   "full_json_sha256": "bd730e82697ac3eb76a38c35917c1c5e08fd8ccd69cf98ae2d49311dc6caaeb2"
 }

@@ -3352,6 +3352,6 @@
   "new_Engine": 0,
   "new_val": 0,
   "new_capacity": 0,
-  "entry": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_p3_dw_20261030_v1/counter_resume_v1/run_evidence.sh",
+  "entry": "${HOST_PROJECT_DIR}/outputs/modelopt_p3_dw_20261030_v1/counter_resume_v1/run_evidence.sh",
   "remaining_reports": 3
 }

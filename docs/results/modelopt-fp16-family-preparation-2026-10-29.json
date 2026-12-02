@@ -20,7 +20,7 @@
       "extensions": {
         "input_pack": {
           "scope": "Original RAW Runtime plus native input-quantize/CHW32-pack version1 Plugin; same preload on both Engines, no Runtime recompile.",
-          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+          "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
           "sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
           "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
           "plugin_name": "VisDroneInputQuantizePack",
@@ -31,13 +31,13 @@
           "local_process_memory_available": true
         },
         "concat_pack": {
-          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+          "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
           "sha256": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
           "source_sha256": "adf3d316e7e4d734fe3a158fa6566691432139c6b5b8eaad6ec63d2195b66e4e",
           "version": "1"
         },
         "concat_pack_m1": {
-          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+          "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
           "sha256": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
           "source_sha256": "70ad846a93d8107d10d0f7e83b4ce1c7748c2eec35646495ce2530c43f555fda",
           "plugin_name": "VisDroneConcatQuantizePackM1",
@@ -45,7 +45,7 @@
           "scale": 0.085205078125
         },
         "p3_layout": {
-          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+          "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
           "sha256": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
           "source_sha256": "6a8c072fae07e7732277925b07a9c16611f8a371a81db64a079c257fa3730501",
           "plugin_name": "VisDroneP3Layout",
@@ -53,7 +53,7 @@
           "plugin_namespace": "JetsonVisDrone"
         }
       },
-      "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so"
+      "LD_PRELOAD": "${JETSON_PROJECT_DIR}/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so:${JETSON_PROJECT_DIR}/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so:${JETSON_PROJECT_DIR}/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so"
     },
     "quality_pass": true,
     "all_original_precision_gates_unchanged": true,
@@ -63,7 +63,7 @@
   },
   "runtime_policy": {
     "date": "2026-10-28",
-    "status": "human_requested_C1_primary_C2_capacity_comparator",
+    "status": "C1_primary_C2_capacity_comparator",
     "primary_contexts": 1,
     "secondary_contexts": [
       2
@@ -71,7 +71,7 @@
     "batch": 4,
     "model": "YOLO26x mixed INT8/FP16 640",
     "parent_engine_sha256": "30b8339b6c938743ef0484b2a94a96089e47327daf3d1a1c9d6f64784d8dda3f",
-    "source": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/full_host_review/summary.json",
+    "source": "${HOST_PROJECT_DIR}/outputs/modelopt_p3_20261028_v1/full_host_review/summary.json",
     "source_sha256": "0372a0f784559aeb546f302184b67b6e29a9fa25879195a6ef91920c80f565a4",
     "groups": {
       "c1": {
@@ -373,7 +373,7 @@
     "libraries": {
       "input_pack": {
         "scope": "Original RAW Runtime plus native input-quantize/CHW32-pack version1 Plugin; same preload on both Engines, no Runtime recompile.",
-        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
         "sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
         "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
         "plugin_name": "VisDroneInputQuantizePack",
@@ -384,13 +384,13 @@
         "local_process_memory_available": true
       },
       "concat_pack": {
-        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
         "sha256": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
         "source_sha256": "adf3d316e7e4d734fe3a158fa6566691432139c6b5b8eaad6ec63d2195b66e4e",
         "version": "1"
       },
       "concat_pack_m1": {
-        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
         "sha256": "60249d8af5fa0133bfdfb11c47a1bb0f6d7971854407f22b61d23f653012a312",
         "source_sha256": "70ad846a93d8107d10d0f7e83b4ce1c7748c2eec35646495ce2530c43f555fda",
         "plugin_name": "VisDroneConcatQuantizePackM1",
@@ -398,7 +398,7 @@
         "scale": 0.085205078125
       },
       "p3_layout": {
-        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
         "sha256": "8ba5c32cfc8c583260ce9e50caf3d41cf346684f93c33537943f6d2f6cd1d375",
         "source_sha256": "6a8c072fae07e7732277925b07a9c16611f8a371a81db64a079c257fa3730501",
         "plugin_name": "VisDroneP3Layout",
@@ -406,24 +406,24 @@
         "plugin_namespace": "JetsonVisDrone"
       },
       "fp16_layout": {
-        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
         "sha256": "6c972ecf87936aa87161053fea3d44ba13995f0de1f4e547f40b2fec52e9dd81",
         "source_sha256": "8d95f916a1778c6f490b04fadfe47fb562cb428ed6d8455a64cb42004e9c3239",
         "plugin_name": "VisDroneFP16LayoutCopy",
         "version": "1"
       }
     },
-    "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
-    "checker_path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_native/check_layout",
+    "LD_PRELOAD": "${JETSON_PROJECT_DIR}/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so:${JETSON_PROJECT_DIR}/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so:${JETSON_PROJECT_DIR}/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so:${JETSON_PROJECT_DIR}/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+    "checker_path": "${JETSON_PROJECT_DIR}/outputs/modelopt_fp16_layout_20261029_v1/build_native/check_layout",
     "checker_sha256": "2361584a86bf408c86aa31edca0380d5ece82a38e54731b2494a388a3125f086",
     "engines": {
       "reference": {
-        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/cache_capture/model.engine",
+        "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_fp16_layout_20261029_v1/cache_capture/model.engine",
         "sha256": "25678f49216bf2da7853f251134ac35231d6bb2db253c6ad561bc4fb8ff67d7b",
         "onnx_sha256": "4bd7f2ad050f8e84a2cc7fbec1ba4c34f32ad133b6b090ecefc5102cdd888332"
       },
       "packed": {
-        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_family_20261029_v1/candidate_local/model.engine",
+        "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_fp16_family_20261029_v1/candidate_local/model.engine",
         "sha256": "a8b9d135746658753487863ff1cbb99ac539524a9dcc0a1da0edee1801eeeb71",
         "onnx_sha256": "e78e95b8eef9af59b7e9ab47d280910e331a4cdc189b810a778a7ffc9d36a6ba"
       }

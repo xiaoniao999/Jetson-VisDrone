@@ -225,11 +225,11 @@
     "tests/video_inputs_test.py": "780fec6a6b2e22c9cf584931f97e77d91c7f44929b4197df1c7263e0e8e5b9e3"
   },
   "evidence": {
-    "manifest": "/home/zls/workspace/Jetson-VisDrone/outputs/video_inputs_20261101_v1/video_manifest.json",
-    "decode_review": "/home/zls/workspace/Jetson-VisDrone/outputs/video_decode_20261101_v1/decode_review.json",
-    "board_run": "/home/zls/workspace/Jetson-VisDrone/outputs/video_decode_20261101_v1/board/decode_all",
-    "board_log": "/home/zls/workspace/Jetson-VisDrone/outputs/video_decode_20261101_v1/board/decode_all.log",
-    "preview": "/home/zls/workspace/Jetson-VisDrone/outputs/video_decode_20261101_v1/first_frames.jpg"
+    "manifest": "${HOST_PROJECT_DIR}/outputs/video_inputs_20261101_v1/video_manifest.json",
+    "decode_review": "${HOST_PROJECT_DIR}/outputs/video_decode_20261101_v1/decode_review.json",
+    "board_run": "${HOST_PROJECT_DIR}/outputs/video_decode_20261101_v1/board/decode_all",
+    "board_log": "${HOST_PROJECT_DIR}/outputs/video_decode_20261101_v1/board/decode_all.log",
+    "preview": "${HOST_PROJECT_DIR}/outputs/video_decode_20261101_v1/first_frames.jpg"
   },
   "remaining": [
     "Fixed-release pacing before decode and E2E time boundary",

@@ -1,5 +1,5 @@
 {
-  "status": "same_engine_user_requested_retest_complete",
+  "status": "same_engine_retest_complete",
   "sessions": {
     "original": {
       "comparison": {

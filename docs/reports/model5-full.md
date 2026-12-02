@@ -1,15 +1,15 @@
-# model.5完整分析集与资源占用
+# model.5 完整指标采集与资源占用
 
-2026-11-06，在 Jetson 上对同一 model.5 原生 INT8 卷积采集 Nsight Compute `--set full`。采集耗时 225.86 秒，35 趟应用重放输出均与历史参考一致。报告覆盖一个 kernel、22 个官方分组、一个附加指标分组和 1618 项指标（含派生量和属性）。[结构化结果](../results/model5-full-2026-11-06.json) · [Roofline](model5-roofline-2026-11-05.md) · [定向访存采集](model5-memory-2026-11-06.md)
+在 Jetson 上对同一 model.5 原生 INT8 卷积采集 Nsight Compute `--set full`。采集耗时 225.86 秒，35 趟应用重放输出均与历史参考一致。报告覆盖一个 kernel、22 个官方分组、一个附加指标分组和 1618 项指标（含派生量和属性）。[结构化结果](../results/model5-full-2026-11-06.json) · [Roofline](model5-roofline.md) · [定向访存采集](model5-memory.md)
 
-## 资源预算与必要记录
+## 内存和磁盘采样
 
 Jetson 物理内存为 7485 MiB，未配置 swap。采集期间每秒记录系统 `MemAvailable`、swap 余量及采集进程组的 RSS 之和。
 RSS求和会重复计算共享映射，也不等于全部CUDA设备分配；Jetson CPU/GPU共享物理内存，
 系统可用内存变化更能表示整体余量，但还会受系统其他任务影响，不能全部归因于采集。
 1秒采样峰值可能漏过短峰，记录限于采集期，不包含随后压缩归档和主机GUI。
 
-## 采集参数与入口
+## 采集参数
 
 板端Nsight Compute2026.1.1，`--set full`、`--launch-count 1`、`P3Diagnostic/` NVTX过滤、
 `check_native`进程过滤、application replay、clock/cache control none、规则启用。
@@ -21,10 +21,7 @@ ComputeWorkloadAnalysis、内存图表、SourceCounters、各层级/精度Roofli
 板端`section_sets.txt`保存工具实际清单，`board_sections/`保存实际定义。
 设备不适用的NVLink等分组不视为本卷积遗漏。
 
-- 入口：`outputs/model5_full_20261106_v1/collect.py`。
-- 板端目录：`outputs/model5_full_20261106_v1/`。
-- 状态：`capture/status.json`；资源：`resources.jsonl`、`resources_summary.json`。
-- 模型及输入：与上一份访存报告相同，历史原生B4 INT8卷积，不代表当前整网视频测速。
+模型和输入与定向访存报告一致，均为 B4 原生 INT8 单层卷积。
 
 full采集比定向采集开销大，诊断中的duration和规则估计不作为新的正式性能成绩。
 官方用法：[Nsight Compute CLI](https://docs.nvidia.com/nsight-compute/NsightComputeCli/)。
@@ -44,13 +41,13 @@ full采集比定向采集开销大，诊断中的duration和规则估计不作�
 
 内存记录共213条，采样间隔目标1秒，遍历进程和I/O会增加间隔。
 采集进程组RSS不能视为独占RAM；617.44 MiB也只能称系统余量变化，不能全部算作采集器独占分配。
-没有swap；最低仍约3.96 GiB可用，未发生内存不足。本轮单层采集没有需要数十GiB内存。
+没有swap；最低仍约3.96 GiB可用，未发生内存不足。
 这些结果不外推到整网所有kernel，也不包含主机GUI后续占用或压缩期峰值。
 
-## 完整报告现在能看什么
+## 报告内容
 
 Summary保存13条规则结果，其中8条为优化类型，包含无估计值的提示；还含信息、警告和空结果。
-不是13条独立优化建议。新增内容包括：
+下表列出本卷积相关分组。
 
 | 页面/分组 | 重点 |
 |---|---|
@@ -60,20 +57,13 @@ Summary保存13条规则结果，其中8条为优化类型，包含无估计值�
 | Details → Compute Workload Analysis / Instruction Statistics | Tensor/其他执行管线利用率及指令构成 |
 | Details → Memory Workload Analysis / Source Counters | 上一份访存建议、理论/实际访问、SASS定位 |
 | Details → Tensor Core Roofline | 对该INT8卷积选择Src:int8、Sparsity:off |
-| PM Sampling | 采到3组pass、最大约2.03 MB缓冲、最大2 us间隔的记录；不是额外占用数GiB的缓冲 |
+| PM Sampling | 采到3组pass、最大约2.03 MB缓冲、最大2 us间隔的记录 |
 
 NVLink分组显示设备无连接；Tile等不适用项目不视为遗漏。DRAM字节指标仍缺失，
 L2 Compression规则继续提示可选DRAM计数缺失；不填零、不自动重采。
 其他Roofline精度分组存在不代表它们是INT8主计算的正确分析分支。
 
-在有原始报告的工作树根目录执行：
-
-```bash
-tools/open_compute_report.sh \
-  outputs/model5_full_20261106_v1/model5_full_20261106.ncu-rep
-```
-
-## 这次Warp State的主要发现
+## Warp 状态与发射效率
 
 本卷积每次发出指令间的平均warp周期约7.045：
 
@@ -106,15 +96,6 @@ issue-active与Tensor管线利用率口径不同，不能相减得到空闲GPU�
 profile duration约2.812 ms，采样SM频率约827.55 MHz；时钟未锁定，
 不与上一轮约780 MHz的诊断时长作提速比较。
 
-## 证据与完成状态
+## 采集数据
 
-主机根目录：`outputs/model5_full_20261106_v1/`。
-
-- `board/capture/report.ncu-rep`及便于打开的`model5_full_20261106.ncu-rep`：原始完整数据。
-- `board/capture/passes/`：采集时 35 趟输出的比对记录，可再生张量见该实验目录的清理清单。
-- `board/capture/resources.jsonl`、`resources_summary.json`：采样原始记录与峰值。
-- `full_review.json`：目标、分组、原始规则、资源、Warp State摘要。
-- `all_metrics.json`：1618项指标的标量值/单位/实例数；按指令和时间序列完整数据仍在报告中，
-  不把无标量值解释为零，也不把标量导出当作完整报告替代品。
-- `details-all.txt`：完整CLI页面与规则；`board/board_sections/`：板端实际section与规则源码。
-- `evidence.tar.gz`：采集时的证据归档。
+[完整指标与资源汇总](../results/model5-full-2026-11-06.json)记录采集状态、内存采样峰值和 Warp State 摘要。指令级计数及时间序列保存在原始 Nsight Compute 报告中。

@@ -1,4 +1,4 @@
-# D008：当前双系统分阶段 Nsight 分析（2026-11-15）
+# D008 自研管线与 DeepStream 的分阶段 Nsight 对照
 
 本次复用 V021 NVMM/Graph 和 D007 DeepStream SDK Graph 的 Nsight Systems 轨迹与各两轮 60 秒的正式测量。表中阶段耗时来自正式测量，轨迹用于定位计算和传输区间。[分阶段数据](../results/video-current-stage-nsight-2026-11-15.json)
 
@@ -17,4 +17,4 @@
 
 Nsight完整44/43批均为337kernel、一次Graph提交。模型跨度66.380/66.195 ms，pack kernel合计0.391/0.464 ms/批；D2H都约0.074 ms，自研另有0.417 ms实际Tensor D2D。Deep收齐四路到mux输出仅0.141 ms，mux后到准备完成7.065 ms；硬件VIC忙碌时间及额外RGBA复制纯耗时没有独立计量。两边下一批准备都已重叠；节点级软件采集会扰动API和批间间隙，不拿它重算正式FPS。
 
-推荐优先研究自研按准备Tensor地址捕获Graph、pinned结果池直收D2H，分别针对正式输入阶段0.479 ms和主机快照0.299 ms；Deep优先研究持久映射所有权下减少RGBA重复交接。两边可减少JSON格式化分配但保留逐帧flush；准备余量只宜在不增加GPU饥饿条件下调整。模型时间仍主导吞吐，未承诺大幅FPS收益，以上优化尚未实施。正式数据仍有约3°C温度漂移及CPU DVFS限制。
+记录中还有两项可单独测量的开销，自研输入传递为 0.479 ms，主机快照为 0.299 ms。按准备张量地址捕获 Graph、让 D2H 直接写入 pinned 结果池，分别对应这两项。DeepStream 的 RGBA 交接还涉及映射生命周期。这些方案尚未实测。正式测量中 GPU 温度仍漂移约 3 °C，CPU 按负载调频。

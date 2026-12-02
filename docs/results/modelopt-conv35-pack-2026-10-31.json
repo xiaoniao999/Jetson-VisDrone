@@ -1,7 +1,7 @@
 {
   "status": "rejected_at_exploratory_screen",
-  "study": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_conv35_pack_20261031_v1",
-  "report": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_conv35_pack_20261031_v1/result.md",
+  "study": "${HOST_PROJECT_DIR}/outputs/modelopt_conv35_pack_20261031_v1",
+  "report": "${HOST_PROJECT_DIR}/outputs/modelopt_conv35_pack_20261031_v1/result.md",
   "adopted": false,
   "comparison": [
     {

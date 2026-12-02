@@ -2,7 +2,6 @@
   "status": "native_reference_reused_missing_target_entry_qualified_waiting_interactive_sudo",
   "phase": {
     "status": "actual_reference_target_preflight_pass_waiting_interactive_sudo",
-    "user_confirmed": true,
     "C1_primary": true,
     "parent": "copy4_l5",
     "new_hardware_reports_pending": 1,
@@ -80,9 +79,9 @@
   "reference_identity": {
     "source_study": "modelopt_conv1_20261029_v1",
     "engine": {
-      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv1_20261029_v1/reference_locked/model.engine",
+      "engine": "${JETSON_PROJECT_DIR}/outputs/modelopt_conv1_20261029_v1/reference_locked/model.engine",
       "engine_sha256": "17600d8d2cebcc3755924bfb004ed9d3f8062cde1b44b390afe53c43d36c301d",
-      "input_directory": "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv1_20261029_v1/real_neighborhood",
+      "input_directory": "${JETSON_PROJECT_DIR}/outputs/modelopt_conv1_20261029_v1/real_neighborhood",
       "inputs_sha256": {
         "images": "c964b81914f4cd492d4af3d92d9b549db830b0d484f58d37bb02bdffff976814"
       },
@@ -1256,7 +1255,7 @@
     "outputs/modelopt_conv0_20261029_v1/ncu_plan.json": "0e7c828067bf2bf5b71233a29799350c0ac600e60ab4b4ee5ad794229b671fa2",
     "outputs/modelopt_conv0_20261029_v1/logs/actual_entry_preflight_repaired.json": "7fc630e61fdc0f8b3c488b2d6339a752f34b8434e126886d6616acdad8fe75eb"
   },
-  "entry": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/run_evidence.sh",
+  "entry": "${HOST_PROJECT_DIR}/outputs/modelopt_conv0_20261029_v1/run_evidence.sh",
   "initial_preflight_failure": {
     "reason": "Shared assets dictionary alias mutated only nested plan reference when launcher was inserted. Collector equality guard stopped before GPU.",
     "preserved": "outputs/modelopt_conv0_20261029_v1/failures/reuse_alias_preflight_attempt1",

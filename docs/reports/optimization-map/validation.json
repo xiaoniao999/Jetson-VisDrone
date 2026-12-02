@@ -1,0 +1,21 @@
+{
+  "phases": 5,
+  "experiment_rows": 34,
+  "svg_nodes": 170,
+  "linked_experiments": 34,
+  "svg_matches_html": true,
+  "png_dimensions": {
+    "optimization-process.png": [
+      3000,
+      10125
+    ],
+    "overview.png": [
+      1200,
+      4050
+    ],
+    "reading-guide.png": [
+      1500,
+      325
+    ]
+  }
+}

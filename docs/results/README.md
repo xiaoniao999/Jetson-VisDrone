@@ -1,6 +1,8 @@
 # 实验数据
 
-本目录保存基准测试、计分结果和分析器导出的摘要。JSON 内的绝对路径和 `outputs/` 文件名取自实验机器，可用来回查本地原始记录。实验设计和负结果见[实验索引](../experiments/README.md)。
+本目录保存基准测试、精度评测和 Nsight 分析的结果摘要。每轮实验的输入、batch、计时边界和采用条件见[实验索引](../experiments/README.md)。
+
+文件名中的批次日期和记录中的采集时间用于定位实验。路径中的 `${HOST_PROJECT_DIR}` 和 `${JETSON_PROJECT_DIR}` 分别表示主机与板端工程目录，`${VISDRONE_ASSETS}` 表示数据和模型所在目录。DeepStream 对照工程分别用 `${HOST_DEEPSTREAM_DIR}`、`${JETSON_DEEPSTREAM_DIR}` 表示。结果里的 SHA-256 对应采集时的原件。公开摘要替换了机器路径，用摘要文件本身计算的哈希可能与记录中的原件哈希不同。
 
 ## 基线与精度
 

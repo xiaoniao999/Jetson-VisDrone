@@ -3,19 +3,19 @@
   "scope": "native_fixed_address_local_subgraph_not_full_engine_or_video",
   "plan": {
     "scope": "native_fixed_address_local_subgraph_not_full_engine_or_video",
-    "study_on_board": "/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1",
+    "study_on_board": "${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1",
     "identity": {
       "scope": "Native local subgraph qualification only; full Engine not built; no performance acceptance.",
-      "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/build/libresidual_control.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/build/libresidual_fixed.so",
+      "LD_PRELOAD": "${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/build/libresidual_control.so:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/build/libresidual_fixed.so",
       "libraries": {
         "control": {
-          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/build/libresidual_control.so",
+          "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/build/libresidual_control.so",
           "sha256": "a36a1cf16c5199ac0ef399baf166e96e5ee47ca661ddea508252e2f7311eb538",
           "source_sha256": "881c8e469a40d1a6d975859575622fc6d24c98b63692b744623df0efb6acc0db",
           "version": "2"
         },
         "fixed": {
-          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/build/libresidual_fixed.so",
+          "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/build/libresidual_fixed.so",
           "sha256": "b5ea8b913bec04814012639f6af593e29f5f2e7b57f79ccd2ee3c269bbdb3d62",
           "source_sha256": "5770151cb3d82e09e442abb7733d62f6f9d6318ed4384047cae499cee4d99ffa",
           "version": "3"
@@ -23,20 +23,20 @@
       },
       "engines": {
         "reference": {
-          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_fusion_20261027_v1/build/reference.engine",
+          "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_fusion_20261027_v1/build/reference.engine",
           "sha256": "43d6211a2571eeb3b54c44e15adebdb90f856e98d3aa74669df1dbd57cf2592e"
         },
         "control": {
-          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_fusion_20261027_v1/build/plugin_v2.engine",
+          "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_fusion_20261027_v1/build/plugin_v2.engine",
           "sha256": "005bc69f075579d132aaf81f25ffbb11c1999538ae4e2ef39fe3034b12e6f9b5"
         },
         "fixed": {
-          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/build/fixed.engine",
+          "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/build/fixed.engine",
           "sha256": "b0e03720396b010d007395ddbe7c7a3c6b10c4e5a6beafacd81aebdc149b4ec9"
         }
       },
       "checker": {
-        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_fusion_20261027_v1/build/check_fixture",
+        "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_fusion_20261027_v1/build/check_fixture",
         "sha256": "30a2a9c734ba82d3f470c0e9f437fbf1df0874e9ebd0fe7fbbc2419fd6e5b766"
       },
       "properties": {
@@ -88,7 +88,7 @@
       "reference"
     ],
     "environment": {
-      "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/build/libresidual_control.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/build/libresidual_fixed.so",
+      "LD_PRELOAD": "${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/build/libresidual_control.so:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/build/libresidual_fixed.so",
       "OMP_NUM_THREADS": "4",
       "OPENBLAS_NUM_THREADS": "4",
       "MKL_NUM_THREADS": "4",
@@ -106,8 +106,8 @@
           "--kill-after=10s",
           "120s",
           "/usr/bin/trtexec",
-          "--loadEngine=/home/zhang/Jetson-VisDrone/outputs/modelopt_fusion_20261027_v1/build/reference.engine",
-          "--loadInputs=x:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
+          "--loadEngine=${JETSON_PROJECT_DIR}/outputs/modelopt_fusion_20261027_v1/build/reference.engine",
+          "--loadInputs=x:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
           "--noDataTransfers",
           "--infStreams=1",
           "--warmUp=2000",
@@ -115,7 +115,7 @@
           "--iterations=400",
           "--avgRuns=100",
           "--percentile=50,95,99",
-          "--exportTimes=/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_measurement/01_reference/times.json"
+          "--exportTimes=${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_measurement/01_reference/times.json"
         ]
       },
       {
@@ -127,8 +127,8 @@
           "--kill-after=10s",
           "120s",
           "/usr/bin/trtexec",
-          "--loadEngine=/home/zhang/Jetson-VisDrone/outputs/modelopt_fusion_20261027_v1/build/plugin_v2.engine",
-          "--loadInputs=x:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
+          "--loadEngine=${JETSON_PROJECT_DIR}/outputs/modelopt_fusion_20261027_v1/build/plugin_v2.engine",
+          "--loadInputs=x:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
           "--noDataTransfers",
           "--infStreams=1",
           "--warmUp=2000",
@@ -136,7 +136,7 @@
           "--iterations=400",
           "--avgRuns=100",
           "--percentile=50,95,99",
-          "--exportTimes=/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_measurement/02_control/times.json"
+          "--exportTimes=${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_measurement/02_control/times.json"
         ]
       },
       {
@@ -148,8 +148,8 @@
           "--kill-after=10s",
           "120s",
           "/usr/bin/trtexec",
-          "--loadEngine=/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/build/fixed.engine",
-          "--loadInputs=x:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
+          "--loadEngine=${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/build/fixed.engine",
+          "--loadInputs=x:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
           "--noDataTransfers",
           "--infStreams=1",
           "--warmUp=2000",
@@ -157,7 +157,7 @@
           "--iterations=400",
           "--avgRuns=100",
           "--percentile=50,95,99",
-          "--exportTimes=/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_measurement/03_fixed/times.json"
+          "--exportTimes=${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_measurement/03_fixed/times.json"
         ]
       },
       {
@@ -169,8 +169,8 @@
           "--kill-after=10s",
           "120s",
           "/usr/bin/trtexec",
-          "--loadEngine=/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/build/fixed.engine",
-          "--loadInputs=x:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
+          "--loadEngine=${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/build/fixed.engine",
+          "--loadInputs=x:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
           "--noDataTransfers",
           "--infStreams=1",
           "--warmUp=2000",
@@ -178,7 +178,7 @@
           "--iterations=400",
           "--avgRuns=100",
           "--percentile=50,95,99",
-          "--exportTimes=/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_measurement/04_fixed/times.json"
+          "--exportTimes=${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_measurement/04_fixed/times.json"
         ]
       },
       {
@@ -190,8 +190,8 @@
           "--kill-after=10s",
           "120s",
           "/usr/bin/trtexec",
-          "--loadEngine=/home/zhang/Jetson-VisDrone/outputs/modelopt_fusion_20261027_v1/build/plugin_v2.engine",
-          "--loadInputs=x:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
+          "--loadEngine=${JETSON_PROJECT_DIR}/outputs/modelopt_fusion_20261027_v1/build/plugin_v2.engine",
+          "--loadInputs=x:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
           "--noDataTransfers",
           "--infStreams=1",
           "--warmUp=2000",
@@ -199,7 +199,7 @@
           "--iterations=400",
           "--avgRuns=100",
           "--percentile=50,95,99",
-          "--exportTimes=/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_measurement/05_control/times.json"
+          "--exportTimes=${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_measurement/05_control/times.json"
         ]
       },
       {
@@ -211,8 +211,8 @@
           "--kill-after=10s",
           "120s",
           "/usr/bin/trtexec",
-          "--loadEngine=/home/zhang/Jetson-VisDrone/outputs/modelopt_fusion_20261027_v1/build/reference.engine",
-          "--loadInputs=x:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
+          "--loadEngine=${JETSON_PROJECT_DIR}/outputs/modelopt_fusion_20261027_v1/build/reference.engine",
+          "--loadInputs=x:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
           "--noDataTransfers",
           "--infStreams=1",
           "--warmUp=2000",
@@ -220,7 +220,7 @@
           "--iterations=400",
           "--avgRuns=100",
           "--percentile=50,95,99",
-          "--exportTimes=/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_measurement/06_reference/times.json"
+          "--exportTimes=${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_measurement/06_reference/times.json"
         ]
       },
       {
@@ -232,8 +232,8 @@
           "--kill-after=10s",
           "120s",
           "/usr/bin/trtexec",
-          "--loadEngine=/home/zhang/Jetson-VisDrone/outputs/modelopt_fusion_20261027_v1/build/reference.engine",
-          "--loadInputs=x:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
+          "--loadEngine=${JETSON_PROJECT_DIR}/outputs/modelopt_fusion_20261027_v1/build/reference.engine",
+          "--loadInputs=x:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
           "--noDataTransfers",
           "--infStreams=1",
           "--warmUp=2000",
@@ -241,7 +241,7 @@
           "--iterations=400",
           "--avgRuns=100",
           "--percentile=50,95,99",
-          "--exportTimes=/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_measurement/07_reference/times.json"
+          "--exportTimes=${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_measurement/07_reference/times.json"
         ]
       },
       {
@@ -253,8 +253,8 @@
           "--kill-after=10s",
           "120s",
           "/usr/bin/trtexec",
-          "--loadEngine=/home/zhang/Jetson-VisDrone/outputs/modelopt_fusion_20261027_v1/build/plugin_v2.engine",
-          "--loadInputs=x:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
+          "--loadEngine=${JETSON_PROJECT_DIR}/outputs/modelopt_fusion_20261027_v1/build/plugin_v2.engine",
+          "--loadInputs=x:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
           "--noDataTransfers",
           "--infStreams=1",
           "--warmUp=2000",
@@ -262,7 +262,7 @@
           "--iterations=400",
           "--avgRuns=100",
           "--percentile=50,95,99",
-          "--exportTimes=/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_measurement/08_control/times.json"
+          "--exportTimes=${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_measurement/08_control/times.json"
         ]
       },
       {
@@ -274,8 +274,8 @@
           "--kill-after=10s",
           "120s",
           "/usr/bin/trtexec",
-          "--loadEngine=/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/build/fixed.engine",
-          "--loadInputs=x:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
+          "--loadEngine=${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/build/fixed.engine",
+          "--loadInputs=x:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
           "--noDataTransfers",
           "--infStreams=1",
           "--warmUp=2000",
@@ -283,7 +283,7 @@
           "--iterations=400",
           "--avgRuns=100",
           "--percentile=50,95,99",
-          "--exportTimes=/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_measurement/09_fixed/times.json"
+          "--exportTimes=${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_measurement/09_fixed/times.json"
         ]
       },
       {
@@ -295,8 +295,8 @@
           "--kill-after=10s",
           "120s",
           "/usr/bin/trtexec",
-          "--loadEngine=/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/build/fixed.engine",
-          "--loadInputs=x:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
+          "--loadEngine=${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/build/fixed.engine",
+          "--loadInputs=x:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
           "--noDataTransfers",
           "--infStreams=1",
           "--warmUp=2000",
@@ -304,7 +304,7 @@
           "--iterations=400",
           "--avgRuns=100",
           "--percentile=50,95,99",
-          "--exportTimes=/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_measurement/10_fixed/times.json"
+          "--exportTimes=${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_measurement/10_fixed/times.json"
         ]
       },
       {
@@ -316,8 +316,8 @@
           "--kill-after=10s",
           "120s",
           "/usr/bin/trtexec",
-          "--loadEngine=/home/zhang/Jetson-VisDrone/outputs/modelopt_fusion_20261027_v1/build/plugin_v2.engine",
-          "--loadInputs=x:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
+          "--loadEngine=${JETSON_PROJECT_DIR}/outputs/modelopt_fusion_20261027_v1/build/plugin_v2.engine",
+          "--loadInputs=x:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
           "--noDataTransfers",
           "--infStreams=1",
           "--warmUp=2000",
@@ -325,7 +325,7 @@
           "--iterations=400",
           "--avgRuns=100",
           "--percentile=50,95,99",
-          "--exportTimes=/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_measurement/11_control/times.json"
+          "--exportTimes=${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_measurement/11_control/times.json"
         ]
       },
       {
@@ -337,8 +337,8 @@
           "--kill-after=10s",
           "120s",
           "/usr/bin/trtexec",
-          "--loadEngine=/home/zhang/Jetson-VisDrone/outputs/modelopt_fusion_20261027_v1/build/reference.engine",
-          "--loadInputs=x:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
+          "--loadEngine=${JETSON_PROJECT_DIR}/outputs/modelopt_fusion_20261027_v1/build/reference.engine",
+          "--loadInputs=x:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/x.bin,r:${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_inputs/r.bin",
           "--noDataTransfers",
           "--infStreams=1",
           "--warmUp=2000",
@@ -346,7 +346,7 @@
           "--iterations=400",
           "--avgRuns=100",
           "--percentile=50,95,99",
-          "--exportTimes=/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/local_measurement/12_reference/times.json"
+          "--exportTimes=${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/local_measurement/12_reference/times.json"
         ]
       }
     ]

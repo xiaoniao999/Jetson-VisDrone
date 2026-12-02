@@ -85,7 +85,7 @@ python3 tools/review_video_uvc_stability.py outputs/uvc-first \
 
 V008 使用每路 288 帧的素材。实验发送器从第 48 个源帧开始停供 120 帧，相邻两路错开 12 帧。当前长稳命令按固定频率连续供帧。
 
-采集状态是“可用新帧”的状态，不等同设备连接状态。超过最后一次可用帧发布250ms后记starved，下一份验证/解码成功的新帧发布后才记streaming并递增`recovery_epoch`。每50ms轮询，因此不承诺恰在250ms上报；坏包、primer、重复包不会刷新状态。在可验证同机源时间的仿真中，已经超过150ms的旧包不会宣告恢复。状态变化写`capture_stateN.csv`并立即flush，采集CSV增加恢复序号；帧与源身份一直连续，不因状态切换复位。
+采集状态是“可用新帧”的状态，不等同设备连接状态。超过最后一次可用帧发布250ms后记starved，下一份验证/解码成功的新帧发布后才记streaming并递增`recovery_epoch`。每50ms轮询，状态切换时间还受轮询周期影响；坏包、primer、重复包不会刷新状态。在可验证同机源时间的仿真中，已经超过150ms的旧包不会宣告恢复。状态变化写`capture_stateN.csv`并立即flush，采集CSV增加恢复序号；帧与源身份一直连续，不因状态切换复位。
 
 | 路 | 恢复时刻 | 恢复→首个新鲜结果 | 恢复后完成年龄P95 / P99 | 恢复后实际发送 / 发布 | 恢复后候选 / 及时完成 |
 |---|---:|---:|---:|---:|---:|
@@ -185,7 +185,7 @@ V011 依次测试 14 Hz enqueue、14 Hz Graph、15 Hz Graph、15 Hz enqueue，�
 
 Graph捕获后不能修改context的固定设备地址；双槽分别持有context/Graph，共享一个
 Engine与串行输出缓冲。`slots-serial`用于隔离第二套context的资源/布局影响，
-不能把“双context”误写成两路推理并发或原有1-context配置未变。
+双槽使用两个 context，推理仍串行执行。
 参考[NVIDIA固定Graph/context约束](https://docs.nvidia.com/deeplearning/tensorrt/10.x.x/performance/optimization.html)。
 
 准备线程在独立non-blocking copy stream上传对应设备槽，GPU工作线程通过event等待
@@ -236,7 +236,7 @@ V018 实际使用默认 INT8 A（Engine SHA256 前缀 `0beea288`），300 秒测
 
 ## V019 attention 融合模型
 
-V019 使用 attention Engine（SHA256 前缀 `007c6b71`）及 15 个插件库。交付清单为 `outputs/video_attention_20261109_v1/RUNTIME_DELIVERY.json`。沿用 V017 视频参数，300 秒测得 57.853 FPS、P99 205.039 ms，候选覆盖损失 3.512%，过期和晚结果均为 0。[V019 记录](video-attention-model.md)
+V019 使用 attention 引擎（SHA256 前缀 `007c6b71`）及 15 个插件库。沿用 V017 视频参数，300 秒测得 57.853 FPS、P99 205.039 ms，候选覆盖损失 3.512%，过期和晚结果均为 0。[V019 记录](video-attention-model.md)
 
 ## V020：可选 NVMM/VIC 硬件输入
 

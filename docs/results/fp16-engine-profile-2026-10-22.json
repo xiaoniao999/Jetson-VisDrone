@@ -74,7 +74,7 @@
     "python": "3.12.3",
     "system": [
       "Linux",
-      "zhang",
+      "${JETSON_HOSTNAME}",
       "6.8.12-1021-tegra",
       "#1 SMP PREEMPT Thu Aug  6 21:56:04 PDT 2026",
       "aarch64",
@@ -1168,8 +1168,8 @@
     },
     "summary_sha256": "35b7d9481674cad61f41d593cdd3a9417ca89c02bb44cb49dcd9e974fda32227",
     "artifact_manifest_sha256": "f7cdaa2c5bf1547ef02d3997a9e87d0c27ba22e23cd98a7488cbd0c980d06e0b",
-    "original_measurement_path": "/home/zls/workspace/Jetson-VisDrone/outputs/fp16_profile_20261022_142237_depsfix/measurement",
-    "review_path": "/home/zls/workspace/Jetson-VisDrone/outputs/fp16_profile_review_20261022_142705"
+    "original_measurement_path": "${HOST_PROJECT_DIR}/outputs/fp16_profile_20261022_142237_depsfix/measurement",
+    "review_path": "${HOST_PROJECT_DIR}/outputs/fp16_profile_review_20261022_142705"
   },
   "accuracy": {
     "new_accuracy_evaluation": false,

@@ -1,6 +1,6 @@
 # V017：固定采样下的新鲜度、延迟与内存优化
 
-2026-11-06开始，2026-11-07完成。采用显式`sample-aware + compact`视频配置，取得小幅、可以解释的改善；不是全局最优，也没有提高到60 FPS。原CLI默认和不丢帧基准保留。
+固定四路视频采样频率，比较取批时机和缓冲区所有权。组合配置为 `sample-aware + compact`。
 
 主对照在等待另一模型任务结束后、使用同一V2构建完成：原方案`baseline_e`为120秒，组合方案`compact_d`为300秒。四路720p MJPEG源24 Hz、全量解码后固定15 Hz采样、同一`m8_m2unary_l5` Engine及13库、Graph/serial H2D/四准备线程/lookup/6ms余量保持。源是带同机RAW时间标签的虚拟V4L2循环流，不代表真实USB或传感器验收。
 
@@ -25,7 +25,7 @@
 
 5分钟组合组28,800张源帧全部接收并解码，采样选择17,996帧、覆盖1,016帧、及时结果含收尾16,980帧，帧/批账本完整。保留5,346,815字节帧CSV、轮转2次后仍覆盖全部16,980条，因此P99是完整运行统计。五个分钟窗口FPS为56.867、56.667、56.550、56.450、56.400，随温升仍有漂移；本轮不是1小时/24小时稳定性验收。
 
-[完整结构化结果](../results/video-freshness-memory-2026-11-06.json)包含所有组、逐阶段数据、每路AoI、资源和限制。原始证据位于`outputs/video_freshness_20261106_v1/`。
+[逐轮测量](../results/video-freshness-memory-2026-11-06.json)列出各配置的逐阶段耗时、每路 AoI 与资源统计。
 
 ## 为什么先改取批时机
 
@@ -35,11 +35,9 @@ V012/V014的Nsight Systems已经表明GPU大部分时间在执行kernel。V015�
 
 它只使用历史EWMA和已经观察到的事件，不偷看未来实测GPU/准备耗时。4ms是等待截止预算，不是普通Linux调度器的硬实时上限：5分钟组实际额外等待最大4.105ms，晚唤醒如实记录。
 
-5分钟组尝试对齐192批，190批收到实际采样通知；760个被该tick更新的槽均使用目标tick或更新的候选，没有“等到新采样却取旧帧”。所有未Profile对照合计核对1,376个更新槽。额外等待均值1.700ms，16个对齐批的准备结束晚于前批推理结束；没有把偶发晚准备隐藏掉。
+5分钟组尝试对齐192批，190批收到实际采样通知；760个被该tick更新的槽均使用目标tick或更新的候选，没有“等到新采样却取旧帧”。所有未Profile对照合计核对1,376个更新槽。额外等待均值1.700ms，16个对齐批的准备结束晚于前批推理结束。
 
-主对照中，采样→取批均值33.063→30.309ms，解释了总平均年龄改善中的2.754ms；推理调用70.318→70.339ms，批间间隙0.32745→0.32772ms，基本不变。各阶段百分位属于不同帧，不能相加；下图使用每帧连续阶段的均值。
-
-阶段均值和5分钟内存观察（本地归档：`outputs/video_freshness_20261106_v1/comparison_and_memory.png`）
+主对照中，采样→取批均值33.063→30.309ms，解释了总平均年龄改善中的2.754ms；推理调用70.318→70.339ms，批间间隙0.32745→0.32772ms，基本不变。各阶段百分位属于不同帧，不能相加。这里按同一帧的连续阶段取均值。
 
 ## 内存优化做了什么，没有做什么
 
@@ -50,7 +48,7 @@ V012/V014的Nsight Systems已经表明GPU大部分时间在执行kernel。V015�
 3. 每路压缩packet vector保留capacity复用。原方案120秒11,524次capacity增长，新方案300秒仅26次；该计数包含启动primer接收，不等于全进程malloc次数。
 4. 发送端按文件大小一次分配并块读JPEG。1152份文件payload为265,595,937字节，旧capacity合计369,623,040字节，新capacity等于payload，减少99.208MiB容量；首轮实测预加载1,603.980→228.041ms。预加载发生在t0之前，内容、标签和24 Hz释放计划不变。
 
-[OpenCV imdecode接口](https://docs.opencv.org/4.10.0/d4/da8/group__imgcodecs.html)支持提供目标Mat；本轮同时检查实际目标地址和像素，不能只凭接口名称宣称零复制。原方案每解码帧显式复制2,764,800字节，120秒合计31,850,496,000字节（253.125MiB/s）；新方案这个复制为0，但仍有解码写入、模型H2D、结果D2H和其他复制。没有实现全帧池，BGR/后处理等仍可能分配内存。
+[OpenCV imdecode接口](https://docs.opencv.org/4.10.0/d4/da8/group__imgcodecs.html)支持提供目标Mat；本轮同时检查实际目标地址和像素，以核实解码器是否复用了目标缓冲。原方案每解码帧显式复制2,764,800字节，120秒合计31,850,496,000字节（253.125MiB/s）；新方案这个复制为0，但仍有解码写入、模型H2D、结果D2H和其他复制。没有实现全帧池，BGR/后处理等仍可能分配内存。
 
 容量、省去的分配和PSS不能相加当成“释放了多少物理内存”。实际主对照检测页表RSS均值715.883→704.744MiB；VmRSS中位数998.695→967.617MiB；这些口径也不能互相替代。主要结论采用两进程PSS合计，且PSS并不完整归属GPU/DMA内存。
 
@@ -70,9 +68,7 @@ V012/V014的Nsight Systems已经表明GPU大部分时间在执行kernel。V015�
 
 最后只补一段6.024秒诊断窗口，没有用Profiler数据发布FPS/P99。84个完整推理范围均按NVTX批号、CUDA Graph API correlation关联到353个kernel；这些完整批的kernel区间并集覆盖窗口95.685%。四准备线程的scope确有重叠，83个相邻批次CPU准备平均8.811ms，其中8.807ms与前批kernel重叠。scope重叠不等于四个CPU核心始终同时运行。
 
-窗口内4个实际对齐批159/173/187/201都收到采样通知，准备开始分别早于前批最后kernel结束13.243/13.131/14.091/16.562ms。下图固定选**第一个观察到的对齐批159**解释机制，不挑最好看的延迟批；完整84批都在`trace_review.json`。
-
-第一个实际采样对齐批的Systems时间线（本地归档：`outputs/video_freshness_20261106_v1/preparation_alignment.png`）
+窗口内4个实际对齐批159/173/187/201都收到采样通知，准备开始分别早于前批最后kernel结束13.243/13.131/14.091/16.562ms。批 159 是窗口内首个对齐批。下文用它说明取批和模型推理的相对时刻。
 
 原始报告为`board/compact_trace/execution.nsys-rep`，SQLite、逐批关联、绘图源码全部保留。工具仍报告部分CUDA/NVTX事件可能未收齐、无OSRT事件、Unified Memory追踪不支持及使用软件插桩。结论仅限已完整关联的84批；不据此分析OSRT锁等待或Unified Memory。Profiler中的相邻kernel间隙包含复制、运行时和插桩，不能与未Profile的0.328ms批间间隙混为一谈。
 
@@ -83,7 +79,7 @@ V012/V014的Nsight Systems已经表明GPU大部分时间在执行kernel。V015�
 | baseline_b：paced/legacy | 120 | 57.133 | 161.331 / 208.356 | 首次有效旧方案 |
 | aligned_b：sample-aware/legacy | 120 | 56.600 | 159.409 / 207.435 | 单独取批时机 |
 | compact_b：sample-aware/compact | 120 | 56.667 | 158.985 / 205.964 | 首次组合 |
-| compact_paced_c：paced/compact | 120 | 56.767 | 161.266 / 209.318 | **与新模型取证重叠，不作干净对照** |
+| compact_paced_c：paced/compact | 120 | 56.767 | 161.266 / 209.318 | **与另一模型测量重叠，排除出主对照** |
 | baseline_c：paced/legacy | 120 | 56.367 | 162.880 / 210.180 | 反向旧方案，温度较高 |
 | compact_paced_d：paced/compact | 120 | 57.367 | 160.753 / 209.634 | 等待后补齐干净控制 |
 | compact_d：sample-aware/compact | 300 | 56.587 | 159.083 / 207.354 | 5分钟确认 |
@@ -91,21 +87,19 @@ V012/V014的Nsight Systems已经表明GPU大部分时间在执行kernel。V015�
 
 首轮baseline_b→compact_b的推理调用增加约0.56ms、批间间隙只增加约0.005ms，并伴随温升，不能直接将吞吐差归因于新等待。因此做关闭sample-aware的控制和反向旧方案。等新模型任务结束后，compact两组启动驻留内存相较前一时段高约30多MiB；为避免跨环境绝对内存值误导，才补baseline_e。这些对照都有具体待解问题，没有自动参数扫描。
 
-更早的`baseline_a`虽然正常退出，却有19晚结果，前30秒GPU event平均117.766ms、后面约69ms；当时更广进程盘点发现并行模型测试/构建，排除为优化基准。`aligned_a`在发送器30秒就绪超时后结束，检测尚未启动。没有简单增大超时：新增有限startup阶段记录，定位预加载、设备配置和primer；后续旧发送器约1.6秒就绪，超时未再复现，原失败原因没有强行归为已证实。
+更早的`baseline_a`虽然正常退出，却有19晚结果，前30秒GPU event平均117.766ms、后面约69ms；当时更广进程盘点发现并行模型测试/构建，排除为优化基准。`aligned_a`在发送器30秒就绪超时后结束，检测尚未启动。没有简单增大超时：新增有限startup阶段记录，定位预加载、设备配置和primer；后续旧发送器约1.6秒就绪，超时未再复现，首次超时原因尚未定位。
 
-同期另一个 GPU 任务影响了其中一轮。`compact_paced_c`第72.1–73.7秒四批GPU event超过80ms、最大115.206ms，检测共享页约62→215/230→62MiB；另一任务原生oracle实际运行在14:51:20.856–14:51:23.181 UTC，与异常段重叠。跨时钟定位使用归档mtime秒精度，只作约秒级关联；`control_interference.json`保留原始执行时间。
+一轮控制组受到同时运行的 GPU 作业干扰。`compact_paced_c` 在输入窗口第 72.1–73.7 秒有四批 GPU Event 超过 80 ms，最大 115.206 ms。检测进程共享页从约 62 MiB 增至 215–230 MiB 后回落。两个作业的时间区间重叠，归档时间戳精度约为 1 秒。
 
-并发工作对应的GPU计时和共享页变化（本地归档：`outputs/video_freshness_20261106_v1/control_interference.png`）
+PSS 下降时 RSS 基本不变，这与另一进程映射共享页后 PSS 重新分摊相符。整轮控制组从主对照中排除。
 
-图中PSS下降而RSS基本不变，说明另一进程共享页面也会造成“本进程内存变省”的假象。该控制组整体排除，不通过删除异常几批来美化成绩。失败、干扰和有效运行分别归档，均未覆盖。
-
-## 必要验证、源码和复现
+## 像素与所有权校验
 
 新的等待改变同步，因此主机覆盖采样完成、GPU提前完成、取消、4ms截止、采样结束和GPU空闲六种情形；省去主机输入的BufferPool检查其余host/device缓冲仍在。新的JPEG目标改变所有权，因此板端四路各3张真实图片比较33,177,600字节完整BGR，并保留首帧跨后续解码检查未覆盖。发送端1152份文件逐字节相同。检查均通过，像素/预处理/模型路径保持，本轮没有重新跑RAW/AP、量化或模型哈希。
 
 实现涉及[候选领取](../../include/jetson_visdrone/preparation_pacer.hpp)、[实时调度](../../src/detect_video_realtime.cpp)、[JPEG 缓冲所有权](../../runtime/mjpeg_capture.cpp)、[采集缓冲复用](../../src/realtime_uvc_source.hpp)和[压缩帧预加载](../../src/preload_jpeg.hpp)。[运行工具](../../tools/run_video_uvc_stability.py)记录帧计数和资源用量，[逐轮统计](../results/video-freshness-memory-2026-11-06.json)保留各配置的帧年龄和 AoI。
 
-当前推荐参数为：
+V017 采用以下运行参数。
 
 ```text
 --detection-hz 15 --execution graph --h2d-mode serial
@@ -113,11 +107,4 @@ V012/V014的Nsight Systems已经表明GPU大部分时间在执行kernel。V015�
 --normalize-mode lookup --prepare-workers 4 --memory-policy compact
 ```
 
-完整新运行命令见[运行手册](video-uvc-runbook.md#v017新鲜度与内存采用配置)。旧`paced/legacy`和所有旧默认保留；已有成功结果不要再次运行。板端复用`source_v2/build_v2`，无需重编译。学习时直接读取下列证据：
-
-- `source.tar.gz` / `source_v2.tar.gz`：初版与实际使用的V2源码；各`launch.json`记录二进制身份和完整命令。
-- `initial_evidence.tar.gz`：初次受干扰基准和启动失败；`retry_evidence.tar.gz`：首三组；`controls_evidence.tar.gz`：两组控制及新干扰。
-- `confirmation_evidence.tar.gz`：补齐控制、300秒组合、最终旧方案、Systems原件和实际二进制。
-- `trace_review.json`、`memory_confirmation.json`、`control_interference.json`：对应分析；PNG/SVG及`render_results.py`、`plot_control_interference.py`可直接学习。
-
-目前值得进一步研究的大头仍是约70ms推理、约20ms源→解码及固定采样/取批等待；本轮没有证明继续缩小余量、继续减少线程或继续叠加零拷贝能改善这些部分。后续应先提出能解释对应阶段的候选，再决定是否测试。
+完整命令见[四路运行手册](video-uvc-runbook.md#v017新鲜度与内存采用配置)。主要耗时仍是约 70 ms 的推理、约 20 ms 的源帧释放到解码，以及固定采样与取批等待。

@@ -1,8 +1,7 @@
 {
   "date": "2026-10-26",
-  "status": "proposed_pending_user_confirmation",
+  "status": "proposal_only",
   "scope": "One local zero-padding graph optimization on current YOLO26x ModelOpt B; no new Engine/model inference executed.",
-  "user_intent": "继续优化模型一步一步到极限",
   "current_requirements": "docs/results/four-stream-targets-2026-10-26.json",
   "optimization_objective": "Improve the reproducible Jetson accuracy/capacity/latency/memory/power tradeoff of the existing model under four streams x15 FPS (60 FPS), with separately measured72 FPS full-pipeline capacity. Reaching a milestone does not prove a global optimum.",
   "evidence": {
@@ -305,7 +304,7 @@
     "recalibration": false,
     "retraining": false
   },
-  "execution_after_confirmation": [
+  "proposed_protocol": [
     {
       "step": 1,
       "action": "Implement the private graph embedding with explicit old-to-new channel maps, shape/constant/consumer audits and zero-channel invariants. Keep model bindings and every unaffected tensor unchanged.",
@@ -343,7 +342,7 @@
       "system utilization and RAM",
       "process RSS/HWM with startup scope"
     ],
-    "stdout_stderr": "Save to per-stage files on board, retrieve automatically, assistant reads full logs and exit/complete markers."
+    "stdout_stderr": "Store stdout and stderr per stage on the board. Check full logs, exit codes and completion markers after retrieval."
   },
   "artifacts_after_execution": [
     "Private candidate ONNX + channel mapping / invariant audit",

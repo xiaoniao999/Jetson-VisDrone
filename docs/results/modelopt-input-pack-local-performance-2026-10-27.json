@@ -4,20 +4,20 @@
   "scope": "native_input_quantize_pack_and_stem_not_full_model_or_video",
   "identity": {
     "scope": "Complete original input preparation plus native stem Conv; local only.",
-    "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+    "LD_PRELOAD": "${JETSON_PROJECT_DIR}/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
     "library": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
       "sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
       "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
       "version": "1"
     },
     "engines": {
       "reference": {
-        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/stem_reference.engine",
+        "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_stem_20261027_v1/build/stem_reference.engine",
         "sha256": "c68075a29f98250a4b41532ba1d22ba21345c07e2479736c689b6e6244ecc863"
       },
       "packed": {
-        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/stem_packed.engine",
+        "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_stem_20261027_v1/build/stem_packed.engine",
         "sha256": "18471a692aa6a51b7d37d231506438c42a8bac376c28325cec5f6c83cb213f05"
       }
     },

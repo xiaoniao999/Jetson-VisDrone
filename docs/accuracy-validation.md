@@ -18,7 +18,7 @@
 | TensorRT FP32 | 1 | 28.511697 | 26.101465 | [计分记录](results/tensorrt-fp32-quality-2026-10-19.json) |
 | TensorRT mixed FP16 | 1 | 28.507261 | 26.096381 | [计分记录](results/tensorrt-fp16-quality-2026-10-19.json) |
 | TensorRT mixed FP16 | 4 | 28.534703 | — | [多 batch 对照](results/four-stream-model-capacity-2026-10-25.json) |
-| 选定基线 `m8_m2unary_l5` | 4 | 28.120879 | — | [基线计分](results/modelopt-next60-user-selected-reference-2026-10-31.json) |
+| 选定基线 `m8_m2unary_l5` | 4 | 28.120879 | — | [基线计分](results/modelopt-next60-selected-reference-2026-10-31.json) |
 | model.14 融合 | 4 | 28.129947 | — | [model.14](results/modelopt-m14-20261106.json) |
 | attention 融合 | 4 | 28.120879 | — | [attention](results/modelopt-attention-20261106.json) |
 | 默认 INT8 A | 4 | 21.317413 | — | [默认 INT8](results/modelopt-default-int8-b4-quality-20261109.json) |
@@ -31,9 +31,9 @@
 
 | 比较 | 门槛与结论 |
 |---|---|
-| 早期 ONNX↔TRT FP32↔mixed FP16 | AP50–95 绝对差 ≤0.1 个百分点；对应完整两划分比较通过 |
+| 早期 ONNX↔TRT FP32↔mixed FP16 | AP50–95 绝对差 ≤0.1 个百分点；两个完整数据划分均通过 |
 | 混合 INT8 候选相对原 FP16 | AP 下降 ≤0.5 pp、AP50 下降 ≤1 pp、逐类 AP 下降 ≤2 pp；按相应 B1/B4 参照分别比较 |
-| attention 相对 model.14 | AP 差 −0.009068 pp；原整体与逐类门槛通过，INT8 MAC 覆盖保持 |
+| attention 相对 model.14 | AP 差 −0.009068 pp；整体和逐类 AP 均达标，INT8 MAC 占比保持 |
 
 B4 与 B1 的 FP16 基准也有差异，复核时按 batch 和 Engine SHA256 匹配结果。
 
@@ -65,7 +65,7 @@ TensorRT 原始输出可在对应实验的源码快照下重新计分。使用�
 
 重新计分需要逐图预测或原始输出。仓库提供指标摘要，图片和逐图输出保存在实验机器上。`JOB_READY`、`EXPORT_COMPLETE`、`COMPLETE` 分别表示准备、导出、计分完成。验收记录绑定引擎、执行程序、源码、输入和设备。
 
-原生 `best.pt` 的全量检测精度、MATLAB 运行时一致性和视频采样对短暂目标的漏检影响尚待测量。[量化误差分析](reports/quantization-error-propagation-2026-10-23.md)
+原生 `best.pt` 的全量检测精度、MATLAB 运行时一致性和视频采样对短暂目标的漏检影响尚待测量。[量化误差分析](reports/quantization-error-propagation.md)
 
 ## 从头准备一组 TensorRT 精度对照
 

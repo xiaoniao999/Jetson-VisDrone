@@ -1303,7 +1303,7 @@
   "engine": "m8_m2unary_l5",
   "default_detection_hz_unchanged": 12,
   "model_accuracy_retested": false,
-  "evidence_root": "/home/zls/workspace/Jetson-VisDrone/outputs/video_uvc_capacity_20261104_v1",
+  "evidence_root": "${HOST_PROJECT_DIR}/outputs/video_uvc_capacity_20261104_v1",
   "conclusion": "Inference service is saturated around 56 FPS in this workload; 15 Hz adds queueing and candidate replacements with little throughput gain.",
   "next_candidate": "Same-engine CUDA Graph versus enqueue at matched load; no speedup claimed or graph change made in V010."
 }

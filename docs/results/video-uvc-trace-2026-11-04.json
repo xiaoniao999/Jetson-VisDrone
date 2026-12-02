@@ -502,7 +502,7 @@
     "No hardware bandwidth counters or OS scheduling data; overlap is not causal contention evidence"
   ],
   "date": "2026-11-04",
-  "evidence_root": "/home/zls/workspace/Jetson-VisDrone/outputs/video_uvc_trace_20261104_v1",
+  "evidence_root": "${HOST_PROJECT_DIR}/outputs/video_uvc_trace_20261104_v1",
   "conclusion": "GPU kernel execution dominates; JPEG decode is the largest avoidable CPU work item. Prioritize optional compressed-frame sampling before JPEG decode; throughput benefit remains unproven.",
   "next_candidate": {
     "name": "sample latest owned JPEG at 15 Hz before decode",

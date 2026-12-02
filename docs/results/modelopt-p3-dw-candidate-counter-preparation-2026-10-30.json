@@ -40,9 +40,9 @@
     },
     "command": [
       "/usr/bin/python3",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_dw_20261030_v1/counter_candidate_v1/callers/modelopt_p3_dw_candidate_counters.py",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_p3_dw_20261030_v1/counter_candidate_v1/callers/modelopt_p3_dw_candidate_counters.py",
       "--study",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_dw_20261030_v1/counter_candidate_v1",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_p3_dw_20261030_v1/counter_candidate_v1",
       "--preflight-only"
     ],
     "sudo_returncode": 1,
@@ -168,7 +168,7 @@
     "scope": "Prediction assumes the qualified fixed grid, production raw=null, existing memory instruction mapping and aligned cudaMalloc arrays. Compare with actual candidate counters before claiming dynamic work. Native counters are historical full-engine context; no paired NCU speed ratio. Sector bytes are L1 work,not DRAM bytes or time."
   },
   "hardware_cause_verified": false,
-  "entry": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_p3_dw_20261030_v1/counter_candidate_v1/run_counters.sh",
+  "entry": "${HOST_PROJECT_DIR}/outputs/modelopt_p3_dw_20261030_v1/counter_candidate_v1/run_counters.sh",
   "original_precision_gates_unchanged": true,
   "C1_primary": true,
   "selected_reference_sha256": "28c61090fec243982b9f056ad8b6ed00a5da473b9695d83d9472fd6fed5ec787",

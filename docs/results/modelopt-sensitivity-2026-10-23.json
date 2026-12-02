@@ -1398,5 +1398,5 @@
     "tools/modelopt_sensitivity_board.py": "ae4e347bd094d3fee97a127b7aa284209b9fe795c974d3d11423344c63e7f5c3",
     "tools/modelopt_sensitivity_quality.py": "3603942f9ca1e3532c413d075ff1c6305428906891f9b1286c9b5a8e164f462d"
   },
-  "next_step": "Use training-only statistics to compare activation resolution/calibration changes and study conditional upstream sensitivity; user confirmation before a new optimization experiment"
+  "next_step": "Use training-only statistics to compare activation resolution/calibration changes and study conditional upstream sensitivity."
 }

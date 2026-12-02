@@ -2,11 +2,11 @@
   "status": "failed_fusion_candidate_hardware_diagnosis_closed",
   "date": "2026-10-30",
   "engine": {
-    "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_dw_20261030_v1/fusion_candidate_v1/native_plugin/candidate/model.engine",
+    "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_p3_dw_20261030_v1/fusion_candidate_v1/native_plugin/candidate/model.engine",
     "sha256": "c5eefe02ba2f5d13d1957b84e7dcd6af193ef50cdd0ecbfdd602d88bbde42bd8"
   },
   "library": {
-    "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_dw_20261030_v1/fusion_candidate_v1/native_plugin/libp3_dw_fused.so",
+    "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_p3_dw_20261030_v1/fusion_candidate_v1/native_plugin/libp3_dw_fused.so",
     "sha256": "0540863167b7844129cf0ef2d292b6fdeef81ccfdeb014d985c9ad5763f84d10"
   },
   "audits": {

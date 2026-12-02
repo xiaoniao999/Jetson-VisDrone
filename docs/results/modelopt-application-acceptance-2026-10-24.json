@@ -86,21 +86,21 @@
     "runner_sha256": "0fd478e94c50bd9f440e504731b16224b3a50fc7c2f93485ea17025a72b2ec55",
     "native_exports": {
       "fresh_fp16": {
-        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_application_20261024_v1/fresh_fp16/val_full",
+        "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_application_20261024_v1/fresh_fp16/val_full",
         "sha256": {
           "run.json": "15349b2567010ba43da578396c0c2f775991b2a7d7b1858564bc8c04fa90bb17",
           "images.jsonl": "fbabe8fce6921c3acd4c91e22c4b91b76ee142feb364691d6bb712849ba84ac4"
         }
       },
       "A": {
-        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_application_20261024_v1/rebuilt/A/val_full",
+        "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_application_20261024_v1/rebuilt/A/val_full",
         "sha256": {
           "run.json": "be3f351f160b643c01ec99f2a84215982c05795a134036df6cbd40b102d65a94",
           "images.jsonl": "5e9944a16d3aeffe82e1486cb84a2da2113f7e11e629db02c7b0d542941eef6b"
         }
       },
       "B": {
-        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_application_20261024_v1/rebuilt/B/val_full",
+        "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_application_20261024_v1/rebuilt/B/val_full",
         "sha256": {
           "run.json": "5e99dd2ba8743ebfafd04e5d4720a4a193c8603195b37dcd25d10d360895fbce",
           "images.jsonl": "00c98ae8b495d899a45f7c309aa3493c8c3b0a2e41001cc4098cda02fb763c60"

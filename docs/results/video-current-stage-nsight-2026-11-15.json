@@ -2,7 +2,7 @@
   "experiment": "D008",
   "kind": "offline Nsight and formal-ledger analysis",
   "new_gpu_runs": 0,
-  "source": "/home/zls/workspace/deep/outputs/native_optimization_20261115",
+  "source": "${HOST_DEEPSTREAM_DIR}/outputs/native_optimization_20261115",
   "engine_sha256": "007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41",
   "formal": {
     "self_graph": {

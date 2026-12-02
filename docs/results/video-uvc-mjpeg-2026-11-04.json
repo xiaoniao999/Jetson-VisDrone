@@ -17,7 +17,7 @@
     ],
     "exclusive_caps": true,
     "buffers": 4,
-    "installation": "temporary insmod by user; no boot configuration"
+    "installation": "temporary module load with insmod; no boot configuration"
   },
   "inputs": {
     "path": "outputs/video_mjpeg_inputs_20261104_v1/manifest.json",
@@ -27,7 +27,7 @@
     "height": 720,
     "format": "MJPG",
     "jpeg_quality": 90,
-    "preparation": "offline original JPG -> 720p JPEG; user-confirmed 24 FPS; reconstructed clock; not original capture PTS"
+    "preparation": "offline original JPG -> 720p JPEG; reported source rate 24 FPS; reconstructed clock; not original capture PTS"
   },
   "normal": {
     "status": "finite_short_test_reconciled",

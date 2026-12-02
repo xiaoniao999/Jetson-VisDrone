@@ -3,11 +3,11 @@
   "status": "formal_pass_candidate_ready_not_selected",
   "change": "Three attention transpose plus original INT8 Q/DQ fusions",
   "reference_engine": {
-    "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m14_20261106_v1/full/engine/model.engine",
+    "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_m14_20261106_v1/full/engine/model.engine",
     "sha256": "e8d355f89a38949c42ef45424df4fed926d50f0760214403c264f1bf37a48985"
   },
   "candidate_engine": {
-    "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
+    "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
     "sha256": "007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41"
   },
   "exploratory_FPS": {
@@ -29,11 +29,11 @@
   "formal_performance": true,
   "board_assets_verified": 98,
   "actual_clock_probe_pass": true,
-  "formal_entry": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/run_final.sh",
+  "formal_entry": "${HOST_PROJECT_DIR}/outputs/modelopt_attention_transpose_20261106_v1/run_final.sh",
   "selected_model_unchanged": true,
   "video_or_long_term_accepted": false,
-  "report": "/home/zls/workspace/Jetson-VisDrone/docs/reports/cuda-kernel-performance-analysis.md",
-  "candidate_bundle": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/candidate_bundle",
+  "report": "${HOST_PROJECT_DIR}/docs/reports/cuda-kernel-performance-analysis.md",
+  "candidate_bundle": "${HOST_PROJECT_DIR}/outputs/modelopt_attention_transpose_20261106_v1/candidate_bundle",
   "formal_completed": true,
   "formal_FPS": {
     "reference": 60.4804933516739,
@@ -81,9 +81,9 @@
   "formal_qualified": true,
   "formal_measured_batches": 3200,
   "formal_measured_images": 12800,
-  "formal_result": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/FORMAL_RESULT.json",
+  "formal_result": "${HOST_PROJECT_DIR}/outputs/modelopt_attention_transpose_20261106_v1/FORMAL_RESULT.json",
   "formal_result_sha256": "208a72772ea4467fad0bd0d1aa4f6e56296ad95b162972e9280d388f4033111f",
-  "independent_formal_review": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/INDEPENDENT_FORMAL_REVIEW.json",
+  "independent_formal_review": "${HOST_PROJECT_DIR}/outputs/modelopt_attention_transpose_20261106_v1/INDEPENDENT_FORMAL_REVIEW.json",
   "profile_time_ledger": {
     "target_saving_ms": 0.6461235420393561,
     "neighbor_saving_ms": 0.007445778175312778,

@@ -90,21 +90,21 @@
     },
     "native_exports": {
       "fresh_fp16": {
-        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_acceptance_20261024_v1/quality/fresh_fp16/full",
+        "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_acceptance_20261024_v1/quality/fresh_fp16/full",
         "sha256": {
           "run.json": "7dfb84e0b9313ab90fb4bf63ab73cd1fbdefcee3be5a9ab5c87d8d7b8f66df34",
           "images.jsonl": "5064477c8eaf8d87ea64e17052ad4c14cac5a215877fdf18d132723beafdf0db"
         }
       },
       "A": {
-        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_acceptance_20261024_v1/quality/A/full",
+        "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_acceptance_20261024_v1/quality/A/full",
         "sha256": {
           "run.json": "b5ca6891c0066bd88b3fadb2381cc499ea2d28a19a847d46f2f5f4037ba4fc1b",
           "images.jsonl": "8271ed8d5373d8dbb8f719f402ddefd0bafd845107bd33fda92ba4e79da45b14"
         }
       },
       "B": {
-        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_acceptance_20261024_v1/quality/B/full",
+        "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_acceptance_20261024_v1/quality/B/full",
         "sha256": {
           "run.json": "fca32d682cb2ca938880f74af3ebcef27f54fad07f761410d8ba02ad5e85d36b",
           "images.jsonl": "206c0a755c6ee73a2dd74744161b5675f7efba697edc4841a74e152b40916f7c"
@@ -414,7 +414,7 @@
     "latency_mean_P95_increase_limit_percent": 5,
     "rss_mean_growth_limit_MiB": 16,
     "why": "Longer observation of the preferred lower-FP16 candidate; FP16 bookends expose environmental drift",
-    "cost": "User shortened total target to one hour; at least 30 minutes continuous B, plus setup/diagnostic/repeat margin. No one-hour B or indefinite stability claim",
+    "cost": "One-hour total test budget; at least 30 minutes continuous B, plus setup/diagnostic/repeat margin. No one-hour B or indefinite stability claim",
     "validation": "Actual durations, unchanged .01ms checks, conservative request/monitor windows, raw hashes and independent audits",
     "formal_requests": 92592,
     "raw_artifacts_verified": 76,
@@ -2277,8 +2277,8 @@
   "deployment_accepted": false,
   "native_PT_full_reference_verified": false,
   "matlab_parity_verified": false,
-  "source_log_scope": "Complete stdout/stderr kept on board and retrieved; passwords stay in user terminal",
-  "user_duration_amendment": {
+  "source_log_scope": "Board-side stdout and stderr were saved and retrieved in full.",
+  "measurement_duration_revision": {
     "request": "Halve the two-hour measurement duration",
     "accepted_plan_minutes": [
       15,

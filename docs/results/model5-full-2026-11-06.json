@@ -12,8 +12,8 @@
     "model_changed": false
   },
   "target_identity": {
-    "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv35_pack_20261031_v1/build/conv5_reference/model.engine": "a897e6e7689ca434c8e090219fec5e58ab71d95901c030dc078602f423eb9883",
-    "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/bin/check_native": "814e71576d8065346444a3f9a1ac97a854c012a26a1058e4bd829fadb178d9f9"
+    "${JETSON_PROJECT_DIR}/outputs/modelopt_conv35_pack_20261031_v1/build/conv5_reference/model.engine": "a897e6e7689ca434c8e090219fec5e58ab71d95901c030dc078602f423eb9883",
+    "${JETSON_PROJECT_DIR}/outputs/modelopt_m2_20261031_v1/bin/check_native": "814e71576d8065346444a3f9a1ac97a854c012a26a1058e4bd829fadb178d9f9"
   },
   "metrics": {
     "gpu__time_duration.sum": {

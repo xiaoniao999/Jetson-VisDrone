@@ -1657,7 +1657,7 @@
   },
   "engine_identity": {
     "control_l3": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_layout_20261025_v1/engines/control_t0/model.engine",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_layout_20261025_v1/engines/control_t0/model.engine",
       "sha256": "4d85658facbae57d7d7576daa177b67ccef99a35eb7305e0e43a7226d674d506",
       "onnx_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
       "label": "control_l3",
@@ -1670,7 +1670,7 @@
       "performance_accepted": false
     },
     "builder_l5": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_tactics_20261025_v1/engines/builder_l5/model.engine",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_tactics_20261025_v1/engines/builder_l5/model.engine",
       "sha256": "3554358b27cb1b7130d2a2d59cad639e17d5e5c5e77f71e611539620c20f3343",
       "onnx_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
       "label": "builder_l5",
@@ -4186,7 +4186,7 @@
     "original_parent_source_unchanged": true
   },
   "next_step_proposal": {
-    "status": "proposed_waiting_for_user_confirmation",
+    "status": "proposal_only",
     "scope": "one_native_tactic_shared_memory_cap_candidate_not_model_replacement",
     "baseline": "builder_l5/default device capability",
     "candidate_tactic_shared_memory_KiB": 64,

@@ -1,6 +1,6 @@
-# V020：借鉴 D005 的硬件输入路径（2026-11-13）
+# V020：借鉴 D005 的硬件输入路径
 
-本轮在自研管线中接入 `nvv4l2decoder → NVMM/I420 → VIC RGBA → CUDA RGB/NCHW`，保留原采集、固定采样、候选替换、单 context TensorRT Graph 和结果交付。CPU 路径仍为缺省，可用 `--video-path nvmm` 显式选择硬件路径。模型仍是2026-11-06 attention Engine，未重建模型或重跑 AP。
+自研管线接入 `nvv4l2decoder → NVMM/I420 → VIC RGBA → CUDA RGB/NCHW`，沿用原采集、固定采样、候选替换、单 context TensorRT Graph 和结果交付。CPU 路径为缺省，硬件路径用 `--video-path nvmm` 显式选择。两者使用 V019 同一 attention 引擎，硬件预处理后的 AP 尚未单独测量。
 
 进一步解释CPU、新鲜度与吞吐改善的来源，见[配对Nsight Systems原因分析](video-hardware-input-causes.md)，含真实时间线和相同采样tick的源帧核对。
 
@@ -28,7 +28,7 @@
 
 NVMM 样本持有解码器生命周期，直到 VIC/CUDA 读取结束才释放。唯一请求 PTS 在 jpegparse 后恢复并核对返回，避免 parser 改写 PTS 后错误关联帧。硬件解码失败后直接终止，不能将后续旧输出当作新输入；同时修复最后采样结束后才出现的 capture 错误可能漏报的问题，正常 join 后再次传播已存异常。
 
-## 必要检查及证据
+## 板端构建与输入校验
 
 1. **板端编译**：主机没有 NVMM/CUDA SDK，必须在实际 Jetson 上验证 EGL/NvBufSurface ABI；已通过 CUDA 13.2 / GStreamer 1.24.2 编译。
 2. **实际输入契约**：所有权和像素管线发生改变，必须验证帧对应、颜色通道、灰边和设备输入。使用 4 路各 3 张真实 JPEG，交替两个准备槽，补灰并保留旧 surface 后重放，共 5 组。
@@ -38,13 +38,13 @@ NVMM 样本持有解码器生命周期，直到 VIC/CUDA 读取结束才释放�
 
 实际 VIC RGBA 对应的 RGB/NCHW、114 灰边和归一化 LUT 逐位通过。NVMM/VIC 与 OpenCV 的图像内容存在差异：12 图 RGB 像素字节 MAE **0.7310**、P99 **7**、max **30**；R/B 交换参照 MAE **22.6973**。同 Tensor RAW 一致只证明传递/推理正确，不证明两种解码/插值的 AP 等价；本轮未重测 AP。
 
-证据：`outputs/video_nvmm_20261113_v1/contract_v1/report.json`（板端），主机归档后位于该目录的 `board/contract_v1/`；5 组实际 Tensor/RAW 一并保留。主机定向 `realtime_candidates_test` 验证 EOS 后错误传播。
+5 组板端检验同时保留输入张量与原始输出。主机的 `realtime_candidates_test` 另检查 EOS 后错误传播。[V020 输入契约与测量结果](../results/video-hardware-input-2026-11-13.json)
 
 ## 对照条件与完整结果
 
 固定同一 Engine `007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41` 和 V019 的 15 库身份；复用已核对清单，不重复计算模型摘要。双方同一新二进制、同一发送器、四路 720p/24 Hz MJPEG、15 Hz 检测、sample-aware、compact、Graph/C1、同样的遥测与有界日志。
 
-顺序 CPU A → NVMM A → NVMM B → CPU B，各 120 s。CPU 参数 lookup / 4 workers，硬件路径由 VIC 和一个准备线程执行；`effective_cpu_prepare_workers=0` 明确不冒充 4 个 CPU 图像准备线程。CPU/PSS 观察排除前 10 s，吞吐按整个源窗口内及时结果计数；结束后排空结果仍参与完整年龄统计。仍是同机虚拟 V4L2 摄像头，年龄不含曝光、真实 USB 和显示。
+按 CPU A → NVMM A → NVMM B → CPU B 的顺序各运行 120 s。CPU 路径使用查表归一化和 4 个准备线程。硬件路径保留一个准备线程调度 VIC 缩放及 CUDA 打包，CPU 像素预处理线程数（`effective_cpu_prepare_workers`）为 0。CPU 和 PSS 统计跳过前 10 s。吞吐计入输入窗口内按时交付的结果，窗口结束后的排空结果仍参与帧年龄统计。输入来自同机虚拟 V4L2 设备，计时从源帧计划释放开始，到结果可读为止。
 
 四轮均 exit 0，遥测缺失 0。两轮合并结果如下；P99 是每种路径全部已交付帧合并后的精确分位数，不是四舍五入直方图，也不是两轮 P99 的平均。
 
@@ -68,7 +68,7 @@ NVMM 样本持有解码器生命周期，直到 VIC/CUDA 读取结束才释放�
 | NVMM B | 59.100 | 144.794 | 191.252 | 100 | 75.6℃ |
 | CPU B | 57.367 | 158.272 | 205.309 | 308 | 77.1℃ |
 
-ABBA 减少顺序影响，但不能消除会话升温；不声称已证明热降频，也不拿历史 D005 的另一日数字替代本轮控制。
+ABBA 顺序部分抵消了升温影响。现有记录不足以判定是否发生热降频，比较以同轮 CPU 与 NVMM 两组为准。
 
 **账本与输入对应。** 四轮共 46,080 源帧全部采集解码，28,116 个结果、7,029 批；每轮每路源 ID 覆盖 100%、缺口 0，所有有效 mask=15，结果无重复，批次顺序完整。每轮 7,196 候选、4,324 固定采样计划跳过、启动空槽4、missed tick0。每轮恰有4帧窗口后排空，FPS 已排除，完整年龄分布包含。真实 JPEG/设备 Tensor 契约与运行期源→采样→批次→结果关联同时通过，作为没有串批的两类证据。
 
@@ -108,8 +108,7 @@ NVMM 检测 CPU 两轮为0.380/0.383核。排除前10秒，比较 `[10,40)` 与 
 
 采用为**优先延迟和CPU占用的可选硬件路径**。本轮同时改善吞吐、新鲜度和CPU，但PSS上升；CPU仍保留为缺省和低内存对照，不宣称存在所有维度同时最优的配置。未达到持续60 FPS，未完成真USB、长期稳定性或新前处理AP验收。固定采样和单模型服务周期仍占主要年龄，当前证据不足以支持为了凑轮次继续改参数。
 
-[结构化完整结果](../results/video-hardware-input-2026-11-13.json)。主机原始归档 `outputs/video_nvmm_20261113_v1/evidence.tar.gz` 包含实际二进制、输入/RAW、四轮全量日志、Systems `.nsys-rep`/SQLite、模型身份引用及 `source-v2.tar.gz`。仓库随后仅整理了一处warmup缩进，与实测源码忽略空白完全一致；记录见 `host_checks/source-format-note.txt`。
-
+[V020 完整结果](../results/video-hardware-input-2026-11-13.json)记录同轮输入校验、各路帧计数、四轮统计、资源读数和短轨迹。
 
 ## 代码入口
 

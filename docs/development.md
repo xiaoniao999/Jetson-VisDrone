@@ -13,7 +13,7 @@ cmake --build build-host -j2
 ctest --test-dir build-host --output-on-failure
 ```
 
-Python 工具的依赖见 [requirements-host.txt](../requirements-host.txt)。准备好 Python 环境后，可以运行模拟 SDK、评测和工作流测试：
+Python 工具的依赖见 [requirements-host.txt](../requirements-host.txt)。安装依赖后，在同一环境中运行 SDK 模拟测试、精度评测测试和工作流测试。
 
 ```bash
 PYTHON="$PWD/.venv/bin/python" bash tools/test_host.sh
@@ -87,7 +87,7 @@ python3 tools/run_video_uvc_stability.py \
 
 ## 分析运行结果
 
-下面的命令复核每路发送、采集、采样和交付计数，并汇总完整分钟内的新鲜吞吐、帧年龄分位数和进程 RSS。使用上面的 300 秒配置，等待运行完成。
+300 秒运行完成后，可从日志核对每路发送、采集、采样和交付计数，并汇总每分钟按时交付的帧率、帧年龄分位数及进程 RSS。
 
 ```bash
 python3 tools/review_video_uvc_stability.py outputs/video-new-run \
@@ -109,4 +109,4 @@ python3 tools/review_video_uvc_stability.py outputs/video-new-run \
 | 准备数据与板端 Engine、导出 TensorRT 原始张量、离线计分并对比精度 | [trt_quality.py](../tools/trt_quality.py) → [score_trt_quality.py](../tools/score_trt_quality.py) → [compare_visdrone_quality.py](../tools/compare_visdrone_quality.py) |
 | 制备四路视频输入、启动测量、复核稳定性 | [prepare_mjpeg_inputs.py](../tools/prepare_mjpeg_inputs.py) → [run_video_uvc_stability.py](../tools/run_video_uvc_stability.py) → [review_video_uvc_stability.py](../tools/review_video_uvc_stability.py) |
 
-图像契约、忽略区域处理和官方指标计算由三个公共模块提供，上表的命令会直接调用它们。以往单次扫参和绘图用的脚本可在整理前的提交 `7c80ef0` 查阅。[实验记录](experiments/README.md)
+图像契约、忽略区域处理和官方指标计算由三个公共模块提供，上表的命令会直接调用它们。各轮扫参的参数和结果见[实验索引](experiments/README.md)。

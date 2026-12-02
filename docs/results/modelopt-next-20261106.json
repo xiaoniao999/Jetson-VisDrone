@@ -5,11 +5,11 @@
     "status": "full548_exact_small_mean_gain_screen_gate_failed",
     "completed_unix_ns": 1793980619823766858,
     "candidate": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m14_quant_20261106_v1/full/engine/model.engine",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_m14_quant_20261106_v1/full/engine/model.engine",
       "sha256": "f8b26ed2ebe4260643db0988d58cb8423f1c70481825aa86d826fad2f9253a13"
     },
     "research_baseline": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
       "sha256": "007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41"
     },
     "research_baseline_formal_FPS": 61.09543050556484,
@@ -99,6 +99,6 @@
       "Separate instrumented Profile supports local cost reduction but cannot identify all causes of whole-model variation; no new NCU/NSYS or temperature/power/frequency data in this diagnostic."
     ]
   },
-  "m2_lookup_result": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_m2_gate_lut_20261106_v1/RESULT_OVERVIEW.json",
-  "investigation_log": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_next_20261106_v1/INVESTIGATION_LOG.json"
+  "m2_lookup_result": "${HOST_PROJECT_DIR}/outputs/modelopt_m2_gate_lut_20261106_v1/RESULT_OVERVIEW.json",
+  "investigation_log": "${HOST_PROJECT_DIR}/outputs/modelopt_next_20261106_v1/INVESTIGATION_LOG.json"
 }

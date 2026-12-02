@@ -3,11 +3,11 @@
   "reference_full_engine": "1deeb7387e836238bbcb4be3083ff77cf7801e76943f630f2d8ba3fb6a668110",
   "local_engines": {
     "reference": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m16_20261030_v1/aligned_neighborhood_v1/reference/model.engine",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_m16_20261030_v1/aligned_neighborhood_v1/reference/model.engine",
       "sha256": "234f1cb9653ed4bab489aabcbf966ef59c1231f0f2a28023fee913357c26d8e3"
     },
     "packed": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m16_20261030_v1/aligned_neighborhood_v1/candidate/model.engine",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_m16_20261030_v1/aligned_neighborhood_v1/candidate/model.engine",
       "sha256": "2cb4cfd7b03efdc0563d1206b245702c97ad3a4e20523b9dab546b24968a9157"
     }
   },

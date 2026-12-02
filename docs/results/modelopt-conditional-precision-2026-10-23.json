@@ -9,8 +9,8 @@
   "reference_val_AP": 0.28507260933165685,
   "requirement": "All quality gates first; compare restored AP, INT8 compute sacrificed and actual Orin performance together",
   "parameters_and_reasons": {
-    "status": "authorized_in_progress",
-    "user_requirement": "Compare all quality gates and INT8 compute sacrificed; prioritize efficient candidates for Jetson, not AP alone.",
+    "status": "in_progress",
+    "selection_criterion": "Compare all quality gates and INT8 compute sacrificed; prioritize efficient candidates for Jetson, not AP alone.",
     "primary_factor": "Frozen QDQ activation bypass selection only",
     "calibration_repeated": false,
     "calibration": {
@@ -2859,13 +2859,13 @@
       "onnx_sha256": "00d7b8d91dc9a79642120d6155adb53492167b617c6127601a5f255a493e561f",
       "native_build_command": [
         "/usr/bin/trtexec",
-        "--onnx=/home/zhang/Jetson-VisDrone/outputs/modelopt_conditional_20261023_v1/variants/noncompute_neck_19/model.onnx",
-        "--saveEngine=/home/zhang/Jetson-VisDrone/outputs/modelopt_conditional_20261023_v1/variants/noncompute_neck_19/engine/model.engine",
+        "--onnx=${JETSON_PROJECT_DIR}/outputs/modelopt_conditional_20261023_v1/variants/noncompute_neck_19/model.onnx",
+        "--saveEngine=${JETSON_PROJECT_DIR}/outputs/modelopt_conditional_20261023_v1/variants/noncompute_neck_19/engine/model.engine",
         "--stronglyTyped",
         "--noTF32",
         "--skipInference",
         "--profilingVerbosity=detailed",
-        "--exportLayerInfo=/home/zhang/Jetson-VisDrone/outputs/modelopt_conditional_20261023_v1/variants/noncompute_neck_19/engine/layers.json",
+        "--exportLayerInfo=${JETSON_PROJECT_DIR}/outputs/modelopt_conditional_20261023_v1/variants/noncompute_neck_19/engine/layers.json",
         "--memPoolSize=workspace:2048M"
       ],
       "removed_activation_pairs": 70,
@@ -3959,13 +3959,13 @@
       "onnx_sha256": "0e31ccaa8132c345feed3a4379f174d8c3e9aa990541437873b9c1a67c3bb2e0",
       "native_build_command": [
         "/usr/bin/trtexec",
-        "--onnx=/home/zhang/Jetson-VisDrone/outputs/modelopt_conditional_20261023_v1/variants/noncompute_neck_19_outer_weight_closure/model.onnx",
-        "--saveEngine=/home/zhang/Jetson-VisDrone/outputs/modelopt_conditional_20261023_v1/variants/noncompute_neck_19_outer_weight_closure/engine/model.engine",
+        "--onnx=${JETSON_PROJECT_DIR}/outputs/modelopt_conditional_20261023_v1/variants/noncompute_neck_19_outer_weight_closure/model.onnx",
+        "--saveEngine=${JETSON_PROJECT_DIR}/outputs/modelopt_conditional_20261023_v1/variants/noncompute_neck_19_outer_weight_closure/engine/model.engine",
         "--stronglyTyped",
         "--noTF32",
         "--skipInference",
         "--profilingVerbosity=detailed",
-        "--exportLayerInfo=/home/zhang/Jetson-VisDrone/outputs/modelopt_conditional_20261023_v1/variants/noncompute_neck_19_outer_weight_closure/engine/layers.json",
+        "--exportLayerInfo=${JETSON_PROJECT_DIR}/outputs/modelopt_conditional_20261023_v1/variants/noncompute_neck_19_outer_weight_closure/engine/layers.json",
         "--memPoolSize=workspace:2048M"
       ],
       "removed_activation_pairs": 59,

@@ -52,7 +52,7 @@
   ],
   "engine_identity": {
     "default_l5": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_tactics_20261025_v1/engines/builder_l5/model.engine",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_tactics_20261025_v1/engines/builder_l5/model.engine",
       "sha256": "3554358b27cb1b7130d2a2d59cad639e17d5e5c5e77f71e611539620c20f3343",
       "onnx_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
       "label": "default_l5",
@@ -66,7 +66,7 @@
       "tactic_shared_memory_limit_bytes": null
     },
     "shmem64_l5": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_shmem_20261026_v1/engines/shmem64_l5/model.engine",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_shmem_20261026_v1/engines/shmem64_l5/model.engine",
       "sha256": "d1c19f1e2921bf35a02dccebc40b7dd5cb1e84d2f9aa360199a56c0cd622a73d",
       "onnx_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
       "label": "shmem64_l5",
@@ -151,7 +151,7 @@
   "quality_scope": "548-image val vs accepted FP16 batch1/batch4; no new test-dev/PT/MATLAB acceptance",
   "diagnostic_entry": {
     "status": "private_single_batch_entry_four_raw_outputs_bitexact_not_full_val_qualification",
-    "runner_path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_tactics_20261025_v1/counter_single_batch_20261026_v1/build/optimization_runner",
+    "runner_path": "${JETSON_PROJECT_DIR}/outputs/modelopt_tactics_20261025_v1/counter_single_batch_20261026_v1/build/optimization_runner",
     "runner_sha256": "92526377e4e5970b2feb537f49ca4377bd7fd54937194466e360074b6c317f1d",
     "source_sha256": {
       "source/runner.cpp": "30b825cca71a6df0f45f2aa95b9ece8e1dda277feb247924699ef9d4bcb31621",
@@ -172,9 +172,9 @@
         "warmup_ms": 4123.901312,
         "execution": {
           "command": [
-            "/home/zhang/Jetson-VisDrone/outputs/modelopt_tactics_20261025_v1/counter_single_batch_20261026_v1/build/optimization_runner",
-            "/home/zhang/Jetson-VisDrone/outputs/modelopt_tactics_20261025_v1/engines/builder_l5/model.engine",
-            "/home/zhang/Jetson-VisDrone/outputs/modelopt_shmem_20261026_v1/diagnostic_checks/default_l5",
+            "${JETSON_PROJECT_DIR}/outputs/modelopt_tactics_20261025_v1/counter_single_batch_20261026_v1/build/optimization_runner",
+            "${JETSON_PROJECT_DIR}/outputs/modelopt_tactics_20261025_v1/engines/builder_l5/model.engine",
+            "${JETSON_PROJECT_DIR}/outputs/modelopt_shmem_20261026_v1/diagnostic_checks/default_l5",
             "--mode",
             "counter",
             "--batch",
@@ -184,7 +184,7 @@
             "--launch",
             "enqueue",
             "--input",
-            "/home/zhang/Jetson-VisDrone/outputs/modelopt_shmem_20261026_v1/input4.bin",
+            "${JETSON_PROJECT_DIR}/outputs/modelopt_shmem_20261026_v1/input4.bin",
             "--warmup-ms",
             "2000",
             "--nvtx",
@@ -207,9 +207,9 @@
         "warmup_ms": 4825.143424,
         "execution": {
           "command": [
-            "/home/zhang/Jetson-VisDrone/outputs/modelopt_tactics_20261025_v1/counter_single_batch_20261026_v1/build/optimization_runner",
-            "/home/zhang/Jetson-VisDrone/outputs/modelopt_shmem_20261026_v1/engines/shmem64_l5/model.engine",
-            "/home/zhang/Jetson-VisDrone/outputs/modelopt_shmem_20261026_v1/diagnostic_checks/shmem64_l5",
+            "${JETSON_PROJECT_DIR}/outputs/modelopt_tactics_20261025_v1/counter_single_batch_20261026_v1/build/optimization_runner",
+            "${JETSON_PROJECT_DIR}/outputs/modelopt_shmem_20261026_v1/engines/shmem64_l5/model.engine",
+            "${JETSON_PROJECT_DIR}/outputs/modelopt_shmem_20261026_v1/diagnostic_checks/shmem64_l5",
             "--mode",
             "counter",
             "--batch",
@@ -219,7 +219,7 @@
             "--launch",
             "enqueue",
             "--input",
-            "/home/zhang/Jetson-VisDrone/outputs/modelopt_shmem_20261026_v1/input4.bin",
+            "${JETSON_PROJECT_DIR}/outputs/modelopt_shmem_20261026_v1/input4.bin",
             "--warmup-ms",
             "2000",
             "--nvtx",

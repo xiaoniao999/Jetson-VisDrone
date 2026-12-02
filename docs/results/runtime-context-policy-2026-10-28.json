@@ -1,6 +1,6 @@
 {
   "date": "2026-10-28",
-  "status": "human_requested_C1_primary_C2_capacity_comparator",
+  "status": "C1_primary_C2_capacity_comparator",
   "primary_contexts": 1,
   "secondary_contexts": [
     2
@@ -8,7 +8,7 @@
   "batch": 4,
   "model": "YOLO26x mixed INT8/FP16 640",
   "parent_engine_sha256": "30b8339b6c938743ef0484b2a94a96089e47327daf3d1a1c9d6f64784d8dda3f",
-  "source": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/full_host_review/summary.json",
+  "source": "${HOST_PROJECT_DIR}/outputs/modelopt_p3_20261028_v1/full_host_review/summary.json",
   "source_sha256": "0372a0f784559aeb546f302184b67b6e29a9fa25879195a6ef91920c80f565a4",
   "groups": {
     "c1": {

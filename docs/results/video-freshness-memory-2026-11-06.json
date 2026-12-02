@@ -8830,11 +8830,11 @@
     "Systems conclusions use complete correlated batches only; capture warnings and missing OSRT are retained."
   ],
   "raw_archives": [
-    "/home/zls/workspace/Jetson-VisDrone/outputs/video_freshness_20261106_v1/initial_evidence.tar.gz",
-    "/home/zls/workspace/Jetson-VisDrone/outputs/video_freshness_20261106_v1/retry_evidence.tar.gz",
-    "/home/zls/workspace/Jetson-VisDrone/outputs/video_freshness_20261106_v1/controls_evidence.tar.gz",
-    "/home/zls/workspace/Jetson-VisDrone/outputs/video_freshness_20261106_v1/confirmation_evidence.tar.gz",
-    "/home/zls/workspace/Jetson-VisDrone/outputs/video_freshness_20261106_v1/source_v2.tar.gz"
+    "${HOST_PROJECT_DIR}/outputs/video_freshness_20261106_v1/initial_evidence.tar.gz",
+    "${HOST_PROJECT_DIR}/outputs/video_freshness_20261106_v1/retry_evidence.tar.gz",
+    "${HOST_PROJECT_DIR}/outputs/video_freshness_20261106_v1/controls_evidence.tar.gz",
+    "${HOST_PROJECT_DIR}/outputs/video_freshness_20261106_v1/confirmation_evidence.tar.gz",
+    "${HOST_PROJECT_DIR}/outputs/video_freshness_20261106_v1/source_v2.tar.gz"
   ],
   "report": "docs/reports/video-freshness-memory.md"
 }

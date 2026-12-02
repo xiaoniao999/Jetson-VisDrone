@@ -347,7 +347,7 @@
   "previous_fusion_AP_change_pp": 0.0009010795276376271,
   "engine_manifest": {
     "default_l5": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_tactics_20261025_v1/engines/builder_l5/model.engine",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_tactics_20261025_v1/engines/builder_l5/model.engine",
       "sha256": "3554358b27cb1b7130d2a2d59cad639e17d5e5c5e77f71e611539620c20f3343",
       "onnx_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
       "label": "default_l5",
@@ -361,7 +361,7 @@
       "tactic_shared_memory_limit_bytes": null
     },
     "address_l5": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/engines/address_l5/model.engine",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/engines/address_l5/model.engine",
       "sha256": "3fdf95096f0958473c0cd2b997188164209ea8ad01f04c02d04461ec38ce83e9",
       "onnx_sha256": "499af6a653488a0fde67e0e04289dba2fc9d5c340492b246406088c5c60e7463",
       "label": "address_l5",
@@ -379,7 +379,7 @@
   "engine_qualification_note": "Engine manifest flags were written before host scoring; current quality acceptance is quality.rows/quality_gate.json.",
   "runtime_extension": {
     "scope": "Original RAW Runtime plus fixed-address version3 Plugin, same library preload for control/candidate; no Runtime recompile.",
-    "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_address_20261027_v1/build/libresidual_fixed.so",
+    "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_address_20261027_v1/build/libresidual_fixed.so",
     "sha256": "b5ea8b913bec04814012639f6af593e29f5f2e7b57f79ccd2ee3c269bbdb3d62",
     "source_sha256": "5770151cb3d82e09e442abb7733d62f6f9d6318ed4384047cae499cee4d99ffa",
     "plugin_name": "VisDroneResidualQuantize",

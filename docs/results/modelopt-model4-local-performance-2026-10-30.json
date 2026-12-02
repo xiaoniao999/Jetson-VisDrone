@@ -2176,11 +2176,11 @@
   "original_engine_sha256": "28c61090fec243982b9f056ad8b6ed00a5da473b9695d83d9472fd6fed5ec787",
   "engines": {
     "reference": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/reference/model.engine",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/reference/model.engine",
       "sha256": "2922d898947a22bf3f5b9548bd1f89cd6d4d506a3c111169c02053d9ddd72bc7"
     },
     "packed": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/candidate/model.engine",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/candidate/model.engine",
       "sha256": "8726b3916498b6ad732853206280bc02867fe90d57856f55d971aee3b623cb0c"
     }
   },

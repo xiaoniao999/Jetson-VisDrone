@@ -4,7 +4,7 @@
   "status": "complete_single_300s_run",
   "model_label": "default INT8 A, autotune=False, B4",
   "engine": {
-    "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_default_int8_b4_20261109_v1/results/build/model.engine",
+    "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_default_int8_b4_20261109_v1/results/build/model.engine",
     "sha256": "0beea288003a546e7de82fb6e02f14343c0d0348e0d45c3c8516b0a4f235759f",
     "onnx_sha256": "c8d04f1d4838d87df6a78ef327587cec36c25ab244ebb6c38ed88b9eedb44817"
   },
@@ -81,7 +81,7 @@
     "combined_pss_change_mib": -39.58463541666663
   },
   "run": {
-    "run": "/home/zls/workspace/Jetson-VisDrone/outputs/video_latest_quant_20261109_v1/board/latest_a_300s",
+    "run": "${HOST_PROJECT_DIR}/outputs/video_latest_quant_20261109_v1/board/latest_a_300s",
     "execution": "graph",
     "detection_hz_per_stream": 15,
     "seconds": 300,
@@ -2439,9 +2439,9 @@
     "Five minutes does not establish one-hour or 24-hour stability.",
     "No new Nsight trace was needed for this requested measurement."
   ],
-  "raw_archive": "/home/zls/workspace/Jetson-VisDrone/outputs/video_latest_quant_20261109_v1/evidence.tar.gz",
+  "raw_archive": "${HOST_PROJECT_DIR}/outputs/video_latest_quant_20261109_v1/evidence.tar.gz",
   "report": "docs/reports/video-latest-quantized-model.md",
   "target_selection_error": true,
-  "user_intended_model": "2026-11-06 attention fusion, formal 61.095431 FPS",
+  "target_model": "attention fusion, formal 61.095431 FPS",
   "correction_experiment": "V019"
 }

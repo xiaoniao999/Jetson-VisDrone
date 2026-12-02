@@ -16,5 +16,5 @@
     "base": 4.104833383356071,
     "candidate": 4.032106502347418
   },
-  "report": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_conv5_direct_20261031_v1/result.md"
+  "report": "${HOST_PROJECT_DIR}/outputs/modelopt_conv5_direct_20261031_v1/result.md"
 }

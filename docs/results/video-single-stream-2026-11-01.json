@@ -7,8 +7,8 @@
   "model_accuracy_retested": false,
   "identity_check_scope": "First new application integration: only actual Engine + 13 loaded libraries; subsequent full run reuses same identity record",
   "verified_artifacts": 14,
-  "launch_record": "/home/zls/workspace/Jetson-VisDrone/outputs/video_single_20261101_v1/board/diagnostic/launch.json",
-  "input_manifest": "/home/zls/workspace/Jetson-VisDrone/outputs/video_inputs_20261101_v1/video_manifest.json",
+  "launch_record": "${HOST_PROJECT_DIR}/outputs/video_single_20261101_v1/board/diagnostic/launch.json",
+  "input_manifest": "${HOST_PROJECT_DIR}/outputs/video_inputs_20261101_v1/video_manifest.json",
   "release_contract": {
     "clock": "CLOCK_MONOTONIC_RAW",
     "formula": "t0 + floor(frame_id * 1e9 / 15)",
@@ -330,10 +330,10 @@
     "tests/video_release_test.cpp": "3627a8337f44308c4684c186188230e88d14bcd7868b7f0bda594918c15740ed"
   },
   "evidence": {
-    "diagnostic": "/home/zls/workspace/Jetson-VisDrone/outputs/video_single_20261101_v1/board/diagnostic",
-    "full_run": "/home/zls/workspace/Jetson-VisDrone/outputs/video_single_20261101_v1/board/single_stream1",
-    "review": "/home/zls/workspace/Jetson-VisDrone/outputs/video_single_20261101_v1/single_stream1_review.json",
-    "preview": "/home/zls/workspace/Jetson-VisDrone/outputs/video_single_20261101_v1/board/diagnostic/result/first_detection.jpg"
+    "diagnostic": "${HOST_PROJECT_DIR}/outputs/video_single_20261101_v1/board/diagnostic",
+    "full_run": "${HOST_PROJECT_DIR}/outputs/video_single_20261101_v1/board/single_stream1",
+    "review": "${HOST_PROJECT_DIR}/outputs/video_single_20261101_v1/single_stream1_review.json",
+    "preview": "${HOST_PROJECT_DIR}/outputs/video_single_20261101_v1/board/diagnostic/result/first_detection.jpg"
   },
   "references": [
     "https://gstreamer.freedesktop.org/documentation/additional/design/probes.html"

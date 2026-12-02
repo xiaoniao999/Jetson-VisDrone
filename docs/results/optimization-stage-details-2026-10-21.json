@@ -4,7 +4,7 @@
   "scope": "Existing 3200-request four-stage experiment; no new device run or instrumentation",
   "source_experiment": "outputs/pipeline_20261019_abcd",
   "audit": {
-    "path": "/home/zls/workspace/Jetson-VisDrone/outputs/pipeline_20261019_abcd/artifact_sha256.json",
+    "path": "${HOST_PROJECT_DIR}/outputs/pipeline_20261019_abcd/artifact_sha256.json",
     "sha256": "62fd715c0c446b1ee40a6924258311493bc4b42c72c2b470a7486a1b8cd2c93e",
     "verified_files": 191
   },

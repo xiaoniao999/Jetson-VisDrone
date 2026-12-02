@@ -10,6 +10,7 @@ __pycache__/
 .idea/
 
 # Machine-local notes and configuration
+/AGENTS.md
 .local/
 .env
 .env.*

@@ -8,7 +8,7 @@
     "experiment": "D005",
     "date": "2026-11-09",
     "request": "Latest self and native DeepStream with accepted 2026-11-06 attention model; Nsight on both",
-    "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
+    "engine": "${JETSON_PROJECT_DIR}/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
     "engine_sha256": "007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41",
     "model_formal_fps": 61.09543050556484,
     "model_artifact_modified": false,
@@ -39,7 +39,7 @@
   },
   "cases": {
     "self_a": {
-      "run": "/home/zls/workspace/deep/outputs/attention_20261109/self_a",
+      "run": "${HOST_DEEPSTREAM_DIR}/outputs/attention_20261109/self_a",
       "framework": "self",
       "detection_hz": 15,
       "seconds": 120,
@@ -108,24 +108,24 @@
       "gpu_clock_hz": [
         1020000000
       ],
-      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
+      "engine": "${JETSON_PROJECT_DIR}/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
       "engine_sha256_reference": "007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41",
       "libraries": [
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m14_20261106_v1/build/libm14_resize_concat.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/fix_v2/build/libattention_transpose.so"
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m14_20261106_v1/build/libm14_resize_concat.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_attention_transpose_20261106_v1/fix_v2/build/libattention_transpose.so"
       ],
       "stages": {
         "source_to_decoded": {
@@ -220,7 +220,7 @@
       "sample_alignment_observed": 91
     },
     "self_b": {
-      "run": "/home/zls/workspace/deep/outputs/attention_20261109/self_b",
+      "run": "${HOST_DEEPSTREAM_DIR}/outputs/attention_20261109/self_b",
       "framework": "self",
       "detection_hz": 15,
       "seconds": 120,
@@ -289,24 +289,24 @@
       "gpu_clock_hz": [
         1020000000
       ],
-      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
+      "engine": "${JETSON_PROJECT_DIR}/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
       "engine_sha256_reference": "007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41",
       "libraries": [
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m14_20261106_v1/build/libm14_resize_concat.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/fix_v2/build/libattention_transpose.so"
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m14_20261106_v1/build/libm14_resize_concat.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_attention_transpose_20261106_v1/fix_v2/build/libattention_transpose.so"
       ],
       "stages": {
         "source_to_decoded": {
@@ -401,7 +401,7 @@
       "sample_alignment_observed": 75
     },
     "deep_a": {
-      "run": "/home/zls/workspace/deep/outputs/attention_20261109/deep_a",
+      "run": "${HOST_DEEPSTREAM_DIR}/outputs/attention_20261109/deep_a",
       "framework": "deepstream",
       "detection_hz": 15,
       "seconds": 120,
@@ -470,24 +470,24 @@
       "gpu_clock_hz": [
         1020000000
       ],
-      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
+      "engine": "${JETSON_PROJECT_DIR}/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
       "engine_sha256_reference": "007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41",
       "libraries": [
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m14_20261106_v1/build/libm14_resize_concat.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/fix_v2/build/libattention_transpose.so"
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m14_20261106_v1/build/libm14_resize_concat.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_attention_transpose_20261106_v1/fix_v2/build/libattention_transpose.so"
       ],
       "stages": {
         "source_to_decoded": {
@@ -543,7 +543,7 @@
       ]
     },
     "deep_b": {
-      "run": "/home/zls/workspace/deep/outputs/attention_20261109/deep_b",
+      "run": "${HOST_DEEPSTREAM_DIR}/outputs/attention_20261109/deep_b",
       "framework": "deepstream",
       "detection_hz": 15,
       "seconds": 120,
@@ -612,24 +612,24 @@
       "gpu_clock_hz": [
         1020000000
       ],
-      "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
+      "engine": "${JETSON_PROJECT_DIR}/outputs/modelopt_attention_transpose_20261106_v1/full/engine/model.engine",
       "engine_sha256_reference": "007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41",
       "libraries": [
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_m14_20261106_v1/build/libm14_resize_concat.so",
-        "/home/zhang/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/fix_v2/build/libattention_transpose.so"
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m4_20261030_v1/linear_candidate_v1/neighborhood_build/libm4_linear96.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m2_20261031_v1/build/libm2_residual_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m6_20261031_v1/build/libm6_residual_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m13_20261031_v1/build/libm13_residual_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m19_20261031_v1/build/libm19_residual_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m8_20261031_v1/build/libm8_residual_pack.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m2_compact_20261031_v1/build/libm2_compact.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_m14_20261106_v1/build/libm14_resize_concat.so",
+        "${JETSON_PROJECT_DIR}/outputs/modelopt_attention_transpose_20261106_v1/fix_v2/build/libattention_transpose.so"
       ],
       "stages": {
         "source_to_decoded": {
@@ -3719,7 +3719,7 @@
     "interior_channel_values": 2764800,
     "interior_mean_abs_u8": 6.700619309088098,
     "interior_max_abs_u8": 131.0000054910779,
-    "pixel_review": "/home/zhang/deep/outputs/short05/pixel_diagnosis.json",
+    "pixel_review": "${JETSON_DEEPSTREAM_DIR}/outputs/short05/pixel_diagnosis.json",
     "pixel_review_details": {
       "decoder_mae": 0.3687507233796296,
       "resize_offsets": [

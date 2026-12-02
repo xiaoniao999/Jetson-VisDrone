@@ -1619,7 +1619,7 @@
   },
   "engine_identity": {
     "default_l5": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_tactics_20261025_v1/engines/builder_l5/model.engine",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_tactics_20261025_v1/engines/builder_l5/model.engine",
       "sha256": "3554358b27cb1b7130d2a2d59cad639e17d5e5c5e77f71e611539620c20f3343",
       "onnx_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
       "label": "default_l5",
@@ -1633,7 +1633,7 @@
       "tactic_shared_memory_limit_bytes": null
     },
     "shmem64_l5": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_shmem_20261026_v1/engines/shmem64_l5/model.engine",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_shmem_20261026_v1/engines/shmem64_l5/model.engine",
       "sha256": "d1c19f1e2921bf35a02dccebc40b7dd5cb1e84d2f9aa360199a56c0cd622a73d",
       "onnx_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
       "label": "shmem64_l5",
@@ -1670,7 +1670,7 @@
     "maxThreadsPerBlock": 1024
   },
   "property_binding": {
-    "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_application_20261024_v1/device_compatibility",
+    "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_application_20261024_v1/device_compatibility",
     "sha256": "93232e6eb9725c52c1ecf9273f565b5c15fe03a023c8f216761489b81344a7b0",
     "accepted_properties": {
       "name": "Orin",
@@ -1741,7 +1741,7 @@
   ],
   "parameter_choice": {
     "scope": "native_tactic_shared_memory_default_64KiB_not_video",
-    "approved_by_user": true,
+    "protocol_selected": true,
     "date": "2026-10-26",
     "graph_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
     "single_factor": "tactic_shared_memory_pool_limit_bytes",

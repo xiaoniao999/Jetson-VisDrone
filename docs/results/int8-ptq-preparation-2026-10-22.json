@@ -1,14 +1,13 @@
 {
   "status": "host_preparation_complete_board_build_quality_performance_pending",
   "date": "2026-10-22",
-  "user_authorization": "User confirmed first INT8 comparison with 推进; no further approval required within this step.",
   "gpu_engine_built": false,
   "gpu_smoke_run": false,
   "full_int8_quality_scored": false,
   "int8_performance_measured": false,
-  "prepared_directory": "/home/zls/workspace/Jetson-VisDrone/outputs/int8_ptq_20261022_v1",
-  "host_preflight_directory": "/home/zls/workspace/Jetson-VisDrone/outputs/int8_ptq_host_preflight_20261022_v3",
-  "review_directory": "/home/zls/workspace/Jetson-VisDrone/outputs/int8_ptq_readiness_20261022_153226",
+  "prepared_directory": "${HOST_PROJECT_DIR}/outputs/int8_ptq_20261022_v1",
+  "host_preflight_directory": "${HOST_PROJECT_DIR}/outputs/int8_ptq_host_preflight_20261022_v3",
+  "review_directory": "${HOST_PROJECT_DIR}/outputs/int8_ptq_readiness_20261022_153226",
   "calibration_manifest_sha256": "01d82211ad791bbf7615250d32f68258eacc9f81cf78bca287a831c1695fc0e4",
   "calibration": {
     "split": "train",
@@ -168,7 +167,7 @@
     "all_bytes_unchanged": true,
     "protected_manifest_sha256": "cb633e1eac91d67da043c0cf7de3a9431a957b922bbab61029be67950dbb4422"
   },
-  "next_action": "Run tools/run_int8_ptq.sh in the interactive host terminal; supply SSH/sudo passwords only there. Creates a new output batch, never overwrites accepted FP16/core.",
+  "next_action": "Historical launcher: tools/run_int8_ptq.sh. Run the board build in a separate output batch to preserve the FP16 reference.",
   "primary_sources": [
     "https://docs.nvidia.com/deeplearning/tensorrt/10.x.x/inference-library/work-quantized-types.html",
     "https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html"

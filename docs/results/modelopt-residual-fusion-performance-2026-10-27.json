@@ -2152,7 +2152,7 @@
   },
   "engine_identity": {
     "default_l5": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_tactics_20261025_v1/engines/builder_l5/model.engine",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_tactics_20261025_v1/engines/builder_l5/model.engine",
       "sha256": "3554358b27cb1b7130d2a2d59cad639e17d5e5c5e77f71e611539620c20f3343",
       "onnx_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
       "label": "default_l5",
@@ -2166,7 +2166,7 @@
       "tactic_shared_memory_limit_bytes": null
     },
     "residual_fused_l5": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_fusion_20261027_v1/engines/residual_fused_l5/model.engine",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_fusion_20261027_v1/engines/residual_fused_l5/model.engine",
       "sha256": "7104c20ffcdb24f926657cefd370b5a67942987e5ce3ca292f9028f96ec58a09",
       "onnx_sha256": "bd715c4774abd0266eeb045e6662325711448af483bc94ee55c401de1521def0",
       "label": "residual_fused_l5",
@@ -2204,7 +2204,7 @@
     "maxThreadsPerBlock": 1024
   },
   "property_binding": {
-    "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_application_20261024_v1/device_compatibility",
+    "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_application_20261024_v1/device_compatibility",
     "sha256": "93232e6eb9725c52c1ecf9273f565b5c15fe03a023c8f216761489b81344a7b0",
     "accepted_properties": {
       "name": "Orin",
@@ -2274,7 +2274,6 @@
   ],
   "parameter_choice": {
     "date": "2026-10-27",
-    "user_authorized": true,
     "scope": "One model.2.m.0.m.0 residual; unchanged48 channels, Conv weights/scales/MACs, no video/training/model replacement",
     "baseline": "default_l5",
     "candidate": "residual_fused_l5",
@@ -2400,7 +2399,7 @@
   },
   "runtime_extension": {
     "scope": "Same original RAW Runtime binary plus independently hashed, required PluginV3 preload on both control/candidate runs.",
-    "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_fusion_20261027_v1/build/libvisdrone_residual.so",
+    "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_fusion_20261027_v1/build/libvisdrone_residual.so",
     "sha256": "fea833ae30f032a6b4b7ce86c3dd97a4c0527df24f5748754153dbf57de36946",
     "plugin_name": "VisDroneResidualQuantize",
     "plugin_version": "2",
@@ -6267,7 +6266,7 @@
       },
       "runtime_extension": {
         "scope": "Same original RAW Runtime binary plus independently hashed, required PluginV3 preload on both control/candidate runs.",
-        "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_fusion_20261027_v1/build/libvisdrone_residual.so",
+        "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_fusion_20261027_v1/build/libvisdrone_residual.so",
         "sha256": "fea833ae30f032a6b4b7ce86c3dd97a4c0527df24f5748754153dbf57de36946",
         "plugin_name": "VisDroneResidualQuantize",
         "plugin_version": "2",

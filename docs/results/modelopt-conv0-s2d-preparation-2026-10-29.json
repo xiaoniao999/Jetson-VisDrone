@@ -159,7 +159,7 @@
       "Metadata": "[ONNX Layer: model.0.conv.weight_QuantizeLinear]\u001e[ONNX Layer: /model.0/conv/Conv]\u001e[ONNX Layer: /model.0/act/Sigmoid]\u001e[ONNX Layer: /model.0/act/Mul]\u001e[ONNX Layer: /model.0/act/Mul_output_0_QuantizeLinear]\u001e[ONNX Layer: images_DequantizeLinear]\u001e[ONNX Layer: model.0.conv.weight_DequantizeLinear]"
     },
     "library_sha256": "95d38c22897767f0d52a6d018c38cbaf66af88085977a2cf82614402897200a8",
-    "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
+    "LD_PRELOAD": "${JETSON_PROJECT_DIR}/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so:${JETSON_PROJECT_DIR}/outputs/modelopt_concat_m1_20261028_v1/build_candidate/libconcat_pack_m1.so:${JETSON_PROJECT_DIR}/outputs/modelopt_p3_20261028_v1/build_layout/libp3_layout.so:${JETSON_PROJECT_DIR}/outputs/modelopt_fp16_layout_20261029_v1/build_candidate/libfp16_layout.so:${JETSON_PROJECT_DIR}/outputs/modelopt_conv0_20261029_v1/s2d_candidate_v1/build/libstem_s2d.so",
     "runtime_types": {
       "reference": {
         "PluginV3": 7,
@@ -267,7 +267,7 @@
   "new_full_AP": false,
   "new_formal_performance": false,
   "adopted": false,
-  "terminal_entry": "bash /home/zls/workspace/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/run_local.sh",
+  "terminal_entry": "bash ${HOST_PROJECT_DIR}/outputs/modelopt_conv0_20261029_v1/run_local.sh",
   "sudo_probe": "sudo: 需要密码",
   "failed_attempts_retained": [
     "reuse_alias_preflight_attempt1",

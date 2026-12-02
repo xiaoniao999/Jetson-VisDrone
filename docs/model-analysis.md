@@ -9,7 +9,7 @@
 | `m8_m2unary_l5` | 60.019570 | 28.120879 | 13 个库，全局选定基线 |
 | attention transpose/QDQ | 61.095431 | 28.120879 | 15 个库，质量与正式性能通过，用于 V019–V021 及 D005–D008 的视频实验 |
 
-基线在 2026-10-31 被选用，两轮合并容量超过 60 图/s，严格配对与尾延迟门槛未全部通过。attention 在模型索引中仍为 `selected=false`。[选用索引](results/modelopt-current-selected-reference.json) · [基线复测](results/modelopt-next60-retest-2026-10-31.json) · [attention 结果](results/modelopt-attention-20261106.json)
+`m8_m2unary_l5` 的两轮复测合计超过 60 图/s，部分配对和尾延迟未达门槛。部署索引用它作为固定参照。后续视频实验采用独立通过吞吐和精度检查的 attention 版本。[选用索引](results/modelopt-current-selected-reference.json) · [基线复测](results/modelopt-next60-retest-2026-10-31.json) · [attention 结果](results/modelopt-attention-20261106.json)
 
 部署时按 SHA256 核对引擎，并加载配套插件。基线为 `7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3`，attention 为 `007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41`。[插件与版本清单](../plugins/README.md)
 
@@ -25,7 +25,7 @@ best.pt → fuse 后的 PyTorch One-to-Many 路径 → FP32 ONNX
                                                      → TensorRT + 局部融合插件
 ```
 
-FP32 与 FP16 Engine 分别从同一 FP32 ONNX 构建。后续量化采用 ModelOpt 0.47.0；首版固定 256 张校准图与 Entropy 尺度，敏感度研究按固定尺度比较回退位置。详细误差来源见[量化误差传播](reports/quantization-error-propagation-2026-10-23.md)。
+FP32 与 FP16 Engine 分别从同一 FP32 ONNX 构建。后续量化采用 ModelOpt 0.47.0；首版固定 256 张校准图与 Entropy 尺度，敏感度研究按固定尺度比较回退位置。详细误差来源见[量化误差传播](reports/quantization-error-propagation.md)。
 
 ## 网络结构与计算口径
 

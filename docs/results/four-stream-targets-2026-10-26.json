@@ -1,16 +1,14 @@
 {
   "date": "2026-10-26",
   "timezone": "Asia/Shanghai",
-  "status": "current_user_confirmed_requirements_not_video_acceptance",
+  "status": "revised_requirements_video_acceptance_pending",
   "scope": "Requirements revision and reuse of completed native benchmark evidence; no new GPU, model, video or stability run.",
-  "user_decisions": [
+  "deployment_targets": [
     {
-      "decision": "Four streams at 15 FPS each",
-      "authorization": "User: 标准改成15帧4路吧"
+      "decision": "Four streams at 15 FPS each"
     },
     {
       "decision": "Excellent full-pipeline capacity at least 72 FPS",
-      "authorization": "User reply: 改为≥72 FPS",
       "reason": "20% capacity headroom relative to 60 FPS"
     }
   ],
@@ -250,7 +248,7 @@
     "reuse": "Existing ModelOpt quantization, sensitivity analysis, weights, scales, masks, Engines and Profile/counter evidence.",
     "smaller_model": "Prior YOLO26l training-route proposal based on 96/115 FPS is deferred. First reassess x under 60/72 FPS; evaluate smaller models with new quality acceptance only if targeted optimization still cannot meet requirements.",
     "proposed_next_step": {
-      "status": "proposal_only_pending_user_confirmation",
+      "status": "proposal_only",
       "action": "Reassess remaining x compute/layout bottlenecks and four-stream 15 FPS video pipeline budgets from existing evidence; propose one targeted optimization or a bounded minimal video validation.",
       "artifacts": "Bottleneck inventory, compute/decode/preprocess/postprocess/scheduling budgets, concrete experiment plan with quality/timing/resource acceptance criteria.",
       "correct_result": "Evidence-based choice of the next x experiment or justified smaller-model fallback; no claim of four-stream acceptance from pure inference, MAC counts or post-drain average throughput."

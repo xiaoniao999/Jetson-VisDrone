@@ -8,8 +8,8 @@
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
     <dc:title>V020 mean latency decomposition</dc:title>
-    <dc:date>2026-11-13T21:59:36.516120</dc:date>
-    <dc:description>{"analysis": "/home/zls/workspace/Jetson-VisDrone/outputs/video_nvmm_20261113_v1/analysis.json", "groups": ["cpu", "nvmm"], "mean_ms": {"cpu": 157.74564852246544, "nvmm": 143.7590835648018}, "net_change_ms": -13.986564957663632, "nvmm_minus_cpu_ms": {"batch_preparation": 3.5269834134082334, "decoded_to_sample": -0.44223951532513794, "inference": -1.6343218571648777, "prepared_wait": 0.022488208302185342, "result_delivery": 0.061883219985515936, "sample_to_batch": 0.3812599944420576, "source_to_decoded": -15.902618421311615}, "profiled": false}</dc:description>
+
+    <dc:description>{"analysis": "${HOST_PROJECT_DIR}/outputs/video_nvmm_20261113_v1/analysis.json", "groups": ["cpu", "nvmm"], "mean_ms": {"cpu": 157.74564852246544, "nvmm": 143.7590835648018}, "net_change_ms": -13.986564957663632, "nvmm_minus_cpu_ms": {"batch_preparation": 3.5269834134082334, "decoded_to_sample": -0.44223951532513794, "inference": -1.6343218571648777, "prepared_wait": 0.022488208302185342, "result_delivery": 0.061883219985515936, "sample_to_batch": 0.3812599944420576, "source_to_decoded": -15.902618421311615}, "profiled": false}</dc:description>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>

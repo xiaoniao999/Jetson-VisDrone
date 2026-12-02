@@ -346,7 +346,7 @@
     "function": "__myl_CastCastMulTanhMulAddMulAddCast_0xb5648934cdc3e51af7e3bbe788a1057c",
     "engines": {
       "original_native": {
-        "engine_path": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_conv0_20261029_v1/full_quality_qualified/engines/s2d_l5/model.engine",
+        "engine_path": "${HOST_PROJECT_DIR}/outputs/modelopt_conv0_20261029_v1/full_quality_qualified/engines/s2d_l5/model.engine",
         "engine_sha256": "28c61090fec243982b9f056ad8b6ed00a5da473b9695d83d9472fd6fed5ec787",
         "matches": [
           {
@@ -424,7 +424,7 @@
         ]
       },
       "current_m4_linear": {
-        "engine_path": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_m4_20261030_v1/full_pull/engines/m4_linear_l5/model.engine",
+        "engine_path": "${HOST_PROJECT_DIR}/outputs/modelopt_m4_20261030_v1/full_pull/engines/m4_linear_l5/model.engine",
         "engine_sha256": "1deeb7387e836238bbcb4be3083ff77cf7801e76943f630f2d8ba3fb6a668110",
         "matches": [
           {

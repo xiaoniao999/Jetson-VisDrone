@@ -1,8 +1,6 @@
 # 导出源码包
 
-在 VS Code 的「源代码管理」中暂存本次要发布的文件，填写提交说明，点击「提交」。点击「推送」后，GitHub 上的 `main` 会显示这次更新。
-
-如果需要单独分发源码压缩包，在仓库根目录执行以下命令。将输出文件名换成一个新名称，`HEAD` 对应当前最新的本地提交。
+在仓库根目录按 Git 提交导出源码包。示例使用当前提交 `HEAD`，也可指定标签或提交号。
 
 ```bash
 git archive --format=zip --prefix=Jetson-VisDrone/ -o ../Jetson-VisDrone-source.zip HEAD

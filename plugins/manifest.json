@@ -503,7 +503,7 @@
       "contexts": 1,
       "launch": "graph",
       "recorded_model_capacity_FPS": 60.0195695517081,
-      "recorded_status": "user_selected_current_model",
+      "recorded_status": "selected_reference_model",
       "source_record": "outputs/modelopt_next60_adopt_20261031_v1/SELECTED_RESEARCH_REFERENCE.json",
       "source_record_sha256": "2faff821df28dc034e802e5e73f2cf20f917c2251b060363b89ab88815a2e4b5"
     },

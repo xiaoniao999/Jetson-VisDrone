@@ -119,13 +119,13 @@
     "build_profile": "explicit_int8_qdq_modelopt_fp16_fp32_io_no_tf32",
     "command": [
       "/usr/bin/trtexec",
-      "--onnx=/home/zhang/Jetson-VisDrone/outputs/modelopt_int8_board_20261023_v1/package/model.onnx",
-      "--saveEngine=/home/zhang/Jetson-VisDrone/outputs/modelopt_int8_board_20261023_v1/engine/model.engine",
+      "--onnx=${JETSON_PROJECT_DIR}/outputs/modelopt_int8_board_20261023_v1/package/model.onnx",
+      "--saveEngine=${JETSON_PROJECT_DIR}/outputs/modelopt_int8_board_20261023_v1/engine/model.engine",
       "--stronglyTyped",
       "--noTF32",
       "--skipInference",
       "--profilingVerbosity=detailed",
-      "--exportLayerInfo=/home/zhang/Jetson-VisDrone/outputs/modelopt_int8_board_20261023_v1/engine/layers.json",
+      "--exportLayerInfo=${JETSON_PROJECT_DIR}/outputs/modelopt_int8_board_20261023_v1/engine/layers.json",
       "--memPoolSize=workspace:2048M"
     ],
     "int8_tensor_format_entries": 342,
@@ -418,7 +418,7 @@
         "AP50_max_drop_pp": 1.0,
         "per_class_AP_max_drop_pp": 2.0
       },
-      "threshold_origin": "Project first-version targets explained before user confirmed this step; not official thresholds",
+      "threshold_origin": "Project-specific thresholds specified before this comparison.",
       "engine_sha256": {
         "fp16": "561dc85a3f279875dcf8751236ed4c09bebba2f6b5d860daa54961e7fc07870b",
         "int8": "7f73e2c4e4ec535efee717da2c90b83dcb1c7a84f90c2c69d58f5fce0522e658"
@@ -994,7 +994,6 @@
     "outputs/modelopt_int8_performance_20261023_v1/pure_review/review_identity.json": "5660031f02df3b69b399fb1a821a4118ed657b4383c7413b90d3af625ff5092b"
   },
   "next_step": {
-    "approval_required_for_new_experiment": true,
     "accuracy": "Locate layer-output error and scale/saturation before changing one calibration or precision factor; do not blindly exclude all Detect",
     "performance": "Resolve CPU/CUDA timing discrepancy with a private diagnostic before accepting end-to-end comparison; preserve current failed batch"
   }

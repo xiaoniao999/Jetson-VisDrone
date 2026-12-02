@@ -43,7 +43,7 @@
   "old_qualification_files_verified": 1154,
   "old_source_and_public_hashes_preserved": true,
   "core": 27,
-  "entry": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_p3_dw_20261030_v1/local_fusion_v1/run_local_repaired.sh",
+  "entry": "${HOST_PROJECT_DIR}/outputs/modelopt_p3_dw_20261030_v1/local_fusion_v1/run_local_repaired.sh",
   "scope": {
     "rounds": 8,
     "profiles": 2,

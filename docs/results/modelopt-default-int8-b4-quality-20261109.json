@@ -5502,7 +5502,7 @@
     "protocol": "visdrone-det-toolkit-0054457-python-port",
     "source_commit": "005445782213e20cb91bc50a597db3dd949e749a",
     "toolkit": {
-      "path": "/home/zls/workspace/visdrone-assets/code/VisDrone2018-DET-toolkit",
+      "path": "${VISDRONE_ASSETS}/code/VisDrone2018-DET-toolkit",
       "commit": "005445782213e20cb91bc50a597db3dd949e749a",
       "source_sha256": {
         "evalDET.m": "10e88f1a8b45002bf5ca3e27cdc7fc870c59aef83ba806d74b60738cfecb2d61",

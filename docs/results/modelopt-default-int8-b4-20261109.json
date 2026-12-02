@@ -1,10 +1,10 @@
 {
   "status": "complete_A_only_B4_C1_Graph_speed",
   "date": "2026-11-09",
-  "study": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_default_int8_b4_20261109_v1",
-  "result": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_default_int8_b4_20261109_v1/SPEED_RESULT.json",
+  "study": "${HOST_PROJECT_DIR}/outputs/modelopt_default_int8_b4_20261109_v1",
+  "result": "${HOST_PROJECT_DIR}/outputs/modelopt_default_int8_b4_20261109_v1/SPEED_RESULT.json",
   "result_sha256": "a845edf6bfc2ea7fffe97bc3fca0c6ddd9c05d7099d9153ebb2f43aa59bb22a7",
-  "independent_review": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_default_int8_b4_20261109_v1/INDEPENDENT_SPEED_REVIEW.json",
+  "independent_review": "${HOST_PROJECT_DIR}/outputs/modelopt_default_int8_b4_20261109_v1/INDEPENDENT_SPEED_REVIEW.json",
   "A_FPS": 57.61322879377633,
   "A_round_FPS": [
     57.81085610133544,

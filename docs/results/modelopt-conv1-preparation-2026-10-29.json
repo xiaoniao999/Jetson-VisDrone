@@ -1,6 +1,5 @@
 {
   "status": "native_reference_qualified_awaiting_privileged_reference_evidence",
-  "user_confirmed": true,
   "C1_primary": true,
   "original_Conv_scope": 18,
   "parent": "copy4_l5",
@@ -11,7 +10,7 @@
   "hardware_reports_pending": 2,
   "formal_capacity_collected": false,
   "new_full_AP": false,
-  "entry": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_conv1_20261029_v1/run_evidence.sh",
+  "entry": "${HOST_PROJECT_DIR}/outputs/modelopt_conv1_20261029_v1/run_evidence.sh",
   "all_completed_native_entries_must_not_restart": true,
   "graph": {
     "status": "exact_current_parent_model1_graph_and_work_ledger_pass",

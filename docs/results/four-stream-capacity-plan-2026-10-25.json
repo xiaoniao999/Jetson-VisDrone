@@ -47,7 +47,7 @@
     "scale_changes": false
   },
   "historical_85_timing_cause_resolved": false,
-  "phase2_video_implementation_authorized": false,
+  "phase2_video_implementation_in_scope": false,
   "current": "36 rounds, 9 Profiles and 2 successful Nsight traces collected; 921 timing anomalies retained, so final data acceptance failed. 3600 subsequent diagnostic records did not reproduce the transient. See result JSON.",
   "date": "2026-10-25",
   "phase": "stage1_collected_review_open",

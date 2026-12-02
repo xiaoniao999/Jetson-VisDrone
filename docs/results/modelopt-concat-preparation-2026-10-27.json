@@ -11,7 +11,7 @@
     "context1_gain_established": false,
     "label": "packed_l5",
     "engine": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/engines/packed_l5/model.engine",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_stem_20261027_v1/engines/packed_l5/model.engine",
       "sha256": "ca0d49b40c3331342fbcd06b7ba31f95d13f446be9a0d92d28c1339f26d75b9c",
       "onnx_sha256": "c1ae43da6939c9911c7b65ba3ac97bea7a53e99e32fff53f5363aa7cda26c204",
       "label": "packed_l5",
@@ -27,7 +27,7 @@
     },
     "runtime_extension": {
       "scope": "Original RAW Runtime plus native input-quantize/CHW32-pack version1 Plugin; same preload on both Engines, no Runtime recompile.",
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
       "sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
       "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
       "plugin_name": "VisDroneInputQuantizePack",
@@ -2046,8 +2046,8 @@
     "pure_commutation_decision": "No separate performance run: same7 Convs/Tactics,7 Reformat and3 kgen remain; two NoOps disappear but no useful work elimination established. Not a proof of identical launch-level implementation.",
     "diagnostic_qualification": {
       "input_pack": {
-        "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/quant_packed.engine",
-        "input_directory": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/real_prefix",
+        "engine": "${JETSON_PROJECT_DIR}/outputs/modelopt_stem_20261027_v1/build/quant_packed.engine",
+        "input_directory": "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/real_prefix",
         "output_sha256": "8f8e2c8245e5df3ba6a112ed0cb86d1c5597e804f1f384cd94097b16f95cfd98",
         "reference_sha256": "8f8e2c8245e5df3ba6a112ed0cb86d1c5597e804f1f384cd94097b16f95cfd98",
         "meta": {
@@ -2100,8 +2100,8 @@
         }
       },
       "reference": {
-        "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_probe/neighborhood_reference.engine",
-        "input_directory": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/real_neighborhood",
+        "engine": "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/build_probe/neighborhood_reference.engine",
+        "input_directory": "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/real_neighborhood",
         "output_sha256": "ac05a8271e29d24d34e70e74c718b4374752f1c790bd68659d0f82dc4132bb30",
         "reference_sha256": "ac05a8271e29d24d34e70e74c718b4374752f1c790bd68659d0f82dc4132bb30",
         "meta": {
@@ -2154,8 +2154,8 @@
         }
       },
       "packed": {
-        "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/neighborhood_packed.engine",
-        "input_directory": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/real_neighborhood",
+        "engine": "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/build_candidate/neighborhood_packed.engine",
+        "input_directory": "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/real_neighborhood",
         "output_sha256": "ac05a8271e29d24d34e70e74c718b4374752f1c790bd68659d0f82dc4132bb30",
         "reference_sha256": "ac05a8271e29d24d34e70e74c718b4374752f1c790bd68659d0f82dc4132bb30",
         "meta": {
@@ -2210,11 +2210,11 @@
     },
     "library_identity": {
       "scope": "Local complete two-branch Concat plus original consuming cv3 Conv, not full model",
-      "LD_PRELOAD": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+      "LD_PRELOAD": "${JETSON_PROJECT_DIR}/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so:${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
       "libraries": {
         "input_pack": {
           "scope": "Original RAW Runtime plus native input-quantize/CHW32-pack version1 Plugin; same preload on both Engines, no Runtime recompile.",
-          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
+          "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so",
           "sha256": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
           "source_sha256": "0cf2f82a3732050a70e2cf03d10492960c0b9df9f09d3998e7d5ff9770fb621c",
           "plugin_name": "VisDroneInputQuantizePack",
@@ -2225,7 +2225,7 @@
           "local_process_memory_available": true
         },
         "concat_pack": {
-          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
+          "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so",
           "sha256": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
           "source_sha256": "adf3d316e7e4d734fe3a158fa6566691432139c6b5b8eaad6ec63d2195b66e4e",
           "version": "1"
@@ -2233,11 +2233,11 @@
       },
       "engines": {
         "reference": {
-          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_probe/neighborhood_reference.engine",
+          "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/build_probe/neighborhood_reference.engine",
           "sha256": "8555363d636ad258b0dc29e197aa914acd59070ca937ed731ac3d1712a1e73e0"
         },
         "packed": {
-          "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/neighborhood_packed.engine",
+          "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/build_candidate/neighborhood_packed.engine",
           "sha256": "3eff5c0b2c13347cefbe93e1a5dc33d082662a83859c06209670ce412780fc30"
         }
       },
@@ -2351,47 +2351,47 @@
   "ncu_plan": {
     "scope": "single_batch_concat_input_pack_hardware_evidence_not_capacity",
     "binary": "/opt/nvidia/nsight-compute/2026.1.1/ncu",
-    "runner": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_probe/check_concat_attempt2",
+    "runner": "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/build_probe/check_concat_attempt2",
     "assets_sha256": {
       "/opt/nvidia/nsight-compute/2026.1.1/ncu": "a44ff2c735c4dcf66c78f3f430155805d6a0b1f74f26331f98ecec03bfbf3f1a",
       "/opt/nvidia/nsight-compute/2026.1.1/extras/python/ncu_report.py": "a947964192700a249e3d5f45c69dbdf0934f85561a2c044efb91a050472d21fd",
       "/opt/nvidia/nsight-compute/2026.1.1/extras/python/_ncu_report.so": "411b2b0d4dafb3c51a1463fbdf80816f85aab075e6f3443d0b2f8662ba26a480",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_probe/check_concat_attempt2": "859eee052aaefd642767d41fb719b1bae1b029813d0949b76a3883652da84ffb",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/quant_packed.engine": "09d339371a2dcb44b0cc1acf44d62fb9c42a8158f9b298271b8c5150b64c56b2",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/real_prefix/images.bin": "c964b81914f4cd492d4af3d92d9b549db830b0d484f58d37bb02bdffff976814",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_probe/neighborhood_reference.engine": "8555363d636ad258b0dc29e197aa914acd59070ca937ed731ac3d1712a1e73e0",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/real_neighborhood/images.bin": "79d2c5f9a70f366e169579674626e2b7af4810f7dfa8ab3404f615fd4937b905",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/neighborhood_packed.engine": "3eff5c0b2c13347cefbe93e1a5dc33d082662a83859c06209670ce412780fc30",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/ncu_launchers/input_pack_memory_schedule.sh": "0fb801c5d64c3915b269ab1316508b97a04dc66b8a892a5107b0b4c3d05c3bd4",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/ncu_launchers/map_input_pack.sh": "72acc2e35d8df8bf086888edc7f2b61be244be413ae37449a85a50f4f91d6f9e",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/ncu_launchers/map_reference.sh": "03be59d0826321e54346b9b0876df67ebc150217009668c5030e1da343001bf4",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/ncu_launchers/concat_pack_memory_schedule.sh": "37e568a5ba6750f1f888dfaa9e0b9e4142939c8149ad58f471db3b7036b9d08e",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/ncu_launchers/map_packed.sh": "7a806d40687d8d4af01dc3bc1703ce62a3d472f02221a007c30811275f5a086b",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/trt_quality.py": "2fe0c3a081de06c135dff08d1df3dd56110e3d5aa39becfa1d8bae10e5e83b58",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/compare_multi_image.py": "2acc32b93088aade8f5d798a7dffffd8abfc67afa7b6c58dba30134ee7e2c62a",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/export_ncu_report.py": "eca46eb35ec2ab559a1f881130c970ea3a2e448e5a655eb316bf6d27cb829dc5",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/modelopt_capacity_collect.py": "bd63081a009dd5dd446c2942bcc907543bc8b73f089ea5be802caab659fb7904",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/modelopt_concat_counters.py": "23cddc11e91b4ffa21b24e9873758689fce33f99a0e12fa650e5f2880102da43",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/compare_image_detection.py": "90b73aee301a1394e4be46dfc2e904c9f945b5b93b0a2ece5e5ed5b66dd856a1",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/modelopt_capacity_trace.py": "7c8d01d070d609ade6de09c8ba55925ebe55a3fdee1dc4c4b9d4b1a82da2294e",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/visdrone_metrics.py": "5125f696e188778287ced8b76d62d6bee7cd6610f981b120e7b1549134daed34",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/fp16_engine_profile.py": "afde8b137b07292f654ffa5453dfd5363d547cca7519d6d9811ec4314fcfac57",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/score_visdrone_official.py": "44b714901c7ceef6af1e549e22c33a28768c8be83ba1ea07eb170e03d1493aa2",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/modelopt_capacity.py": "77a7271590eb730d9d90545fa18add6272fbb51bb7893212087bb6488bfc8f44",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/compare_cuda_preprocess.py": "d18d2bf507e40131f262da54bb8d4839d9e387b191917a325aa3676c1f8682c4",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/analyze_cuda_benchmark.py": "a3a7202ca2c7f6821c40c7e40f102b46d58be15ff92dd280612ec97b8d09c605",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/visdrone_contract.py": "39eeb3eaf73facbdcc21b9d20cd48119e1131808d53528315f0be060bfd3fd7e",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/modelopt_concat_local.py": "e6f7a41baef6d411f7f584131ab895e4d81b46deb7e427c6b5c46c9ceb5a67ba",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/modelopt_input_pack_local.py": "16404dad7b25b57f0d529ff2be5b0dfa918d0e4353140461afb8b82db8ecdac1",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/visdrone_official_metrics.py": "e168e545f13ed88c97b115b15a52b16838cc8153ee229ccb47f8c211cfbe8d21",
-      "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/callers/analyze_fp16_project.py": "6fb7c25b39002b8628692ff63005e37f779d6c0fccd6d8b8fb17218bad8f23da"
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/build_probe/check_concat_attempt2": "859eee052aaefd642767d41fb719b1bae1b029813d0949b76a3883652da84ffb",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_stem_20261027_v1/build/libinput_pack.so": "2c46fcc0a5f4a73d8043f0a2b4449e4ef9c01ea373a245775777edb92cb78b00",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/build_candidate/libconcat_pack.so": "cf12276eb7154fad4803d374cb2a3e1935929e62bc8d7e96182a3d93a0ad7ccb",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_stem_20261027_v1/build/quant_packed.engine": "09d339371a2dcb44b0cc1acf44d62fb9c42a8158f9b298271b8c5150b64c56b2",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/real_prefix/images.bin": "c964b81914f4cd492d4af3d92d9b549db830b0d484f58d37bb02bdffff976814",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/build_probe/neighborhood_reference.engine": "8555363d636ad258b0dc29e197aa914acd59070ca937ed731ac3d1712a1e73e0",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/real_neighborhood/images.bin": "79d2c5f9a70f366e169579674626e2b7af4810f7dfa8ab3404f615fd4937b905",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/build_candidate/neighborhood_packed.engine": "3eff5c0b2c13347cefbe93e1a5dc33d082662a83859c06209670ce412780fc30",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/ncu_launchers/input_pack_memory_schedule.sh": "0fb801c5d64c3915b269ab1316508b97a04dc66b8a892a5107b0b4c3d05c3bd4",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/ncu_launchers/map_input_pack.sh": "72acc2e35d8df8bf086888edc7f2b61be244be413ae37449a85a50f4f91d6f9e",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/ncu_launchers/map_reference.sh": "03be59d0826321e54346b9b0876df67ebc150217009668c5030e1da343001bf4",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/ncu_launchers/concat_pack_memory_schedule.sh": "37e568a5ba6750f1f888dfaa9e0b9e4142939c8149ad58f471db3b7036b9d08e",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/ncu_launchers/map_packed.sh": "7a806d40687d8d4af01dc3bc1703ce62a3d472f02221a007c30811275f5a086b",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/callers/trt_quality.py": "2fe0c3a081de06c135dff08d1df3dd56110e3d5aa39becfa1d8bae10e5e83b58",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/callers/compare_multi_image.py": "2acc32b93088aade8f5d798a7dffffd8abfc67afa7b6c58dba30134ee7e2c62a",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/callers/export_ncu_report.py": "eca46eb35ec2ab559a1f881130c970ea3a2e448e5a655eb316bf6d27cb829dc5",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/callers/modelopt_capacity_collect.py": "bd63081a009dd5dd446c2942bcc907543bc8b73f089ea5be802caab659fb7904",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/callers/modelopt_concat_counters.py": "23cddc11e91b4ffa21b24e9873758689fce33f99a0e12fa650e5f2880102da43",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/callers/compare_image_detection.py": "90b73aee301a1394e4be46dfc2e904c9f945b5b93b0a2ece5e5ed5b66dd856a1",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/callers/modelopt_capacity_trace.py": "7c8d01d070d609ade6de09c8ba55925ebe55a3fdee1dc4c4b9d4b1a82da2294e",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/callers/visdrone_metrics.py": "5125f696e188778287ced8b76d62d6bee7cd6610f981b120e7b1549134daed34",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/callers/fp16_engine_profile.py": "afde8b137b07292f654ffa5453dfd5363d547cca7519d6d9811ec4314fcfac57",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/callers/score_visdrone_official.py": "44b714901c7ceef6af1e549e22c33a28768c8be83ba1ea07eb170e03d1493aa2",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/callers/modelopt_capacity.py": "77a7271590eb730d9d90545fa18add6272fbb51bb7893212087bb6488bfc8f44",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/callers/compare_cuda_preprocess.py": "d18d2bf507e40131f262da54bb8d4839d9e387b191917a325aa3676c1f8682c4",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/callers/analyze_cuda_benchmark.py": "a3a7202ca2c7f6821c40c7e40f102b46d58be15ff92dd280612ec97b8d09c605",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/callers/visdrone_contract.py": "39eeb3eaf73facbdcc21b9d20cd48119e1131808d53528315f0be060bfd3fd7e",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/callers/modelopt_concat_local.py": "e6f7a41baef6d411f7f584131ab895e4d81b46deb7e427c6b5c46c9ceb5a67ba",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/callers/modelopt_input_pack_local.py": "16404dad7b25b57f0d529ff2be5b0dfa918d0e4353140461afb8b82db8ecdac1",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/callers/visdrone_official_metrics.py": "e168e545f13ed88c97b115b15a52b16838cc8153ee229ccb47f8c211cfbe8d21",
+      "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/callers/analyze_fp16_project.py": "6fb7c25b39002b8628692ff63005e37f779d6c0fccd6d8b8fb17218bad8f23da"
     },
     "diagnostic_cases": {
       "input_pack": {
-        "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_stem_20261027_v1/build/quant_packed.engine",
-        "input_directory": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/real_prefix",
+        "engine": "${JETSON_PROJECT_DIR}/outputs/modelopt_stem_20261027_v1/build/quant_packed.engine",
+        "input_directory": "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/real_prefix",
         "output_sha256": "8f8e2c8245e5df3ba6a112ed0cb86d1c5597e804f1f384cd94097b16f95cfd98",
         "reference_sha256": "8f8e2c8245e5df3ba6a112ed0cb86d1c5597e804f1f384cd94097b16f95cfd98",
         "meta": {
@@ -2444,8 +2444,8 @@
         }
       },
       "reference": {
-        "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_probe/neighborhood_reference.engine",
-        "input_directory": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/real_neighborhood",
+        "engine": "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/build_probe/neighborhood_reference.engine",
+        "input_directory": "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/real_neighborhood",
         "output_sha256": "ac05a8271e29d24d34e70e74c718b4374752f1c790bd68659d0f82dc4132bb30",
         "reference_sha256": "ac05a8271e29d24d34e70e74c718b4374752f1c790bd68659d0f82dc4132bb30",
         "meta": {
@@ -2498,8 +2498,8 @@
         }
       },
       "packed": {
-        "engine": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/build_candidate/neighborhood_packed.engine",
-        "input_directory": "/home/zhang/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/real_neighborhood",
+        "engine": "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/build_candidate/neighborhood_packed.engine",
+        "input_directory": "${JETSON_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/real_neighborhood",
         "output_sha256": "ac05a8271e29d24d34e70e74c718b4374752f1c790bd68659d0f82dc4132bb30",
         "reference_sha256": "ac05a8271e29d24d34e70e74c718b4374752f1c790bd68659d0f82dc4132bb30",
         "meta": {
@@ -2645,7 +2645,7 @@
     "first_failure_retained": "failures/offline_metadata_export_attempt1/FROZEN.json"
   },
   "sampling_qualification": "Reuse only exact existing PPid/argv sampler module SHA. Formal actual trtexec RSS/HWM still mandatory in new data.",
-  "interactive_entry": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/run_counter_execfix.sh",
+  "interactive_entry": "${HOST_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/run_counter_execfix.sh",
   "interactive_entry_status": "Only remaining counter diagnostics; original local/first repair entries ended; no repeat.",
   "original_core_unchanged": true,
   "compatibility_warning_resolved": false,
@@ -2682,6 +2682,6 @@
     "actual_metric_inventory_reused": true,
     "actual_kernel_reports_collected": false,
     "hardware_efficiency_proven": false,
-    "interactive_entry": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_concat_20261027_v1/run_counter_execfix.sh"
+    "interactive_entry": "${HOST_PROJECT_DIR}/outputs/modelopt_concat_20261027_v1/run_counter_execfix.sh"
   }
 }

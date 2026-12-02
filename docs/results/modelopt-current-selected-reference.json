@@ -1,29 +1,29 @@
 {
-  "status": "current_user_selected_model",
+  "status": "selected_reference_model",
   "label": "m8_m2unary_l5",
-  "selected_reference_path": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_next60_adopt_20261031_v1/SELECTED_RESEARCH_REFERENCE.json",
+  "selected_reference_path": "${HOST_PROJECT_DIR}/outputs/modelopt_next60_adopt_20261031_v1/SELECTED_RESEARCH_REFERENCE.json",
   "selected_reference_sha256": "2faff821df28dc034e802e5e73f2cf20f917c2251b060363b89ab88815a2e4b5",
   "engine_sha256": "7b2058c21fa6a10af9615c96c1bad58bfba403149a572deed9965a7c91d64ab3",
-  "host_engine_path": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_next60_adopt_20261031_v1/model.engine",
+  "host_engine_path": "${HOST_PROJECT_DIR}/outputs/modelopt_next60_adopt_20261031_v1/model.engine",
   "capacity_FPS": 60.0195695517081,
   "optimization_status": "full_ModelOpt_Autotune_default_complete_no_qualifying_replacement",
-  "accepted_by_user": true,
-  "source_bundle_directory": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_next60_cuda_sources_20261101_v1",
-  "source_bundle_zip_path": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_next60_cuda_sources_20261101_v1.zip",
+  "protocol_selected": true,
+  "source_bundle_directory": "${HOST_PROJECT_DIR}/outputs/modelopt_next60_cuda_sources_20261101_v1",
+  "source_bundle_zip_path": "${HOST_PROJECT_DIR}/outputs/modelopt_next60_cuda_sources_20261101_v1.zip",
   "source_bundle_zip_sha256": "28a9e855599fc984fe75363c498f5f42b6a1b05dcdc01ac64795c041ad2fe5a8",
-  "source_map_path": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_next60_cuda_sources_20261101_v1/SOURCE_MAP.json",
+  "source_map_path": "${HOST_PROJECT_DIR}/outputs/modelopt_next60_cuda_sources_20261101_v1/SOURCE_MAP.json",
   "active_optimization_study": null,
   "latest_qualified_candidate": {
-    "study": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1",
-    "bundle": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/candidate_bundle",
+    "study": "${HOST_PROJECT_DIR}/outputs/modelopt_attention_transpose_20261106_v1",
+    "bundle": "${HOST_PROJECT_DIR}/outputs/modelopt_attention_transpose_20261106_v1/candidate_bundle",
     "engine_sha256": "007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41",
     "formal_FPS": 61.09543050556484,
-    "formal_result": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_attention_transpose_20261106_v1/FORMAL_RESULT.json",
+    "formal_result": "${HOST_PROJECT_DIR}/outputs/modelopt_attention_transpose_20261106_v1/FORMAL_RESULT.json",
     "selected": false
   },
-  "latest_completed_optimization_study": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_autotune_default_20261107_v1",
+  "latest_completed_optimization_study": "${HOST_PROJECT_DIR}/outputs/modelopt_autotune_default_20261107_v1",
   "latest_unqualified_trial": {
-    "study": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_m14_quant_20261106_v1",
+    "study": "${HOST_PROJECT_DIR}/outputs/modelopt_m14_quant_20261106_v1",
     "engine_sha256": "f8b26ed2ebe4260643db0988d58cb8423f1c70481825aa86d826fad2f9253a13",
     "full548_byteexact": true,
     "short_screen_FPS": 61.31940214402137,
@@ -31,5 +31,5 @@
     "formal_eligible": false,
     "selected": false
   },
-  "latest_autotune_default_comparison": "/home/zls/workspace/Jetson-VisDrone/outputs/modelopt_autotune_default_20261107_v1/COMPARISON_RESULT.json"
+  "latest_autotune_default_comparison": "${HOST_PROJECT_DIR}/outputs/modelopt_autotune_default_20261107_v1/COMPARISON_RESULT.json"
 }

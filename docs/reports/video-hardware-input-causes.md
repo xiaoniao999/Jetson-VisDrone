@@ -1,6 +1,6 @@
-# V020补充：用 Nsight Systems 解释改善来源（2026-11-13）
+# V020补充：用 Nsight Systems 解释改善来源
 
-结论：**硬解把CPU工作移走，并让固定采样更经常选到下一张源帧；设备准备与上一批模型重叠，输入复制也略有缩短。** 这些证据解释了主要的新鲜度和CPU收益。模型kernel执行时间还观测到约1 ms缩短，但其物理原因尚未通过受控实验隔离，不能直接宣称是DRAM竞争降低。
+结论：**硬解把CPU工作移走，并让固定采样更经常选到下一张源帧；设备准备与上一批模型重叠，输入复制也略有缩短。** 这些证据解释了主要的新鲜度和CPU收益。模型kernel执行时间还观测到约1 ms缩短，但其物理原因尚未通过受控实验隔离，DRAM 竞争的影响尚未单独测量。
 
 本轮只补充诊断和离线分析，没有修改模型、生产C++、采样参数或原四轮成绩。[原V020性能报告](video-hardware-input.md)仍是吞吐/P99/内存结论的依据。
 
@@ -12,7 +12,7 @@
 
 新轨迹检测与发送均exit0，二进制SHA均为 `246367b7d82b04c9787a1dd0ea3a6c1227576c820dcdaa8897a64b568cc895ee`，与原ABBA一致。CPU/NVMM各有43/44个完整Graph，每批337个node，按执行顺序的kernel名称一致。GPU频率样本均1.02GHz；窗口温度CPU约62.25–62.78℃、NVMM约65.41–65.66℃，温度并未匹配。
 
-诊断仍有NVTX/CUDA/CUPTI可能缺失警告。CPU导出活动全部归属，NVMM保留10个未归属pack（8个在窗口内、2个在边界）；不强行归入模型。完整Graph的337节点核对只证明这些批次的覆盖。NVMM还有一次进程退出附近的 `/proc` 遥测文件消失，单独记录为遥测缺失。
+诊断仍有NVTX/CUDA/CUPTI可能缺失警告。CPU导出活动全部归属，NVMM保留10个未归属pack（8个在窗口内、2个在边界），均按未归属活动记录。完整Graph的337节点核对只证明这些批次的覆盖。NVMM还有一次进程退出附近的 `/proc` 遥测文件消失，单独记录为遥测缺失。
 
 采集开始附近出现约332/351 ms的批间扰动，停止附近约1.987/2.002 s；后者紧接记录的TraceWindow结束。**因此不拿这20秒诊断的FPS/P99替换正常120秒数据。** NVIDIA也说明node级Graph采集会增加运行开销；本轮用它确认执行关系，用未采集轨迹的ABBA衡量收益。[Nsight Systems说明](https://docs.nvidia.com/nsight-systems/UserGuide/#cuda-graph-trace)
 
@@ -120,18 +120,17 @@ P99从205.187降至190.786 ms。为理解尾部，分别取各路径最慢1%的*
 | 推理 | 67.804 ms |
 | 结果交付 | 3.304 ms |
 
-其中140/143帧位于 `tick % 5 == 0`，对应新源帧与采样同时到达的相位。固定采样相位、等待取批与模型服务是剩余尾部的主要组成；当前没有依据把约190 ms的P99归给0.387 ms的pack kernel。后续若继续研究尾部，应先针对这些时间边界设计验证，而不是盲目微调CUDA block大小。
+其中140/143帧位于 `tick % 5 == 0`，对应新源帧与采样同时到达的相位。固定采样相位、等待取批与模型服务是剩余尾部的主要组成；当前没有依据把约190 ms的P99归给0.387 ms的pack kernel。
 
 ## 7. 内存代价能解释到什么程度
 
 PSS增加约296.7 MiB是正式观察事实。实现新增硬解池、NVMM/GstSample、VIC RGBA surface、CUDA/EGL映射和两个设备Tensor，移除了旧的BGR图像与两个pinned准备输入。两个设备Tensor合计37.5 MiB，无法独自解释296.7 MiB净增量。
 
-稳态3秒轨迹不覆盖这些初始化分配，也没有VIC/NVMM物理内存的完整归属记录。因此当前不能精确分解“池多少、驱动多少、库多少”，更不能把整机MemAvailable差额当作进程分配。下一次若目标是减内存，应先采初始化分配与映射，再选择具体对象；本轮不凭猜测改小surface池。
+稳态3秒轨迹不覆盖这些初始化分配，也没有VIC/NVMM物理内存的完整归属记录。因此当前不能精确分解“池多少、驱动多少、库多少”，更不能把整机MemAvailable差额当作进程分配。要将增量归因到具体对象，还需采集初始化阶段的分配与映射记录。
 
 ## 证据与复现
 
 - [本轮原因分析JSON](../results/video-hardware-input-causes-2026-11-13.json)：正式账本分解与配对Systems分析分别保留。
-- `outputs/video_nvmm_20261113_v1/causes-traces.tar.gz`：两条新轨迹的 `.nsys-rep`、SQLite、实际命令、日志与CPU计时。
-- `outputs/video_nvmm_20261113_v1/causal-frame-analysis.json` 与 `analyze_causal_frames.py`：相同tick/stream和source_id跨越发布门限的证据、尾部同cohort分段。
+- [同一采样时刻的帧配对与尾部分解](../results/video-hardware-input-causes-2026-11-13.json)按路号和源帧号对齐两条路径，区分帧发布时刻、采样和结果交付。
 
 在Nsight Systems GUI中打开两份 `execution.nsys-rep`，从 `Video/TraceWindow` 定位到 `Video/InferenceCall` 的batch payload；展开CUDA kernel与memcpy，分别找对应337节点、H2D/D2D和准备stream。图示CPU169–170、NVMM172–173是可直接复查的中间批次。绿色NVTX跨度表示调用wall，不等于CPU忙时间；线程CPU计数另见 `result/trace_cpu.json`。

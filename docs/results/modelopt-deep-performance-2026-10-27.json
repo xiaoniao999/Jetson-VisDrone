@@ -2146,7 +2146,7 @@
   },
   "engine_identity": {
     "default_l5": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_tactics_20261025_v1/engines/builder_l5/model.engine",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_tactics_20261025_v1/engines/builder_l5/model.engine",
       "sha256": "3554358b27cb1b7130d2a2d59cad639e17d5e5c5e77f71e611539620c20f3343",
       "onnx_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
       "label": "default_l5",
@@ -2160,7 +2160,7 @@
       "tactic_shared_memory_limit_bytes": null
     },
     "align64_l5": {
-      "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_deep_20261027_v1/engines/align64_l5/model.engine",
+      "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_deep_20261027_v1/engines/align64_l5/model.engine",
       "sha256": "8dab4a227ec93c7ae49c5326c9d60a2bf368ad4a1be2fb4c5316c04f806ce575",
       "onnx_sha256": "c89f287197c9eb6a331e84a137aaca783a904e623f09c09c65761caee8250d15",
       "label": "align64_l5",
@@ -2197,7 +2197,7 @@
     "maxThreadsPerBlock": 1024
   },
   "property_binding": {
-    "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_application_20261024_v1/device_compatibility",
+    "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_application_20261024_v1/device_compatibility",
     "sha256": "93232e6eb9725c52c1ecf9273f565b5c15fe03a023c8f216761489b81344a7b0",
     "accepted_properties": {
       "name": "Orin",
@@ -2266,7 +2266,6 @@
     "New Engine has complete val; control metrics reuse requires548 raw/metadata identity. PT/MATLAB/test-dev/video scope is not expanded."
   ],
   "parameter_choice": {
-    "user_authorized_direct_experiment": true,
     "scope": "existingYOLO26x ModelOptB, no video/model replacement/resolution reduction/training",
     "candidate": "align64_l5",
     "baseline": "default_l5",
@@ -2467,7 +2466,7 @@
       "tf32": false
     },
     "formal_plan": "default/candidate x context1/2,4 repeats/configuration,16 rounds; separate paired Profiles; original RAW physical checks and resource windows",
-    "original_preparation_status": "authorized_candidate_derived_native_pending"
+    "original_preparation_status": "candidate_derived_native_pending"
   },
   "candidate_original_useful_MAC_budget": {
     "total_macs": 96986419200,

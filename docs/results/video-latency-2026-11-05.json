@@ -2677,7 +2677,7 @@
   "model_changed": false,
   "jpeg_sampling_changed": false,
   "accuracy_retested": false,
-  "evidence_root": "/home/zls/workspace/Jetson-VisDrone/outputs/video_latency_20261105_v1",
+  "evidence_root": "${HOST_PROJECT_DIR}/outputs/video_latency_20261105_v1",
   "validation": {
     "pacer": "PASS: fresher pending candidate, idle/early completion, cancellation",
     "lookup": {
@@ -2747,7 +2747,7 @@
     "long_run_stability_claim": false
   },
   "selected_trace": {
-    "run": "/home/zls/workspace/Jetson-VisDrone/outputs/video_latency_20261105_v1/board/selected_trace",
+    "run": "${HOST_PROJECT_DIR}/outputs/video_latency_20261105_v1/board/selected_trace",
     "diagnostic_only": true,
     "trace_seconds": 3.069745536,
     "complete_inference_ranges": 43,

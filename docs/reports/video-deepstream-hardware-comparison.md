@@ -1,8 +1,8 @@
-# D006：最新自研硬件输入与全 DeepStream 对照（2026-11-15）
+# D006 自研硬件输入与 DeepStream 的同帧对照
 
 在相同输入和输出契约下，比较自研 Graph、自研 enqueue 和 DeepStream nvinfer enqueue。三组各测两轮 120 秒，另用 Nsight Systems 采集短轨迹。[D006 正式测量](../results/video-deepstream-hardware-2026-11-15.json)
 
-## 公平性补充（2026-11-15）
+## 对照范围
 
 D006 使用 SDK 9.2 原版 nvinfer 的 enqueue 路径。后续 D007 在同一输入协议下引入 SDK Graph 扩展，单独测量 Graph 对两条管线的影响。[D007 对照](video-deepstream-native-optimization.md)
 
@@ -10,7 +10,7 @@ DeepStream 采用一次额外的同尺寸 RGBA 复制、两个准备槽和旧版
 
 ## 控制条件
 
-自研使用 V021 二进制的 V020 NVMM / `sample-aware` 推荐路径，保留最新 Graph，并增加同二进制 enqueue 控制组；`sample-ready` 未采用。双方使用同一2026-11-06 attention Engine（模型独立容量61.095431 FPS）与同序15库，Engine SHA256为 `007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41`。没有重建模型、重测AP或修改全局选用索引。
+自研管线采用 V020 的 NVMM 输入和 `sample-aware` 策略。在 V021 的同一份程序上分别走 Graph 与 enqueue。三组都使用同一 attention 引擎及相同次序的 15 个插件。该引擎的独立模型容量为 61.095431 图/s，SHA256 为 `007c6b714106adc44a939818c14e4a916136118ea8f882bd67f7d7e9c8c91d41`。精度沿用既有的 DET-val 评测。
 
 共同条件为四路相同720p/24 Hz循环JPEG、每路固定15 Hz采样、相同采样相位与 latest/pending 规则、B4/C1、两个准备组、6 ms准入余量和7/8 EWMA；准备/推理/结果期限为150/200/300 ms。图像执行一次 VIC bilinear I420→RGBA640×360，Tensor为RGB/NCHW FP32、相同主机float归一化LUT、上下140行灰114；11类解析/NMS和JSONL整行flush可用边界保持。
 
@@ -48,6 +48,6 @@ GPU温度中位数随顺序由69.109升至76.843°C，采样到的GPU频率均1.
 
 原生路径为 `v4l2src/jpegparse/nvv4l2decoder → appsink → 应用采样/TTL → appsrc → nvvideoconvert → nvstreammux → nvdspreprocess → nvinfer`。Tensor pack和11类解析使用项目提供的官方SDK接口适配；应用负责压缩帧脱离捕获缓冲、源时间戳恢复、调度和日志。生产未调用自研捕获器、`NvmmBatchPreprocessor` 或 `TensorRTExecutor`，没有分叉SDK。调用自研库的像素oracle只属于独立诊断进程。
 
-残余结构差异必须保留：原生预处理池有一次同尺寸RGBA **nearest** 转换复制，自研有18.75 MiB D2D到固定推理输入；原生直接消费SDK Tensor池，捕获、线程和缓冲深度由各框架决定。原生载体实际为640×360，ROI按真实尺寸去除框坐标的140像素padding偏移并裁剪，输出再乘2恢复720p。Graph与enqueue差别由第三组控制，不能把全部优势归给框架本身。
+两条路径仍有以下结构差异。原生预处理池有一次同尺寸RGBA **nearest** 转换复制，自研有18.75 MiB D2D到固定推理输入；原生直接消费SDK Tensor池，捕获、线程和缓冲深度由各框架决定。原生载体实际为640×360，ROI按真实尺寸去除框坐标的140像素padding偏移并裁剪，输出再乘2恢复720p。Graph与enqueue差别由第三组控制，不能把全部优势归给框架本身。
 
-完整失败修正记录和采集证据在主报告及 `deep/outputs/nvmm_native_20261115/`。对称顺序仍不能消除温度、负载与相位漂移；本次采用同板虚拟V4L2，不能称为真实USB总线/曝光延迟测量或长期无人值守验收。
+各组按相反次序复测，期间仍存在温度、负载和采样相位漂移。输入来自同板四路虚拟 V4L2 设备，结果年龄从源帧计划释放开始计算。[采集条件与配对测量](../results/video-deepstream-hardware-2026-11-15.json)

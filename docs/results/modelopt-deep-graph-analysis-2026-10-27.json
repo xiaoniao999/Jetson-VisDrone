@@ -3,7 +3,7 @@
   "date": "2026-10-27",
   "graph_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
   "engine": {
-    "path": "/home/zhang/Jetson-VisDrone/outputs/modelopt_tactics_20261025_v1/engines/builder_l5/model.engine",
+    "path": "${JETSON_PROJECT_DIR}/outputs/modelopt_tactics_20261025_v1/engines/builder_l5/model.engine",
     "sha256": "3554358b27cb1b7130d2a2d59cad639e17d5e5c5e77f71e611539620c20f3343",
     "onnx_sha256": "b38fb5ddd9e8c3cb7e2824f71b969949a686ca63e113a2962fba5f0e1735e224",
     "label": "default_l5",
@@ -4520,7 +4520,6 @@
   ],
   "selected_experiment": {
     "status": "completed_candidate_rejected_quality_failed",
-    "user_authorized_direct_experiment": true,
     "scope": "existingYOLO26x ModelOptB, no video/model replacement/resolution reduction/training",
     "candidate": "align64_l5",
     "baseline": "default_l5",

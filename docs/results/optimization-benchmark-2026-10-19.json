@@ -378,7 +378,7 @@
     "tools/validate_image_pipeline.sh": "3e6e3c760aba78ce118cae9b2ed463fe5cfacccfed65250dbc873b5f98ab8016",
     "tools/validate_multi_image.sh": "3d7865e616768edcfd9aa64ae634d0c8b1773e3042c44f2fc49cb63dcae1ce8f"
   },
-  "reproduction": "JETSON_PYTHON=/home/zhang/.venvs/jetson-visdrone-gpu/bin/python bash tools/run_pipeline_benchmark.sh --run zhang@192.168.50.2 NEW_UNUSED_BATCH",
+  "reproduction": "JETSON_PYTHON=${JETSON_HOME}/.venvs/jetson-visdrone-gpu/bin/python bash tools/run_pipeline_benchmark.sh --run ${JETSON_HOST} NEW_UNUSED_BATCH",
   "local_audit": ".venv/bin/python tools/pipeline_benchmark.py audit outputs/pipeline_20261019_abc_v2",
   "local_validation": {
     "host_regression_passed": true,
