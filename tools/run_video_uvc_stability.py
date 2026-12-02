@@ -8,11 +8,52 @@ import subprocess
 import threading
 import time
 
-from run_video_single import digest
-from run_video_uvc import stop
+from visdrone_contract import sha256
 
 LIMIT = 2 * 1024 * 1024
 CPU_CLOCK_TICKS_PER_SECOND = os.sysconf('SC_CLK_TCK')
+
+
+def delivery_identity(delivery, reference=None):
+    engine = delivery['board_engine_already_present']
+    preload = delivery['original_verified_board_LD_PRELOAD']
+    libraries = preload.split(':') if preload else []
+    relative = delivery['library_preload_order_relative_to_bundle']
+    if [Path(path).name for path in libraries] != [Path(path).name for path in relative]:
+        raise ValueError('Delivery library order/path mismatch')
+    hashes = delivery['files_sha256']
+    engine_sha256 = hashes[delivery['engine']]
+    expected = [dict(path=path, sha256=hashes[key], matches=True)
+                for path, key in zip([engine, *libraries], [delivery['engine'], *relative])]
+    previous_checks = None
+    if reference is not None:
+        previous = json.loads(reference.read_text())
+        if (previous.get('artifact_identity_verified') is not True or
+                previous.get('engine') != engine or previous.get('libraries') != libraries or
+                previous.get('engine_sha256_expected') != engine_sha256):
+            raise ValueError('Frozen delivery identity reference mismatch')
+        previous_checks = previous.get('artifact_checks')
+        if previous_checks is not None and previous_checks != expected:
+            raise ValueError('Frozen delivery artifact hashes differ from the reference')
+    # Older indirect references recorded the paths but omitted the library hashes.
+    if previous_checks is None:
+        for check in expected:
+            if sha256(check['path']) != check['sha256']:
+                raise ValueError(f"Frozen delivery SHA-256 mismatch: {check['path']}")
+    return dict(engine=engine, libraries=libraries, engine_sha256_expected=engine_sha256,
+                engine_sha256_reference=engine_sha256, artifact_checks=expected,
+                artifact_identity_verified=True, artifact_identity_rehashed=previous_checks is None,
+                artifact_identity_reference=str(reference.resolve()) if reference is not None else None)
+
+
+def stop(process):
+    if process is not None and process.poll() is None:
+        process.terminate()
+        try:
+            process.wait(timeout=3)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait()
 
 
 class RingLog:
@@ -80,8 +121,12 @@ def process_memory(pid, unavailable=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for key in ('build', 'delivery', 'inputs', 'identity-reference', 'run-dir'):
+    for key in ('build', 'delivery', 'inputs', 'run-dir'):
         parser.add_argument('--' + key, type=Path, required=True)
+    identity_args = parser.add_mutually_exclusive_group(required=True)
+    identity_args.add_argument('--verify-artifacts', action='store_true',
+                               help='Hash the board engine and preload libraries against the delivery manifest')
+    identity_args.add_argument('--identity-reference', type=Path, help='Reuse a verified launch.json for this delivery')
     parser.add_argument('--seconds', type=int, default=1800)
     parser.add_argument('--detection-hz', type=int, default=12, choices=range(1, 25))
     parser.add_argument('--stage-timing', action='store_true')
@@ -109,13 +154,7 @@ def main():
         parser.error('Requires four equal-length prepared 24 Hz clips')
     clip_frames = lengths.pop()
     delivery = json.loads(args.delivery.read_text())
-    previous = json.loads(args.identity_reference.read_text())
-    engine = delivery['board_engine_already_present']
-    libraries = delivery['original_verified_board_LD_PRELOAD'].split(':')
-    if (not previous['artifact_identity_verified'] or previous['engine'] != engine or
-            previous['libraries'] != libraries or previous['engine_sha256_expected'] !=
-            delivery['files_sha256'][delivery['engine']]):
-        raise ValueError('Frozen delivery identity reference mismatch')
+    identity = delivery_identity(delivery, args.identity_reference)
 
     run = args.run_dir.resolve()
     run.mkdir(parents=True, exist_ok=False)
@@ -124,7 +163,7 @@ def main():
                       str(run / 'sender'), str(run / 'result/start_raw_ns.txt'),
                       str(args.seconds * 24), '0', '0', '0', str(clip_frames), '2',
                       'exact' if args.memory_policy == 'compact' else 'legacy']
-    command = [str(build / 'detect_video_realtime'), '--engine', engine, '--output',
+    command = [str(build / 'detect_video_realtime'), '--engine', identity['engine'], '--output',
                str(run / 'result'), '--duration-seconds', str(args.seconds),
                '--capture-fps', '24', '--simulation-tags', '1', '--bounded-logs', '1',
                '--detection-hz', str(args.detection_hz),
@@ -150,19 +189,17 @@ def main():
                   prepare_workers=args.prepare_workers,
                   memory_policy=args.memory_policy, memory_rollup=args.memory_rollup,
                   trace_delay_seconds=args.trace_delay_seconds, diagnostic=bool(args.trace_seconds),
-                  model_changed=False, model_accuracy_retested=False, engine=engine,
-                  engine_sha256_reference=previous['engine_sha256_expected'], libraries=libraries,
-                  artifact_identity_reference=str(args.identity_reference), artifact_identity_rehashed=False,
-                  detector_sha256=digest(build / 'detect_video_realtime'),
-                  sender_sha256=digest(build / 'mjpeg_v4l2_sender'),
-                  inputs_sha256=digest(args.inputs / 'manifest.json'),
+                  model_changed=False, model_accuracy_retested=False, **identity,
+                  detector_sha256=sha256(build / 'detect_video_realtime'),
+                  sender_sha256=sha256(build / 'mjpeg_v4l2_sender'),
+                  inputs_sha256=sha256(args.inputs / 'manifest.json'),
                   log_segment_limit_bytes=LIMIT, retained_segments=3, memory_sample_seconds=1,
                   cpu_clock_ticks_per_second=CPU_CLOCK_TICKS_PER_SECOND,
                   cpu_accounting='process utime+stime including threads, excluding child processes; delta cpu_total_seconds / (delta raw_ns / 1e9) gives equivalent CPU cores',
                   scope='same-host four virtual V4L2 devices, looping content, monotonically increasing source identities')
     (run / 'launch.json').write_text(json.dumps(record, indent=2) + '\n')
     env = os.environ.copy()
-    env['LD_PRELOAD'] = ':'.join(libraries)
+    env['LD_PRELOAD'] = ':'.join(identity['libraries'])
     if args.trace_seconds:
         # Preload model libraries in the detector only, not in the profiling tool.
         command = [args.nsys, 'profile', '--trace=cuda,nvtx,osrt', '--sample=none',

@@ -30,7 +30,8 @@ Jetson 上用四个 v4l2loopback 设备模拟四路 720p MJPEG，分别验证接
 | `include/jetson_visdrone/capture_health.hpp` | 无可用新帧250ms判定、单次状态转移、恢复计数 |
 | `include/jetson_visdrone/realtime_candidates.hpp` | 最新帧、单候选替换、组批和取消 |
 | `src/detect_video_realtime.cpp` | 增加 `--uvc-stream` 输入分支，复用12 Hz、过期与固定模型执行 |
-| `tools/run_video_uvc.py` | 复用交付身份，协调发送先就绪、采集打开、模型预热后发布t0，保存日志 |
+| `tools/run_video_uvc_stability.py` | 核对引擎和插件，协调发送器与检测进程，按秒记录 RSS、CPU 时间和板卡状态 |
+| `tools/review_video_uvc_stability.py` | 按完整分钟核对发送、采集和结果计数，汇总年龄分位数与内存趋势 |
 
 采集、候选替换和交付帧的原始对照见 [MJPEG 实验数据](../results/video-uvc-mjpeg-2026-11-04.json)。停供期间的丢失及恢复后的首帧、首结果时间见[恢复实验](../results/video-uvc-recovery-2026-11-04.json)。
 
@@ -50,15 +51,23 @@ Jetson 上用四个 v4l2loopback 设备模拟四路 720p MJPEG，分别验证接
 
 V007 使用 Jetson 内核 `6.8.12-1021-tegra`、OpenCV 4.8.0 和 v4l2loopback 0.15.4。模块使用该内核的头文件编译并临时加载。四个设备为 `/dev/video10` 至 `/dev/video13`，设置 `exclusive_caps=1`、`max_buffers=4`。实际协商格式均为 MJPG、1280×720、1/24 秒、四个缓冲。每包压缩长度取 `bytesused`，`sizeimage=3686400` 为缓冲上限。
 
-先按[开发与运行](../development.md)编译。在仓库根目录指定构建目录、交付清单、素材和接入记录。各轮输出使用独立的新目录。
+复现 V009 的 30 分钟长稳实验时，先编译 `mjpeg_v4l2_sender` 与 `detect_video_realtime`，在 Jetson 上准备上述四个 loopback 设备。按交付清单中的板端路径放好 TensorRT 引擎和插件库。以下命令从原始序列各取 288 帧，使用四路 24 Hz 输入和每路 12 Hz 检测。[开发与运行](../development.md)
 
 ```bash
-python3 tools/run_video_uvc.py \
+python3 tools/prepare_mjpeg_inputs.py \
+  --sequences /path/to/VisDrone2019-VID-val/sequences \
+  --frames 288 --output /path/to/mjpeg-inputs
+
+python3 tools/run_video_uvc_stability.py \
   --build build-jetson --delivery /path/to/RUNTIME_DELIVERY.json \
-  --inputs /path/to/mjpeg-inputs \
-  --identity-reference /path/to/diagnostic/launch.json \
-  --run-dir outputs/uvc-new --seconds 6
+  --inputs /path/to/mjpeg-inputs --verify-artifacts \
+  --run-dir outputs/uvc-first --seconds 1800 --detection-hz 12
+
+python3 tools/review_video_uvc_stability.py outputs/uvc-first \
+  --output outputs/uvc-first/review.json
 ```
+
+首次运行用 `--verify-artifacts` 逐个核对板端引擎与预加载插件的 SHA-256。`outputs/uvc-first/launch.json` 保存路径、插件顺序和摘要。同一批文件再次运行时，使用新输出目录，将该参数换成 `--identity-reference outputs/uvc-first/launch.json`。更换引擎、替换库文件或迁移到另一块板时重新执行 `--verify-artifacts`。
 
 四路实体摄像头接入使用四组 `--uvc-stream ID /dev/videoN`，省略 `--simulation-tags`。仿真发送器只写 loopback 设备。实体设备的帧率、传输排队和断线恢复需要单独测量。
 
@@ -74,7 +83,7 @@ python3 tools/run_video_uvc.py \
 
 唯一板端测试时长12秒，四路分别在2/2.5/3/3.5秒停止写入，各停5秒，7/7.5/8/8.5秒恢复。源保持24 Hz原始网格，停供帧不重放。原JPG扩展至各前288帧重新离线制备，因此恢复后仍对应视频原来的时刻；没有循环旧6秒素材、重置帧号或补发停供内容。
 
-在 V007 命令中改用各 288 帧的 12 秒素材，替换输出目录和时长，追加 `--pause-start-frame 48 --pause-frames 120 --pause-stagger-frames 12`。
+V008 使用每路 288 帧的素材。实验发送器从第 48 个源帧开始停供 120 帧，相邻两路错开 12 帧。当前长稳命令按固定频率连续供帧。
 
 采集状态是“可用新帧”的状态，不等同设备连接状态。超过最后一次可用帧发布250ms后记starved，下一份验证/解码成功的新帧发布后才记streaming并递增`recovery_epoch`。每50ms轮询，因此不承诺恰在250ms上报；坏包、primer、重复包不会刷新状态。在可验证同机源时间的仿真中，已经超过150ms的旧包不会宣告恢复。状态变化写`capture_stateN.csv`并立即flush，采集CSV增加恢复序号；帧与源身份一直连续，不因状态切换复位。
 
@@ -211,7 +220,7 @@ pinned灰槽并重新上传；没有取消过期检查。取消时排空未消�
 python3 tools/run_video_uvc_stability.py \
   --build build-jetson --delivery /path/to/RUNTIME_DELIVERY.json \
   --inputs /path/to/mjpeg-inputs \
-  --identity-reference /path/to/diagnostic/launch.json \
+  --identity-reference outputs/uvc-first/launch.json \
   --run-dir NEW_RUN --seconds 300 --detection-hz 15 \
   --execution graph --h2d-mode serial --stage-timing \
   --prepare-policy sample-aware --prepare-margin-ms 6 \

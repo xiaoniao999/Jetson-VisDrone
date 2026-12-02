@@ -55,7 +55,7 @@ V019 及其后的 attention 视频实验沿用该引擎的 DET-val 计分。D005
   --toolkit /path/to/pinned-official-toolkit
 ```
 
-若保留了 TensorRT raw 导出，可重做后处理与计分。
+TensorRT 原始输出可在对应实验的源码快照下重新计分。使用完整导出目录（含作业清单、引擎记录、完成标记和逐图张量）、对应图片与标注，以及固定版本的 DET Toolkit。评分程序会核对作业记录的源文件列表与 SHA-256。
 
 ```bash
 .venv/bin/python tools/score_trt_quality.py \
@@ -66,3 +66,26 @@ V019 及其后的 attention 视频实验沿用该引擎的 DET-val 计分。D005
 重新计分需要逐图预测或原始输出。仓库提供指标摘要，图片和逐图输出保存在实验机器上。`JOB_READY`、`EXPORT_COMPLETE`、`COMPLETE` 分别表示准备、导出、计分完成。验收记录绑定引擎、执行程序、源码、输入和设备。
 
 原生 `best.pt` 的全量检测精度、MATLAB 运行时一致性和视频采样对短暂目标的漏检影响尚待测量。[量化误差分析](reports/quantization-error-propagation-2026-10-23.md)
+
+## 从头准备一组 TensorRT 精度对照
+
+在主机上先用 ONNX 跑两个完整数据划分，再由相同版本的源码冻结作业清单。图片、标注和 Toolkit 的目录结构见[开发与运行](development.md)。
+
+```bash
+batch=fp16-quality-run
+for split in val test-dev; do
+  .venv/bin/python tools/evaluate_visdrone.py --split "$split" --output "outputs/$batch/reference/$split"
+  .venv/bin/python tools/trt_quality.py prepare --reference-export "outputs/$batch/reference/$split" \
+    --output "outputs/$batch/jobs/$split"
+done
+```
+
+在 Jetson 工程中放好相同 ONNX、`build-jetson/cuda_device_info`，并将两份原图分别放入 `outputs/$batch/images/val` 和 `outputs/$batch/images/test-dev`。在主机导出 `JETSON_HOST` 并设为板端的 SSH 登录地址。下面两步显式传入同一批次名和图片目录。
+
+```bash
+export JETSON_QUALITY_IMAGES_BATCH="$batch"
+bash tools/run_trt_fp16_smoke.sh "$JETSON_HOST" "$batch"
+bash tools/run_trt_quality_full.sh "$JETSON_HOST" "$batch"
+```
+
+第一步构建 mixed FP16 引擎，抽图检查输入并在主机生成两份验收记录。第二步确认记录后，在板端导出完整的 `outputs/$batch/exports/val_full` 和 `test-dev_full`。把完整目录取回主机，用上面的 `score_trt_quality.py` 分别计分。FP32 对照可用 [trt_quality.py](../tools/trt_quality.py) 的 `build --precision fp32` 建立，按相同流程验证，再用 [compare_visdrone_quality.py](../tools/compare_visdrone_quality.py) 比较同一数据划分。

@@ -1,11 +1,8 @@
-#!/usr/bin/env python3
 """Compare C++ preprocessing and detections with a prepared host reference (stdlib only)."""
-import argparse
 from array import array
 import hashlib
 import json
 import math
-from pathlib import Path
 import sys
 
 
@@ -112,17 +109,3 @@ def compare_case(bundle, name, result, diagnostic_input):
           f'{count} matched detections')
     print(f'Tolerances: input_atol={INPUT_ATOL:.8g}, box_atol={BOX_ATOL} pixel, '
           f'confidence_atol={CONFIDENCE_ATOL}, min_IoU={MIN_IOU}')
-
-
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('bundle', type=Path)
-    parser.add_argument('case', choices=['scene', 'wide_odd', 'tall_odd', 'blank'])
-    parser.add_argument('detections', type=Path)
-    parser.add_argument('diagnostic_input', type=Path)
-    args = parser.parse_args()
-    try:
-        compare_case(args.bundle, args.case, args.detections, args.diagnostic_input)
-    except (ValueError, KeyError, StopIteration, OSError, TypeError) as error:
-        print(f'FAIL: {error}', file=sys.stderr)
-        sys.exit(1)

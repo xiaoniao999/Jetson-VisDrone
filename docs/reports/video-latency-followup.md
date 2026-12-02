@@ -86,16 +86,7 @@ GPU预处理可能减少主机准备、FP32上传量，也可能增加GPU服务�
 
 ## 7. 复现与后续边界
 
-板端源码、构建日志、两线程检查及两项原始运行在`board/`，原始归档为`evidence.tar.gz`。两个`launch.json`含完整命令及退出码。下列仅离线读取已完成日志，不启动GPU：
-
-```bash
-python3 tools/review_video_latency.py --experiment V015 \
-  --runs outputs/video_latency_followup_20261105_v1/board/workers4_a \
-         outputs/video_latency_followup_20261105_v1/board/workers2_a \
-  --output /path/to/new-comparison.json
-```
-
-准入分析与两组阶段统计见 [V015 实验数据](../results/video-latency-followup-2026-11-05.json)。
+板端源码、构建日志、两线程检查及两项原始运行在`board/`，原始归档为`evidence.tar.gz`。两个`launch.json`含完整命令及退出码。[V015 实验数据](../results/video-latency-followup-2026-11-05.json)保留四线程与两线程的逐阶段统计，以及准入分析所用的批次计数。
 
 下一优先项为有条件的采样相位对齐；需先定义预测余量及GPU提前结束/取消语义，再单独对照，不能使用未来真实耗时决定在线等待。更改JPEG采样位置、模型或功耗是另外的实验条件，本轮没有混入。没有再做AP、旧RAW、旧成功四线程检查或新的Systems捕获。短测仍不替代长稳；四线程是当前已测候选中选用的方案，不是全局最优证明。
 

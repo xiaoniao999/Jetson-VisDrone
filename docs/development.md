@@ -43,6 +43,14 @@ build-jetson/cuda_device_info
 .venv/bin/python tools/export_visdrone.py
 ```
 
+如果要复核 C++ 后处理和 CUDA 预处理的像素计算，可先在主机用 ONNX 和 DET-val 样图生成四个回归用例，再逐项比较。样例、输入张量与检测框清单写入新目录，按需重新生成。
+
+```bash
+.venv/bin/python tests/prepare_image_validation.py --output outputs/four-image-check
+bash tools/test_vision_host.sh outputs/four-image-check
+bash tools/test_cuda_preprocess_host.sh outputs/four-image-check
+```
+
 将 ONNX 放到 Jetson 工程的 `models/` 下。用目标板上的 TensorRT 生成 B1 Engine，再传入一张测试图片。输出目录须为新路径，结果包含标注图和 `detections.json`。
 
 ```bash
@@ -54,7 +62,7 @@ build-jetson/detect_images models/visdrone-b1.engine outputs/single-image-run /p
 
 ## 运行四路视频
 
-准备与目标设备匹配的 Engine、插件库、`RUNTIME_DELIVERY.json` 和记录该 Engine、库及校验值的 `launch.json`。`m8_m2unary_l5` 使用 13 个插件库，attention 候选使用 15 个。加载顺序见各自的交付清单。[模型与插件版本](model-analysis.md)
+准备与目标设备匹配的 Engine、插件库及 `RUNTIME_DELIVERY.json`。首次运行用 `--verify-artifacts` 核对交付文件并生成 `launch.json`。`m8_m2unary_l5` 使用 13 个插件库，attention 候选使用 15 个。加载顺序见各自的交付清单。[模型与插件版本](model-analysis.md)
 
 用 [prepare_mjpeg_inputs.py](../tools/prepare_mjpeg_inputs.py) 从 VisDrone VID 的四个固定序列生成 720p JPEG 与帧清单。`--sequences` 指向各序列的父目录。下面每路取 288 帧，以 24 Hz 循环发送。输入准备目录和运行目录各使用一个新路径。
 
@@ -68,7 +76,7 @@ python3 tools/prepare_mjpeg_inputs.py --sequences /path/to/VID/sequences \
 ```bash
 python3 tools/run_video_uvc_stability.py \
   --build build-jetson --delivery /path/to/RUNTIME_DELIVERY.json \
-  --inputs outputs/mjpeg-inputs --identity-reference /path/to/diagnostic/launch.json \
+  --inputs outputs/mjpeg-inputs --verify-artifacts \
   --run-dir outputs/video-new-run --seconds 300 --detection-hz 15 \
   --video-path cpu --execution graph --h2d-mode serial --stage-timing \
   --prepare-policy sample-aware --prepare-margin-ms 6 \
@@ -79,17 +87,26 @@ python3 tools/run_video_uvc_stability.py \
 
 ## 分析运行结果
 
-从上一步的运行目录读取日志，分别汇总吞吐、内存趋势和逐帧年龄。
+下面的命令复核每路发送、采集、采样和交付计数，并汇总完整分钟内的新鲜吞吐、帧年龄分位数和进程 RSS。使用上面的 300 秒配置，等待运行完成。
 
 ```bash
 python3 tools/review_video_uvc_stability.py outputs/video-new-run \
   --output /path/to/new-stability-review.json
-python3 tools/review_video_freshness.py --runs outputs/video-new-run \
-  --output /path/to/new-freshness-review.json
 ```
 
 | 其他任务 | 入口 |
 |---|---|
 | 按 VisDrone DET 协议为逐图预测重计分 | [计分命令与评测协议](accuracy-validation.md) |
-| 比较 Python、C++、CUDA 预处理和 mixed FP16 图片管线 | [四阶段基准工具](../tools/pipeline_benchmark.py) · [计时范围与原始结果](performance-optimization.md) |
+| 核对 Python、C++、CUDA 预处理和 mixed FP16 图片管线的历史数据 | [四阶段原始计时与比较条件](performance-optimization.md) |
 | 在主机查看 GPU 时间线或 kernel 指标 | [Nsight 报告查看说明](reports/video-profiling-viewer.md) |
+
+## Python 工具入口
+
+| 要完成的工作 | 使用的命令 |
+|---|---|
+| 从固定权重导出模型，在 ONNX Runtime 上建立逐图预测参考 | [export_visdrone.py](../tools/export_visdrone.py) → [evaluate_visdrone.py](../tools/evaluate_visdrone.py) |
+| 在已有预测上复算 VisDrone 官方 DET 指标 | [score_visdrone_official.py](../tools/score_visdrone_official.py) |
+| 准备数据与板端 Engine、导出 TensorRT 原始张量、离线计分并对比精度 | [trt_quality.py](../tools/trt_quality.py) → [score_trt_quality.py](../tools/score_trt_quality.py) → [compare_visdrone_quality.py](../tools/compare_visdrone_quality.py) |
+| 制备四路视频输入、启动测量、复核稳定性 | [prepare_mjpeg_inputs.py](../tools/prepare_mjpeg_inputs.py) → [run_video_uvc_stability.py](../tools/run_video_uvc_stability.py) → [review_video_uvc_stability.py](../tools/review_video_uvc_stability.py) |
+
+图像契约、忽略区域处理和官方指标计算由三个公共模块提供，上表的命令会直接调用它们。以往单次扫参和绘图用的脚本可在整理前的提交 `7c80ef0` 查阅。[实验记录](experiments/README.md)

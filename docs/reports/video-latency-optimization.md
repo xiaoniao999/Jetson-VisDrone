@@ -140,14 +140,14 @@ RSS取t0+10秒到输入结束。新增4个持久CPU线程和独立scratch，仍�
 
 ## 9. 复现与证据入口
 
-板端根目录：`/home/zhang/Jetson-VisDrone/outputs/video_latency_20261105_v1/`。已完成的运行不要重启，查看日志/SQLite即可学习。新实验请换全新输出目录：
+以下命令在当前仓库根目录运行，使用 V014 的 15 Hz 采样、延后取帧和四线程配置。输入制备和设备配置见[四路运行手册](video-uvc-runbook.md)。
 
 ```bash
-python3 source_v3/tools/run_video_uvc_stability.py \
-  --build build_v3 --delivery RUNTIME_DELIVERY.json \
-  --inputs ../video_mjpeg_inputs12s_20261104_v1 \
-  --identity-reference ../video_single_20261101_v1/diagnostic/launch.json \
-  --run-dir NEW_RUN --seconds 120 --detection-hz 15 \
+python3 tools/run_video_uvc_stability.py \
+  --build build-jetson --delivery /path/to/RUNTIME_DELIVERY.json \
+  --inputs /path/to/mjpeg-inputs \
+  --verify-artifacts \
+  --run-dir outputs/v014-new-run --seconds 120 --detection-hz 15 \
   --execution graph --h2d-mode serial --stage-timing \
   --prepare-policy paced --prepare-margin-ms 6 \
   --normalize-mode lookup --prepare-workers 4
@@ -155,4 +155,4 @@ python3 source_v3/tools/run_video_uvc_stability.py \
 
 原路径对应`--prepare-policy eager --normalize-mode divide --prepare-workers 1`。旧12 Hz/enqueue默认保持；本轮采用的是上面明确的15 Hz低延迟研究配置，不自动切换部署服务。
 
-[结构化结果](../results/video-latency-2026-11-05.json)、全部原始证据（本地归档：`outputs/video_latency_20261105_v1/board`）、采用配置（本地归档：`outputs/video_latency_20261105_v1/SELECTED_PROFILE.json`）、[逐帧分析脚本](../../tools/review_video_latency.py)、归一化汇编摘录（本地归档：`outputs/video_latency_20261105_v1/normalization_assembly_excerpt.txt`）。
+[结构化结果](../results/video-latency-2026-11-05.json)、全部原始证据（本地归档：`outputs/video_latency_20261105_v1/board`）、采用配置（本地归档：`outputs/video_latency_20261105_v1/SELECTED_PROFILE.json`）、归一化汇编摘录（本地归档：`outputs/video_latency_20261105_v1/normalization_assembly_excerpt.txt`）。

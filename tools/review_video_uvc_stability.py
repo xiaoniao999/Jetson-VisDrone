@@ -71,6 +71,8 @@ def review(run):
     windows = json_records(run / 'result/windows.jsonl')
     full = [window for window in windows if window['complete_input_window']]
     seconds = launch['seconds']
+    detection_fps = launch['detection_fps']
+    require(seconds >= 180, 'Memory trend review needs at least three minutes of input')
     require([window['window'] for window in full] == list(range(seconds // 60)), 'Missing complete minute windows')
     t0 = summary['t0_raw_ns']
     require(summary['input_window_end_raw_ns'] - t0 == seconds * 10**9, 'Input schedule duration changed')
@@ -90,7 +92,7 @@ def review(run):
         require(terminal_sum == total['decoded'], 'Completed frame accounting mismatch')
         require(total['selected'] == terminal_sum - total['planned_skip'], 'Selected candidate accounting mismatch')
         require(total['fresh'] + total['late'] == total['all_completed_age']['count'], 'Latency counts lost late results')
-        require(total['sampling_slots'] == seconds * 12 and
+        require(total['sampling_slots'] == seconds * detection_fps and
                 total['selected'] + total['empty_slots'] == total['sampling_slots'], 'Sampling slots mismatch')
         for key in ('decoded','selected','fresh','late','planned_skip','overload','expired_prepare','expired_inference'):
             require(sum(w['streams'][slot][key] for w in windows) == total[key], f'Window total mismatch: {key}')
@@ -142,7 +144,7 @@ def review(run):
     delivered = sum(s['totals']['fresh'] + s['totals']['late'] for s in streams)
     for name in ('result/frames.csv', 'result/detections.jsonl'):
         require(log_counts[name] == delivered, 'Delivery log record count mismatch: ' + name)
-    require(log_counts['result/sampling.csv'] == seconds * 12, 'Sampling log record count mismatch')
+    require(log_counts['result/sampling.csv'] == seconds * detection_fps, 'Sampling log record count mismatch')
     for slot, stream in enumerate(streams):
         require(log_counts[f'sender/stream{slot}.csv'] == seconds * 24, 'Sender log record count mismatch')
         require(log_counts[f'result/capture{slot}.csv'] == sum(stream['capture']['status_counts'].values()),

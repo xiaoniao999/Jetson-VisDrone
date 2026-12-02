@@ -11,6 +11,7 @@
 | INT8 量化误差与各类别精度 | [评测协议](../accuracy-validation.md) · [量化误差分析](../reports/quantization-error-propagation-2026-10-23.md) | [首轮 INT8 对照](../results/modelopt-int8-first-comparison-2026-10-23.json) |
 | 哪些布局和融合方案值得保留 | [CUDA 内核实验](../reports/cuda-kernel-performance-analysis.md) · [优化路线图](../reports/optimization-process-map-2026-10-30.md) | [选定模型](../results/modelopt-current-selected-reference.json) · [配对复测](../results/modelopt-next60-retest-2026-10-31.json) · [attention 候选](../results/modelopt-attention-20261106.json) |
 | model.5 卷积的计算与访存瓶颈 | [Roofline](../reports/model5-roofline-2026-11-05.md) · [访存](../reports/model5-memory-2026-11-06.md) · [完整分析](../reports/model5-full-2026-11-06.md) | [Nsight Compute 汇总](../results/model5-full-2026-11-06.json) |
+| P3 卷积入口的布局重排，单核带宽如何传导到整网 | [直接输入、转置与顺序复制对照](../reports/p3-memory-layout.md) | [早期整网配对](../results/modelopt-p3-performance-2026-10-28.json) |
 
 ## 四路视频
 

@@ -60,7 +60,7 @@ V012/V014的Nsight Systems已经表明GPU大部分时间在执行kernel。V015�
 
 ## 结果新鲜度不只看已交付帧
 
-[离线分析工具](../../tools/review_video_freshness.py)另外计算消费端持有最近交付结果时的AoI：从首结果到输入窗口结束，每段年龄随时间线性增长，按时间积分；启动没有结果的空窗单独列出。这是依据真实交付时间推导的hold-latest口径，不是实测GUI渲染延迟。
+消费端持有最近一次交付结果时，信息年龄（AoI）按以下方式计算。从首结果到输入窗口结束，每段年龄随时间线性增长，按时间积分；启动没有结果的空窗单独列出。这是依据真实交付时间推导的hold-latest口径，不是实测GUI渲染延迟。
 
 主对照四路AoI均值范围196.613–199.128→193.330–195.835ms，时间加权P99范围264.166–267.797→261.125–264.655ms，每路均改善。交付间隔均值约70.64/70.67ms，基本不变；个别最大间隔与最大年龄并非全部改善。
 
@@ -103,7 +103,7 @@ V012/V014的Nsight Systems已经表明GPU大部分时间在执行kernel。V015�
 
 新的等待改变同步，因此主机覆盖采样完成、GPU提前完成、取消、4ms截止、采样结束和GPU空闲六种情形；省去主机输入的BufferPool检查其余host/device缓冲仍在。新的JPEG目标改变所有权，因此板端四路各3张真实图片比较33,177,600字节完整BGR，并保留首帧跨后续解码检查未覆盖。发送端1152份文件逐字节相同。检查均通过，像素/预处理/模型路径保持，本轮没有重新跑RAW/AP、量化或模型哈希。
 
-实现涉及[候选领取](../../include/jetson_visdrone/preparation_pacer.hpp)、[实时调度](../../src/detect_video_realtime.cpp)、[JPEG 缓冲所有权](../../runtime/mjpeg_capture.cpp)、[采集缓冲复用](../../src/realtime_uvc_source.hpp)和[压缩帧预加载](../../src/preload_jpeg.hpp)。[运行工具](../../tools/run_video_uvc_stability.py)记录帧计数和资源用量，[离线分析](../../tools/review_video_freshness.py)按运行目录计算帧年龄和信息年龄（AoI）。
+实现涉及[候选领取](../../include/jetson_visdrone/preparation_pacer.hpp)、[实时调度](../../src/detect_video_realtime.cpp)、[JPEG 缓冲所有权](../../runtime/mjpeg_capture.cpp)、[采集缓冲复用](../../src/realtime_uvc_source.hpp)和[压缩帧预加载](../../src/preload_jpeg.hpp)。[运行工具](../../tools/run_video_uvc_stability.py)记录帧计数和资源用量，[逐轮统计](../results/video-freshness-memory-2026-11-06.json)保留各配置的帧年龄和 AoI。
 
 当前推荐参数为：
 

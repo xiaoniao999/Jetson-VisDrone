@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Host only: prepare PNG fixtures and an independent ONNX/Ultralytics reference."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
+import sys
 
 import cv2
 import numpy as np
@@ -12,11 +12,8 @@ import torch
 import ultralytics
 from ultralytics.data.augment import LetterBox
 from ultralytics.utils.nms import non_max_suppression
-from visdrone_contract import CLASSES, check_onnx, default_assets
-
-
-def sha256(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from visdrone_contract import CLASSES, check_onnx, default_assets, sha256
 
 
 def prepare(model, source, destination):

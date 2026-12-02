@@ -9,7 +9,7 @@ trap 'rm -rf -- "$test_dir"' EXIT
     tests/vision_contract_test.cpp -o "$test_dir/contracts"
 "$test_dir/contracts"
 if [[ $# == 0 ]]; then
-    echo 'Optional real-model check: bash tools/test_vision_host.sh outputs/image_inputs'
+    echo 'Optional real-model check: prepare the four-image bundle in docs/development.md, then pass its directory to tools/test_vision_host.sh'
     exit 0
 fi
 "${PYTHON:-$project_dir/.venv/bin/python}" - "$1" "$test_dir" <<'PYTHON'
@@ -19,8 +19,8 @@ import subprocess
 import sys
 import numpy as np
 import onnxruntime as ort
-sys.path.insert(0, 'tools')
-from compare_image_detection import compare_case, compare_detections
+sys.path.insert(0, 'tests')
+from image_detection_reference import compare_case, compare_detections
 
 bundle, temporary = map(Path, sys.argv[1:])
 manifest = json.loads((bundle / 'manifest.json').read_text())

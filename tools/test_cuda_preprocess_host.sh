@@ -72,7 +72,7 @@ print(f'Changed values: {changed_values}/{total_values}; tolerance: 1/255 + 1e-7
 print('NOTE: CPU math comparison only; CUDA compilation, async lifetime and GPU execution require Jetson.')
 
 if len(sys.argv) == 2:
-    print('Optional model check: bash tools/test_cuda_preprocess_host.sh outputs/image_inputs')
+    print('Optional model check: prepare the four-image bundle in docs/development.md, then pass its directory to tools/test_cuda_preprocess_host.sh')
     sys.exit(0)
 
 import hashlib
@@ -81,8 +81,8 @@ import onnxruntime as ort
 import torch
 from ultralytics.utils.nms import non_max_suppression
 
-sys.path.insert(0, 'tools')
-from compare_image_detection import compare_case
+sys.path.insert(0, 'tests')
+from image_detection_reference import compare_case
 
 bundle = Path(sys.argv[2])
 manifest = json.loads((bundle / 'manifest.json').read_text())

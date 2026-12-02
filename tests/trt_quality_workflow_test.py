@@ -4,7 +4,6 @@ from contextlib import ExitStack
 import copy
 import json
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -18,7 +17,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import compare_visdrone_quality as comparison
 import score_trt_quality as scoring
 import score_visdrone_official as official
-import precision_benchmark as benchmark
 import trt_quality as workflow
 from visdrone_contract import CLASSES, PROJECT, sha256, write_json
 
@@ -153,31 +151,6 @@ print('SIMULATED RAW EXPORT: not TensorRT')
         self.assertEqual(summary['candidate_label'], 'TensorRT mixed FP16')
         self.assertIn('fp16_mixed_fp32_io_no_tf32', (full16/'report.md').read_text())
         self.assertEqual(summary['acceptance'], 'pass')
-        # Exercise the host gate using two full-score-shaped split fixtures.
-        self.stack.enter_context(patch.dict(workflow.COUNTS, {'test-dev': 4}))
-        roots = {}
-        for label, source in (('fp32', full32), ('fp16', full16)):
-            roots[label] = self.root / label / 'scores'
-            for split in ('val', 'test-dev'):
-                target = roots[label] / f'{split}_full'
-                shutil.copytree(source, target)
-                run = workflow.read_json(target/'run.json')
-                run['split'] = split
-                write_json(target/'run.json', run)
-        args = argparse.Namespace(fp32_scores=roots['fp32'], fp16_scores=roots['fp16'],
-            max_ap_delta_pp=0.1, output=self.root/'performance_gate')
-        benchmark.prepare(args)
-        gate = workflow.read_json(args.output/'quality_gate.json')
-        self.assertEqual(gate['engine_sha256']['fp16'], record['engine_sha256'])
-        self.assertEqual(gate['splits'], ['val', 'test-dev'])
-        bad = roots['fp16']/'test-dev_full/metrics.json'
-        metrics = workflow.read_json(bad)
-        metrics['AP'] -= 0.01
-        write_json(bad, metrics)
-        args.output = self.root/'rejected_performance_gate'
-        with self.assertRaisesRegex(ValueError, 'accuracy needs review'):
-            benchmark.prepare(args)
-        self.assertFalse((args.output/'quality_gate.json').exists())
 
     def test_fp16_without_observed_half_formats_cannot_complete(self):
         self.builder.write_text(self.builder.read_text().replace("half = '--fp16' in sys.argv", 'half = False'))

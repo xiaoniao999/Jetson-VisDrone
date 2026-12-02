@@ -11,7 +11,7 @@ from onnx import TensorProto, helper
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from visdrone_contract import CLASSES, INPUT_SHAPE, OUTPUT_SHAPE, check_names, check_onnx
-from compare_image_detection import compare_detections
+from image_detection_reference import compare_detections
 
 
 class ContractTests(unittest.TestCase):
